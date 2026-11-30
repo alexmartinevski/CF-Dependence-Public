@@ -90,6 +90,22 @@ class ScholarlyIndexingTests(unittest.TestCase):
         self.assertNotIn("P05",codes)
         self.assertNotIn("P10",codes)
 
+    def test_external_context_does_not_rewrite_the_published_article(self):
+        page=(self.dest/"publications/P52/index.html").read_text(encoding="utf-8")
+        self.assertLess(page.index('id="research-context"'),page.index('id="abstract"'))
+        self.assertIn("formally verified Lean proof",page)
+        self.assertIn("формально проверенное доказательство",page)
+        self.assertIn('href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"',page)
+        article=next(json.loads(value) for value in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>',page,re.S)
+            if json.loads(value).get("@type")=="ScholarlyArticle")
+        self.assertEqual(article["datePublished"],"2026-11-17")
+        self.assertEqual(article["description"],
+                         scholar.sanitized_abstract(self.metadata["P52"]["description_html"])[1])
+        self.assertNotIn("Alpöge",article["description"])
+        self.assertNotIn('id="research-context"',
+                         (self.dest/"publications/P01/index.html").read_text(encoding="utf-8"))
+
     def test_earlier_publication_in_index_and_author_but_not_zenodo_pxx_count(self):
         historical=json.loads((ROOT/"data/earlier_publications.json").read_text(encoding="utf-8"))["works"][0]
         bibliography=(self.dest/"publications/index.html").read_text(encoding="utf-8")

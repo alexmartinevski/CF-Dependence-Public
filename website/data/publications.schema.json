@@ -304,6 +304,9 @@
         },
         "publication": {
           "$ref": "#/$defs/publication"
+        },
+        "editorial_context": {
+          "$ref": "#/$defs/editorial_context"
         }
       }
     },
@@ -336,6 +339,49 @@
           "type": "integer",
           "minimum": 1001,
           "maximum": 67108864
+        }
+      }
+    },
+    "editorial_context": {
+      "type": "object",
+      "required": [
+        "as_of",
+        "text",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "description": "Dated editorial context from identified external sources; separate from the published abstract, results and release metadata.",
+      "properties": {
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "text": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://[^\\s]+$"
+              }
+            }
+          }
         }
       }
     }

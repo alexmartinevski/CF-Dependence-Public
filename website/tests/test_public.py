@@ -465,7 +465,7 @@ class PublicSiteTests(unittest.TestCase):
         for name in ("achievementContextText","achievementGhzThreeZeta",
                      "achievementMultilinearScope","achievementEditorialSecond"):
             self.assertIn(name,labels)
-        self.assertIn("гипотезу Римана",script)
+        self.assertIn("Внешнее доказательство RH",script)
         self.assertIn("также не решена",script)
 
     def test_each_achievement_has_plain_language_explanation_and_own_references(self):

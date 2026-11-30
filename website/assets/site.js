@@ -1,6 +1,8 @@
 "use strict";
 const COPY = {
  en: {
+  "researchContextHeading":"Current research context",
+  "researchContextLink":"Updated research context",
   "earlierWorkHeading":"Earlier published research · 2002",
   "earlierWorkDescription":"This historical co-authored work predates the current Zenodo preprints and belongs in the author's publication history; it has no verified chapter DOI.",
   "earlierWorkLink":"Bibliographic source: volume table of contents ↗",
@@ -64,7 +66,7 @@ const COPY = {
   "achievementGhzExactPrior2024":"Compare earlier 2024 bounds ↗",
   "achievementGhzExactCaveat":"Scope: planar XY measurements and full correlations only; n = 3 remains open. External proof and priority review is pending.",
   "achievementHighlight2Name":"Three-party GHZ: improved rigorous bounds",
-  "achievementHighlight2Text":"Current P04: 2.035119449… ≤ κ₃ ≤ 2.035329429…. Exact κ₃ remains open; P52 gives conditional zeta restrictions, not RH.",
+  "achievementHighlight2Text":"Current P04: 2.035119449… ≤ κ₃ ≤ 2.035329429…. Exact κ₃ remains open; P52 relates GHZ admissibility to zeta zeros.",
   "achievementHighlight3Name":"Weak dependence: a sharp covariance bound",
   "achievementHighlight3Text":"The best coefficient 4√2 improves the earlier value 2π for bounded complex observations.",
   "achievementHighlight4Name":"How large can dependence become?",
@@ -99,7 +101,7 @@ const COPY = {
   "achievementGhzThreeComparison":"The 2024 visibility interval was approximately 0.49129–0.49143. The current published bounds narrow it to 0.49132095555… ≤ v₃ ≤ 0.49137164921….",
   "achievementGhzThreeConjecture":"The candidate equality κ₃ = 105ζ(3)/(2π³) remains unproved; P52 does not establish it.",
   "achievementGhzThreeProof":"The lower bound combines analytic reductions of measurable responses with exact-rational computer verification (564 general-vertex and 85 signed first-vertex obligations). Checking code and data are supplied in the P04 ZIP. Independent human proof review is not claimed.",
-  "achievementGhzThreeZeta":"P52 derives conditional zero-free restrictions on ζ(s) from a globally admissible Bell functional on the full square-wave contact face. Such admissibility is not proved; P52 establishes neither the Riemann hypothesis nor exact κ₃.",
+  "achievementGhzThreeZeta":"P52 derives conditional zero-free restrictions on ζ(s) from a globally admissible Bell functional on the full square-wave contact face. The required admissibility and exact κ₃ remain open. The dated research-context note on the P52 page describes the external proof of RH.",
   "achievementGhzThreeReadP52":"Read P52: conditional GHZ–zeta results ↗",
   "achievementMixingTitle":"Optimal covariance constant under strong mixing",
   "achievementMixingDescription":"For bounded complex random variables measurable with respect to two σ-fields, P04 establishes the sharp coefficient in the covariance inequality with the classical strong-mixing coefficient α.",
@@ -120,7 +122,7 @@ const COPY = {
   "achievementReadP13":"P13 — published Version DOI ↗",
   "achievementEditorialTitle":"Proof, novelty and priority",
   "achievementEditorialText":"Each result has 6–8 sources: a relevant publication, earlier research and scientific context. These references do not replace independent proof review.",
-  "achievementEditorialSecond":"The exact three-party GHZ constant remains open. P52 establishes conditional arithmetic implications, not the Riemann hypothesis. The general complex multilinear question from 1985 is also unresolved.",
+  "achievementEditorialSecond":"The exact three-party GHZ constant and the global admissibility required in P52 remain open. The general complex multilinear question from 1985 is also unresolved.",
   "achievementAllPapers":"Explore all published papers →",
   papers:"Publications",updates:"What's new",about:"About",eyebrow:"EXTREMAL PROBABILITY · ANALYSIS · ALGEBRA",
   hero:"A research programme on dependence via characteristic functions, sharp inequalities, and the mathematical structures behind their extremizers.",
@@ -192,6 +194,8 @@ const COPY = {
   searchPlaceholder:"Search by title, code, result or topic",otherLang:"Русский"
  },
  ru: {
+  "researchContextHeading":"Текущий научный контекст",
+  "researchContextLink":"Обновлённый научный контекст",
   "earlierWorkHeading":"Ранние опубликованные исследования · 2002",
   "earlierWorkDescription":"Эта совместная работа предшествует нынешним препринтам Zenodo и входит в библиографию автора; отдельный DOI главы пока не подтверждён.",
   "earlierWorkLink":"Библиографический источник: оглавление сборника ↗",
@@ -255,7 +259,7 @@ const COPY = {
   "achievementGhzExactPrior2024":"Сравнить с границами 2024 года ↗",
   "achievementGhzExactCaveat":"Область применимости: только измерения XY и полные корреляции; n = 3 остаётся открытым. Независимая проверка доказательства и приоритета ещё не завершена.",
   "achievementHighlight2Name":"GHZ для трёх частиц: улучшенные строгие границы",
-  "achievementHighlight2Text":"Актуальная P04: 2,035119449… ≤ κ₃ ≤ 2,035329429…. Точное значение неизвестно; P52 даёт условные ограничения на нули ζ, но не доказывает гипотезу Римана.",
+  "achievementHighlight2Text":"Актуальная P04: 2,035119449… ≤ κ₃ ≤ 2,035329429…. Точное значение κ₃ остаётся открытым; P52 связывает допустимость GHZ-функционалов с нулями ζ.",
   "achievementHighlight3Name":"Слабая зависимость: точная оценка ковариации",
   "achievementHighlight3Text":"Точный коэффициент 4√2 улучшает прежнюю оценку 2π для ограниченных комплексных величин.",
   "achievementHighlight4Name":"Насколько сильной может быть зависимость?",
@@ -290,7 +294,7 @@ const COPY = {
   "achievementGhzThreeComparison":"Прежний интервал видимости 2024 года составлял примерно 0,49129–0,49143. Текущие опубликованные границы сужают его до 0,49132095555… ≤ v₃ ≤ 0,49137164921….",
   "achievementGhzThreeConjecture":"Предполагаемое равенство κ₃ = 105ζ(3)/(2π³) остаётся недоказанным; условные результаты P52 его не устанавливают.",
   "achievementGhzThreeProof":"Нижняя граница сочетает аналитическое сведение измеримых ответов с компьютерной проверкой в точной рациональной арифметике (564 общих и 85 знаковых проверок вершин). Код и данные включены в ZIP P04. Независимая человеческая рецензия доказательства не заявляется.",
-  "achievementGhzThreeZeta":"В P52 получены условные ограничения на нули ζ(s) из глобальной допустимости функционала Белла на полной грани контактов квадратных волн. Такая допустимость не доказана; P52 не доказывает ни гипотезу Римана, ни точное значение κ₃.",
+  "achievementGhzThreeZeta":"В P52 получены условные ограничения на нули ζ(s) из глобальной допустимости функционала Белла на полной грани контактов квадратных волн. Требуемая допустимость не доказана, а точное κ₃ остаётся открытым. Внешнее доказательство RH описано в датированной справке на странице P52.",
   "achievementGhzThreeReadP52":"Читать P52: условные результаты о GHZ и ζ ↗",
   "achievementMixingTitle":"Оптимальная ковариационная константа при сильном перемешивании",
   "achievementMixingDescription":"Для ограниченных комплексных случайных величин, измеримых относительно двух σ-алгебр, P04 доказывает точный коэффициент ковариационного неравенства через классический коэффициент сильного перемешивания α.",
@@ -311,7 +315,7 @@ const COPY = {
   "achievementReadP13":"P13 — DOI опубликованной версии ↗",
   "achievementEditorialTitle":"Доказательства, новизна и приоритет",
   "achievementEditorialText":"Для каждого результата приведено 6–8 источников: соответствующая публикация, предшествующие работы и научный контекст. Ссылки не заменяют независимую рецензию доказательств.",
-  "achievementEditorialSecond":"Точная трёхчастичная GHZ-константа остаётся неизвестной. P52 устанавливает условные арифметические следствия, но не доказывает гипотезу Римана. Общая комплексная мультлинейная задача 1985 года также не решена.",
+  "achievementEditorialSecond":"Точная трёхчастичная GHZ-константа и глобальная допустимость, требуемая в P52, остаются открытыми. Общая комплексная мультлинейная задача 1985 года также не решена.",
   "achievementAllPapers":"Посмотреть все опубликованные статьи →",
   papers:"Работы",updates:"Что изменилось",about:"О проекте",eyebrow:"ЭКСТРЕМАЛЬНАЯ ВЕРОЯТНОСТЬ · АНАЛИЗ · АЛГЕБРА",
   hero:"Исследовательская программа по зависимости через характеристические функции, точным неравенствам и математической структуре экстремалей.",
@@ -521,6 +525,11 @@ function renderAreas(visiblePapers=papers) {
       }
       const resultHeading=node("p","area-results-label",COPY[language].resultsLabel);
       main.append(resultHeading,highlights);
+      if(p.editorial_context) {
+        const contextLink=node("a","area-paper-link",COPY[language].researchContextLink);
+        contextLink.href="publications/"+encodeURIComponent(p.code)+"/?lang="+language+"#research-context";
+        main.appendChild(contextLink);
+      }
       const meta=node("div","area-row-meta");
       const firstBlock=metadataValueLine(COPY[language].firstPublished,p.first_published_on,true);
       const updateBlock=metadataValueLine(COPY[language].lastChanged,lastVersionDate(p),true);
@@ -646,6 +655,24 @@ function renderDetail() {
   $("paper-title").textContent=p.title;
   $("paper-summary").textContent=p.summary[language]||p.summary.en;
   $("paper-description").textContent=p.summary[language]||p.summary.en;
+  const contextBox=$("research-context");
+  if(contextBox) {
+    contextBox.replaceChildren();
+    contextBox.hidden=!p.editorial_context;
+    if(p.editorial_context) {
+      const current=p.editorial_context;
+      const heading=node("h2",null,COPY[language].researchContextHeading+" · "+current.as_of);
+      const text=node("p",null,current.text[language]||current.text.en);
+      const sources=node("ul");
+      for(const source of current.sources) {
+        const link=node("a",null,source.label);
+        if(!/^https:\/\/[^\s]+$/.test(source.url))continue;
+        link.href=source.url;link.rel="noopener noreferrer";
+        const li=node("li");li.appendChild(link);sources.appendChild(li);
+      }
+      contextBox.append(heading,text,sources);
+    }
+  }
   const results=$("paper-results");
   results.replaceChildren(...(p.highlights||[]).map(x=>node("li",null,x[language]||x.en)));
   const source=$("paper-results-source");

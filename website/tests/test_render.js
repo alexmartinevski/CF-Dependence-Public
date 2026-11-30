@@ -42,6 +42,7 @@ const elements = {
   "paper-title": new FakeElement("h1"),
   "paper-summary": new FakeElement("p"),
   "paper-description": new FakeElement("p"),
+  "research-context": new FakeElement("aside"),
   "paper-results": new FakeElement("ol"),
   "paper-results-source": new FakeElement("p"),
   "paper-topics": new FakeElement("div"),
@@ -147,6 +148,14 @@ assert.equal(elements["paper-record-created"].textContent,"Запись Zenodo �
 assert.ok(elements["paper-version"].textContent.includes("24300033"));
 assert.ok(elements["paper-results-source"].textContent.includes("23021780"),
   "New release metadata must not reassign previously checked result provenance");
+assert.equal(elements["research-context"].hidden,true);
+vm.runInContext('location.search="?lang=ru&code=P52"; renderDetail();',context);
+assert.equal(elements["research-context"].hidden,false);
+assert.ok(elements["research-context"].textContent.includes("формально проверенное доказательство"));
+assert.equal(elements["paper-last-updated"].textContent,"2026-11-17",
+  "An external research-context update must not change the published version date");
+vm.runInContext('language="en"; renderDetail();',context);
+assert.ok(elements["research-context"].textContent.includes("formally verified Lean proof"));
 const translationCheck=vm.runInContext('[COPY.ru.achievementGhzExactProblem, COPY.ru.achievementGhzThreeWhy, COPY.ru.achievementMixingAnswer, COPY.ru.achievementSourcesHeading, COPY.ru.sourceRoleOur, COPY.en.sourceRolePrior]',context);
 assert.equal(translationCheck.length,6);
 assert.ok(translationCheck.every(x=>typeof x==="string" && x.length>10),"Explanations and sources must have meaningful localized text");

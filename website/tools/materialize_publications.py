@@ -12,6 +12,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 DOI = re.compile(r"10\.5281/zenodo\.([1-9][0-9]*)\Z")
 CODE = re.compile(r"P[0-9]{2}\Z")
@@ -69,6 +70,29 @@ def unique_strings(value, description):
             description + ": empty or nonstring item")
     require(len(value) == len(set(value)),
             description + ": duplicate item")
+
+
+def checked_editorial_context(context, code, curated_on):
+    require(isinstance(context, dict) and
+            set(context) == {"as_of", "text", "sources"},
+            code + ": invalid editorial context")
+    checked = checked_date(context["as_of"], code + ": context as_of")
+    require(checked <= checked_date(curated_on, "curated_on"),
+            code + ": context is newer than catalogue verification")
+    bilingual(context["text"], code + ": context text")
+    sources = context["sources"]
+    require(isinstance(sources, list) and bool(sources),
+            code + ": context needs sources")
+    for source in sources:
+        require(isinstance(source, dict) and set(source) == {"label", "url"}
+                and nonempty(source["label"]) and nonempty(source["url"]),
+                code + ": invalid context source")
+        url = source["url"]
+        parsed = urlsplit(url)
+        require(parsed.scheme == "https" and parsed.hostname and
+                parsed.username is None and parsed.password is None and
+                not any(char.isspace() for char in url),
+                code + ": context source must be a public HTTPS URL")
 
 
 def checked_pdf(pdf, code):
@@ -159,6 +183,9 @@ def project(publications):
         bilingual(science.get("summary"), code + ": summary")
         require(nonempty(science.get("abstract_html")),
                 code + ": approved abstract missing")
+        if "editorial_context" in paper:
+            checked_editorial_context(paper["editorial_context"], code,
+                                      publications["curated_on"])
         results = science.get("results")
         require(isinstance(results, list) and len(results) == 3,
                 code + ": exactly three checked scientific results required")
@@ -269,6 +296,8 @@ def project(publications):
         }
         if "record_created_on" in latest:
             row["record_created_on"] = latest["record_created_on"]
+        if "editorial_context" in paper:
+            row["editorial_context"] = paper["editorial_context"]
         if source_path:
             row["source_path"] = source_path
         else:
