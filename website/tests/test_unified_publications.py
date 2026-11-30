@@ -90,6 +90,37 @@ class CanonicalCatalogueTests(unittest.TestCase):
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 publications.project(bad)
 
+    def test_abstract_provenance_must_stay_within_published_lineage(self):
+        for source_id in (True, 99999999, 23355597):
+            bad = copy.deepcopy(self.doc)
+            bad["papers"]["P01"]["science"]["abstract_source_record_id"] = source_id
+            with self.subTest(source_id=source_id), self.assertRaises(ValueError):
+                publications.project(bad)
+        # Existing entries need no invented source migration: the default is
+        # their current published description, independent of older results.
+        doc = copy.deepcopy(self.doc)
+        doc["papers"]["P01"]["science"].pop("abstract_source_record_id", None)
+        _, parts = publications.project(doc)
+        detail = next(part["papers"]["P01"] for part in parts
+                      if "P01" in part["papers"])
+        self.assertEqual(detail["description_source_doi"], detail["version_doi"])
+
+    def test_record_creation_date_is_optional_and_separate(self):
+        doc = copy.deepcopy(self.doc)
+        latest = doc["papers"]["P01"]["publication"]["releases"][-1]
+        latest.pop("record_created_on", None)
+        catalog, parts = publications.project(doc)
+        row = next(p for p in catalog["papers"] if p["code"] == "P01")
+        detail = next(part["papers"]["P01"] for part in parts
+                      if "P01" in part["papers"])
+        self.assertNotIn("record_created_on", row)
+        self.assertNotIn("record_created_on", detail)
+        self.assertEqual(row["published_on"], latest["published_on"])
+        for invalid in ("2026-11-31", "2026-1-7", "2026-11-27T19:02:01Z", None):
+            latest["record_created_on"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                publications.project(doc)
+
     def test_generated_views_match_canonical_source(self):
         path = ROOT / "data/papers.json"
         self.assertTrue(path.is_file(), "Run materialize_publications.py first")
@@ -254,9 +285,6 @@ class CanonicalCatalogueTests(unittest.TestCase):
                          "4c53045f5a9be0e36ebd122ec63e5a32")
         self.assertIn("not a proof of the Riemann hypothesis",
                       p52["science"]["abstract_html"])
-        # A draft P01 DOI must not be leaked into the public catalogue.
-        self.assertEqual(self.doc["papers"]["P01"]["publication"]["releases"][-1]
-                         ["record_id"], 23355587)
         for changed in ("md5", "filename", "role"):
             doc = copy.deepcopy(self.doc)
             f = doc["papers"]["P04"]["publication"]["releases"][-1]["files"][0]
@@ -268,6 +296,31 @@ class CanonicalCatalogueTests(unittest.TestCase):
                 f["role"] = "supplement"
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 publications.project(doc)
+
+    def test_p01_third_release_preserves_history_and_source_identity(self):
+        p01 = self.doc["papers"]["P01"]
+        pub = p01["publication"]
+        self.assertEqual([v["record_id"] for v in pub["releases"]],
+                         [23021780, 23355587, 24300033])
+        self.assertEqual(pub["version_index"], 3)
+        self.assertEqual(pub["first_published_on"], "2026-09-28")
+        self.assertEqual(pub["last_version_on"], "2026-11-17")
+        latest = pub["releases"][-1]
+        self.assertEqual(latest["record_created_on"], "2026-11-27")
+        self.assertEqual(latest["pdf"], {
+            "filename": "P01.pdf",
+            "md5": "02e1ae3bb3b1df4e91aa225ddcf96fe6",
+            "size_bytes": 373904,
+        })
+        self.assertEqual([f["filename"] for f in latest["files"]],
+                         ["P01.pdf", "P01_Source_and_Reproducibility.zip"])
+        row = next(p for p in self.catalog["papers"] if p["code"] == "P01")
+        detail = self.scholar["P01"]
+        self.assertEqual(detail["description_source_doi"], "10.5281/zenodo.24300033")
+        self.assertEqual(row["highlights_source_doi"], "10.5281/zenodo.23021780")
+        self.assertEqual(row["record_created_on"], "2026-11-27")
+        self.assertEqual(detail["record_created_on"], "2026-11-27")
+        self.assertEqual(len(detail["releases"]), 3)
 
     def test_json_schema_documents_stored_date_contract(self):
         schema = json.loads((ROOT / "data/publications.schema.json")

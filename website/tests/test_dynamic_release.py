@@ -48,7 +48,10 @@ class SyntheticNextPaperTests(unittest.TestCase):
         source=list(original["papers"])
         baseline={p["code"] for p in source}
         self.base_count=len(source)
-        self.synthetic_date=(date.fromisoformat(max(p["last_version_on"] for p in source))
+        updates=json.loads((self.site/"data/news.json").read_text(encoding="utf-8"))
+        baseline_dates=([p["last_version_on"] for p in source]
+                        +[event["date"] for event in updates["entries"]])
+        self.synthetic_date=(date.fromisoformat(max(baseline_dates))
                              +timedelta(days=1)).isoformat()
         self.code=next(f"P{i:02d}" for i in range(21,100)
                        if f"P{i:02d}" not in baseline)
@@ -65,9 +68,12 @@ class SyntheticNextPaperTests(unittest.TestCase):
                     version_index_evidence="OFFLINE UNIT TEST ONLY, NEVER PUBLISHED",
                     highlights_source_doi=self.version,
                     source_path=self.synthetic_source,changes=[],
-                    published_version_dois=[self.version])
+                    published_version_dois=[self.version],
+                    releases=[{"version_doi":self.version,
+                               "published_on":self.synthetic_date}])
         fake.pop("pdf_filename",None)
         fake.pop("record_url",None)
+        fake.pop("record_created_on",None)
         source.append(fake)
         original["papers"]=source
         original["last_curated_on"]=self.synthetic_date
@@ -84,7 +90,13 @@ class SyntheticNextPaperTests(unittest.TestCase):
         name=f"{self.code}_CF_V8_RELEASE.pdf"
         fake_meta.update(title=fake["title"],version_doi=self.version,concept_doi=self.concept,
                          publication_date=self.synthetic_date,record_id=999999921,pdf_filename=name,
-                         pdf_size=len(self.pdf),pdf_md5=hashlib.md5(self.pdf).hexdigest())
+                         pdf_size=len(self.pdf),pdf_md5=hashlib.md5(self.pdf).hexdigest(),
+                         description_source_doi=self.version,
+                         releases=copy.deepcopy(fake["releases"]),
+                         files=[{"role":"main","filename":name,
+                                 "md5":hashlib.md5(self.pdf).hexdigest(),
+                                 "size_bytes":len(self.pdf)}])
+        fake_meta.pop("record_created_on",None)
         shards=sorted((self.site/"data/scholarly").glob("part-*.json"))
         tail=shards[-1]
         blob=json.loads(tail.read_text(encoding="utf-8"))
@@ -97,7 +109,6 @@ class SyntheticNextPaperTests(unittest.TestCase):
         folder.mkdir(parents=True)
         (folder/"paper.pdf").write_bytes(self.pdf)
         (folder/"paper.tex").write_text("% OFFLINE TEST ONLY\n",encoding="utf-8")
-        updates=json.loads((self.site/"data/news.json").read_text(encoding="utf-8"))
         self.base_news_count=len(updates["entries"])
         updates["entries"].append({
             "date":self.synthetic_date,"kind":"publication_release",
