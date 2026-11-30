@@ -32,7 +32,7 @@ CODE = re.compile(r"^P\d{2}$")
 PDF = re.compile(r"^P\d{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
 MD5 = re.compile(r"^[a-f0-9]{32}$")
 MAX_PDF = 64 * 1024 * 1024
-ALLOWED_TAGS = {"p", "strong", "em", "span", "sup", "sub", "br"}
+ALLOWED_TAGS = {"p", "strong", "em", "span", "sup", "sub", "br", "code"}
 
 
 def esc(value):
@@ -138,6 +138,8 @@ def load_data(root):
             raise ValueError("Invalid DOI")
         if s["record_id"]!=int(DOI.fullmatch(s["version_doi"]).group(1)):
             raise ValueError("Record ID conflict")
+        if s.get("description_source_doi", s["version_doi"]) not in p["published_version_dois"]:
+            raise ValueError("Abstract source is outside the published lineage")
         if not PDF.fullmatch(s["pdf_filename"]) or not s["pdf_filename"].startswith(p["code"]):
             raise ValueError("PDF name mismatch")
         if not MD5.fullmatch(s["pdf_md5"]) or not (1000<s["pdf_size"]<=MAX_PDF):
@@ -310,6 +312,38 @@ def paper_page(p,rec,assets,has_pdf):
         data["encoding"]={"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":pdf}
     sources="".join(f'<li>{esc(x)}</li>' for x in rec["keywords"])
     facts="".join(f"<li>{esc(h['en'])}</li>" for h in p["highlights"])
+    abstract_doi=rec.get("description_source_doi",rec["version_doi"])
+    abstract_provenance=('<p class="scholar-caution">'
+        +localized("Published source for this abstract", "Опубликованный источник аннотации")
+        +f': <a href="https://doi.org/{esc(abstract_doi)}">{esc(abstract_doi)}</a>.</p>')
+    results_doi=p["highlights_source_doi"]
+    results_provenance=('<p class="scholar-caution">'
+        +localized("Selected results checked against published version", "Основные результаты сверены с опубликованной версией")
+        +f': <a href="https://doi.org/{esc(results_doi)}">{esc(results_doi)}</a>.</p>')
+    record_created=rec.get("record_created_on")
+    creation_note=""
+    if record_created and record_created!=rec["publication_date"]:
+        creation_note=('<p class="scholar-date">'
+            +localized("Zenodo record created", "Запись Zenodo создана")
+            +f': <time datetime="{esc(record_created)}">{esc(record_created)}</time>. '
+            +localized("The version date above is the bibliographic date recorded in Zenodo metadata.",
+                       "Дата версии выше — библиографическая дата, указанная в метаданных Zenodo.")
+            +'</p>')
+    version_history=[]
+    for number,release in enumerate(rec.get("releases",[]),start=1):
+        released=release["published_on"]
+        released_doi=release["version_doi"]
+        version_history.append(f'<li>{localized("Version", "Версия")} {number} · '
+            +f'<time datetime="{esc(released)}">{esc(released)}</time> · '
+            +f'<a href="https://doi.org/{esc(released_doi)}">{esc(released_doi)}</a></li>')
+    history_markup=""
+    if version_history:
+        history_markup=('<section class="scholar-history"><h2>'
+            +localized("Published version history", "История опубликованных версий")
+            +'</h2><p class="scholar-caution">'
+            +localized("Dates are the bibliographic dates of the Zenodo versions.",
+                       "Указаны библиографические даты версий в Zenodo.")
+            +'</p><ol>'+''.join(version_history)+'</ol></section>')
     # Include all verified non-main attachments from the published Zenodo record.
     extra=[]
     for item in rec.get("files",[]):
@@ -322,7 +356,7 @@ def paper_page(p,rec,assets,has_pdf):
                if item["role"]=="supplement"
                else localized("Reproducibility archive", "Архив воспроизводимости"))
         extra.append(f'<li><a href="{esc(link)}" rel="noopener noreferrer">'
-                     + esc(label)+": "+esc(item["filename"])+"</a></li>")
+                     + label+": "+esc(item["filename"])+"</a></li>")
     extra_markup=("")
     if extra:
         extra_markup=('<h3>'+localized("Additional files", "Дополнительные файлы")
@@ -337,11 +371,13 @@ def paper_page(p,rec,assets,has_pdf):
         f'<h1 class="scholar-title">{esc(title)}</h1>',
         f'<p class="scholar-author citation_author">{esc(AUTHOR)} · <a href="https://orcid.org/{ORCID}" rel="me noopener noreferrer">ORCID {ORCID}</a></p>',
         f'<p class="scholar-date">{localized("Published version","Опубликованная версия")}: <time datetime="{esc(rec["publication_date"])}">{esc(rec["publication_date"])}</time> · DOI <a href="{esc(version)}">{esc(rec["version_doi"])}</a></p>',
+        creation_note,
         f'<section id="abstract" class="scholar-abstract"><h2>{localized("Abstract","Аннотация")}</h2>',
-        abstract,"</section>",
+        abstract,abstract_provenance,"</section>",
         '<section class="scholar-keywords"><h2>'+localized("Keywords","Ключевые слова")+'</h2>',
         '<ul class="scholar-keyword-list">'+sources+"</ul></section>",
-        '<section class="scholar-results"><h2>'+localized("Selected results","Основные результаты")+'</h2><ol>'+facts+"</ol></section>",
+        '<section class="scholar-results"><h2>'+localized("Selected results","Основные результаты")+'</h2><ol>'+facts+"</ol>"+results_provenance+"</section>",
+        history_markup,
         '<section class="scholar-cite"><h2>'+localized("Citation and full text","Цитирование и полный текст")+'</h2>',
         f'<p><a class="news-all-link" href="{esc(download)}">{localized("Read the full PDF","Открыть полный PDF")} ↗</a></p>',
         extra_markup,

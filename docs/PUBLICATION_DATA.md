@@ -15,11 +15,15 @@ A paper retains its stable P-number as a catalogue key, but **titles and scienti
 
 The current publication schema retains `pdf` for the **primary** PDF. An optional `files` list records its complete published set, with one `main` PDF and any `supplement` PDF or `reproducibility` ZIP. Each has its published exact filename, MD5 and byte size; the primary file metadata must match the `pdf` entry. The public article page exposes additional files as links to the published Zenodo record. Historical releases and their files are preserved.
 
+`published_on` is the bibliographic date stored by Zenodo. When independently checked, optional `record_created_on` records the date of the public record's `created` timestamp. These dates can differ; neither field proves the exact first moment of public availability. The site labels record creation separately and keeps the bibliographic dates in citations and version history. Missing creation dates are never inferred.
+
 The public scholarly PDF mirror is **optional** and allowed only if the downloaded bytes agree with the published Version DOI's PDF name, length, MD5 and %PDF signature. If the mirror cannot be confirmed, use the original Zenodo download URL.
 
 ## Scientific scope and claims
 
 The catalogue gives three sourced mathematical results per paper (English and Russian) and its full approved description. Conditional claims must remain conditional. The P04 three-party bound is computer-assisted and its exact constant is not claimed known. P52 does **not** establish RH. Neither numerical experimentation nor incomplete Lean drafts constitute verified proofs.
+
+`science.abstract_source_record_id` may pin the published source of an abstract separately from `results_source_record_id`, which identifies the version checked for selected results. Both must belong to the paper's confirmed release history. For existing entries without the optional abstract field, the abstract source defaults to the latest release. Static article pages display both source DOIs, so updated publication metadata does not silently reattribute previously checked theorem labels to a new manuscript.
 
 New scientific results, historical claims and public catalogue changes require research approval and record verification, not just an API response or editor draft.
 

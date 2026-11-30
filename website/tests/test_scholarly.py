@@ -154,6 +154,7 @@ class ScholarlyIndexingTests(unittest.TestCase):
         for value in (
             '<p>Hello</p><script>alert(1)</script>',
             '<p onclick="alert(1)">Unsafe</p>',
+            '<p><code onclick="alert(1)">P01.pdf</code></p>',
             '<p><span class="other">Wrong</span></p>',
             '<p><span class="math inline">unclosed</p>',
         ):
@@ -193,11 +194,32 @@ class ScholarlyIndexingTests(unittest.TestCase):
         self.assertIn("10.5281/zenodo.24293937",p52)
         self.assertNotIn("P04_Supplementary_Material.zip",p52)
 
+    def test_p01_citation_history_and_distinct_public_sources(self):
+        text=(self.dest/"publications/P01/index.html").read_text(encoding="utf-8")
+        self.assertIn('name="citation_doi" content="10.5281/zenodo.24300033"',text)
+        self.assertIn('name="citation_publication_date" content="2026/11/17"',text)
+        self.assertIn("Zenodo record created",text)
+        self.assertIn('datetime="2026-11-27"',text)
+        abstract=text.split('<section id="abstract"',1)[1].split('</section>',1)[0]
+        results=text.split('<section class="scholar-results"',1)[1].split('</section>',1)[0]
+        self.assertIn("Published source for this abstract",abstract)
+        self.assertNotIn('&lt;span data-en="Reproducibility archive"',text)
+        self.assertIn('data-ru="Архив воспроизводимости"',text)
+        self.assertIn("10.5281/zenodo.24300033",abstract)
+        self.assertIn("10.5281/zenodo.23021780",results)
+        history=text.split('<section class="scholar-history"',1)[1].split('</section>',1)[0]
+        self.assertEqual(history.count("<li>"),3)
+        for doi in ("23021780","23355587","24300033"):
+            self.assertIn("https://doi.org/10.5281/zenodo."+doi,history)
+        self.assertIn("P01_Source_and_Reproducibility.zip",text)
+        p02=(self.dest/"publications/P02/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("Zenodo record created",p02)
+
     def test_source_data_rejects_nonpublic_or_swapped_identities(self):
         for code in ("P01","P04","P14","P20","P52"):
             source=self.metadata[code]
             self.assertEqual(source["version_doi"].split(".")[-1],str(source["record_id"]))
-            expected={"P04":"P04.pdf","P52":"P52_GHZ_ZETA.pdf"}
+            expected={"P01":"P01.pdf","P04":"P04.pdf","P52":"P52_GHZ_ZETA.pdf"}
             self.assertEqual(source["pdf_filename"],expected.get(code,code+"_CF_V6_S8.pdf"))
             self.assertRegex(source["pdf_md5"],r"^[0-9a-f]{32}$")
             self.assertLess(source["pdf_size"],5_000_000)

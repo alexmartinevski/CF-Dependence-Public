@@ -8,13 +8,13 @@ The linked resource is a **table of contents**, not a full-text chapter. No chap
 
 
 
-**Cite the specific scientific article, not this repository or a project-internal P-number.** The Version DOI identifies the released text used; the Concept DOI resolves to the publication's version lineage. Titles and links below follow the latest *publicly confirmed* versions as of 17 November 2026.
+**Cite the specific scientific article, not this repository or a project-internal P-number.** The Version DOI identifies the released text used; the Concept DOI resolves to the publication's version lineage. Titles and links below follow the latest *publicly confirmed* versions as of 30 November 2026.
 
 **Author:** Alexandr Martinevski · Independent Researcher, Lithuania · [ORCID 0009-0000-4230-4414](https://orcid.org/0009-0000-4230-4414). Unless a journal issue is independently recorded, these works are research preprints deposited in Zenodo.
 
 | Catalogue key | Publication title | Latest published Version DOI |
 | --- | --- | --- |
-| P01 | A sharp universal profile for multivariate characteristic-function factorization | [10.5281/zenodo.23355587](https://doi.org/10.5281/zenodo.23355587) |
+| P01 | A sharp universal profile for multivariate characteristic-function factorization | [10.5281/zenodo.24300033](https://doi.org/10.5281/zenodo.24300033) |
 | P02 | The price of prescribed marginals in characteristic-function dependence: phase contact and complete mixability | [10.5281/zenodo.23355597](https://doi.org/10.5281/zenodo.23355597) |
 | P03 | Local factor profiles and arithmetic resolution of Chebyshev–Lucas critical polynomials | [10.5281/zenodo.23309603](https://doi.org/10.5281/zenodo.23309603) |
 | P04 | Sharp constants for Fourier factorization defects: universal ceilings, strong mixing and interaction measures | [10.5281/zenodo.24293935](https://doi.org/10.5281/zenodo.24293935) |
@@ -47,3 +47,5 @@ For versioned papers, the stable Concept DOIs include:
 The P04 proof supplement and its reproducibility ZIP belong to the **same** record [10.5281/zenodo.24293935](https://doi.org/10.5281/zenodo.24293935), not to separate publications. P52 is a distinct article with its own Version DOI and Concept DOI [10.5281/zenodo.24293936](https://doi.org/10.5281/zenodo.24293936).
 
 For automatically formatted BibTeX, open an article's [scholarly publication page](https://math.a-martinevski.com/publications/) or its Zenodo record. Later drafts are excluded until publication is publicly verified.
+
+P01 now has three published releases. The latest version has bibliographic date **17 November 2026**; its Zenodo record was created **27 November 2026** and independently read on **30 November 2026**. These dates describe different events. Previous Version DOIs remain in the canonical release history.

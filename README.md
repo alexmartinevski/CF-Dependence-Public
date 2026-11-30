@@ -8,7 +8,7 @@
 
 ## Published research
 
-The curated catalogue contains **22 published research preprints as of 17 November 2026**. Each paper has its own Zenodo publication record, permanent Version DOI and, when applicable, Concept DOI for the series of versions. The website provides English/Russian summaries, full scientific abstracts and sources for the selected results.
+The curated catalogue contains **22 published research preprints as of 30 November 2026**. Each paper has its own Zenodo publication record, permanent Version DOI and, when applicable, Concept DOI for the series of versions. The website provides English/Russian summaries, full scientific abstracts and sources for the selected results.
 
 The work develops several connected research directions: extremal characteristic-function inequalities and dependence profiles; fixed-marginal laws and mixability; polynomial arithmetic and irreducibility; Fourier and Gaussian geometry; and statistical inference for Fourier-based dependence.
 
@@ -16,7 +16,7 @@ Recent publications include:
 
 - **[Sharp constants for Fourier factorization defects](https://doi.org/10.5281/zenodo.24293935)** — sharp mixing and centred-interaction constants, the exact planar GHZ constants for n ≥ 4, and a computer-assisted lower bound for the still-open three-party case. This release contains the main paper, a proof supplement and a reproducibility archive.
 - **[The planar GHZ constant for three qubits and the zeros of the Riemann zeta function](https://doi.org/10.5281/zenodo.24293937)** — conditional arithmetic restrictions on globally admissible GHZ Bell functionals. **It does not prove the Riemann hypothesis or determine the exact three-party constant.**
-- **[A sharp universal profile for multivariate characteristic-function factorization](https://doi.org/10.5281/zenodo.23355587)** — the latest *published* P01 version verified for this catalogue. Later reserved or draft DOIs are not presented as publications.
+- **[A sharp universal profile for multivariate characteristic-function factorization](https://doi.org/10.5281/zenodo.24300033)** — the third published P01 release, with an updated public abstract and source archive. Its bibliographic revision date is 17 November 2026; the Zenodo record was created on 27 November. Earlier Version DOIs remain in the publication history.
 
 For the complete bibliography and stable links, use [CITATION.md](CITATION.md), not internal project numbers as bibliographic titles.
 

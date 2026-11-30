@@ -209,6 +209,9 @@ def project(publications):
                         code + ": version DOI", rec_id)
             when = checked_date(version.get("published_on"),
                                 code + ": release date")
+            if "record_created_on" in version:
+                checked_date(version["record_created_on"],
+                             code + ": Zenodo record creation date")
             dates.append(when)
             require(rec_id not in release_ids and rec_id not in all_record_ids,
                     code + ": repeated published record ID")
@@ -229,6 +232,14 @@ def project(publications):
                 code + ": results must cite a published record in this lineage")
 
         latest = releases[-1]
+        abstract_source_id = science.get("abstract_source_record_id",
+                                         latest["record_id"])
+        require(type(abstract_source_id) is int and
+                abstract_source_id in release_ids,
+                code + ": abstract must cite a published record in this lineage")
+        history = [{key: version[key]
+                    for key in ("version_doi", "published_on", "record_created_on")
+                    if key in version} for version in releases]
         pdf = checked_pdf(latest.get("pdf"), code)
         name = pdf["filename"]
         require(nonempty(latest.get("license")),
@@ -254,7 +265,10 @@ def project(publications):
             "version_index": index,
             "version_index_evidence": pub["version_index_evidence"],
             "published_version_dois": [v["version_doi"] for v in releases],
+            "releases": history,
         }
+        if "record_created_on" in latest:
+            row["record_created_on"] = latest["record_created_on"]
         if source_path:
             row["source_path"] = source_path
         else:
@@ -264,6 +278,7 @@ def project(publications):
         detailed[code] = {
             "title": title,
             "description_html": science["abstract_html"],
+            "description_source_doi": "10.5281/zenodo." + str(abstract_source_id),
             "keywords": identity["keywords"],
             "publication_date": pub["last_version_on"],
             "version_doi": latest["version_doi"],
@@ -277,7 +292,10 @@ def project(publications):
             }]),
             "license": latest["license"],
             "record_id": latest["record_id"],
+            "releases": history,
         }
+        if "record_created_on" in latest:
+            detailed[code]["record_created_on"] = latest["record_created_on"]
 
     catalog = {
         "schema": "cf-publications-public/v1",

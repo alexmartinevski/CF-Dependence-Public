@@ -164,6 +164,11 @@
         "results_source_record_id": {
           "type": "integer",
           "minimum": 1
+        },
+        "abstract_source_record_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Published record in this paper's lineage supplying the abstract; defaults to the latest release. Independent of the selected-results source."
         }
       }
     },
@@ -209,6 +214,10 @@
         },
         "published_on": {
           "$ref": "#/$defs/date"
+        },
+        "record_created_on": {
+          "$ref": "#/$defs/date",
+          "description": "Date of Zenodo's public record creation timestamp, when verified; distinct from the bibliographic publication date. Never inferred from published_on."
         },
         "license": {
           "type": "string",

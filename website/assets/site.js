@@ -138,16 +138,16 @@ const COPY = {
   keyResultsHeading:"Key results",resultsLabel:"Key results",
   resultsFromVersion:"Results described from published version",areasIntro:"An annotated scientific guide: each published article has a short overview and three selected results from its verified text.",
   areasUnavailable:"The publication catalogue could not be displayed. Reload this page and try again.",
-  firstPublished:"First publication",lastChanged:"Latest published revision",
+  firstPublished:"First publication",lastChanged:"Latest revision (bibliographic date)",recordCreated:"Zenodo record created",
   latestVersionNumber:"Latest version",unknownVersion:"Version not verified",zenodoOrdinal:"Zenodo release",
-  publicationDateNote:"Dates refer to published Zenodo versions, not edits of this website.",
+  publicationDateNote:"Revision dates are the bibliographic dates recorded in Zenodo. A different record-creation date is shown separately.",
   verifiedAsOf:"Catalogue curated on",zenodoUpdated:"Public Zenodo metadata refreshed on",missingDate:"Date not independently verified",releaseDate:"Publication date",
   versionIdentifier:"Verified version DOI",openLatest:"Open latest version",
   latestPublished:"Latest published record (Concept DOI)",lastVerifiedDate:"Last verified release date",
   verifiedVersionDOI:"Last verified version DOI (for citation)",
-  doiExplanation:"Dates refer to the first and latest published Zenodo releases, not website edits. The concept DOI follows the latest version; the version DOI fixes one release.",
+  doiExplanation:"Revision dates are bibliographic dates recorded in Zenodo; a different record-creation date is shown separately. The concept DOI follows the latest version; the version DOI fixes one release.",
   olderPdf:"Archived PDF",olderTex:"Archived TeX",zenodoPDF:"PDF on Zenodo",
-  publishedLabel:"PUBLISHED RESEARCH",papersHeading:"Research papers",publishedCount:"published records",
+  publishedLabel:"PUBLISHED RESEARCH",papersHeading:"Research papers",publishedCount:"published preprints",
   searchLabel:"Search publications",noMatches:"No publications match your search.",
   newsAllLink:"All news and updates →",
   newsPageBack:"← Homepage",newsPageEyebrow:"RESEARCH & PUBLICATION CHRONICLE",
@@ -329,16 +329,16 @@ const COPY = {
   keyResultsHeading:"Основные результаты",resultsLabel:"Что доказано или установлено",
   resultsFromVersion:"Результаты изложены по опубликованной версии",areasIntro:"Аннотированный научный каталог: для каждой статьи приведены краткий обзор и три выбранных результата из проверенного опубликованного текста.",
   areasUnavailable:"Не удалось отобразить каталог публикаций. Перезагрузите страницу и попробуйте ещё раз.",
-  firstPublished:"Первая публикация",lastChanged:"Последнее обновление",
+  firstPublished:"Первая публикация",lastChanged:"Дата последней редакции",recordCreated:"Запись Zenodo создана",
   latestVersionNumber:"Последняя версия",unknownVersion:"Номер версии не подтверждён",zenodoOrdinal:"Выпуск Zenodo",
-  publicationDateNote:"Даты относятся к опубликованным версиям Zenodo, а не к изменениям сайта.",
+  publicationDateNote:"Даты редакций приведены по библиографическим данным Zenodo. Отличающаяся дата создания записи указана отдельно.",
   verifiedAsOf:"Каталог сверён по состоянию на",zenodoUpdated:"Публичные данные Zenodo обновлены",missingDate:"Дата не подтверждена",releaseDate:"Дата публикации",
   versionIdentifier:"DOI проверенной версии",openLatest:"Открыть актуальную версию",
   latestPublished:"Актуальная публикация (Concept DOI)",lastVerifiedDate:"Дата последней проверенной публикации",
   verifiedVersionDOI:"DOI проверенной версии (для цитирования)",
-  doiExplanation:"Даты относятся к первой и последней опубликованным версиям Zenodo, а не к правкам сайта. Concept DOI ведёт к актуальной версии, DOI версии фиксирует конкретный выпуск.",
+  doiExplanation:"Даты редакций приведены по библиографическим данным Zenodo; отличающаяся дата создания записи указана отдельно. Concept DOI ведёт к актуальной версии, DOI версии фиксирует конкретный выпуск.",
   olderPdf:"Архивный PDF",olderTex:"Архивный TeX",zenodoPDF:"PDF в Zenodo",
-  publishedLabel:"ОПУБЛИКОВАННЫЕ РАБОТЫ",papersHeading:"Научные статьи",publishedCount:"опубликованные работы",
+  publishedLabel:"ОПУБЛИКОВАННЫЕ РАБОТЫ",papersHeading:"Научные статьи",publishedCount:"опубликованных препринтов",
   searchLabel:"Поиск работ",noMatches:"Ничего не найдено.",
   newsAllLink:"Все новости и изменения →",
   newsPageBack:"← На главную",newsPageEyebrow:"ХРОНИКА НАУЧНЫХ РАБОТ И САЙТА",
@@ -530,6 +530,8 @@ function renderAreas(visiblePapers=papers) {
       const current=doiLink(p.concept_doi,COPY[language].openLatest);
       current.className="area-latest-link";
       meta.append(firstBlock,updateBlock,versionBlock,citationBlock,current);
+      if(ISO_DATE.test(p.record_created_on||"") && p.record_created_on!==lastVersionDate(p))
+        meta.appendChild(metadataValueLine(COPY[language].recordCreated,p.record_created_on,true));
       // Public scientific claims remain anchored to the version whose text was checked.
       if(DOI.test(p.highlights_source_doi) && p.highlights_source_doi!==p.version_doi) {
         const provenance=node("div","area-metadata-line");
@@ -657,6 +659,9 @@ function renderDetail() {
   $("paper-first-published").textContent=p.first_published_on||COPY[language].missingDate;
   $("paper-last-updated").textContent=lastVersionDate(p)||COPY[language].missingDate;
   $("paper-version-number").textContent=versionName(p);
+  const created=$("paper-record-created");
+  if(created)created.textContent=ISO_DATE.test(p.record_created_on||"") && p.record_created_on!==lastVersionDate(p)
+    ? COPY[language].recordCreated+": "+p.record_created_on : "";
   const links=$("paper-downloads");links.replaceChildren();
   const downloads=[];
   // The current PDF must be retrieved from the Zenodo concept record, never
@@ -742,6 +747,8 @@ async function init() {
             if(!item || item.concept_doi!==p.concept_doi || !DOI.test(item.version_doi))continue;
             const changed=item.version_doi!==p.version_doi;
             p.version_doi=item.version_doi;
+            // A creation date belongs to one exact record, never its successor.
+            if(changed)delete p.record_created_on;
             const releaseDate=item.last_version_on||item.published_on;
             if(typeof releaseDate==="string" && ISO_DATE.test(releaseDate)) {
               p.last_version_on=releaseDate;

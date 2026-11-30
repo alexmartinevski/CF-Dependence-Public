@@ -1,11 +1,12 @@
 {
   "schema": "cf-publications/v3",
   "source_repo": "alexmartinevski/CF-Dependence-Public",
-  "curated_on": "2026-11-17",
+  "curated_on": "2026-11-30",
   "editorial_policy": {
     "source": "Claims summarized from published manuscript snapshots, not independently re-proved",
     "latest_reconciliation": "Keep source DOI fixed until highlights are checked against a newer public version",
-    "scope": "Proved results and explicit qualifications; no open conjectures as proven claims"
+    "scope": "Proved results and explicit qualifications; no open conjectures as proven claims",
+    "abstract_provenance": "Abstract metadata may cite a newer confirmed public release than the manuscript source used for selected results; both source DOIs are preserved."
   },
   "scholarly_verified_scope": "Approved Zenodo abstracts and PDF checksums, no internal claims",
   "papers": {
@@ -27,6 +28,8 @@
           "Chebyshev polynomials",
           "Continuous dimension profile",
           "Strict concavity",
+          "Exact real fixed-mean range",
+          "Four-term asymptotics",
           "Gamma distributions",
           "Fourier dependence"
         ],
@@ -37,7 +40,7 @@
           "en": "Exact dependence profiles for prescribed mean moduli, all complex extremizers and sharp constants C_d increasing to 2.",
           "ru": "Точный профиль зависимости при заданных модулях средних, все комплексные экстремали и константы C_d, возрастающие к 2."
         },
-        "abstract_html": "<p>For complex random variables <span class=\"math inline\">\\(Z_1,\\ldots,Z_d\\)</span> with <span class=\"math inline\">\\(|Z_j|\\le1\\)</span> and prescribed mean moduli <span class=\"math inline\">\\(r_j=|\\mathbb E Z_j|\\)</span>, we determine the exact supremum of the product-factorization defect <span class=\"math inline\">\\(|\\mathbb E\\prod_jZ_j-\\prod_j\\mathbb E Z_j|\\)</span>. Writing <span class=\"math inline\">\\(R=\\prod_jr_j\\)</span> and <span class=\"math inline\">\\(S=\\sum_j\\arccos r_j\\)</span>, the answer is <span class=\"math inline\">\\(\\mathcal C_d(r)=R-\\cos(\\min\\{S,\\pi\\})\\)</span>. We give explicit attaining couplings, and in integer dimensions classify all extremizers through a single common symmetric sign and coordinate phases.</p>\n<p>Maximizing over the mean moduli yields the sharp universal characteristic-function bound <span class=\"math inline\">\\(C_d=\\max_{0\\le\\theta\\le\\pi/d}(\\cos^d\\theta-\\cos(d\\theta))=\\|T_d-x^d\\|_{\\infty}\\)</span>, including <span class=\"math inline\">\\(C_3=2/\\sqrt3\\)</span>, <span class=\"math inline\">\\(C_4=9/7\\)</span>, and <span class=\"math inline\">\\(C_d\\uparrow2\\)</span>. The continuous extension <span class=\"math inline\">\\(C(p)\\)</span> has a unique nondegenerate optimizer for <span class=\"math inline\">\\(p&gt;2\\)</span> and exactly one inflection point in <span class=\"math inline\">\\((2,3)\\)</span>; consequently the integer sequence is strictly concave. We also derive quantitative approximation and endpoint asymptotics, a Gamma-law interpretation, and a comparison with the real-valued case. The contribution is the sharp profile and extremal structure, not the introduction of a previously unknown dependence statistic.</p>",
+        "abstract_html": "<p>We determine the sharp factorization defect for complex random variables in the closed unit disk when the moduli of their means are prescribed. For <em>r</em><sub>j</sub> = |E <em>Z</em><sub>j</sub>|, put <em>R</em> = ∏<sub>j</sub> <em>r</em><sub>j</sub> and <em>S</em> = ∑<sub>j</sub> arccos(<em>r</em><sub>j</sub>). The exact supremum of |E∏<sub>j</sub><em>Z</em><sub>j</sub> − ∏<sub>j</sub>E<em>Z</em><sub>j</sub>| is <strong><em>R</em> − cos(min{<em>S</em>, π})</strong>. The proof is constructive, and equality laws are characterized in the complex setting.</p>\n<p>Optimizing over the mean moduli gives the universal sharp constant <strong><em>C</em><sub>d</sub> = max<sub>0 ≤ θ ≤ π/d</sub> (cos<sup>d</sup> θ − cos(dθ))</strong>, equal to the uniform norm of the Chebyshev difference <em>T</em><sub>d</sub>(x) − x<sup>d</sup> on [−1,1]. In particular, <em>C</em><sub>3</sub> = 2/√3 and <em>C</em><sub>4</sub> = 9/7; the constants increase strictly to 2 and form a strictly concave sequence. The continuous extension <em>C</em>(p) has a unique analytic maximizing branch and exactly one inflection point for p &gt; 2, located in (2,3).</p>\n<p>Further results include exact bounds for real-valued variables with prescribed coordinate means, a comparison of real and complex extrema, finite-dimensional approximation, refined endpoint and four-term asymptotics, a Gamma-distribution interpretation of the continuous parameter, and arithmetic results for rational parameters. The relation to earlier characteristic-function dependence research is discussed explicitly; the contribution is the sharp extremal profile and its analytic structure, not the introduction of a previously unknown dependence statistic.</p>\n<p><strong>Files.</strong> <code>P01.pdf</code> is the complete research article with its proofs and bibliography. <code>P01_Source_and_Reproducibility.zip</code> contains the complete LaTeX source and instructions to reproduce the PDF. No external computational certificate is required for the analytical theorems.</p>",
         "results": [
           {
             "en": "The exact factorization-defect profile is R − cos(min{∑ arccos rⱼ, π}) for prescribed mean moduli rⱼ, with R=∏rⱼ.",
@@ -55,16 +58,26 @@
             "evidence": "cor:discrete"
           }
         ],
-        "results_source_record_id": 23021780
+        "results_source_record_id": 23021780,
+        "abstract_source_record_id": 24300033
       },
       "publication": {
         "status": "published",
         "concept_doi": "10.5281/zenodo.23021779",
         "first_published_on": "2026-09-28",
-        "last_version_on": "2026-10-14",
-        "version_index": 2,
-        "version_index_evidence": "Two publicly verified Zenodo version DOIs in the same concept lineage",
-        "changes": [],
+        "last_version_on": "2026-11-17",
+        "version_index": 3,
+        "version_index_evidence": "Three publicly confirmed Version DOIs in the same Zenodo concept lineage; latest record read on 2026-11-30",
+        "changes": [
+          {
+            "date": "2026-11-17",
+            "doi": "10.5281/zenodo.24300033",
+            "summary": {
+              "en": "The published revision notes describe strengthened analytical proofs and equality arguments, a fuller real-valued fixed-mean range, higher-order asymptotics and restored historical attribution. The sharp-profile formula and title are unchanged. Revision dated 17 November; Zenodo record created 27 November 2026.",
+              "ru": "В опубликованных примечаниях описаны усиленные аналитические доказательства и условия равенства, уточнённый вещественный диапазон при заданных средних, асимптотики высших порядков и восстановленная историческая атрибуция. Формула точного профиля и название сохранены. Редакция датирована 17 ноября; запись Zenodo создана 27 ноября 2026 года."
+            }
+          }
+        ],
         "releases": [
           {
             "record_id": 23021780,
@@ -81,6 +94,32 @@
               "md5": "db0f6a1513c42d959641c001c9a9fabb",
               "size_bytes": 339634
             }
+          },
+          {
+            "record_id": 24300033,
+            "version_doi": "10.5281/zenodo.24300033",
+            "published_on": "2026-11-17",
+            "record_created_on": "2026-11-27",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P01.pdf",
+              "md5": "02e1ae3bb3b1df4e91aa225ddcf96fe6",
+              "size_bytes": 373904
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P01.pdf",
+                "md5": "02e1ae3bb3b1df4e91aa225ddcf96fe6",
+                "size_bytes": 373904
+              },
+              {
+                "role": "reproducibility",
+                "filename": "P01_Source_and_Reproducibility.zip",
+                "md5": "2efd7de61bd0d1fed97585cb378a858b",
+                "size_bytes": 21360
+              }
+            ]
           }
         ],
         "source_path": "papers/01-sharp-universal-profile"
@@ -1649,8 +1688,8 @@
         "abstract_html": "<p>We investigate the relation between planar three-qubit Greenberger–Horne–Zeilinger (GHZ) correlations and the zeros of the Riemann zeta function. A square-wave local hidden-variable model bounds the associated constant κ₃ by Q(3) = 105ζ(3)/(2π³). The central question is whether this upper bound is sharp. For explicitly defined classes of candidate extremal Bell functionals, we derive arithmetic restrictions on admissibility through the zeros of ζ.</p>\n\n<p><strong>1. Sharpness and duality.</strong> Constructive duality and a separate compactness argument characterize equality κ₃ = Q(3) by the existence of a globally admissible Bell functional satisfying the full family of square-wave contact equations. Möbius inversion fixes its values at odd squarefree indices; values at nonsquarefree indices remain available as corrections. Attainment is established in the class of bounded Fourier multipliers, rather than at a prescribed finite set of measurement settings.</p>\n\n<p><strong>2. Sparse corrections.</strong> Two abscissae of absolute convergence, σ*(K) and σ<sub>y</sub>(K), measure the sparsity of the corrections. For a functional K on the full contact face with local norm at most one, we prove</p>\n<p><strong>ζ(s) ≠ 0 for Re s &gt; max{min(σ*(K), σ<sub>y</sub>(K)), 0}.</strong></p>\n<p>Thus corrections below the critical abscissa 1/2 are incompatible with admissibility, while admissibility at the critical abscissa would imply the Riemann hypothesis.</p>\n\n<p><strong>3. Contact profiles and analytic continuation.</strong> Global admissibility forces the squarefree contact profiles to be nonnegative. Their Mellin transforms yield vertex Dirichlet series that vanish as s decreases to 1. Under the stated holomorphic-continuation hypothesis on the correction series near a real segment (σ₁, 2), with 0 &lt; σ₁ &lt; 1, a Landau argument continues the vertex series to the corresponding strip. The correction series then has poles precisely at the zeros of ζ in that strip, with the same multiplicities.</p>\n\n<p><strong>4. Dense corrections.</strong> For the specified analytically continuable types, subject to uniform summability and fixed-character hypotheses, a prime-shift invariance principle identifies the components that can carry the polar part. It yields conditional zero-free conclusions when the principal-exponent −1 class is absent or consists of exact Möbius components. The argument distinguishes exact Möbius structure from perturbations that are merely close to it.</p>\n\n<p><strong>5. Quantitative contact estimates.</strong> The nonnegative profiles are symmetric, have exact mass 2 and satisfy an explicit density bound. Optimizing against the Mellin kernel gives strict contact estimates. Under the continuation hypotheses, the vertex series has a simple zero at s = 1 with derivative greater than 99/100. Without those hypotheses, the corresponding extended right limit may be infinite.</p>\n\n<p>For the Liouville candidate, global admissibility would imply both κ₃ = Q(3) and the Riemann hypothesis. This admissibility is not proved, and no admissible functional on the full contact face is constructed. The exact value of κ₃ remains open. The results are conditional implications, not a proof of the Riemann hypothesis or an equivalence criterion for it.</p>",
         "results": [
           {
-            "en": "The upper model bound κ₃ = Q(3) = 105ζ(3)/(2π³) is sharp if and only if a globally admissible Bell functional attaining the full square-wave contact face exists.",
-            "ru": "Верхняя модельная граница κ₃ = Q(3) = 105ζ(3)/(2π³) точна тогда и только тогда, когда существует глобально допустимый функционал Белла, достигающий всей грани контактов квадратных волн.",
+            "en": "The upper bound κ₃ ≤ Q(3) = 105ζ(3)/(2π³) is sharp if and only if a globally admissible Bell functional attaining the full square-wave contact face exists.",
+            "ru": "Верхняя граница κ₃ ≤ Q(3) = 105ζ(3)/(2π³) точна тогда и только тогда, когда существует глобально допустимый функционал Белла, достигающий всей грани контактов квадратных волн.",
             "evidence": "thm:face"
           },
           {

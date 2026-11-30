@@ -1,4 +1,14 @@
-# Published site catalogue — release of 16 October 2026
+# Published site catalogue — reconciliation of 30 November 2026
+
+The current canonical `website/data/publications.json` contains **22 public research preprints**, with 66 sourced selected results. P01 now points to its third published release, **10.5281/zenodo.24300033**. All 22 latest Version DOIs and primary-file metadata were compared with publicly available Zenodo records; the other 21 latest release identities are unchanged.
+
+P01's bibliographic revision date is **17 November 2026**, while its Zenodo record was created **27 November 2026** and checked **30 November 2026**. The catalogue distinguishes those dates. Its new abstract and keywords come from the public record; the previously checked selected results retain their original source DOI. Static article pages now display both source references and the complete published version history. The current PDF and source ZIP are links to the published record; archived manuscript files in `papers/` are unchanged.
+
+`publications.json` remains the only manually curated publication source. Generate `papers.json` and `scholarly/part-*.json` with `tools/materialize_publications.py`; do not edit generated views. See [the publication-data contract](../docs/PUBLICATION_DATA.md) for source and date semantics. The P52 upper bound is written as **κ₃ ≤ Q(3)**; neither equality nor RH is asserted without the stated admissibility assumptions.
+
+The following dated notes describe historical releases and infrastructure changes. Their earlier counts and instructions do not override the current canonical catalogue or contract above.
+
+## Historical catalogue release — 16 October 2026
 
 The authoritative **`website/data/publications.json` v3** now records **21 published papers**: the original 18 papers, plus P21, P22 and P27. P12 is updated in place with its second published Zenodo version. Four new scientific publication events are recorded in `website/data/news.json`; the homepage latest-four cards, author bibliography, individual static HTML/MathML pages and sitemap are build-generated.
 

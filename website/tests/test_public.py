@@ -117,7 +117,8 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertGreaterEqual(p["last_version_on"],"2026-10-15")
             elif p["code"] in {"P01","P02","P03"}:
                 self.assertEqual(p["first_published_on"],"2026-09-28")
-                self.assertEqual(p["last_version_on"],"2026-10-12" if p["code"]=="P03" else "2026-10-14")
+                expected_dates={"P01":"2026-11-17","P02":"2026-10-14","P03":"2026-10-12"}
+                self.assertEqual(p["last_version_on"],expected_dates[p["code"]])
             else:
                 self.assertTrue(p.get("first_published_on"))
                 self.assertTrue(p.get("last_version_on"))
@@ -201,7 +202,7 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_latest_published_version_doi_curated(self):
         expected={
-            "P01":"10.5281/zenodo.23355587",
+            "P01":"10.5281/zenodo.24300033",
             "P02":"10.5281/zenodo.23355597",
             "P03":"10.5281/zenodo.23309603"
         }
@@ -319,7 +320,7 @@ class PublicSiteTests(unittest.TestCase):
             self.assertEqual(len(p.get("highlights", [])), 3, p["code"])
             if p["code"] in {"P01","P02","P03"}:
                 self.assertNotEqual(p["highlights_source_doi"],p["version_doi"])
-                self.assertEqual(p["version_index"],2)
+                self.assertEqual(p["version_index"],3 if p["code"]=="P01" else 2)
                 self.assertEqual(p["first_published_on"],"2026-09-28")
             else:
                 self.assertEqual(p["highlights_source_doi"],p["version_doi"])
@@ -634,9 +635,15 @@ class PublicSiteTests(unittest.TestCase):
         self.assertEqual([e["source"] for e in updates[:2]],
                          ["achievements.html#ghz-exact","achievements.html"])
         historic=[e for e in events if e["kind"] in
-                 {"collection_update","public_collection_release"}]
+                 {"collection_update","public_collection_release"}
+                 and e["source"]=="publications/"]
         self.assertEqual(len(historic),2)
         self.assertTrue(all(e["source"]=="publications/" for e in historic))
+        p01_sync=[e for e in events if e["source"]==
+                  "https://doi.org/10.5281/zenodo.24300033"]
+        self.assertEqual(len(p01_sync),1)
+        self.assertEqual(p01_sync[0]["kind"],"collection_update")
+        self.assertEqual(p01_sync[0]["date"],"2026-11-30")
         for entry in updates[:2]:
             self.assertEqual(entry["date"],"2026-10-15")
             self.assertTrue(entry["title"]["ru"])
