@@ -344,6 +344,17 @@ def paper_page(p,rec,assets,has_pdf):
             +localized("Dates are the bibliographic dates of the Zenodo versions.",
                        "Указаны библиографические даты версий в Zenodo.")
             +'</p><ol>'+''.join(version_history)+'</ol></section>')
+    context_markup=""
+    context=p.get("editorial_context")
+    if context:
+        context_sources="".join(
+            f'<li><a href="{esc(source["url"])}" rel="noopener noreferrer">'
+            +esc(source["label"])+"</a></li>" for source in context["sources"])
+        context_markup=('<aside id="research-context" class="research-context">'
+            +'<h2>'+localized("Current research context", "Текущий научный контекст")
+            +f' · <time datetime="{esc(context["as_of"])}">{esc(context["as_of"])}</time></h2>'
+            +'<p>'+localized(context["text"]["en"], context["text"]["ru"])
+            +'</p><ul>'+context_sources+'</ul></aside>')
     # Include all verified non-main attachments from the published Zenodo record.
     extra=[]
     for item in rec.get("files",[]):
@@ -372,6 +383,7 @@ def paper_page(p,rec,assets,has_pdf):
         f'<p class="scholar-author citation_author">{esc(AUTHOR)} · <a href="https://orcid.org/{ORCID}" rel="me noopener noreferrer">ORCID {ORCID}</a></p>',
         f'<p class="scholar-date">{localized("Published version","Опубликованная версия")}: <time datetime="{esc(rec["publication_date"])}">{esc(rec["publication_date"])}</time> · DOI <a href="{esc(version)}">{esc(rec["version_doi"])}</a></p>',
         creation_note,
+        context_markup,
         f'<section id="abstract" class="scholar-abstract"><h2>{localized("Abstract","Аннотация")}</h2>',
         abstract,abstract_provenance,"</section>",
         '<section class="scholar-keywords"><h2>'+localized("Keywords","Ключевые слова")+'</h2>',
@@ -450,12 +462,17 @@ def bibliography_page(papers,records,assets,earlier=()):
     for p in sorted(papers,key=lambda x:int(x["code"][1:])):
         r=records[p["code"]]
         href=f"{p['code']}/"
+        context_link=""
+        if p.get("editorial_context"):
+            context_href=esc(href+"#research-context")
+            context_link=(f'<p><a data-preserve-lang data-base-href="{context_href}" href="{context_href}">'
+                +localized("Updated research context", "Обновлённый научный контекст")+'</a></p>')
         items.append(
             f'<li class="scholar-list-item"><span class="code">{p["code"]}</span> '
             +langlink(href,r["title"])
             +f'<div class="scholar-list-meta">{esc(AUTHOR)} · {esc(r["publication_date"])} · '
             +f'<a href="https://doi.org/{esc(r["version_doi"])}">DOI: {esc(r["version_doi"])}</a></div>'
-            +f'<p>{esc(p["summary"]["en"])}</p></li>'
+            +f'<p>{esc(p["summary"]["en"])}</p>'+context_link+'</li>'
         )
     listing="".join(items)
     data={"@context":"https://schema.org","@type":"CollectionPage","name":"CF Dependence research papers",

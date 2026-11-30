@@ -25,6 +25,8 @@ The catalogue gives three sourced mathematical results per paper (English and Ru
 
 `science.abstract_source_record_id` may pin the published source of an abstract separately from `results_source_record_id`, which identifies the version checked for selected results. Both must belong to the paper's confirmed release history. For existing entries without the optional abstract field, the abstract source defaults to the latest release. Static article pages display both source DOIs, so updated publication metadata does not silently reattribute previously checked theorem labels to a new manuscript.
 
+Optional paper-level `editorial_context` records a dated, bilingual update with named external HTTPS sources. It is displayed separately before the published abstract and never enters the abstract, selected results, scholarly description or release metadata. P52's context records the external formally verified RH proof while retaining the paper's open admissibility and exact-κ₃ questions. Updating this note is not a new version of the paper.
+
 New scientific results, historical claims and public catalogue changes require research approval and record verification, not just an API response or editor draft.
 
 ## Publishing and CI

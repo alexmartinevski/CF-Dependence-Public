@@ -1682,8 +1682,8 @@
       },
       "science": {
         "summary": {
-          "en": "Conditional links between admissibility of extremal three-party GHZ Bell functionals and zero-free regions for the Riemann zeta function; no proof of RH or exact κ₃.",
-          "ru": "Условные связи допустимости экстремальных трёхчастичных GHZ-функционалов Белла с областями без нулей дзета-функции Римана; RH и точная κ₃ не доказаны."
+          "en": "Conditional links between admissibility of extremal three-party GHZ Bell functionals and zero-free regions for the Riemann zeta function. P52 does not establish the required admissibility or the exact value of κ₃.",
+          "ru": "Условные связи допустимости экстремальных трёхчастичных GHZ-функционалов Белла с областями без нулей дзета-функции Римана. В P52 не установлены требуемая допустимость и точное значение κ₃."
         },
         "abstract_html": "<p>We investigate the relation between planar three-qubit Greenberger–Horne–Zeilinger (GHZ) correlations and the zeros of the Riemann zeta function. A square-wave local hidden-variable model bounds the associated constant κ₃ by Q(3) = 105ζ(3)/(2π³). The central question is whether this upper bound is sharp. For explicitly defined classes of candidate extremal Bell functionals, we derive arithmetic restrictions on admissibility through the zeros of ζ.</p>\n\n<p><strong>1. Sharpness and duality.</strong> Constructive duality and a separate compactness argument characterize equality κ₃ = Q(3) by the existence of a globally admissible Bell functional satisfying the full family of square-wave contact equations. Möbius inversion fixes its values at odd squarefree indices; values at nonsquarefree indices remain available as corrections. Attainment is established in the class of bounded Fourier multipliers, rather than at a prescribed finite set of measurement settings.</p>\n\n<p><strong>2. Sparse corrections.</strong> Two abscissae of absolute convergence, σ*(K) and σ<sub>y</sub>(K), measure the sparsity of the corrections. For a functional K on the full contact face with local norm at most one, we prove</p>\n<p><strong>ζ(s) ≠ 0 for Re s &gt; max{min(σ*(K), σ<sub>y</sub>(K)), 0}.</strong></p>\n<p>Thus corrections below the critical abscissa 1/2 are incompatible with admissibility, while admissibility at the critical abscissa would imply the Riemann hypothesis.</p>\n\n<p><strong>3. Contact profiles and analytic continuation.</strong> Global admissibility forces the squarefree contact profiles to be nonnegative. Their Mellin transforms yield vertex Dirichlet series that vanish as s decreases to 1. Under the stated holomorphic-continuation hypothesis on the correction series near a real segment (σ₁, 2), with 0 &lt; σ₁ &lt; 1, a Landau argument continues the vertex series to the corresponding strip. The correction series then has poles precisely at the zeros of ζ in that strip, with the same multiplicities.</p>\n\n<p><strong>4. Dense corrections.</strong> For the specified analytically continuable types, subject to uniform summability and fixed-character hypotheses, a prime-shift invariance principle identifies the components that can carry the polar part. It yields conditional zero-free conclusions when the principal-exponent −1 class is absent or consists of exact Möbius components. The argument distinguishes exact Möbius structure from perturbations that are merely close to it.</p>\n\n<p><strong>5. Quantitative contact estimates.</strong> The nonnegative profiles are symmetric, have exact mass 2 and satisfy an explicit density bound. Optimizing against the Mellin kernel gives strict contact estimates. Under the continuation hypotheses, the vertex series has a simple zero at s = 1 with derivative greater than 99/100. Without those hypotheses, the corresponding extended right limit may be infinite.</p>\n\n<p>For the Liouville candidate, global admissibility would imply both κ₃ = Q(3) and the Riemann hypothesis. This admissibility is not proved, and no admissible functional on the full contact face is constructed. The exact value of κ₃ remains open. The results are conditional implications, not a proof of the Riemann hypothesis or an equivalence criterion for it.</p>",
         "results": [
@@ -1732,6 +1732,23 @@
                 "md5": "4c53045f5a9be0e36ebd122ec63e5a32"
               }
             ]
+          }
+        ]
+      },
+      "editorial_context": {
+        "as_of": "2026-11-30",
+        "text": {
+          "en": "The Riemann hypothesis now has a formally verified Lean proof: Levent Alpöge released it on 20 November 2026; the Lean FRO and Mathlib Initiative certified it on 21 November. This external result does not establish admissibility of P52’s Liouville candidate or the exact value of κ₃. The abstract below belongs to P52’s published version of 17 November 2026.",
+          "ru": "Гипотеза Римана имеет формально проверенное доказательство в Lean: Левент Альпёге опубликовал его 20 ноября 2026 года; Lean FRO и Mathlib Initiative подтвердили его 21 ноября. Этот внешний результат не устанавливает допустимость кандидата Лиувилля из P52 и точное значение κ₃. Аннотация ниже относится к опубликованной версии P52 от 17 ноября 2026 года."
+        },
+        "sources": [
+          {
+            "label": "Lean FRO / Mathlib Initiative · 2026-11-21",
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+          },
+          {
+            "label": "Andrew Sutherland, MIT · verification",
+            "url": "https://math.mit.edu/~drew/grh/"
           }
         ]
       }
