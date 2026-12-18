@@ -1,0 +1,416 @@
+{
+  "source": "https://github.com/alexmartinevski/CF-Dependence-Public/tree/6572242aa6112d685a3693a7f09752dd2c8db609/formal/P01",
+  "entry": "CF.P01.RealVectorFourierBridge",
+  "manifest_sha256": "1baeb13dddc5c2d9aea904be2d198e25ac4b313ca0c4c2a75fbd8239b36abe6a",
+  "method": "Topological concatenation with per-file sections. Consolidated imports and removed trailing axiom reports. No edits to proof bodies.",
+  "destination": "CF/P01/Core.lean",
+  "sha256": "61938225b03a8c43526d3e98bd197cdf60d80ced42523a72159b2b5699280604",
+  "files": {
+    "CF.P01.Factorization": {
+      "path": "CF/P01/Factorization.lean",
+      "sha256": "173305dc0d5dc7a58254132df9833c04fc97b1fcef95843aa28b1554e7c45f6a",
+      "first_line": 10,
+      "last_line": 82,
+      "body_sha256": "bd429b6cbb31387fef5e9723804adc660026dcda4f50bb75094be5da7cc1e739"
+    },
+    "CF.P01.CommonSign": {
+      "path": "CF/P01/CommonSign.lean",
+      "sha256": "150d6447d239b613b51d6b410f52fa4ce0e0289ed8ed37a02e951bb8c681e9dd",
+      "first_line": 89,
+      "last_line": 161,
+      "body_sha256": "9985b3b32d6bb3741342fcffc6eee04c3157fb617f9a51a11906e4f0f242aae7"
+    },
+    "CF.P01.CenteredCovariance": {
+      "path": "CF/P01/CenteredCovariance.lean",
+      "sha256": "6006da9dab39d8b3c6e24df0ffaf3908549d51210f4cb68bb9a6584ba3261566",
+      "first_line": 168,
+      "last_line": 241,
+      "body_sha256": "d1071e2d72de65e32a7629b0a1f9acc778ab1b7bcc2ad6f17063e830c5eb6647"
+    },
+    "CF.P01.InductionSplit": {
+      "path": "CF/P01/InductionSplit.lean",
+      "sha256": "a7c5a0c0cfe0761bef05257b369421fb2c7750354d9893318c951e4f5c869db8",
+      "first_line": 248,
+      "last_line": 301,
+      "body_sha256": "f5990bac9e5c214d8930ae6da0419e9a11e45face1e0d79a2ce664930bbcfb51"
+    },
+    "CF.P01.AngleInductionCore": {
+      "path": "CF/P01/AngleInductionCore.lean",
+      "sha256": "20f1a9da4146217a9543f11b76bc02893b32f9c7c46f583933966be03d6d59be",
+      "first_line": 308,
+      "last_line": 379,
+      "body_sha256": "a3fe37e1fd29e08cce85144178d1fa3aea4294de678bfdac392a2c871fad798e"
+    },
+    "CF.P01.AngleComplexBridge": {
+      "path": "CF/P01/AngleComplexBridge.lean",
+      "sha256": "4af4971d1480169adffe53ccdef153d66f656bd510784e22142bc51bedfd13a7",
+      "first_line": 386,
+      "last_line": 467,
+      "body_sha256": "ede2f0f1e11b86c7d1c05bed3e4e94e8259e1d79224b1388955418f832fecd8a"
+    },
+    "CF.P01.CauchySchwarzBoundary": {
+      "path": "CF/P01/CauchySchwarzBoundary.lean",
+      "sha256": "d1b4fb5dbffba419897d91f0896b1227fb5999ca52c784018b968aba49ad2d15",
+      "first_line": 474,
+      "last_line": 536,
+      "body_sha256": "ce27238bf2a2a823e06d32fd0d26ce4ffc7b1fbae4f74c47cfeee846d6b6ea88"
+    },
+    "CF.P01.L2Entry": {
+      "path": "CF/P01/L2Entry.lean",
+      "sha256": "6e9392d61f554cab9a98f88e0af10e54d255ae1de8b56f3d40dad8f4b4872e33",
+      "first_line": 543,
+      "last_line": 612,
+      "body_sha256": "82e227995306bed3b7c862f2ec2a9730439845e986e9646672abfbc050a84a3d"
+    },
+    "CF.P01.L2SharpCS": {
+      "path": "CF/P01/L2SharpCS.lean",
+      "sha256": "b8e6c91f5d6b736b833a716cd88d404531909ed3111a6d30cf24fc6e15ac11fd",
+      "first_line": 619,
+      "last_line": 699,
+      "body_sha256": "8f23441fc9185f002fe0d6fe425a0106845710d2a78928dea329ac9441722797"
+    },
+    "CF.P01.VarianceIdentity": {
+      "path": "CF/P01/VarianceIdentity.lean",
+      "sha256": "daabffe5ce81349fa789edd54aaf9ca88509d94053997fcd4b11eed03b5c0420",
+      "first_line": 706,
+      "last_line": 827,
+      "body_sha256": "2ce3ccbc6846fbf0726cae07ba2c404e41057fbc6055e970af82ce96e1734e4c"
+    },
+    "CF.P01.CovarianceUpper": {
+      "path": "CF/P01/CovarianceUpper.lean",
+      "sha256": "b8fe489ad1fa9cd5a425616b485061b1a59049cb02c62fce3b105d5caac78c8c",
+      "first_line": 834,
+      "last_line": 916,
+      "body_sha256": "43f50e0388ca2ff946b695118dd1f087ac9e108f380e3b9ddc369e2a5709263e"
+    },
+    "CF.P01.ProbabilityInductionStep": {
+      "path": "CF/P01/ProbabilityInductionStep.lean",
+      "sha256": "dc9f82eee1c902d15fff05d503d5a3b0454e7cd4995e103a306d1e8837965310",
+      "first_line": 923,
+      "last_line": 1028,
+      "body_sha256": "012494d285c5dc27ae7fd72f5256ec1149cdd512ae59dc084e8a4b707a7005ce"
+    },
+    "CF.P01.FiniteProductBound": {
+      "path": "CF/P01/FiniteProductBound.lean",
+      "sha256": "02e725d2a3e7c8872a47251390dfd3b2e4d1ba6158cdac94b44dd791911612e5",
+      "first_line": 1035,
+      "last_line": 1125,
+      "body_sha256": "cd64b361adae9f13ecd7dfd323c8e3120871e437589104ade97bdfd5aee84edd"
+    },
+    "CF.P01.FiniteProfileUnsaturated": {
+      "path": "CF/P01/FiniteProfileUnsaturated.lean",
+      "sha256": "e75ac3e209a19207a2af6de2b0b32f77554e6c2fc54449d993232ea6a4665146",
+      "first_line": 1132,
+      "last_line": 1264,
+      "body_sha256": "9745b3922fb66f64fedc9379a33c1c2cdb64ff78a8c7359ca7742cf1aa411ce9"
+    },
+    "CF.P01.SaturationUpper": {
+      "path": "CF/P01/SaturationUpper.lean",
+      "sha256": "ca7605bd2d5f7dd8d25e309ea2956dfcab2130a253a5cc56dcad6b27f4a590c8",
+      "first_line": 1271,
+      "last_line": 1323,
+      "body_sha256": "ec8f670cc6608b4a51c1f368a1b2cca6f0d7f79cd39c6f2a8465caf80f9a6161"
+    },
+    "CF.P01.TrigonometricWitness": {
+      "path": "CF/P01/TrigonometricWitness.lean",
+      "sha256": "21255572913f2e3e7d52a6a3cbd06ae6a80148ad960d18965d15928fdabd8afa",
+      "first_line": 1330,
+      "last_line": 1412,
+      "body_sha256": "1e0ff23efbd0ded0cecdd8f97da648775ad6338211acd23f6230eec8de0fa467"
+    },
+    "CF.P01.BernoulliWitness": {
+      "path": "CF/P01/BernoulliWitness.lean",
+      "sha256": "285f462018dec909e62873b8428e3433a8f6cba6e657dd4a3c178c63b3222d79",
+      "first_line": 1419,
+      "last_line": 1476,
+      "body_sha256": "cd03779965bcf0852aade1e5747cbcd2ba396076effb3436a11bb224324b2c53"
+    },
+    "CF.P01.UnsaturatedAttainment": {
+      "path": "CF/P01/UnsaturatedAttainment.lean",
+      "sha256": "ff039a1753396c39647ea88172e03dd0f11f22b90b5c8ddef59b9ec1f593626e",
+      "first_line": 1483,
+      "last_line": 1575,
+      "body_sha256": "c8305376cbcb48c545ffa909fc3340587558b1a3fd072e428b5a981686afa8e1"
+    },
+    "CF.P01.PhaseAlignment": {
+      "path": "CF/P01/PhaseAlignment.lean",
+      "sha256": "3a1aac13254a6c80b218abdefd24ede3d63d359b99e629630420add068b14672",
+      "first_line": 1582,
+      "last_line": 1635,
+      "body_sha256": "40d3c5be76895b933dc38f82f142f6bf0232b6b737efe044ae453b746814642e"
+    },
+    "CF.P01.UnsaturatedGeneralUpper": {
+      "path": "CF/P01/UnsaturatedGeneralUpper.lean",
+      "sha256": "e7be7a3645a19ebc3258c6a6e3530c452c50f4ef9763f0b42599089cf209f3b5",
+      "first_line": 1642,
+      "last_line": 1753,
+      "body_sha256": "903477838ff63fb575296e27bae2875e1bc5f8d993697f74a18fa6f28015a460"
+    },
+    "CF.P01.UnsaturatedProfileSharp": {
+      "path": "CF/P01/UnsaturatedProfileSharp.lean",
+      "sha256": "679affb6c5fa1390841f6dbd97f7125d5751f97f4fc7a9beb48e2f27a95cfef2",
+      "first_line": 1760,
+      "last_line": 1827,
+      "body_sha256": "36248ae7dd8b5cdcfed4cfd1d04eed9ddae4de21db1c6be119399d6f88bf02d9"
+    },
+    "CF.P01.SaturationBoundary": {
+      "path": "CF/P01/SaturationBoundary.lean",
+      "sha256": "a661b4d03f7e0cf89a18e1ec0360a56869ce28878754334ea510434271166dd9",
+      "first_line": 1834,
+      "last_line": 1904,
+      "body_sha256": "6b8d338326a26239d79f891562b8cf9b9726cdf665d071fc7bb6dcf61f98f32a"
+    },
+    "CF.P01.SaturationSlice": {
+      "path": "CF/P01/SaturationSlice.lean",
+      "sha256": "0770285e31d03426cba81944b992279159cb1e032d1d2a603c5d30689815c1a7",
+      "first_line": 1911,
+      "last_line": 2033,
+      "body_sha256": "8e66e946c7ec5deba9ef08dfa023bb1bf43adeb3b1ac34ae7a1817cf594e209e"
+    },
+    "CF.P01.SaturationParity": {
+      "path": "CF/P01/SaturationParity.lean",
+      "sha256": "e2ec8fce680f6af14173cac353f3f5ba21f3ebde135c3856de719d4c04e9ea01",
+      "first_line": 2040,
+      "last_line": 2134,
+      "body_sha256": "74e874900344b8347575a31fd46c70c19ec91c35dccbab1d2a56e100e708bcac"
+    },
+    "CF.P01.SaturationParityProbability": {
+      "path": "CF/P01/SaturationParityProbability.lean",
+      "sha256": "8b4aa82d5679b9c00a7bc0e6b39478ecd2517c8bae29b217ff095e5eabfc5b03",
+      "first_line": 2141,
+      "last_line": 2232,
+      "body_sha256": "e8e598de815bb199cea010d813cd45d37d626d0e792f149da7a666b7f09f2d4e"
+    },
+    "CF.P01.SaturationCubeVertex": {
+      "path": "CF/P01/SaturationCubeVertex.lean",
+      "sha256": "6c5fb771be7d7f016b8f04891072c2312af9303d5712f3445c5e7e3683c2818e",
+      "first_line": 2239,
+      "last_line": 2345,
+      "body_sha256": "2a63f80080018ebf9f1a2a155b602f68ae77b448b8e57f12c05fd8b174a2033d"
+    },
+    "CF.P01.SaturationRank": {
+      "path": "CF/P01/SaturationRank.lean",
+      "sha256": "f672c72c384c438e79964cdf92912c09314eea8a75eb085a41345b8b6f5db5f3",
+      "first_line": 2352,
+      "last_line": 2460,
+      "body_sha256": "ec18a672093dccd94fc22a55feaa49e8c032bd1a0424d98ec96ed359979f582f"
+    },
+    "CF.P01.SaturationVectorSplit": {
+      "path": "CF/P01/SaturationVectorSplit.lean",
+      "sha256": "5f2023f102c8b8653d1a6e5e617bf4d8b090181afd1f364660416be09adc19a1",
+      "first_line": 2467,
+      "last_line": 2579,
+      "body_sha256": "199f8ea0d143bad79178dae1321c1e2e29b66586084f626d1acc7c511ee3e679"
+    },
+    "CF.P01.SaturationFiniteMix": {
+      "path": "CF/P01/SaturationFiniteMix.lean",
+      "sha256": "7d054a91c7212ec9879221e45b918d7a64df1e324419681cf579769e03bdc7e2",
+      "first_line": 2586,
+      "last_line": 2702,
+      "body_sha256": "cbabafc1bbb7e3148d0edcc5dc354ba8319fc250c54f7aadacef36d463f88623"
+    },
+    "CF.P01.SaturationStructural": {
+      "path": "CF/P01/SaturationStructural.lean",
+      "sha256": "f95f8611b128428b8c1cd05e79195be40a36ad0e1f9603425ba54a52218dfaf2",
+      "first_line": 2709,
+      "last_line": 2811,
+      "body_sha256": "87ecfa178780660542ef1a02987eafe08a663fbbb263ffa5e4b868bfc5d9a10d"
+    },
+    "CF.P01.SaturationFiniteBoundary": {
+      "path": "CF/P01/SaturationFiniteBoundary.lean",
+      "sha256": "6f68132c5467797407223588780bc6cd9fd8df41071e80689b017483845446ed",
+      "first_line": 2818,
+      "last_line": 2904,
+      "body_sha256": "0f26a1a1b584fbdd01434047e025231fcc99fbcc1e516612508d556b43ff6c10"
+    },
+    "CF.P01.SaturationFiniteReduction": {
+      "path": "CF/P01/SaturationFiniteReduction.lean",
+      "sha256": "3236fccd1476b88ca23322e4c95a0b203fb6a64d7d13d63fc9da3d8951f6ffe5",
+      "first_line": 2911,
+      "last_line": 2975,
+      "body_sha256": "99a8af70271dd0ae86c778f6a71e69c7725b101af64a85a4229678be8642d3f0"
+    },
+    "CF.P01.SaturationFiniteExtraction": {
+      "path": "CF/P01/SaturationFiniteExtraction.lean",
+      "sha256": "8fcfefdf10b8effe418e3d84274571edff6b39af5c7f70ff05e9b52f87ab728f",
+      "first_line": 2982,
+      "last_line": 3066,
+      "body_sha256": "4b60a50048d63cb886faf627f902bb9a864c62253d0634e0c4ef4b1642a0fda1"
+    },
+    "CF.P01.SaturationFiniteCube": {
+      "path": "CF/P01/SaturationFiniteCube.lean",
+      "sha256": "b50d0ca36ba4e80272ff8ee952873ea5360a552adb6766312ce1480bf86e0b5c",
+      "first_line": 3073,
+      "last_line": 3139,
+      "body_sha256": "f629de362045d3d43b611a3531da7c524aeb9cdee64e0e5aa1c169fcbdd1d94c"
+    },
+    "CF.P01.SaturationFiniteAll": {
+      "path": "CF/P01/SaturationFiniteAll.lean",
+      "sha256": "4d438e2636540d6419612e33e777db8b163d4eaa7d42f85eef6854331abcceaa",
+      "first_line": 3146,
+      "last_line": 3271,
+      "body_sha256": "26da75cf6afee216dee4e6389f009995d3de2f628e540eae23370130728b71ad"
+    },
+    "CF.P01.SaturationFiniteProbability": {
+      "path": "CF/P01/SaturationFiniteProbability.lean",
+      "sha256": "41da336d0b35d4c1c1fbaa740824f936d6495967e02a8c18df714d81370a0f47",
+      "first_line": 3278,
+      "last_line": 3360,
+      "body_sha256": "f364d503318fe7808b86f6bcd8d1d9158b508badbd1bab96f79eab680161e4ad"
+    },
+    "CF.P01.SaturationProfileSharp": {
+      "path": "CF/P01/SaturationProfileSharp.lean",
+      "sha256": "9b2801393affbafeffd91117f7fe5739bf26e79ac00a6a6349d7127abaedd5ec",
+      "first_line": 3367,
+      "last_line": 3452,
+      "body_sha256": "48ac4fa7c46d2c0097e89fbc6062c9fb02d92a55574dfee80c67bba16efa9aeb"
+    },
+    "CF.P01.GlobalProfile": {
+      "path": "CF/P01/GlobalProfile.lean",
+      "sha256": "276d7436feead9bd64e35945a389af3d876c1b486194dd4740fae0cfa50d1e51",
+      "first_line": 3459,
+      "last_line": 3587,
+      "body_sha256": "d90641563463a6f0b506750dcde9cf7a4f3fb18f087f7e6fb1e588cdb53fb6a0"
+    },
+    "CF.P01.ScalarQuartic": {
+      "path": "CF/P01/ScalarQuartic.lean",
+      "sha256": "b5efb4df7e13efed3e1d7a9e03a61f692f5f8cb737e0c8101b3f6d31557e0306",
+      "first_line": 3594,
+      "last_line": 3679,
+      "body_sha256": "84f71187c901675219f418603d4a546699c199138c1157bb06027e9c282742ba"
+    },
+    "CF.P01.ChebyshevFourthNorm": {
+      "path": "CF/P01/ChebyshevFourthNorm.lean",
+      "sha256": "f12fbe34f31cb3128370daf6f54f279cf3621afbdce5390c135a0fa1f1578574",
+      "first_line": 3686,
+      "last_line": 3764,
+      "body_sha256": "1c2b7959c4fe0714441dc4acea8c081a12c8cc0d5b9b63caba6f016f48935e1a"
+    },
+    "CF.P01.ChebyshevThirdNorm": {
+      "path": "CF/P01/ChebyshevThirdNorm.lean",
+      "sha256": "ec8410f43f2bece08c55c09ae682f38a42829843eff6fb5f97fa63609de330ad",
+      "first_line": 3771,
+      "last_line": 3914,
+      "body_sha256": "e4d744fa298811f49f43b8938e91de5248bf7bb65eb142823af7c6f3d6cf47b6"
+    },
+    "CF.P01.CosineJensen": {
+      "path": "CF/P01/CosineJensen.lean",
+      "sha256": "a042a6b3ef9d26bbc60c3c60d0555097753609a2ce1d5c4277e3f448822f10d0",
+      "first_line": 3921,
+      "last_line": 3993,
+      "body_sha256": "9782171a5a3e74dfba327251c0eedf50a100972bb8a5aee920c21eb76feb8d22"
+    },
+    "CF.P01.EqualAngleAMGM": {
+      "path": "CF/P01/EqualAngleAMGM.lean",
+      "sha256": "474130f87f823c6ce616e445b7eabf27baefd9e65f029c9dcf10318b8ffc6ebf",
+      "first_line": 4000,
+      "last_line": 4085,
+      "body_sha256": "52447c63e40153c9e548fb2a8ec17572c9cf969f7bdc4654455171da153f6bb4"
+    },
+    "CF.P01.UniversalEqualAngle": {
+      "path": "CF/P01/UniversalEqualAngle.lean",
+      "sha256": "5e5ddc88a5fbc800056ee382198df7af3c27fa280c10c0176f98bcf3dd222ae4",
+      "first_line": 4092,
+      "last_line": 4202,
+      "body_sha256": "490cbefba2b34a57fdcc79177de974a60a40ba0feefaf3d0ccbb80cbc25f8f54"
+    },
+    "CF.P01.ScalarProfileReduction": {
+      "path": "CF/P01/ScalarProfileReduction.lean",
+      "sha256": "b46f85255a6e53f8badddd27980f5fcbe6a544a36f69338d4bcb3ba06334cfe8",
+      "first_line": 4209,
+      "last_line": 4265,
+      "body_sha256": "2956fff93484859a8c9ccc0df3a6d59e45b5eb9435139aff35f400d83de62f09"
+    },
+    "CF.P01.ScalarReductionSharp": {
+      "path": "CF/P01/ScalarReductionSharp.lean",
+      "sha256": "f805972cb1e2ecf29b7b81cdaf948e581238bede3a19e262d40002f9b6738445",
+      "first_line": 4272,
+      "last_line": 4354,
+      "body_sha256": "807d16367e64ea84eac30689c565ab237e980613b4b88fdfbeec3040124d1c55"
+    },
+    "CF.P01.ScalarMaximum": {
+      "path": "CF/P01/ScalarMaximum.lean",
+      "sha256": "bb26e434143a9527d52e8195022d0fe1ddb90c46fa95cb8868eb05360c8eee54",
+      "first_line": 4361,
+      "last_line": 4455,
+      "body_sha256": "7fab32ee120080c558a5d7b13ff1c67b6683ddf348de00386662cc793efca0d5"
+    },
+    "CF.P01.ChebyshevBridge": {
+      "path": "CF/P01/ChebyshevBridge.lean",
+      "sha256": "127b4e5bc65e90da4b95de34160feb743cd23944d1cda3e1c6808f53c123135a",
+      "first_line": 4462,
+      "last_line": 4489,
+      "body_sha256": "98f70ff9c341ceb2b0e48658f4fdd444c3c612988c4ef0f4c73aee178e567007"
+    },
+    "CF.P01.ScalarBounds": {
+      "path": "CF/P01/ScalarBounds.lean",
+      "sha256": "7e5d372cace4a5c10c5b7c55bc04a18e48283b65ddf6e4f32d246cf7d4093b8f",
+      "first_line": 4496,
+      "last_line": 4570,
+      "body_sha256": "139a2ec0be410cb18fbd73a366d5d35caa946571f51ab21d25f78ac57ef3bec3"
+    },
+    "CF.P01.ScalarAsymptotic": {
+      "path": "CF/P01/ScalarAsymptotic.lean",
+      "sha256": "b68f6d2c26117b7b702515d148726837a7f8026aa9193e7b559b6af4b686e34e",
+      "first_line": 4577,
+      "last_line": 4650,
+      "body_sha256": "8dd5b21e5b4dda4d11c1e468fbe8e5c1e7c695fe4bfd0a957bc2c11de71f1e18"
+    },
+    "CF.P01.UniversalComplexEnvelope": {
+      "path": "CF/P01/UniversalComplexEnvelope.lean",
+      "sha256": "3fd975b47fbb9f28ee8cd353ce517dc43bbd9ee30029665aeea5a5dec528b4cc",
+      "first_line": 4657,
+      "last_line": 4715,
+      "body_sha256": "89be90b25968d6a618d0ad2f72bdc10c04e09cd6349caa7e20bb0773d7366fbe"
+    },
+    "CF.P01.StrictMidpointGain": {
+      "path": "CF/P01/StrictMidpointGain.lean",
+      "sha256": "faed86e01aaf3d406cea2bb218df40981ffd6c376f4c8ebbc98533becd8cf28f",
+      "first_line": 4722,
+      "last_line": 4767,
+      "body_sha256": "10a86b595d584dadf324e2dd077a12ab998396e8aa8ab85eec28ee760305e34b"
+    },
+    "CF.P01.ScalarLimit": {
+      "path": "CF/P01/ScalarLimit.lean",
+      "sha256": "c66e7e8ef8c09d4d7f09c4326016c6f26cca1eb996113c7282e5781176d1fd2f",
+      "first_line": 4774,
+      "last_line": 4846,
+      "body_sha256": "493729ba3e0f79d5e44fc95659525bcaa069d98f2e31e936d41cbd94b772dfaf"
+    },
+    "CF.P01.DimensionAngleLift": {
+      "path": "CF/P01/DimensionAngleLift.lean",
+      "sha256": "56defefac44cf3268ff209f6e6b0cd0b8e3aa5a0aaf8589cfd95023059e95e1e",
+      "first_line": 4853,
+      "last_line": 4916,
+      "body_sha256": "e1f6f2292690593e585b9931b09df4e18f25236166a07bae80414bcd94525876"
+    },
+    "CF.P01.StrictDimensionGrowth": {
+      "path": "CF/P01/StrictDimensionGrowth.lean",
+      "sha256": "f0830786c536a9cb2181350136d7fd6a0bc0fed91b0287db2f5ba32c36a8c678",
+      "first_line": 4923,
+      "last_line": 5101,
+      "body_sha256": "5c3af2faa41f8bc9527ca7ce576d9ea629f8f03a090585ecce4edc5b24c2cfba"
+    },
+    "CF.P01.RealFourierBridge": {
+      "path": "CF/P01/RealFourierBridge.lean",
+      "sha256": "1ac326ad09238840a2827c06c75bfd029b88deaba4af4cac93cfb257bea50386",
+      "first_line": 5108,
+      "last_line": 5199,
+      "body_sha256": "52dc9b87619a5a1023182f50a6d349efe4e53734fba9e2fa5d1ac7f4fdb89b77"
+    },
+    "CF.P01.RealFourierSharp": {
+      "path": "CF/P01/RealFourierSharp.lean",
+      "sha256": "a9aa7c2daf0f165b377c977a1eebcaa6a890e952ae9c912c4a57b9c9fab064a3",
+      "first_line": 5206,
+      "last_line": 5305,
+      "body_sha256": "704cdc58e9e7703d93dc5593fca0362219fb8115ad57286bbcb771ac533d52e0"
+    },
+    "CF.P01.RealVectorFourierBridge": {
+      "path": "CF/P01/RealVectorFourierBridge.lean",
+      "sha256": "d0e7ea668227f111fe836138985d39a295f0bc9c0c753f4ef5efc423a8cf8b84",
+      "first_line": 5312,
+      "last_line": 5487,
+      "body_sha256": "180376a170b1271f611bf6b320109432eefcd71c89312c3ae602578a64069b63"
+    }
+  }
+}

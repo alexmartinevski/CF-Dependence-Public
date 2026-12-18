@@ -1,0 +1,7 @@
+P01 Palomar proof selection
+Copyright 2026 Alexandr Martinevski
+
+Derived from the original P01 Lean 1.0.0 distribution under Apache-2.0.
+ORIGIN.json identifies each source file, its digest, and its location in the new module.
+The selected dependency closure contains no third-party Díaz sources.
+Mathlib and its pinned dependencies are fetched separately under their own licences.
