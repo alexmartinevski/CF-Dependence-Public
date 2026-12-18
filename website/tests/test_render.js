@@ -148,7 +148,24 @@ assert.equal(elements["paper-record-created"].textContent,"Запись Zenodo �
 assert.ok(elements["paper-version"].textContent.includes("24300033"));
 assert.ok(elements["paper-results-source"].textContent.includes("23021780"),
   "New release metadata must not reassign previously checked result provenance");
+const companion=elements["research-context"];
+assert.equal(companion.hidden,false);
+assert.ok(companion.textContent.includes("17 утверждений P01 v3"));
+assert.ok(companion.textContent.includes("дословно совпадают в исходниках TeX версий v2 и v3"));
+assert.ok(companion.textContent.includes("v1 от 28 сентября 2026 года"));
+const leanURL=papers.find(p=>p.code==="P01").editorial_context.sources[0].url;
+assert.equal(companion.children[2].children[1].children[0].href,"https://math.a-martinevski.com/software/P01-Lean-1.0.0.zip");
+assert.deepEqual(companion.children[2].children.slice(2).map(item=>item.children[0].href),
+  ["24300033","23355587","23021780"].map(id=>"https://doi.org/10.5281/zenodo."+id));
+assert.equal(companion.children[2].children[0].children[0].href,leanURL);
+vm.runInContext('language="en"; renderDetail();',context);
+assert.ok(companion.textContent.includes("17 statements in P01 v3"));
+assert.ok(companion.textContent.includes("match verbatim in the TeX sources of v2 and v3"));
+assert.ok(companion.textContent.includes("v1 (28 September 2026)"));
+assert.equal(companion.children[2].children[0].children[0].href,leanURL);
+vm.runInContext('location.search="?lang=ru&code=P02"; language="ru"; renderDetail();',context);
 assert.equal(elements["research-context"].hidden,true);
+assert.equal(elements["research-context"].children.length,0);
 vm.runInContext('location.search="?lang=ru&code=P52"; renderDetail();',context);
 assert.equal(elements["research-context"].hidden,false);
 assert.ok(elements["research-context"].textContent.includes("формально проверенное доказательство"));

@@ -1,7 +1,7 @@
 {
   "schema": "cf-publications/v3",
   "source_repo": "alexmartinevski/CF-Dependence-Public",
-  "curated_on": "2026-11-30",
+  "curated_on": "2026-12-18",
   "editorial_policy": {
     "source": "Claims summarized from published manuscript snapshots, not independently re-proved",
     "latest_reconciliation": "Keep source DOI fixed until highlights are checked against a newer public version",
@@ -123,6 +123,35 @@
           }
         ],
         "source_path": "papers/01-sharp-universal-profile"
+      },
+      "editorial_context": {
+        "as_of": "2026-12-18",
+        "text": {
+          "en": "The Lean 4 companion maps 17 statements in P01 v3 to their formal counterparts. All 17 statements match verbatim in the TeX sources of v2 and v3. The first edition, v1 (28 September 2026), is linked for historical reference. No separate correspondence is claimed for v1.",
+          "ru": "В приложении на Lean 4 для 17 утверждений P01 v3 указаны соответствующие формальные доказательства. Все 17 формулировок дословно совпадают в исходниках TeX версий v2 и v3. Первая редакция v1 от 28 сентября 2026 года приведена для истории. Для неё отдельное соответствие с кодом Lean не заявлено."
+        },
+        "sources": [
+          {
+            "label": "P01 v3 · Lean 4 · GitHub",
+            "url": "https://github.com/alexmartinevski/CF-Dependence-Public/tree/6572242aa6112d685a3693a7f09752dd2c8db609/formal/P01"
+          },
+          {
+            "label": "Lean 1.0.0 · ZIP · Apache-2.0",
+            "url": "https://math.a-martinevski.com/software/P01-Lean-1.0.0.zip"
+          },
+          {
+            "label": "P01 v3 · Zenodo",
+            "url": "https://doi.org/10.5281/zenodo.24300033"
+          },
+          {
+            "label": "P01 v2 · Zenodo",
+            "url": "https://doi.org/10.5281/zenodo.23355587"
+          },
+          {
+            "label": "P01 v1 · Zenodo",
+            "url": "https://doi.org/10.5281/zenodo.23021780"
+          }
+        ]
       }
     },
     "P02": {

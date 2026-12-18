@@ -49,3 +49,7 @@ The P04 proof supplement and its reproducibility ZIP belong to the **same** reco
 For automatically formatted BibTeX, open an article's [scholarly publication page](https://math.a-martinevski.com/publications/) or its Zenodo record. Later drafts are excluded until publication is publicly verified.
 
 P01 now has three published releases. The latest version has bibliographic date **17 November 2026**; its Zenodo record was created **27 November 2026** and independently read on **30 November 2026**. These dates describe different events. Previous Version DOIs remain in the canonical release history.
+
+### P01 software
+
+Alexandr Martinevski (2026). [Lean 4 formalization for *A sharp universal profile for multivariate characteristic-function factorization*](https://github.com/alexmartinevski/CF-Dependence-Public/tree/6572242aa6112d685a3693a7f09752dd2c8db609/formal/P01), version 1.0.0. [Software citation](formal/P01/CITATION.cff) · [article series](https://doi.org/10.5281/zenodo.23021779) · [statement map](formal/P01/STATEMENTS.md).

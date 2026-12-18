@@ -20,6 +20,12 @@ Recent publications include:
 
 For the complete bibliography and stable links, use [CITATION.md](CITATION.md), not internal project numbers as bibliographic titles.
 
+## Formal proofs for P01
+
+[Lean 4 source and build instructions](formal/P01/) · [17 statements and 32 declarations](formal/P01/STATEMENTS.md) · [Download Lean 1.0.0](https://math.a-martinevski.com/software/P01-Lean-1.0.0.zip)
+
+The [third edition](https://doi.org/10.5281/zenodo.24300033) is the reference text. The same 17 statement blocks appear verbatim in the second edition. See the [version history](formal/P01/README.md) for the scope of the comparison. The software is distributed under Apache-2.0.
+
 ## Earlier published research (2002)
 
 **A. V. Martinevskii; Yu. S. Kharin.** *Estimation of stochastic dependence and testing for the N-dimensional uniformity by sample characteristic functions.* In *Probabilistic Methods in Discrete Mathematics*, 2002, starting p. 227. [German National Library: volume contents](https://d-nb.info/964176513/04).
