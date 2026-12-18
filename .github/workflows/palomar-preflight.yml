@@ -1,0 +1,21 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: ['palomar/p01']
+permissions:
+  contents: read
+concurrency:
+  group: palomar-preflight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    # Predictive verification only. No registry submission or credentials.
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: p01preflight
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

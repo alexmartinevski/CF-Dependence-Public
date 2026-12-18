@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp bounds for characteristic-function factorization at prescribed mean moduli"
+  description: >-
+    How far can the expectation of a product of complex random variables in
+    the closed unit disk be from the product of their expectations? Fix the
+    moduli r_j of the expectations and put S = Σ arccos(r_j). The maximum
+    distance equals ∏ r_j − cos(min(S, π)). A fair coin suffices to attain
+    it for S ≤ π. For S ≥ π a finite distribution with constant product −1
+    attains it. For d ≥ 2 real random vector blocks the sharp uniform bound
+    on the difference between the joint characteristic function and the
+    product of its marginals is C_d = max{cos(α)^d − cos(dα) | 0 ≤ α ≤ π/d}.
+    One-dimensional blocks on a fair coin attain this bound. The constants
+    increase strictly to 2 with 0 ≤ 2 − C_d ≤ π²/(2d).
+  authors: ["Alexandr Martinevski"]
+  responsible_maintainers: ["Alexandr Martinevski"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60E10", "60E15", "26D15"]
+
+sources:
+  - title: "A sharp universal profile for multivariate characteristic-function factorization"
+    authors: ["Alexandr Martinevski"]
+    id: "https://doi.org/10.5281/zenodo.24300033"
+    type: "paper"
+    location: "Version 3, 17 November 2026, Sections 2 and 4, TeX labels thm:profile and thm:Cd"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: >-
+      The first statement concerns prescribed mean moduli. Selected parts of
+      the universal constant theorem concern real vector blocks, sharpness
+      and dimension growth. The explicit estimate on 2 − C_d quantifies
+      convergence using the endpoint bound from that theorem's proof.
+
+related_formalizations:
+  - id: "https://github.com/alexmartinevski/CF-Dependence-Public/tree/6572242aa6112d685a3693a7f09752dd2c8db609/formal/P01"
+    relationship: "builds-on"
+    note: >-
+      P01 Lean 1.0.0 is the larger development by the same author.
+      This repository includes the proof sources needed for the selected
+      results and adds standalone Mathlib statements and their proofs.
+      ORIGIN.json records the source files and their correspondence.
+
+status:
+  scope: >-
+    Three compared theorems cover the prescribed-modulus bound and its
+    attainment, the sharp Fourier bound for real vector blocks, and growth
+    and convergence of the optimal constants in integer dimension. The
+    selection omits the Chebyshev norm identity, classification of equality,
+    continuous-parameter results and the other statements in the full release.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT"
+      tool_setup: >-
+        AI-assisted Lean proof development and checking with Lean 4,
+        Mathlib and Lake under the author's direction. A complete
+        model-by-model record of the earlier development is unavailable.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Agents selected the dependency closure, adapted the project for the
+        Lean module system, wrote the standalone statements and Solution
+        proofs, prepared the metadata and set up automated checks.
+  notes: >-
+    The paper separately discloses GPT-5.6 Sol and Claude Opus 5.5 for
+    research and manuscript preparation. See the README for the distinction
+    between manuscript review and review of these Lean statements.
+
+fidelity:
+  divergences: >-
+    The profile theorem packages the supremum as a bound and explicit
+    existence claims. It also covers d = 0. The witnesses have normalized
+    means and may live on different spaces. The Fourier theorem permits
+    zero-dimensional blocks. It asserts scalar attainment on a fair coin
+    without prescribing the witness functions or a maximizing frequency
+    in the theorem statement. The common-sign constructions occur in the
+    proofs. The scalar constant uses a supremum on a compact interval.
+    The gap estimate makes the source's convergence argument quantitative.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    AI agents checked the selected statements against the version 3 source. Independent human review of this correspondence
+    is pending. The historical build and kernel replay of P01 Lean 1.0.0
+    concern that snapshot only.
+
+alignment:
+  namespace: "P01Palomar"
+  statements:
+    - source: "Section 2, thm:profile"
+      lean: "P01Palomar.sharp_profile"
+      module: "Solution"
+      note: "The two existence clauses both apply at S = π."
+    - source: "Section 4, thm:Cd, characteristic-function bound and attainment"
+      lean: "P01Palomar.sharp_fourier"
+      module: "Solution"
+      note: "Uniform over all finite real block dimensions, with sharpness for scalar blocks."
+    - source: "Section 4, thm:Cd, strict increase and convergence"
+      lean: "P01Palomar.dimension_growth"
+      module: "Solution"
+      note: "Strict increase begins at d = 2. The gap bound is an additional consequence."

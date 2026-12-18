@@ -73,7 +73,7 @@ private theorem cosine_sup {d : ℕ} (hd : 2 ≤ d) :
     refine ⟨⟨α, ⟨hα, hπ⟩, rfl⟩, ?_⟩
     rintro y ⟨β, hβ, rfl⟩
     exact hmax β hβ.1 hβ.2
-  exact hg.csSup_eq
+  exact hg.isLUB.csSup_eq hg.nonempty
 
 /-- For d measurable real vector blocks with arbitrary finite dimensions m i,
 take the supremum over all frequency vectors of the absolute difference between
