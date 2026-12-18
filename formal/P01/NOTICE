@@ -1,0 +1,13 @@
+P01 Lean 4 companion, version 1.0.0
+Copyright 2026 Alexandr Martinevski
+https://orcid.org/0009-0000-4230-4414
+
+This package includes 36 adapted modules from carlok/diaz-modulus-lean,
+commit f5b4d6ccb965179f5aada376558c99da4d59691a, under Apache-2.0.
+The original attribution and licence, the source snapshot and the list
+of adaptations are in CF/P01/External/Diaz/. See PROVENANCE.md there.
+
+The repository's proof sources are distinct from the manuscript.
+The article and its version history retain their original licences.
+Mathlib and the other Lake dependencies are fetched separately and
+remain subject to their own licences.
