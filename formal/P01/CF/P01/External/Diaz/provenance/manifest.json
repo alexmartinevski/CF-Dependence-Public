@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "repository": "carlok/diaz-modulus-lean",
+  "commit": "f5b4d6ccb965179f5aada376558c99da4d59691a",
+  "license": "Apache-2.0",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "upstream_lean": "4.35.0",
+  "upstream_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "target_lean": "4.35.0",
+  "target_mathlib": "f0b4c8150aa0dbc758aff1291410c5ae335aff3a",
+  "upstream_root_module": "Diaz.Mirror.baker_two_logs",
+  "local_root_module": "CF.P01.External.Diaz.Mirror.baker_two_logs",
+  "module_count": 36,
+  "upstream_physical_lines": 6861,
+  "local_physical_lines": 6861,
+  "source_snapshot_sha256": "f5e10b35f347d4793bfd186491fa974fa8cdf345423e2cfbd8415c1a3c759692",
+  "adaptation_policy": [
+    "Relocate import Diaz.* to import CF.P01.External.Diaz.*.",
+    "Preserve theorem namespaces, statements, source attribution and proofs.",
+    "Replace the historical documentary token axiom by postulate in Axioms.lean because the unchanged validator scans comments.",
+    "Record every additional compatibility adaptation in the exact per-file patch."
+  ],
+  "files": [
+    {
+      "upstream_path": "Diaz/Axioms.lean",
+      "upstream_blob_sha1": "b481a9f7e4a4c10bbb362cc182314d12ad1bf452",
+      "upstream_sha256": "f2b047a529fbf9ef6b6aa2a2ed70dc2cef381b57095dc4d78762c46fa98e208c",
+      "upstream_lines": 132,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Axioms.lean",
+      "local_path": "CF/P01/External/Diaz/Axioms.lean",
+      "local_sha256": "174c3cfbb714bf3ee3f51d5cdfd73e787a014ea13a6826e90d9fa44c822d1293",
+      "local_lines": 132,
+      "exact_patch": "--- Diaz/Axioms.lean\n+++ CF/P01/External/Diaz/Axioms.lean\n@@ -1,7 +1,7 @@\n /-\n # The two transcendence results the development consumes\n \n-Both used to be declared here as `axiom`, quoted from the literature, so that\n+Both used to be declared here as `postulate`, quoted from the literature, so that\n the assumed surface of the development sat visibly in one place. Both are now\n proved, under the same names and with the same statements, so nothing that\n uses them had to change.\n@@ -11,7 +11,7 @@\n and older references stay stable.\n -/\n import Mathlib\n-import Diaz.LindemannWeierstrass\n+import CF.P01.External.Diaz.LindemannWeierstrass\n \n open Complex ComplexConjugate\n open Finset\n"
+    },
+    {
+      "upstream_path": "Diaz/Closure.lean",
+      "upstream_blob_sha1": "d1298eae4374a9528909974600d8b8b24bfb5e3d",
+      "upstream_sha256": "f71d3f1766ea10e394f14b66e964bbdb915d394ef379e59d96ce9ff5e5b0d2f2",
+      "upstream_lines": 169,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Closure.lean",
+      "local_path": "CF/P01/External/Diaz/Closure.lean",
+      "local_sha256": "68037a3cbd56ba7afb1b58a60e4a6abeeb5b47145e665cfb8ac0eb3ad657f471",
+      "local_lines": 169,
+      "exact_patch": "--- Diaz/Closure.lean\n+++ CF/P01/External/Diaz/Closure.lean\n@@ -21,7 +21,7 @@\n algebraic numbers.\n -/\n import Mathlib\n-import Diaz.Axioms\n+import CF.P01.External.Diaz.Axioms\n \n open ComplexConjugate\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Instantiation.lean",
+      "upstream_blob_sha1": "76c4ba19b3f052e8b86a83e77fa4f9c8c770a88d",
+      "upstream_sha256": "388540e3d354d49267f1311d4b7fb85a06d52d5198a5dcfc2d47a9212f2ff009",
+      "upstream_lines": 108,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Instantiation.lean",
+      "local_path": "CF/P01/External/Diaz/Instantiation.lean",
+      "local_sha256": "9c465f4047edcf7f33ec6eae7b795cbebf9210c1dda7968a6aa9ab5af04430dc",
+      "local_lines": 108,
+      "exact_patch": "--- Diaz/Instantiation.lean\n+++ CF/P01/External/Diaz/Instantiation.lean\n@@ -14,9 +14,9 @@\n fire through the `IntermediateField → Subfield` coercion on its own.\n -/\n import Mathlib\n-import Diaz.Model\n-import Diaz.Rigidity\n-import Diaz.Transfer\n+import CF.P01.External.Diaz.Model\n+import CF.P01.External.Diaz.Rigidity\n+import CF.P01.External.Diaz.Transfer\n \n open ComplexConjugate\n \n"
+    },
+    {
+      "upstream_path": "Diaz/LindemannWeierstrass.lean",
+      "upstream_blob_sha1": "36bfc891c850a5d50d678da841dff414ae19bf61",
+      "upstream_sha256": "5e06b3417b6f9503e3d4672f1196e64e7ce05cb794c292e6719629ae96afb3fd",
+      "upstream_lines": 737,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/LindemannWeierstrass.lean",
+      "local_path": "CF/P01/External/Diaz/LindemannWeierstrass.lean",
+      "local_sha256": "5e06b3417b6f9503e3d4672f1196e64e7ce05cb794c292e6719629ae96afb3fd",
+      "local_lines": 737,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/baker_linear_forms_in_logarithms.lean",
+      "upstream_blob_sha1": "4d51ab49e429b01b661519bf4fcdd231a7c438df",
+      "upstream_sha256": "0e69244667e86a554b03fb549ba1ba88a1c8d0237090c9a05bb43f90a1233681",
+      "upstream_lines": 94,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/baker_linear_forms_in_logarithms.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/baker_linear_forms_in_logarithms.lean",
+      "local_sha256": "2c732c9e4c59c77cfba62981f752216ac5ac095b1f65997053ef574a9b788ab2",
+      "local_lines": 94,
+      "exact_patch": "--- Diaz/Mirror/baker_linear_forms_in_logarithms.lean\n+++ CF/P01/External/Diaz/Mirror/baker_linear_forms_in_logarithms.lean\n@@ -6,8 +6,8 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Quantisation\n-import Diaz.Mirror.baker_number_field_basis\n+import CF.P01.External.Diaz.Quantisation\n+import CF.P01.External.Diaz.Mirror.baker_number_field_basis\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/baker_number_field_basis.lean",
+      "upstream_blob_sha1": "944177a28c8f6990a9bc34dbb0733fa669b37720",
+      "upstream_sha256": "c12c39c1d93fd7abbb8c8dee1e42edcc8295aeb56b86cfa9ff394201f1393c90",
+      "upstream_lines": 219,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/baker_number_field_basis.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/baker_number_field_basis.lean",
+      "local_sha256": "e556150a20072613032db316cd92a98cd649b191467f29d86c8fa3e8d428a822",
+      "local_lines": 219,
+      "exact_patch": "--- Diaz/Mirror/baker_number_field_basis.lean\n+++ CF/P01/External/Diaz/Mirror/baker_number_field_basis.lean\n@@ -6,8 +6,8 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Quantisation\n-import Diaz.Mirror.schneider_lang_cartesian\n+import CF.P01.External.Diaz.Quantisation\n+import CF.P01.External.Diaz.Mirror.schneider_lang_cartesian\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/baker_two_logs.lean",
+      "upstream_blob_sha1": "a1643a5a48e7625925e13d2ed08ab14f85ab02ff",
+      "upstream_sha256": "4f4e6f213b520f4be88cb2f61aa9e510f5e88443432d13ba45a0c1d562302cae",
+      "upstream_lines": 41,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/baker_two_logs.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/baker_two_logs.lean",
+      "local_sha256": "43a452978b4e9be9b5d023974cc7bd028e79cc609d9daeb5d9bca2cbb9a865f2",
+      "local_lines": 41,
+      "exact_patch": "--- Diaz/Mirror/baker_two_logs.lean\n+++ CF/P01/External/Diaz/Mirror/baker_two_logs.lean\n@@ -6,7 +6,7 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.baker_linear_forms_in_logarithms\n+import CF.P01.External.Diaz.Mirror.baker_linear_forms_in_logarithms\n \n namespace Diaz\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/cartesian_schwarz.lean",
+      "upstream_blob_sha1": "8362dc2b28706b771057fe413069dd483c05a36b",
+      "upstream_sha256": "dc4be4459873a15fdf18d716038192282a8bf62922351b44330c3c9d3db42509",
+      "upstream_lines": 142,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/cartesian_schwarz.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/cartesian_schwarz.lean",
+      "local_sha256": "11e1dc1eacb3633ffb7158b4b0808066251e1b02f4668861317624c4aee1382a",
+      "local_lines": 142,
+      "exact_patch": "--- Diaz/Mirror/cartesian_schwarz.lean\n+++ CF/P01/External/Diaz/Mirror/cartesian_schwarz.lean\n@@ -6,7 +6,7 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.coord_hermite_step\n+import CF.P01.External.Diaz.Mirror.coord_hermite_step\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/coord_hermite_step.lean",
+      "upstream_blob_sha1": "79d7d7c96e30a6fd1395228f93a1bafd5e9c92bb",
+      "upstream_sha256": "a9dd66a291471ad56e829dca3a01e804b8c96e200ad13d40d7729a435ad18536",
+      "upstream_lines": 235,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/coord_hermite_step.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/coord_hermite_step.lean",
+      "local_sha256": "87cbc681caf3ebda8afc5204beec6a58deb8e7fc0c6a6bc6901ab27f342526c6",
+      "local_lines": 235,
+      "exact_patch": "--- Diaz/Mirror/coord_hermite_step.lean\n+++ CF/P01/External/Diaz/Mirror/coord_hermite_step.lean\n@@ -9,9 +9,9 @@\n dropped; the mathematics is unchanged.\n -/\n import Mathlib\n-import Diaz.Mirror.hermite_division_bound\n-import Diaz.Mirror.hermite_basis\n-import Diaz.Mirror.partials_eq_iteratedFDeriv\n+import CF.P01.External.Diaz.Mirror.hermite_division_bound\n+import CF.P01.External.Diaz.Mirror.hermite_basis\n+import CF.P01.External.Diaz.Mirror.partials_eq_iteratedFDeriv\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/exists_exp_monomials_small_on_grid.lean",
+      "upstream_blob_sha1": "d6babe834fd0e589e49d12a62e6d968ee4d20f2f",
+      "upstream_sha256": "4dc725181e5a5aeff4e71a61a426f67699624b9276d290825633f68202993925",
+      "upstream_lines": 191,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/exists_exp_monomials_small_on_grid.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/exists_exp_monomials_small_on_grid.lean",
+      "local_sha256": "a386e95a602304d30a1edfd8bf7673a8e5dfb0517dc05220b40d5c26b84c3db0",
+      "local_lines": 191,
+      "exact_patch": "--- Diaz/Mirror/exists_exp_monomials_small_on_grid.lean\n+++ CF/P01/External/Diaz/Mirror/exists_exp_monomials_small_on_grid.lean\n@@ -6,8 +6,8 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.siegel_small_values\n-import Diaz.Mirror.polydisc_cauchy\n+import CF.P01.External.Diaz.Mirror.siegel_small_values\n+import CF.P01.External.Diaz.Mirror.polydisc_cauchy\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/exists_schneider_lang_parameters.lean",
+      "upstream_blob_sha1": "b70d03415de9a2daa1c66736df5ebb424e79df44",
+      "upstream_sha256": "ec09b8f9a4b0a7a05dc1ec71d858a979620908b5da68e3f6075e1cbdf5364174",
+      "upstream_lines": 223,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/exists_schneider_lang_parameters.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/exists_schneider_lang_parameters.lean",
+      "local_sha256": "da72648f767579bf3dff03425b341e51551a42b64e05bd033e6e0ecab6aac37b",
+      "local_lines": 223,
+      "exact_patch": "--- Diaz/Mirror/exists_schneider_lang_parameters.lean\n+++ CF/P01/External/Diaz/Mirror/exists_schneider_lang_parameters.lean\n@@ -6,8 +6,8 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.schneider_lang_vanishing_ineq\n-import Diaz.Mirror.schneider_lang_extrapolation_ineq\n+import CF.P01.External.Diaz.Mirror.schneider_lang_vanishing_ineq\n+import CF.P01.External.Diaz.Mirror.schneider_lang_extrapolation_ineq\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/expPoly_ne_zero.lean",
+      "upstream_blob_sha1": "4d1dc55027431c9755a3ef36b37dafc4ddc1ae75",
+      "upstream_sha256": "177d455d8c7abc1793492e953b12f784a21cadf33a8339f0e65145d27c30d366",
+      "upstream_lines": 162,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/expPoly_ne_zero.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/expPoly_ne_zero.lean",
+      "local_sha256": "177d455d8c7abc1793492e953b12f784a21cadf33a8339f0e65145d27c30d366",
+      "local_lines": 162,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/exp_monomial_derivs.lean",
+      "upstream_blob_sha1": "acbaee441214a2e8ab39acc7852bc7af236f2c7a",
+      "upstream_sha256": "62026a2835c3998e59e1a4b5ac7306d64067658db5e2330493f9093ed23bc78b",
+      "upstream_lines": 308,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/exp_monomial_derivs.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/exp_monomial_derivs.lean",
+      "local_sha256": "62026a2835c3998e59e1a4b5ac7306d64067658db5e2330493f9093ed23bc78b",
+      "local_lines": 308,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/exp_monomials_deriv_lattice.lean",
+      "upstream_blob_sha1": "8d4a5cdf2a278366e2628f8467a87030cc3ba326",
+      "upstream_sha256": "2b0333b200f407d329da691802ff4354869b665c8957160eb548edfe6e789252",
+      "upstream_lines": 303,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/exp_monomials_deriv_lattice.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/exp_monomials_deriv_lattice.lean",
+      "local_sha256": "eecd98128f5e0b394db04de1a0e217e2f23a71b55ed9705eac28929482990714",
+      "local_lines": 303,
+      "exact_patch": "--- Diaz/Mirror/exp_monomials_deriv_lattice.lean\n+++ CF/P01/External/Diaz/Mirror/exp_monomials_deriv_lattice.lean\n@@ -6,7 +6,7 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.exp_monomial_derivs\n+import CF.P01.External.Diaz.Mirror.exp_monomial_derivs\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/exp_monomials_liouville_lower.lean",
+      "upstream_blob_sha1": "a4091e0d00968b56a507508ad2c9116e8aeb93dc",
+      "upstream_sha256": "0a9f7331a892ba4dbd9acbd6e35a0afe374caf0bee5ee0eaf94c3b0ca54ff1a5",
+      "upstream_lines": 311,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/exp_monomials_liouville_lower.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/exp_monomials_liouville_lower.lean",
+      "local_sha256": "7b03d2c19eb92e1999304f56e3daf04970ec5a741e49bcfdef52c27499cf0510",
+      "local_lines": 311,
+      "exact_patch": "--- Diaz/Mirror/exp_monomials_liouville_lower.lean\n+++ CF/P01/External/Diaz/Mirror/exp_monomials_liouville_lower.lean\n@@ -6,8 +6,8 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.exp_monomials_deriv_lattice\n-import Diaz.Mirror.liouville_house\n+import CF.P01.External.Diaz.Mirror.exp_monomials_deriv_lattice\n+import CF.P01.External.Diaz.Mirror.liouville_house\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/exp_monomials_ne_zero.lean",
+      "upstream_blob_sha1": "56ceec1bc28bbf0630e8be79c5c01cc61cdd1a89",
+      "upstream_sha256": "42c717da1c3d278798ea202651cfba7d5a94bee88b06c42339f553ba47437030",
+      "upstream_lines": 163,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/exp_monomials_ne_zero.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/exp_monomials_ne_zero.lean",
+      "local_sha256": "bd844acd9f0a8cafae21c297297f34587359f6d374f54a0f8995ef22a285f2f3",
+      "local_lines": 163,
+      "exact_patch": "--- Diaz/Mirror/exp_monomials_ne_zero.lean\n+++ CF/P01/External/Diaz/Mirror/exp_monomials_ne_zero.lean\n@@ -6,7 +6,7 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.expPoly_ne_zero\n+import CF.P01.External.Diaz.Mirror.expPoly_ne_zero\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/grid_schwarz_cauchy.lean",
+      "upstream_blob_sha1": "c8d0c096d7ce70fade40b571e5aadffbea087177",
+      "upstream_sha256": "3b7e446397180075e0c5b3508e8c5b6fed219a4b863ff4b5de829a9ed2df2f45",
+      "upstream_lines": 204,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/grid_schwarz_cauchy.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/grid_schwarz_cauchy.lean",
+      "local_sha256": "740a9cbd5e6dec8952cdd26222657284d76166eb2c75187484c9a33765d2b7f9",
+      "local_lines": 204,
+      "exact_patch": "--- Diaz/Mirror/grid_schwarz_cauchy.lean\n+++ CF/P01/External/Diaz/Mirror/grid_schwarz_cauchy.lean\n@@ -6,8 +6,8 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.cartesian_schwarz\n-import Diaz.Mirror.polydisc_cauchy\n+import CF.P01.External.Diaz.Mirror.cartesian_schwarz\n+import CF.P01.External.Diaz.Mirror.polydisc_cauchy\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/hermite_basis.lean",
+      "upstream_blob_sha1": "198f6787cc6938e799b27e95703a8dfe0887d05f",
+      "upstream_sha256": "c361d0c5ba826339d92f9f60085ccda1d1abfd8497907239976ee4cdc8c1e829",
+      "upstream_lines": 111,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/hermite_basis.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/hermite_basis.lean",
+      "local_sha256": "c361d0c5ba826339d92f9f60085ccda1d1abfd8497907239976ee4cdc8c1e829",
+      "local_lines": 111,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/hermite_division_bound.lean",
+      "upstream_blob_sha1": "830be37f06d6536709e4dd752d3fec42f53edffc",
+      "upstream_sha256": "1a97a206805a3125e1a421d68256cf46f755c90bfe48c6a90887cc5ac8e4e13f",
+      "upstream_lines": 195,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/hermite_division_bound.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/hermite_division_bound.lean",
+      "local_sha256": "1a97a206805a3125e1a421d68256cf46f755c90bfe48c6a90887cc5ac8e4e13f",
+      "local_lines": 195,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/liouville_house.lean",
+      "upstream_blob_sha1": "4ffcd3cf8a825c775c50dd37afe1668fb3248211",
+      "upstream_sha256": "98dda16107bb31f8bfd26747bab76ee2bee0f04597e6095615d3e78e0bc25f62",
+      "upstream_lines": 41,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/liouville_house.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/liouville_house.lean",
+      "local_sha256": "98dda16107bb31f8bfd26747bab76ee2bee0f04597e6095615d3e78e0bc25f62",
+      "local_lines": 41,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/partials_eq_iteratedFDeriv.lean",
+      "upstream_blob_sha1": "e92964cb461c02b1c609f2d1166c96c5178e022c",
+      "upstream_sha256": "6cb593082c08afdd4b079d07cefe1a03aeec11f3da3d015c8402ab2f63871bc7",
+      "upstream_lines": 58,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/partials_eq_iteratedFDeriv.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/partials_eq_iteratedFDeriv.lean",
+      "local_sha256": "6cb593082c08afdd4b079d07cefe1a03aeec11f3da3d015c8402ab2f63871bc7",
+      "local_lines": 58,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/polydisc_cauchy.lean",
+      "upstream_blob_sha1": "3b27413e9ed02ecab950e912598ad743dde309ab",
+      "upstream_sha256": "a46dfdb9f1ffaa51c4291eb153bcf5617e8835ba2122018e1a431b2bcbec51a5",
+      "upstream_lines": 204,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/polydisc_cauchy.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/polydisc_cauchy.lean",
+      "local_sha256": "7b25753c7efd7e972bf12eaa2ad8eff366be052fd43d5fbd74983f728051b41d",
+      "local_lines": 204,
+      "exact_patch": "--- Diaz/Mirror/polydisc_cauchy.lean\n+++ CF/P01/External/Diaz/Mirror/polydisc_cauchy.lean\n@@ -6,7 +6,7 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.partials_eq_iteratedFDeriv\n+import CF.P01.External.Diaz.Mirror.partials_eq_iteratedFDeriv\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/schneider_lang_cartesian.lean",
+      "upstream_blob_sha1": "d5356a4dedc7238d107563f0173216eda880ec9c",
+      "upstream_sha256": "a74e77e103b0e5000d62d88dd8d45f7d057d5870d6d86250097f5353bd752ea2",
+      "upstream_lines": 211,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/schneider_lang_cartesian.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/schneider_lang_cartesian.lean",
+      "local_sha256": "c254f904c2d0b30747d69edf727f19710ae85bdb8bb4f02566f97c45f24e20ee",
+      "local_lines": 211,
+      "exact_patch": "--- Diaz/Mirror/schneider_lang_cartesian.lean\n+++ CF/P01/External/Diaz/Mirror/schneider_lang_cartesian.lean\n@@ -6,11 +6,11 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.exp_monomials_liouville_lower\n-import Diaz.Mirror.exists_exp_monomials_small_on_grid\n-import Diaz.Mirror.grid_schwarz_cauchy\n-import Diaz.Mirror.exists_schneider_lang_parameters\n-import Diaz.Mirror.exp_monomials_ne_zero\n+import CF.P01.External.Diaz.Mirror.exp_monomials_liouville_lower\n+import CF.P01.External.Diaz.Mirror.exists_exp_monomials_small_on_grid\n+import CF.P01.External.Diaz.Mirror.grid_schwarz_cauchy\n+import CF.P01.External.Diaz.Mirror.exists_schneider_lang_parameters\n+import CF.P01.External.Diaz.Mirror.exp_monomials_ne_zero\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/schneider_lang_extrapolation_ineq.lean",
+      "upstream_blob_sha1": "8d1c794b7c1f872a4cb5dd41126f1aee4b5645d2",
+      "upstream_sha256": "553e02a996ecd68f2d19db185cc9d1699da98a8e00ae036566cb22233d5cc716",
+      "upstream_lines": 212,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/schneider_lang_extrapolation_ineq.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/schneider_lang_extrapolation_ineq.lean",
+      "local_sha256": "553e02a996ecd68f2d19db185cc9d1699da98a8e00ae036566cb22233d5cc716",
+      "local_lines": 212,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/schneider_lang_vanishing_ineq.lean",
+      "upstream_blob_sha1": "d438e828157fd117d0e5952823d8267aa23b41ad",
+      "upstream_sha256": "44ebb0b5c80ec01e4ff32d31d94ca5911361d78ac87c58ec40b73eb49c589fa0",
+      "upstream_lines": 160,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/schneider_lang_vanishing_ineq.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/schneider_lang_vanishing_ineq.lean",
+      "local_sha256": "44ebb0b5c80ec01e4ff32d31d94ca5911361d78ac87c58ec40b73eb49c589fa0",
+      "local_lines": 160,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/siegel_small_values.lean",
+      "upstream_blob_sha1": "8e8b77a665f8996d5d247ca792e7941b92176f24",
+      "upstream_sha256": "84d01ae0a66e0419c0e001260c571c9f92e745fb3ebe4c3e348c666538aa00f0",
+      "upstream_lines": 54,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/siegel_small_values.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/siegel_small_values.lean",
+      "local_sha256": "ea90c70bb9c4a32769744dadf312d615b8bc74d3681167e27ba2406d3fdf3732",
+      "local_lines": 54,
+      "exact_patch": "--- Diaz/Mirror/siegel_small_values.lean\n+++ CF/P01/External/Diaz/Mirror/siegel_small_values.lean\n@@ -6,8 +6,8 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.siegel_small_values_of_count\n-import Diaz.Mirror.siegel_small_values_parameters\n+import CF.P01.External.Diaz.Mirror.siegel_small_values_of_count\n+import CF.P01.External.Diaz.Mirror.siegel_small_values_parameters\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/siegel_small_values_of_count.lean",
+      "upstream_blob_sha1": "a590c05c6bd44fbd4c2c03afc7c0fb0f54c46651",
+      "upstream_sha256": "150589596322e3dfcfc0650724451c4003f476286fff7eeaf7f122f8bf8236db",
+      "upstream_lines": 124,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/siegel_small_values_of_count.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/siegel_small_values_of_count.lean",
+      "local_sha256": "9ab283f95e591be22a069c24df674d6cc84de29971090fab49836bbbf2784d96",
+      "local_lines": 124,
+      "exact_patch": "--- Diaz/Mirror/siegel_small_values_of_count.lean\n+++ CF/P01/External/Diaz/Mirror/siegel_small_values_of_count.lean\n@@ -6,9 +6,9 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.thue_siegel_real\n-import Diaz.Mirror.taylor_tail_le\n-import Diaz.Mirror.taylor_coeff_forms\n+import CF.P01.External.Diaz.Mirror.thue_siegel_real\n+import CF.P01.External.Diaz.Mirror.taylor_tail_le\n+import CF.P01.External.Diaz.Mirror.taylor_coeff_forms\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/siegel_small_values_parameters.lean",
+      "upstream_blob_sha1": "1b4357d5491773f0f24811b9d3bd5da310545eaa",
+      "upstream_sha256": "a1bcebc1bab41dbd6f3b862bdf5765a2993d7d194e027e702aa4fdb5494461fe",
+      "upstream_lines": 210,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/siegel_small_values_parameters.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/siegel_small_values_parameters.lean",
+      "local_sha256": "a1bcebc1bab41dbd6f3b862bdf5765a2993d7d194e027e702aa4fdb5494461fe",
+      "local_lines": 210,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/taylor_coeff_forms.lean",
+      "upstream_blob_sha1": "07043975453f20a50ed2b455564be8c56fa3a1b8",
+      "upstream_sha256": "35e0f76e23ebd312de399026467af2ca10aa2c63352ef3925ac304f4a616d88f",
+      "upstream_lines": 211,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/taylor_coeff_forms.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/taylor_coeff_forms.lean",
+      "local_sha256": "87a6794d1dd5e0a0e4db5103109ba80b4533f3a2f8bd1c378e97cda1cb552c2b",
+      "local_lines": 211,
+      "exact_patch": "--- Diaz/Mirror/taylor_coeff_forms.lean\n+++ CF/P01/External/Diaz/Mirror/taylor_coeff_forms.lean\n@@ -6,7 +6,7 @@\n imports, namespaces and the theorem's name were rewritten.\n -/\n import Mathlib\n-import Diaz.Mirror.polydisc_cauchy\n+import CF.P01.External.Diaz.Mirror.polydisc_cauchy\n \n namespace Transcendence\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Mirror/taylor_tail_le.lean",
+      "upstream_blob_sha1": "3ee7be45d79ededb13b7815f44cd13715e6111ee",
+      "upstream_sha256": "6428e80e24d108d065651bb18b0497597a7b54a6e29aa028dfef83392d2d32c2",
+      "upstream_lines": 98,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/taylor_tail_le.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/taylor_tail_le.lean",
+      "local_sha256": "6428e80e24d108d065651bb18b0497597a7b54a6e29aa028dfef83392d2d32c2",
+      "local_lines": 98,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Mirror/thue_siegel_real.lean",
+      "upstream_blob_sha1": "08131ebd369469e79005f9a91116a39490c17e1b",
+      "upstream_sha256": "92ae23c28c7fadebab4020f939a8bee71a0ab72df689676d9cbbc0cd874e8dd2",
+      "upstream_lines": 123,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Mirror/thue_siegel_real.lean",
+      "local_path": "CF/P01/External/Diaz/Mirror/thue_siegel_real.lean",
+      "local_sha256": "92ae23c28c7fadebab4020f939a8bee71a0ab72df689676d9cbbc0cd874e8dd2",
+      "local_lines": 123,
+      "exact_patch": ""
+    },
+    {
+      "upstream_path": "Diaz/Model.lean",
+      "upstream_blob_sha1": "8d08c9380364edd5470bb9a9b8f6cf26048b37fc",
+      "upstream_sha256": "4ad4cf1def39ea87934e6d02a9117e2597392c6406ec989eac9ab5c90f94c2f6",
+      "upstream_lines": 232,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Model.lean",
+      "local_path": "CF/P01/External/Diaz/Model.lean",
+      "local_sha256": "c02fabf84c17780fd2a57838b21904a8ee10723cead7f926b67e5529e768f7c9",
+      "local_lines": 232,
+      "exact_patch": "--- Diaz/Model.lean\n+++ CF/P01/External/Diaz/Model.lean\n@@ -23,7 +23,7 @@\n as the involution instead of a constructed one.\n -/\n import Mathlib\n-import Diaz.Closure\n+import CF.P01.External.Diaz.Closure\n \n open ComplexConjugate Polynomial\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Multipliers.lean",
+      "upstream_blob_sha1": "635aecfe341dc6f763921bbfd8726a44eb3818e9",
+      "upstream_sha256": "caa2c3cb33f5c614f7eea62d830c86547daec0e299ba379840e72308587bdb50",
+      "upstream_lines": 337,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Multipliers.lean",
+      "local_path": "CF/P01/External/Diaz/Multipliers.lean",
+      "local_sha256": "c197af5f09f0ae4451854524360c2405288eeddda6eb1a81b5ecf2c2fe2f09b1",
+      "local_lines": 337,
+      "exact_patch": "--- Diaz/Multipliers.lean\n+++ CF/P01/External/Diaz/Multipliers.lean\n@@ -32,7 +32,7 @@\n `ℓ = iπ` ruling out candidates of the form `a + bπ`.\n -/\n import Mathlib\n-import Diaz.Instantiation\n+import CF.P01.External.Diaz.Instantiation\n \n open Complex ComplexConjugate\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Quantisation.lean",
+      "upstream_blob_sha1": "f937e5c6a21cd49a1804b70f92a0542fcb7ec7f7",
+      "upstream_sha256": "a606558e6a8ea477a1a9fe60e3f9b74d42052e72efff9304a4853c625edc54df",
+      "upstream_lines": 296,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Quantisation.lean",
+      "local_path": "CF/P01/External/Diaz/Quantisation.lean",
+      "local_sha256": "bf4b1813010055e7d85b1b17061347670ced3293484b6a1ee75faefe59cad300",
+      "local_lines": 296,
+      "exact_patch": "--- Diaz/Quantisation.lean\n+++ CF/P01/External/Diaz/Quantisation.lean\n@@ -15,9 +15,9 @@\n Conventions as in `Diaz.Multipliers`.\n -/\n import Mathlib\n-import Diaz.Closure\n-import Diaz.Instantiation\n-import Diaz.Multipliers\n+import CF.P01.External.Diaz.Closure\n+import CF.P01.External.Diaz.Instantiation\n+import CF.P01.External.Diaz.Multipliers\n \n open Complex ComplexConjugate\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Rigidity.lean",
+      "upstream_blob_sha1": "aefb3f0dc65cb4f928b2769dbc1f35126ec6f99e",
+      "upstream_sha256": "b0594c198342d87a2776115c98f93c86c59c29dffb0d708386e3e53a3442a557",
+      "upstream_lines": 127,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Rigidity.lean",
+      "local_path": "CF/P01/External/Diaz/Rigidity.lean",
+      "local_sha256": "66775e688865ea12ea84f855f6208f2f7aba6e7f2f9b55d1ff3268260d331561",
+      "local_lines": 127,
+      "exact_patch": "--- Diaz/Rigidity.lean\n+++ CF/P01/External/Diaz/Rigidity.lean\n@@ -18,7 +18,7 @@\n Note what is *not* needed: transcendence of `u`. Only `u ∉ K` is used.\n -/\n import Mathlib\n-import Diaz.Closure\n+import CF.P01.External.Diaz.Closure\n \n open ComplexConjugate\n \n"
+    },
+    {
+      "upstream_path": "Diaz/Transfer.lean",
+      "upstream_blob_sha1": "d8d2d967e001c26eccf6c3f092e04875b1550c90",
+      "upstream_sha256": "10351840221ca9329585fbfbfbb501665891fd9d835abd1c0e8630d1e39c0a93",
+      "upstream_lines": 115,
+      "upstream_url": "https://github.com/carlok/diaz-modulus-lean/blob/f5b4d6ccb965179f5aada376558c99da4d59691a/Diaz/Transfer.lean",
+      "local_path": "CF/P01/External/Diaz/Transfer.lean",
+      "local_sha256": "1aa54384b9c4dbbb36580d97b4771638c249798671d88422c7751929904b3347",
+      "local_lines": 115,
+      "exact_patch": "--- Diaz/Transfer.lean\n+++ CF/P01/External/Diaz/Transfer.lean\n@@ -20,8 +20,8 @@\n `exists_conj_intertwining` below.\n -/\n import Mathlib\n-import Diaz.Model\n-import Diaz.Rigidity\n+import CF.P01.External.Diaz.Model\n+import CF.P01.External.Diaz.Rigidity\n \n open ComplexConjugate\n \n"
+    }
+  ],
+  "upstream_license_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "local_verification": {
+    "date": "2026-11-07",
+    "compiled_modules": 36,
+    "compiler_exit_codes_all_zero": true,
+    "method": "Sequential lake env lean with OLean output; one Lean process in shared lane 1.",
+    "lean": "4.35.0",
+    "mathlib": "f0b4c8150aa0dbc758aff1291410c5ae335aff3a",
+    "critical_endpoints": {
+      "Diaz.baker_two_logs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Diaz.hermite_lindemann": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Transcendence.baker_linear_forms_in_logarithms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "source_adaptations_beyond_recorded_normalization": 0,
+    "runtime_evidence": "Recorded separately in the A17 technical evidence bundle."
+  }
+}

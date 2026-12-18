@@ -104,7 +104,31 @@ class ScholarlyIndexingTests(unittest.TestCase):
                          scholar.sanitized_abstract(self.metadata["P52"]["description_html"])[1])
         self.assertNotIn("Alpöge",article["description"])
         self.assertNotIn('id="research-context"',
-                         (self.dest/"publications/P01/index.html").read_text(encoding="utf-8"))
+                         (self.dest/"publications/P02/index.html").read_text(encoding="utf-8"))
+
+    def test_p01_lean_companion_preserves_all_published_editions(self):
+        page=(self.dest/"publications/P01/index.html").read_text(encoding="utf-8")
+        self.assertLess(page.index('id="research-context"'),page.index('id="abstract"'))
+        context=page.split('id="research-context"',1)[1].split('</aside>',1)[0]
+        self.assertIn("17 statements in P01 v3",context)
+        self.assertIn("17 утверждений P01 v3",context)
+        self.assertIn("match verbatim in the TeX sources of v2 and v3",context)
+        self.assertIn("дословно совпадают в исходниках TeX версий v2 и v3",context)
+        self.assertIn("No separate correspondence is claimed for v1",context)
+        self.assertIn("отдельное соответствие с кодом Lean не заявлено",context)
+        self.assertRegex(context,r'href="https://github[.]com/alexmartinevski/CF-Dependence-Public/tree/[0-9a-f]{40}/formal/P01"')
+        self.assertIn('href="https://math.a-martinevski.com/software/P01-Lean-1.0.0.zip"',context)
+        for record in ("23021780","23355587","24300033"):
+            self.assertIn('href="https://doi.org/10.5281/zenodo.'+record+'"',context)
+        article=next(json.loads(value) for value in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>',page,re.S)
+            if json.loads(value).get("@type")=="ScholarlyArticle")
+        self.assertEqual(article["datePublished"],"2026-11-17")
+        self.assertEqual(article["identifier"]["value"],"10.5281/zenodo.24300033")
+        self.assertEqual(article["description"],
+                         scholar.sanitized_abstract(self.metadata["P01"]["description_html"])[1])
+        index=(self.dest/"publications/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="P01/#research-context"',index)
 
     def test_earlier_publication_in_index_and_author_but_not_zenodo_pxx_count(self):
         historical=json.loads((ROOT/"data/earlier_publications.json").read_text(encoding="utf-8"))["works"][0]

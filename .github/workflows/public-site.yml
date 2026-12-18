@@ -3,11 +3,13 @@ on:
   pull_request:
     paths:
       - 'website/**'
+      - 'formal/P01/**'
       - '.github/workflows/public-site.yml'
   push:
     branches: [main]
     paths:
       - 'website/**'
+      - 'formal/P01/**'
       - '.github/workflows/public-site.yml'
   workflow_dispatch:
   schedule:
@@ -25,6 +27,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check Lean 1.0.0 files, statement map and reproducible archive
+        run: |
+          python3 -I formal/P01/verify.py --zip "$RUNNER_TEMP/P01-Lean-1.0.0.zip"
+          echo "e5df92b94d32c9b5ec76945f6780f063ecf0c0e7c12b598dff17b8d8d8d833c0  $RUNNER_TEMP/P01-Lean-1.0.0.zip" | sha256sum --check
       - name: Materialize public JSON views from canonical v3
         run: python website/tools/materialize_publications.py
       - name: Check canonical publication integrity and stored dates
@@ -101,6 +107,9 @@ jobs:
           # Public-only descriptions, stable DOI identities and ORCID.
           # Optional verified Zenodo PDF mirror; never emit a broken citation_pdf_url.
           python3 website/tools/build_scholarly_pages.py website _site --repo-root . --fetch-pdfs --cache-dir _verified_pdf_cache
+          mkdir -p _site/software
+          python3 -I formal/P01/verify.py --zip _site/software/P01-Lean-1.0.0.zip
+          echo "e5df92b94d32c9b5ec76945f6780f063ecf0c0e7c12b598dff17b8d8d8d833c0  _site/software/P01-Lean-1.0.0.zip" | sha256sum --check
           touch _site/.nojekyll
       - name: Persist verified public PDF cache for later releases
         uses: actions/cache/save@v4

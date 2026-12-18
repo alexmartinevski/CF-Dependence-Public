@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "article": "10.5281/zenodo.24300033",
+  "series": "10.5281/zenodo.23021779",
+  "software_version": "1.0.0",
+  "license": "Apache-2.0",
+  "extent": "Internal correspondence between article statements and Lean declarations. Multiple declarations may be needed for one statement. Independent semantic review is pending.",
+  "editions": [
+    {
+      "doi": "10.5281/zenodo.23021780",
+      "article_version": 1,
+      "role": "historical predecessor",
+      "tex_sha256": "03a8359c090d79f9e1180441e23b8e316d16501f7524e46ac1e39820c022e7f8",
+      "verbatim_blocks": 0
+    },
+    {
+      "doi": "10.5281/zenodo.23355587",
+      "article_version": 2,
+      "role": "matching statement blocks in the release source",
+      "tex_sha256": "b86ba22886b46820e3fb89c496eee416805f2bb2fad7be06c25710eda3ed6752",
+      "verbatim_blocks": 17
+    },
+    {
+      "doi": "10.5281/zenodo.24300033",
+      "article_version": 3,
+      "role": "reference edition",
+      "tex_sha256": "6e15590b64172acd16747032ce331e1abb4ff44b23503dc18cfd1ab11fc503a8",
+      "verbatim_blocks": 17
+    }
+  ],
+  "statements": [
+    {
+      "label": "thm:profile",
+      "title": "The sharp profile at prescribed mean moduli",
+      "scope": "d≥1; arbitrary measurable complex coordinates in unit disk; all prescribed moduli including 0 and 1",
+      "targets": [
+        {
+          "path": "CF/P01/GlobalProfile.lean",
+          "line": 119,
+          "declaration": "profile_global_prescribed_sharp"
+        }
+      ]
+    },
+    {
+      "label": "thm:continuous",
+      "title": "The analytic maximizing branch",
+      "scope": "p>2; unique nondegenerate maximizer, analytic angle/value, derivative signs and delta bounds",
+      "targets": [
+        {
+          "path": "CF/P01/ContinuousBranch.lean",
+          "line": 869,
+          "declaration": "source_continuous_branch"
+        }
+      ]
+    },
+    {
+      "label": "thm:Cd",
+      "title": "The universal constant and Chebyshev norm",
+      "scope": "integer d≥2; complex bound, fair-sign attainment, full Chebyshev interval, strict growth and limit",
+      "targets": [
+        {
+          "path": "CF/P01/UniversalComplexEnvelope.lean",
+          "line": 18,
+          "declaration": "universal_complex_defect_no_prescribed_means"
+        },
+        {
+          "path": "CF/P01/RealFourierSharp.lean",
+          "line": 21,
+          "declaration": "realBlockFourierDependence_sharp_fair_sign"
+        },
+        {
+          "path": "CF/P01/ChebyshevGlobalNorm.lean",
+          "line": 95,
+          "declaration": "chebyshev_gap_full_interval_sharp"
+        },
+        {
+          "path": "CF/P01/StrictDimensionGrowth.lean",
+          "line": 171,
+          "declaration": "sharpScalarConstant_strict_succ"
+        },
+        {
+          "path": "CF/P01/ScalarLimit.lean",
+          "line": 49,
+          "declaration": "sharpScalarConstant_tendsto_two"
+        }
+      ]
+    },
+    {
+      "label": "cor:critical",
+      "title": "Critical polynomial and low-dimensional values",
+      "scope": "d≥3; critical polynomial and selected root, full maximizer set, d=2,3,4 values",
+      "targets": [
+        {
+          "path": "CF/P01/CriticalGeometry.lean",
+          "line": 226,
+          "declaration": "source_critical_geometry"
+        },
+        {
+          "path": "CF/P01/CriticalPolynomial.lean",
+          "line": 257,
+          "declaration": "exists_unique_selected_polynomial_root"
+        },
+        {
+          "path": "CF/P01/DiscreteConcavity.lean",
+          "line": 75,
+          "declaration": "constant_three_eq_two_div_sqrt_three"
+        },
+        {
+          "path": "CF/P01/DiscreteConcavity.lean",
+          "line": 135,
+          "declaration": "constant_four_eq_nine_sevenths"
+        },
+        {
+          "path": "CF/P01/ContinuousBranch.lean",
+          "line": 834,
+          "declaration": "sharpScalarConstant_two_eq_one"
+        }
+      ]
+    },
+    {
+      "label": "thm:equality",
+      "title": "Equality in the universal bound",
+      "scope": "d≥3 rotated common fair sign; d=2 separate zero-mean unimodular characterization",
+      "targets": [
+        {
+          "path": "CF/P01/ExtremizerClassification.lean",
+          "line": 1013,
+          "declaration": "source_global_extremizers"
+        },
+        {
+          "path": "CF/P01/ExtremizerClassification.lean",
+          "line": 1111,
+          "declaration": "source_global_extremizers_two"
+        }
+      ]
+    },
+    {
+      "label": "prop:unequal-equality",
+      "title": "Equality for interior prescribed means",
+      "scope": "d≥3; interior prescribed angles; sum<pi; normalized and rotated means",
+      "targets": [
+        {
+          "path": "CF/P01/ExtremizerClassification.lean",
+          "line": 682,
+          "declaration": "profile_equality_iff_commonSignLaw"
+        },
+        {
+          "path": "CF/P01/ExtremizerClassification.lean",
+          "line": 903,
+          "declaration": "rotated_prescribed_unequal_equality"
+        }
+      ]
+    },
+    {
+      "label": "lem:angular",
+      "title": "Angular inequalities",
+      "scope": "0<theta<pi/2; all five inequalities",
+      "targets": [
+        {
+          "path": "CF/P01/CurvatureAngularV.lean",
+          "line": 256,
+          "declaration": "source_angular_package"
+        }
+      ]
+    },
+    {
+      "label": "prop:curvature",
+      "title": "Curvature of the maximizing branch",
+      "scope": "p>2; positive D, two Psi representations, second-derivative identity and signs",
+      "targets": [
+        {
+          "path": "CF/P01/CurvatureFormula.lean",
+          "line": 280,
+          "declaration": "source_curvature_package"
+        }
+      ]
+    },
+    {
+      "label": "thm:inflection",
+      "title": "The unique inflection point",
+      "scope": "unique inflection in (2,3); signs on both sides",
+      "targets": [
+        {
+          "path": "CF/P01/CurvatureInflection.lean",
+          "line": 135,
+          "declaration": "source_unique_inflection"
+        },
+        {
+          "path": "CF/P01/CurvatureInflection.lean",
+          "line": 47,
+          "declaration": "exists_unique_inflection_parameter"
+        }
+      ]
+    },
+    {
+      "label": "cor:discrete",
+      "title": "Strict concavity in integer dimension",
+      "scope": "every integer d≥2",
+      "targets": [
+        {
+          "path": "CF/P01/DiscreteConcavity.lean",
+          "line": 165,
+          "declaration": "sharpScalarConstant_second_difference_neg"
+        }
+      ]
+    },
+    {
+      "label": "prop:uniform",
+      "title": "Uniform estimates",
+      "scope": "integer d≥4; pi^6/4 and pi^3/2 bounds",
+      "targets": [
+        {
+          "path": "CF/P01/UniformApproximation.lean",
+          "line": 15,
+          "declaration": "source_uniform_approximation"
+        }
+      ]
+    },
+    {
+      "label": "prop:asymptotics",
+      "title": "Endpoint asymptotics",
+      "scope": "p→infinity and epsilon→0 from right; five expansions; C1 not C2",
+      "targets": [
+        {
+          "path": "CF/P01/EndpointAsymptotics.lean",
+          "line": 18,
+          "declaration": "source_endpoint_asymptotics"
+        }
+      ]
+    },
+    {
+      "label": "cor:asymp",
+      "title": "Four-term expansion in dimension",
+      "scope": "d→infinity; four-term remainder O(d^-5); increment remainder O(d^-4)",
+      "targets": [
+        {
+          "path": "CF/P01/FourTermSource.lean",
+          "line": 41,
+          "declaration": "source_four_term_asymptotics"
+        }
+      ]
+    },
+    {
+      "label": "prop:gamma",
+      "title": "Gamma laws",
+      "scope": "alpha>0; branch through zero; small/large cases; attainment and escape",
+      "targets": [
+        {
+          "path": "CF/P01/GammaDistance.lean",
+          "line": 78,
+          "declaration": "source_gamma_distance"
+        }
+      ]
+    },
+    {
+      "label": "prop:real",
+      "title": "Real random variables",
+      "scope": "integer d≥2; arbitrary real law; explicit one-negative witness; limit",
+      "targets": [
+        {
+          "path": "CF/P01/RealInterval.lean",
+          "line": 21,
+          "declaration": "source_real_unit_intervals"
+        }
+      ]
+    },
+    {
+      "label": "thm:real-prescribed",
+      "title": "The real interval at prescribed means",
+      "scope": "positive dimension; each prescribed mean in [-1,1]; all interval values and sharp defect",
+      "targets": [
+        {
+          "path": "CF/P01/RealPrescribedSource.lean",
+          "line": 60,
+          "declaration": "source_range_bound"
+        },
+        {
+          "path": "CF/P01/RealPrescribedSource.lean",
+          "line": 71,
+          "declaration": "source_range_attainment"
+        },
+        {
+          "path": "CF/P01/RealPrescribedSource.lean",
+          "line": 91,
+          "declaration": "source_defect_bound"
+        },
+        {
+          "path": "CF/P01/RealPrescribedSource.lean",
+          "line": 99,
+          "declaration": "source_defect_attained"
+        },
+        {
+          "path": "CF/P01/RealPrescribedSource.lean",
+          "line": 26,
+          "declaration": "sourceCost_published"
+        }
+      ]
+    },
+    {
+      "label": "prop:rational",
+      "title": "Rational parameters",
+      "scope": "rational p>2; polynomial, value algebraicity, angle and derivative transcendence",
+      "targets": [
+        {
+          "path": "CF/P01/RationalParameter.lean",
+          "line": 138,
+          "declaration": "source_rational_parameter_rat"
+        }
+      ]
+    }
+  ]
+}
