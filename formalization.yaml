@@ -3,16 +3,7 @@ version: "v0.4"
 project:
   name: "Sharp bounds for characteristic-function factorization at prescribed mean moduli"
   description: >-
-    How far can the expectation of a product of complex random variables in
-    the closed unit disk be from the product of their expectations? Fix the
-    moduli r_j of the expectations and put S = Σ arccos(r_j). The maximum
-    distance equals ∏ r_j − cos(min(S, π)). A fair coin suffices to attain
-    it for S ≤ π. For S ≥ π a finite distribution with constant product −1
-    attains it. For d ≥ 2 real random vector blocks the sharp uniform bound
-    on the difference between the joint characteristic function and the
-    product of its marginals is C_d = max{cos(α)^d − cos(dα) | 0 ≤ α ≤ π/d}.
-    One-dimensional blocks on a fair coin attain this bound. The constants
-    increase strictly to 2 with 0 ≤ 2 − C_d ≤ π²/(2d).
+    How far can the expectation of a product of complex random variables in the closed unit disk be from the product of their expectations? Fix the moduli r_j of the expectations and put S = Σ arccos(r_j). The maximum distance equals ∏ r_j − cos(min(S, π)). A fair coin suffices to attain it for S ≤ π. For S ≥ π a finite distribution with constant product −1 attains it. For d ≥ 2 real random vector blocks the sharp uniform bound on the difference between the joint characteristic function and the product of its marginals is C_d = max{cos(α)^d − cos(dα) | 0 ≤ α ≤ π/d}. One-dimensional blocks on a fair coin attain this bound. The constants increase strictly to 2 with 0 ≤ 2 − C_d ≤ π²/(2d).
   authors: ["Alexandr Martinevski"]
   responsible_maintainers: ["Alexandr Martinevski"]
   license: "Apache-2.0"
