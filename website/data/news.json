@@ -19,12 +19,12 @@
       "kind": "publication_release",
       "source": "https://doi.org/10.5281/zenodo.24293935",
       "title": {
-        "en": "Revised sharp Fourier inequalities and GHZ bounds",
-        "ru": "Новая версия: точные Фурье-оценки и границы GHZ"
+        "en": "P04: major update",
+        "ru": "P04: большое обновление"
       },
       "summary": {
-        "en": "A stronger certified lower bound for the open three-party GHZ constant and exact centred-interaction constants; the P04 record includes its proof supplement and reproducibility files.",
-        "ru": "Усиленная проверенная нижняя граница открытой трёхчастичной GHZ-константы и точные центрированные константы; запись P04 содержит приложение с доказательствами и материалы воспроизводимости."
+        "en": "The previous version's conjecture on the exact constants for centred interactions is now proved. The bound for three GHZ particles is improved and comes very close to the conjectured exact value, which is still to be proved. The author's original work is now cited.",
+        "ru": "Доказана гипотеза из прошлой версии о точных константах центрированного взаимодействия. Улучшена оценка для трёх частиц GHZ: она вплотную подошла к предполагаемому точному значению, которое ещё предстоит доказать. Добавлена ссылка на исходную работу автора."
       }
     },
     {
@@ -32,12 +32,12 @@
       "kind": "publication_release",
       "source": "https://doi.org/10.5281/zenodo.24293937",
       "title": {
-        "en": "GHZ Bell duality and conditional zeta constraints",
-        "ru": "Двойственность GHZ и условные ограничения на нули ζ"
+        "en": "P52: new paper",
+        "ru": "P52: новая статья"
       },
       "summary": {
-        "en": "New preprint P52 gives conditional arithmetic consequences of globally admissible three-party GHZ Bell functionals. This preprint does not prove the Riemann hypothesis or the exact three-party constant.",
-        "ru": "Новый препринт P52 устанавливает условные арифметические следствия глобальной допустимости GHZ-функционалов Белла. В этой работе не доказаны ни гипотеза Римана, ни точная трёхчастичная константа."
+        "en": "On the link between the exact value for three GHZ particles and the zeros of the Riemann zeta function. The paper proves neither this value nor the Riemann hypothesis.",
+        "ru": "О связи точного значения для трёх частиц GHZ с нулями дзета-функции Римана. Ни это значение, ни гипотеза Римана в статье не доказаны."
       }
     },
     {
