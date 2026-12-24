@@ -464,7 +464,7 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn("arbitrary finite settings",feature)
         self.assertIn('href="https://doi.org/10.5281/zenodo.24293935"',feature)
         self.assertIn('href="https://doi.org/10.1103/PhysRevA.109.022205"',feature)
-        self.assertIn("n = 3 remains open",feature)
+        self.assertIn("for n = 3 the conjectured exact value is not yet proved",feature)
         self.assertIn("External proof and priority review is pending",feature)
         section=article.split('id="ghz-exact"',1)[1].split("</article>",1)[0]
         self.assertIn("v<sub>n</sub><sup>GHZ,XY</sup>",section)
@@ -478,7 +478,7 @@ class PublicSiteTests(unittest.TestCase):
             self.assertEqual(script.count('"'+key+'":'),2,key)
         self.assertIn("для всех n ≥ 4",script)
         self.assertEqual(script.count('"achievementGhzThreeReadP52":'),2)
-        self.assertIn("n = 3 остаётся открытым",script)
+        self.assertIn("для n = 3 предполагаемое точное значение пока не доказано",script)
 
     def test_research_achievements_are_fully_bilingual(self):
         home=(ROOT/"index.html").read_text(encoding="utf-8")
