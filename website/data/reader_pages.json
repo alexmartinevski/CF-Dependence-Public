@@ -1,0 +1,268 @@
+{
+  "schema": "cf-reader-pages/v1",
+  "note": "Plain-language texts and links shown on paper pages. 'related' follows the references in the published PDFs (reverse links are added by the builder); P06 is linked by subject only. A paper without an entry still builds.",
+  "papers": {
+    "P01": {
+      "description": "Exact formula for how far the mean of a product can differ from the product of means for bounded complex variables, with sharp constants C₃=2/√3 and C₄=9/7.",
+      "plain": {
+        "en": "For independent quantities, the average of a product equals the product of the averages. This paper finds exactly how badly that rule can fail when the quantities are complex numbers of size at most one. The answer depends only on the sizes of the individual averages. The largest possible gap for d quantities is a constant C_d that grows towards 2 as d increases, and the paper describes every case in which the maximum is reached.",
+        "ru": "Для независимых величин среднее произведения равно произведению средних. В статье точно найдено, насколько сильно это правило может нарушаться для комплексных величин, не превосходящих единицы по модулю. Ответ зависит только от модулей отдельных средних. Наибольшее отклонение для d величин равно константе C_d, которая растёт к 2 с ростом d. Описаны все случаи, когда максимум достигается."
+      },
+      "related": []
+    },
+    "P02": {
+      "description": "How strongly can variables with a fixed common distribution depend on each other? Exact answers for uniform and spline laws, and a strict gap for Gaussian laws.",
+      "plain": {
+        "en": "Suppose every variable must follow the same given distribution, and only the way they are linked can be chosen. How strong can the dependence be, as measured by characteristic functions? For uniform variables the natural upper bound is reached for three or more variables. For Gaussian variables it is never reached. Under stated conditions and for sufficiently many variables, the difference comes down to whether the absolute values of the variables can be linked so that their sum is constant.",
+        "ru": "Пусть каждая величина обязана иметь одно и то же заданное распределение, а выбирать можно только связь между ними. Насколько сильной может быть зависимость, если измерять её характеристическими функциями? Для равномерных величин естественная верхняя граница достигается уже при трёх и более величинах. Для гауссовских она не достигается никогда. При оговорённых условиях и достаточно большом числе величин всё решает вопрос, можно ли связать модули величин так, чтобы их сумма была постоянной."
+      },
+      "related": [
+        "P01"
+      ]
+    },
+    "P03": {
+      "description": "Two infinite families of Chebyshev–Lucas critical polynomials are proved irreducible over the rationals, using cyclotomic blocks and p-adic moments.",
+      "plain": {
+        "en": "An irreducible polynomial cannot be split into simpler polynomials with rational coefficients. This paper studies the polynomials whose roots describe the critical points in the dependence problem of the first paper in the series. It shows that any rational factor would have to contain whole blocks of roots, and then rules such factors out for two explicit infinite families. Whether every polynomial in the sequence is irreducible remains an open question.",
+        "ru": "Неприводимый многочлен нельзя разложить на более простые с рациональными коэффициентами. В статье изучаются многочлены, корни которых описывают критические точки в задаче о зависимости из первой работы цикла. Показано, что любой рациональный множитель должен содержать целые блоки корней, а затем такие множители исключены для двух явных бесконечных семейств. Неприводимы ли все многочлены последовательности, остаётся открытым вопросом."
+      },
+      "related": [
+        "P01",
+        "P08",
+        "P09",
+        "P14"
+      ]
+    },
+    "P04": {
+      "description": "Exact planar GHZ constants for n ≥ 4, improved bounds for three parties, the sharp 4√2 covariance bound under strong mixing, and centred-interaction constants.",
+      "plain": {
+        "en": "The same question, how large a measure of dependence can be, appears in probability and in quantum physics. For groups of four or more particles in a GHZ state measured in one plane, the paper gives an exact formula separating full correlations that a classical local model can reproduce from those it cannot. For three particles it gives close lower and upper bounds, and the exact value stays open. It also finds the best constant in a classical covariance inequality for weakly dependent complex variables, 4√2.",
+        "ru": "Один и тот же вопрос, насколько большой может быть мера зависимости, возникает и в теории вероятностей, и в квантовой физике. Для четырёх и более частиц в состоянии GHZ, измеряемых в одной плоскости, получена точная формула границы между полными корреляциями, которые классическая локальная модель может воспроизвести, и теми, которые не может. Для трёх частиц найдены близкие нижняя и верхняя границы, точное значение остаётся открытым. Найдена также наилучшая константа 4√2 в классическом неравенстве для ковариации слабо зависимых комплексных величин."
+      },
+      "related": [
+        "P01",
+        "P02",
+        "P11",
+        "P52"
+      ]
+    },
+    "P06": {
+      "description": "When does an observed interaction determine a finite joint distribution, and how stable is the answer? Exact criteria through contact transport and incidence rank.",
+      "plain": {
+        "en": "Take a joint distribution and subtract what it would be if the variables were independent. The remainder describes their interaction, but several distributions can leave the same remainder. This paper describes the set of all such distributions. Under stated conditions it shows when small errors in the observed interaction cause only small errors in the answer. When they do not, it counts exactly how many extra measurements restore that stability.",
+        "ru": "Возьмём совместное распределение и вычтем то, каким оно было бы при независимости. Остаток описывает взаимодействие величин, но один и тот же остаток могут давать разные распределения. В статье описано множество всех таких распределений. При оговорённых условиях показано, когда малые ошибки наблюдения ведут лишь к малым ошибкам ответа. Если это не так, точно подсчитано, сколько дополнительных измерений возвращает такую устойчивость."
+      },
+      "related": [
+        "P07",
+        "P19"
+      ]
+    },
+    "P07": {
+      "description": "How many measurements recover a hidden spectrum from characteristic-function interactions? An exact count given by the cycle rank of the support graph.",
+      "plain": {
+        "en": "Some hidden structures can only be seen through indirect measurements, much like a tomographic scan. This paper asks what characteristic-function measurements can reveal and how many are needed. When it is known which pairs of states may be linked, the number of extra mixed measurements needed equals the number of independent cycles in the graph of those links. The paper also shows how the accuracy of the reconstruction depends on the precision of the data.",
+        "ru": "Некоторые скрытые структуры видны только через косвенные измерения, как в томографии. В статье выясняется, что можно узнать из измерений характеристических функций и сколько их нужно. Если известно, какие пары состояний могут быть связаны, число дополнительных смешанных измерений равно числу независимых циклов в графе этих связей. Показано также, как точность восстановления зависит от точности данных."
+      },
+      "related": [
+        "P18"
+      ]
+    },
+    "P08": {
+      "description": "An unconditional discriminant formula for the difference between a power and a Chebyshev polynomial, with exact norms of extremal constants under irreducibility.",
+      "plain": {
+        "en": "The best constants in the first paper of the series come from the difference between a power and a Chebyshev polynomial. This paper studies the arithmetic of that difference. It gives an exact product formula for its discriminant, the number that detects repeated roots, valid for every degree from three. When a related polynomial is irreducible, the same formula tells how complicated the best constants are as algebraic numbers.",
+        "ru": "Наилучшие константы первой работы цикла возникают из разности степени и многочлена Чебышёва. В статье изучается арифметика этой разности. Получена точная формула в виде произведения для её дискриминанта, числа, которое обнаруживает кратные корни. Формула верна для всех степеней, начиная с трёх. Если связанный с задачей многочлен неприводим, та же формула показывает, насколько сложны наилучшие константы как алгебраические числа."
+      },
+      "related": [
+        "P01",
+        "P03",
+        "P09",
+        "P14"
+      ]
+    },
+    "P09": {
+      "description": "Newton polygons, Eisenstein criteria and exact root-interlacing intervals for Lucas polynomials, with a new explicit irreducible family.",
+      "plain": {
+        "en": "Lucas polynomials follow a simple recurrence, yet their roots and factors behave in different ways depending on how one looks at them. For one natural family the paper describes its divisibility pattern at every odd prime and obtains a new explicit infinite set of irreducible polynomials. For another it finds the exact range of levels in which the positive roots of two neighbouring polynomials strictly alternate. No general factorization theorem is claimed.",
+        "ru": "Многочлены Люкаса задаются простой рекуррентной формулой, но их корни и множители ведут себя по-разному в зависимости от точки зрения. Для одного естественного семейства описана картина делимости при каждом нечётном простом числе и получено новое явное бесконечное множество неприводимых многочленов. Для другого найден точный диапазон уровней, при которых положительные корни двух соседних многочленов строго чередуются. Общая теорема о разложении не утверждается."
+      },
+      "related": [
+        "P01",
+        "P03",
+        "P08",
+        "P18"
+      ]
+    },
+    "P11": {
+      "description": "When does contaminated data make independence impossible to test? The exact Huber threshold 1−1/√2 and minimax rates for characteristic-function tests.",
+      "plain": {
+        "en": "Statistical tests of independence can fail when part of the data is corrupted. This paper finds the exact point of no return for two blocks of variables: once the corrupted share reaches 1−1/√2, about 29 percent, even the strongest dependence can look like independence. It also shows that searching over all frequencies without limits makes the usual test statistic meaningless on typical samples of even size, while a fixed frequency window avoids this.",
+        "ru": "Критерии независимости могут отказать, если часть данных испорчена. В статье найдена точная критическая граница для двух блоков величин: когда доля испорченных данных достигает 1−1/√2, то есть около 29 процентов, даже самая сильная зависимость может выглядеть как независимость. Показано также, что поиск по всем частотам без ограничений лишает обычную статистику смысла на типичных выборках чётного объёма, а фиксированное окно частот устраняет эту проблему."
+      },
+      "related": [
+        "P01"
+      ]
+    },
+    "P12": {
+      "description": "Four translated class portraits recover every probability law on a dihedral group, and fewer never suffice. Exact conditioning and logarithmic stability.",
+      "plain": {
+        "en": "The symmetries of a regular polygon form a dihedral group. A random symmetry can be observed only up to its type, which loses information. This paper shows that repeating the observation after four fixed shifts always recovers the full distribution, and that three shifts are never enough. Four observations become sensitive to errors as the polygon grows. For equally weighted designs fixed in advance, stable recovery takes a number of observations that grows like the logarithm of the number of sides.",
+        "ru": "Симметрии правильного многоугольника образуют диэдральную группу. Если случайную симметрию можно наблюдать лишь с точностью до её типа, часть информации теряется. В статье показано, что повторение наблюдения после четырёх фиксированных сдвигов всегда восстанавливает распределение полностью, а трёх сдвигов не хватает никогда. С ростом многоугольника четыре наблюдения становятся чувствительны к ошибкам. Для заранее заданных наблюдений с равными весами устойчивое восстановление требует их числа порядка логарифма числа сторон."
+      },
+      "related": [
+        "P01",
+        "P07"
+      ]
+    },
+    "P13": {
+      "description": "If dependence is almost maximal, how close is the distribution to an extremal one? An optimal Wasserstein stability estimate with exponent 1/(2p).",
+      "plain": {
+        "en": "The first paper of the series identifies the distributions with the largest possible dependence for this measure. This one asks what happens near the maximum. It proves that a distribution whose dependence is almost maximal must be close to one of those extreme distributions, where closeness is measured by the cost of moving probability mass. The rate is the best possible, and examples show that it cannot be improved.",
+        "ru": "В первой работе цикла найдены распределения с наибольшей возможной зависимостью для этой меры. Здесь выясняется, что происходит вблизи максимума. Доказано, что распределение с почти максимальной зависимостью обязано быть близко к одному из таких крайних распределений. Близость измеряется ценой переноса вероятностной массы. Полученная скорость наилучшая из возможных, и примеры показывают, что улучшить её нельзя."
+      },
+      "related": [
+        "P01"
+      ]
+    },
+    "P14": {
+      "description": "Full symmetric Galois groups for Chebyshev–Lucas level polynomials, and irreducibility of the critical polynomials for density-one even indices.",
+      "plain": {
+        "en": "A Galois group records the hidden symmetries among the roots of a polynomial. For a natural family of Chebyshev–Lucas polynomials with a free parameter, this paper proves that the group is as large as it can be: every rearrangement of the roots is allowed. At the special level that matters for the dependence problem, it shows that almost all polynomials with even index are irreducible. Reducible cases become increasingly rare, but the paper does not claim that there are none.",
+        "ru": "Группа Галуа описывает скрытые симметрии корней многочлена. Для естественного семейства многочленов Чебышёва—Люкаса со свободным параметром доказано, что эта группа максимально велика: допустима любая перестановка корней. На особом уровне, важном для задачи о зависимости, показано, что почти все многочлены с чётным индексом неприводимы. Приводимые случаи встречаются всё реже, но их полное отсутствие не утверждается."
+      },
+      "related": [
+        "P01",
+        "P03",
+        "P08",
+        "P09"
+      ]
+    },
+    "P15": {
+      "description": "Sharp bound |κ₄| ≤ 2 for the fourth joint cumulant of balanced signs, with all equality cases and the optimal local stability coefficient 1/4.",
+      "plain": {
+        "en": "Take four random signs, each equally likely to be plus or minus. Their fourth joint cumulant measures the interaction of all four that pairs alone do not explain. This paper proves that it never exceeds 2 in absolute value and lists all eight distributions that reach this limit: all four signs are copies of one fair sign or its opposite. It also measures how close a distribution must be to these cases when the cumulant is almost maximal.",
+        "ru": "Возьмём четыре случайных знака, каждый с равной вероятностью плюс или минус. Их четвёртый совместный кумулянт измеряет взаимодействие всех четырёх, не сводимое к попарным связям. Доказано, что по модулю он никогда не превосходит 2, и перечислены все восемь распределений, где эта граница достигается: все знаки повторяют один и тот же симметричный знак или противоположны ему. Показано также, насколько близко к этим случаям должно быть распределение, если кумулянт почти максимален."
+      },
+      "related": []
+    },
+    "P16": {
+      "description": "Sharp constants comparing total variation with punctured Walsh spectra, and exact error limits for recovering signed quadratic bent functions.",
+      "plain": {
+        "en": "The Walsh transform is a version of Fourier analysis for strings of bits. This paper finds the best constants for estimating the difference between two distributions on bit strings from their Walsh spectrum with the zero frequency removed. In one range of exponents the constant is known for strings of any length, and in the other for up to five bits. The paper also determines how many errors or missing values still allow a known type of highly nonlinear Boolean function to be recovered.",
+        "ru": "Преобразование Уолша — это вариант анализа Фурье для строк из битов. В статье найдены наилучшие константы, позволяющие оценить различие двух распределений на битовых строках по их спектру Уолша без нулевой частоты. В одном диапазоне показателей константа известна для строк любой длины, в другом — для строк до пяти битов. Определено также, при каком числе ошибок или пропусков ещё можно восстановить известный тип сильно нелинейных булевых функций."
+      },
+      "related": [
+        "P12"
+      ]
+    },
+    "P17": {
+      "description": "An exact identity between the residual of a weighted sum and the Wasserstein distance to jointly mixable laws, with a positive Fourier gap for Gaussian laws.",
+      "plain": {
+        "en": "Can several random quantities with given distributions be linked so that their weighted sum never changes? If so, they are called jointly mixable. When this is impossible, the paper measures the failure in two ways: by how much the sum must vary, and by how far the distributions are from ones that can be mixed. It proves that the two measures agree exactly, up to a known factor. For Gaussian distributions this gives a guaranteed gap below the general bound on dependence.",
+        "ru": "Можно ли связать несколько случайных величин с заданными распределениями так, чтобы их взвешенная сумма не менялась? Если да, они называются совместно смешиваемыми. Когда это невозможно, статья измеряет препятствие двумя способами: насколько сумма вынуждена колебаться и как далеко распределения от смешиваемых. Доказано, что эти меры точно совпадают с учётом известного множителя. Для гауссовских распределений отсюда следует гарантированный отступ от общей границы зависимости."
+      },
+      "related": [
+        "P02",
+        "P13"
+      ]
+    },
+    "P18": {
+      "description": "Hankel determinants recover resultants and discriminants from finitely many moments, with a quantized gap that detects genuine rational factors.",
+      "plain": {
+        "en": "Moments are simple averages, such as the mean of the squares, and a finite list of them can hide a lot of structure. For a class of rational characteristic functions, this paper shows how to recover exact algebraic data from finitely many moments. It also finds a gap: under stated positivity conditions, a candidate factor is either genuine or misses by at least a fixed amount. The paper gives examples where positive moments alone cannot settle the arithmetic question.",
+        "ru": "Моменты — это простые средние, например среднее квадратов, но даже конечный их список может скрывать богатую структуру. Для одного класса рациональных характеристических функций показано, как восстановить точные алгебраические данные по конечному числу моментов. Найден и разрыв: при оговорённых условиях положительности предполагаемый множитель либо настоящий, либо отклоняется не менее чем на фиксированную величину. Приведены примеры, когда одних положительных моментов для арифметического вывода недостаточно."
+      },
+      "related": [
+        "P09",
+        "P14"
+      ]
+    },
+    "P19": {
+      "description": "Constructing joint distributions with fixed marginals, matched moments and prescribed Fourier zeros, plus an exact dependence profile for three fair signs.",
+      "plain": {
+        "en": "Dependence can be well hidden. This paper builds joint distributions in which each variable has a prescribed distribution and a chosen number of moments looks exactly like independence, yet the variables are still dependent by a chosen amount. The construction also controls selected values of the characteristic function. For three fair random signs, the paper gives an exact description of the dependence when all pairs are equally correlated, and shows when the strongest pair alone determines it.",
+        "ru": "Зависимость можно хорошо спрятать. В статье строятся совместные распределения, в которых каждая величина имеет заданное распределение, а выбранное число моментов выглядит точно как при независимости, но величины всё же зависимы в заданной степени. Построение управляет и отдельными значениями характеристической функции. Для трёх симметричных случайных знаков дано точное описание зависимости при равных попарных корреляциях и показано, когда её целиком определяет самая сильная пара."
+      },
+      "related": [
+        "P03",
+        "P15",
+        "P18"
+      ]
+    },
+    "P20": {
+      "description": "No estimator of the unrestricted characteristic-function supremum is uniformly consistent on [0,1]². Two regularized estimators with proven consistency.",
+      "plain": {
+        "en": "Can the strength of dependence be estimated from data in a way that works equally well for every distribution? For the measure studied here, taken over all frequencies, the answer is no, even for two variables between zero and one. The paper then offers two methods that do converge for each fixed distribution: a gradually sharpening average over frequencies, and a growing random set of frequencies. The second comes with explicit error bounds for finite samples.",
+        "ru": "Можно ли оценить силу зависимости по данным так, чтобы метод одинаково хорошо работал для любого распределения? Для изучаемой меры, взятой по всем частотам, ответ отрицательный даже для двух величин от нуля до единицы. Затем предложены два метода, которые сходятся для каждого фиксированного распределения: постепенно обостряющееся усреднение по частотам и растущий случайный набор частот. Для второго получены явные границы ошибки на конечных выборках."
+      },
+      "related": [
+        "P01",
+        "P07",
+        "P11",
+        "P16"
+      ]
+    },
+    "P21": {
+      "description": "Exact shortest paths between Gaussian laws in the intrinsic metric induced by characteristic functions, with reductions in every dimension.",
+      "plain": {
+        "en": "Gaussian distributions can be viewed as points in a curved space, where distance is the length of the shortest path between them. Here length is measured by the largest change in the characteristic function along the way. In one dimension the paper describes the shortest paths exactly and gives a formula for the distance between Gaussians with equal variance. In higher dimensions it reduces the problem to the directions in which the mean and the covariance change together.",
+        "ru": "Гауссовские распределения можно представить как точки искривлённого пространства, где расстояние — это длина кратчайшего пути между ними. Длина здесь измеряется наибольшим изменением характеристической функции вдоль пути. В одномерном случае кратчайшие пути описаны точно и получена формула расстояния между гауссовскими законами с равной дисперсией. В больших размерностях задача сведена к направлениям, в которых среднее и ковариация меняются вместе."
+      },
+      "related": [
+        "P07",
+        "P27"
+      ]
+    },
+    "P22": {
+      "description": "Where is the largest gap between a Chebyshev polynomial and a power attained? A unique contact point, exact thresholds and Gaussian asymptotics.",
+      "plain": {
+        "en": "A Chebyshev polynomial oscillates, while a power rises smoothly. This paper studies the largest difference between them on the interval from −1 to 1. It extends the question to a smooth two-parameter family and shows that whenever the largest gap exceeds one, it occurs at a single, well-behaved point. The paper then maps how the gap changes with both parameters and shows that for large powers it follows a simple Gaussian shape.",
+        "ru": "Многочлен Чебышёва колеблется, а степень меняется плавно. В статье изучается наибольшая разность между ними на отрезке от −1 до 1. Вопрос расширен до гладкого семейства с двумя параметрами. Показано, что если наибольшая разность больше единицы, она достигается в единственной невырожденной точке. Затем описано, как разность меняется с обоими параметрами, и показано, что при больших степенях она следует простой гауссовской форме."
+      },
+      "related": [
+        "P01",
+        "P03",
+        "P08",
+        "P09",
+        "P13"
+      ]
+    },
+    "P27": {
+      "description": "A finite range of Gaussian correlation shear adds no extra intrinsic Fourier length. The exact threshold comes from a convex control problem.",
+      "plain": {
+        "en": "Imagine moving from one two-dimensional Gaussian distribution to another by shifting its mean and also adding correlation between its coordinates. One would expect the extra change to make the path longer. In the characteristic-function geometry studied here, a small enough amount of correlation costs nothing at all. The paper finds the exact threshold beyond which it starts to matter and gives an accurate approximation for small shifts of the mean.",
+        "ru": "Представим переход от одного двумерного гауссовского распределения к другому, при котором сдвигается среднее и добавляется корреляция между координатами. Естественно ожидать, что дополнительное изменение удлинит путь. В изучаемой геометрии характеристических функций достаточно малая корреляция не стоит ничего. Найден точный порог, после которого она начинает влиять на длину, и дано точное приближение для малых сдвигов среднего."
+      },
+      "related": [
+        "P07",
+        "P21"
+      ]
+    },
+    "P52": {
+      "description": "Conditional links between the planar three-qubit GHZ constant and zeros of the Riemann zeta function. The exact value of κ₃ remains open.",
+      "plain": {
+        "en": "For three particles in a GHZ state, the limit of what classical local models can reproduce is known only within narrow bounds. This paper studies what would follow if the known upper bound were exact. That would require a special Bell functional, and under stated conditions the existence of such an object limits where the zeros of the Riemann zeta function can lie. The paper does not construct such a functional and does not determine the exact three-particle constant.",
+        "ru": "Для трёх частиц в состоянии GHZ предел возможностей классических локальных моделей известен лишь в узких границах. В статье выясняется, что следовало бы из точности известной верхней границы. Для этого нужен особый функционал Белла, и при оговорённых условиях существование такого объекта ограничивает расположение нулей дзета-функции Римана. Сам функционал в статье не построен, и точная константа для трёх частиц не найдена."
+      },
+      "related": [
+        "P04"
+      ]
+    }
+  },
+  "cited_by": [
+    {
+      "authors": "Andrew Gao, William Gao",
+      "title": "Sharp bounds for even joint cumulants",
+      "date": "2026-12-14",
+      "url": "https://doi.org/10.5281/zenodo.25212721",
+      "papers": [
+        "P04",
+        "P15"
+      ],
+      "note": {
+        "en": "Preprint. It cites P15 for the sharp fourth-order inequality for balanced signs and settles the even-order part of a question about ordinary cumulants posed in P04 (§9(3)): the sharp bound for every even order.",
+        "ru": "Препринт. Ссылается на P15 как на источник точного неравенства четвёртого порядка для симметричных знаков и отвечает для чётных порядков на вопрос об обычных кумулянтах, поставленный в P04 (§9(3)): найдена точная оценка для всех чётных порядков."
+      }
+    }
+  ]
+}

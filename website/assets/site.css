@@ -408,6 +408,12 @@
 .research-context h2{font-size:16px;margin:0 0 10px}
 .research-context p{margin:0 0 10px}
 .research-context ul{margin:0;padding-left:20px;font-size:13px}
+.scholar-plain p{font-size:17px;line-height:1.75}
+.scholar-related ul,.scholar-cited-by ul{padding-left:0;list-style:none;display:grid;gap:12px}
+.scholar-related li,.scholar-cited-by li{line-height:1.6;overflow-wrap:anywhere}
+.scholar-related .code{margin-right:8px}
+.scholar-cited-by .scholar-list-meta{margin:2px 0 0;padding:0}
+.scholar-cited-by p{margin:6px 0 0}
 .scholar-footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted)}
 .scholar-footer .wrap{display:flex;gap:15px;justify-content:space-between;font-size:12px}
 .scholar-footer a{color:#4166a6}

@@ -2,6 +2,8 @@
 
 **Supersedes the earlier instructions below about editing papers.json and scholarly part-*.json directly.** Update only `website/data/publications.json`, and retain both first_published_on and last_version_on as explicit stored values; the converter checks them against the published release sequence. Run `python website/tools/materialize_publications.py`, CI and the existing publication gates. Generated views are ignored by Git. News remains a separate curated event file. See `website/PUBLICATIONS_V3_MIGRATION_RU.md`. Tests take the paper count, latest versions and dates from the catalogue, so a new paper, version or news item needs no test edits; `website/sitemap.xml` is regenerated on deploy and need not be updated by hand. The Zenodo Publish gate remains owner-only and no draft is added to the public catalogue.
 
+Plain-language text, the short search description, related papers and citations by other authors live in `website/data/reader_pages.json`. An entry is optional: a new paper builds without one. Keep only citations by other authors in `cited_by`. Internal links must use canonical addresses, without `index.html` or `?lang=en`.
+
 ---
 
 # Verified PDF cache R2.1 — 16.10.2026

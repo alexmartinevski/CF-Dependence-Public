@@ -76,10 +76,10 @@ const code = fs.readFileSync(path.join(ROOT,"assets","site.js"),"utf8");
 vm.runInContext(code, context, {filename:"site.js"});
 vm.runInContext('language="ru"; applyLanguage();',context);
 for(const link of homeLinks)
-  assert.equal(link.href,"index.html?lang=ru","Russian brand links must retain locale");
+  assert.equal(link.href,"./?lang=ru","Russian brand links must retain locale");
 vm.runInContext('language="en"; applyLanguage();',context);
 for(const link of homeLinks)
-  assert.equal(link.href,"index.html?lang=en","English brand links must retain locale");
+  assert.equal(link.href,"./","English brand links must retain locale");
 vm.runInContext('language="ru"; papers=__papers; catalogueDate="2026-10-14"; renderAreas();', context);
 let sections=elements["area-groups"].children;
 assert.equal(sections.length,5,"There must be five subject areas");
@@ -90,7 +90,7 @@ for(const entry of articles){
   const paper=papers.find(x=>x.code===code);
   assert.ok(paper,"Unknown paper code "+code);
   const publicPage=entry.children[0].children[0].children[1];
-  assert.equal(publicPage.href,"publications/"+paper.code+"/index.html?lang=ru",
+  assert.equal(publicPage.href,"publications/"+paper.code+"/?lang=ru",
     "Each research article must link to the static, crawlable abstract");
   const meta=entry.children[1];
   const action=meta.children.find(x=>x.className==="area-latest-link");
@@ -212,9 +212,9 @@ assert.ok(full.some(item=>item.children.some(x=>x.href==="achievements.html?lang
 assert.ok(full.some(item=>item.children.some(x=>x.href==="achievements.html?lang=ru")),
   "Scientific source commentary must remain discoverable");
 assert.ok(full[full.length-2].textContent.includes("CF V6"));
-assert.ok(full[full.length-2].children.some(x=>x.href==="publications/index.html?lang=ru"),
+assert.ok(full[full.length-2].children.some(x=>x.href==="publications/?lang=ru"),
   "Collection announcement should link the complete catalogue");
-assert.ok(full[full.length-1].children.some(x=>x.href==="publications/index.html?lang=ru"),
+assert.ok(full[full.length-1].children.some(x=>x.href==="publications/?lang=ru"),
   "Original manuscript collection should open the bibliography");
 vm.runInContext('language="en"; renderUpdates(document.getElementById("news-items"),true); renderNewsPage();',context);
 assert.equal(elements["news-items"].children.length,4);
@@ -226,9 +226,9 @@ for(let i=0;i<4;i++){
   assert.ok(elements["news-items"].children[i].textContent.includes(expectedNews[i].title.en),
     "Newest English release title must be visible");
 }
-assert.ok(full.some(item=>item.children.some(x=>x.href==="achievements.html?lang=en#ghz-exact")),
+assert.ok(full.some(item=>item.children.some(x=>x.href==="achievements.html#ghz-exact")),
   "English locale for existing mathematical achievements must remain intact");
-assert.ok(full[full.length-1].children.some(x=>x.href==="publications/index.html?lang=en"));
+assert.ok(full[full.length-1].children.some(x=>x.href==="publications/"));
 assert.ok(full[full.length-1].textContent.includes("Initial public manuscript"),"Oldest item stays visible");
 const previous=elements["news-items"].children[0];
 const previousHistory=elements["news-full-list"].children[0];
