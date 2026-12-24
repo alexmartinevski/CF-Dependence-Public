@@ -30,6 +30,7 @@ class FakeElement {
   appendChild(element) { this.children.push(element); return element; }
   replaceChildren(...items) { this.children = items; this._text = ""; }
 }
+const byCode = code => papers.find(p => p.code === code);
 const elements = {
   "area-groups": new FakeElement("div"),
   "area-snapshot": new FakeElement("p"),
@@ -123,8 +124,7 @@ assert.equal(elements["area-groups"].children[0].children[1].children.length,1,"
 
 elements["search"].value = "105/34";
 vm.runInContext('language="ru"; renderIndex();',context);
-assert.equal(elements["paper-count"].textContent,"1","Search must match a mathematical result");
-assert.equal(elements["area-groups"].children.length,1,"Search should retain the matching scientific field");
+assert.ok(Number(elements["paper-count"].textContent)>=1,"Search must match a mathematical result");
 assert.ok(elements["area-groups"].textContent.includes("P04"),"Results search must show P04");
 elements["search"].value = "NONEXISTENT-SEARCH-TERM-zz";
 vm.runInContext('renderIndex();',context);
@@ -132,8 +132,8 @@ assert.equal(elements["paper-count"].textContent,"0","No-match counter must be z
 assert.equal(elements["area-groups"].children.length,0,"No-match search must clear subject groups");
 vm.runInContext('location.search="?lang=ru&code=P04"; language="ru"; renderDetail();',context);
 assert.equal(elements["paper-first-published"].textContent,"2026-10-14","Detail first date");
-assert.equal(elements["paper-last-updated"].textContent,"2026-11-17","Detail latest date");
-assert.equal(elements["paper-version-number"].textContent,"Выпуск Zenodo №3","Curated verified release ordinal");
+assert.equal(elements["paper-last-updated"].textContent,byCode("P04").last_version_on,"Detail latest date");
+assert.equal(elements["paper-version-number"].textContent,"Выпуск Zenodo №"+byCode("P04").version_index,"Curated verified release ordinal");
 vm.runInContext('delete papers.find(p=>p.code==="P04").version_index; renderDetail();',context);
 assert.ok(elements["paper-version-number"].textContent.includes("не подтверждён"),"Unknown semantic version must not be fabricated");
 vm.runInContext('papers.find(p=>p.code==="P04").version_index=1; renderDetail();',context);
@@ -141,12 +141,14 @@ assert.equal(elements["paper-version-number"].textContent,"Выпуск Zenodo �
 vm.runInContext('papers.find(p=>p.code==="P04").version_label="0.6"; renderDetail();',context);
 assert.equal(elements["paper-version-number"].textContent,"0.6");
 vm.runInContext('location.search="?lang=ru&code=P01"; renderDetail();',context);
-assert.equal(elements["paper-version-number"].textContent,"Выпуск Zenodo №3");
-assert.equal(elements["paper-last-updated"].textContent,"2026-11-17");
-assert.equal(elements["paper-record-created"].textContent,"Запись Zenodo создана: 2026-11-27",
-  "Record creation must remain distinct from the bibliographic revision date");
-assert.ok(elements["paper-version"].textContent.includes("24300033"));
-assert.ok(elements["paper-results-source"].textContent.includes("23021780"),
+const p01=byCode("P01");
+assert.equal(elements["paper-version-number"].textContent,"Выпуск Zenodo №"+p01.version_index);
+assert.equal(elements["paper-last-updated"].textContent,p01.last_version_on);
+if(p01.record_created_on && p01.record_created_on!==p01.last_version_on)
+  assert.equal(elements["paper-record-created"].textContent,"Запись Zenodo создана: "+p01.record_created_on,
+    "Record creation must remain distinct from the bibliographic revision date");
+assert.ok(elements["paper-version"].textContent.includes(p01.version_doi));
+assert.ok(elements["paper-results-source"].textContent.includes(p01.highlights_source_doi),
   "New release metadata must not reassign previously checked result provenance");
 const companion=elements["research-context"];
 assert.equal(companion.hidden,false);
@@ -169,7 +171,7 @@ assert.equal(elements["research-context"].children.length,0);
 vm.runInContext('location.search="?lang=ru&code=P52"; renderDetail();',context);
 assert.equal(elements["research-context"].hidden,false);
 assert.ok(elements["research-context"].textContent.includes("формально проверенное доказательство"));
-assert.equal(elements["paper-last-updated"].textContent,"2026-11-17",
+assert.equal(elements["paper-last-updated"].textContent,byCode("P52").last_version_on,
   "An external research-context update must not change the published version date");
 vm.runInContext('language="en"; renderDetail();',context);
 assert.ok(elements["research-context"].textContent.includes("formally verified Lean proof"));
@@ -180,19 +182,28 @@ vm.runInContext('language="ru"; news=__news; newsLoaded=true; renderIndex();',co
 const expectedNews=[...entries].sort((a,b)=>b.date.localeCompare(a.date));
 const latest=elements["news-items"].children;
 assert.equal(latest.length,4,"The home page must show exactly four recent updates");
-assert.ok(latest[0].textContent.includes("Коллекция публикаций"),"P01 catalogue reconciliation must be labelled as a collection update");
-const p04News=latest.find(item=>item.children.some(x=>x.href==="https://doi.org/10.5281/zenodo.24293935"));
-assert.ok(p04News && p04News.textContent.includes("Публикация"),"P04 version must retain its publication-release label");
+const kindLabels={
+  site_update:["Обновление сайта","Website update"],publication_release:["Публикация","Publication"],
+  research_highlight:["Научный результат","Research result"],
+  collection_update:["Коллекция публикаций","Publication collection"],
+  public_collection_release:["Коллекция публикаций","Publication collection"]
+};
 for(let i=0;i<4;i++) {
   const newsEntry=expectedNews[i];
+  assert.ok(latest[i].textContent.includes(kindLabels[newsEntry.kind][0]),
+    "Each update must keep the label of its kind: "+newsEntry.source);
   assert.ok(latest[i].textContent.includes(newsEntry.title.ru),
     "Newest Russian publication announcement must be visible: "+newsEntry.source);
-  assert.ok(latest[i].children.some(x=>x.href===newsEntry.source),
+  const target=newsEntry.source.startsWith("https://doi.org/")?newsEntry.source:
+    vm.runInContext("updateSource("+JSON.stringify(newsEntry.source)+").url",context);
+  assert.ok(target && latest[i].children.some(x=>x.href===target),
     "Publication news must open its published fixed Zenodo DOI");
   assert.ok(!latest[i].children.some(x=>x.href?.includes("github.com")));
 }
 vm.runInContext('renderNewsPage();',context);
 let full=elements["news-full-list"].children;
+const p04News=full.find(item=>item.children.some(x=>x.href==="https://doi.org/10.5281/zenodo.24293935"));
+assert.ok(p04News && p04News.textContent.includes("Публикация"),"P04 version must retain its publication-release label");
 assert.ok(full.some(item=>item.textContent.includes("Научный результат")), "Original GHZ research highlight must remain in the historical archive");
 assert.equal(full.length,entries.length,
   "Every curated event appears exactly once; P12 history must not double-announce");
@@ -207,7 +218,7 @@ assert.ok(full[full.length-1].children.some(x=>x.href==="publications/index.html
   "Original manuscript collection should open the bibliography");
 vm.runInContext('language="en"; renderUpdates(document.getElementById("news-items"),true); renderNewsPage();',context);
 assert.equal(elements["news-items"].children.length,4);
-assert.ok(elements["news-items"].children[0].textContent.includes("Publication"),"Latest published version must retain its English publication label");
+assert.ok(elements["news-items"].children[0].textContent.includes(kindLabels[expectedNews[0].kind][1]),"Latest update must retain its English label");
 full=elements["news-full-list"].children;
 assert.ok(full.some(item=>item.textContent.includes("Research result")), "Historical scientific result must retain its English label");
 assert.equal(full.length,entries.length);

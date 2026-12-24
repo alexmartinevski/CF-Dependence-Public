@@ -21,6 +21,9 @@ DOI = re.compile(r"^10\.5281/zenodo\.(\d+)$")
 VERSION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+\- ]{0,47}$")
 API_ROOT = "https://zenodo.org/api/records/"
 MAX_BYTES = 1_500_000
+# Zenodo rejects anonymous requests for more than 25 records per page (HTTP 400).
+PAGE_SIZE = 25
+MAX_RETRY_WAIT = 60
 
 
 def doi_of(record):
@@ -46,7 +49,15 @@ def publication_date(record):
 def version_index(record):
     value = (record.get("versions") or {}).get("index")
     # InvenioRDM uses a positive, 1-based index for releases within a lineage.
-    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+    if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+        return value
+    # The public JSON API reports the same position 0-based in metadata.relations.
+    relations = ((record.get("metadata") or {}).get("relations") or {}).get("version")
+    if isinstance(relations, list) and relations and isinstance(relations[0], dict):
+        value = relations[0].get("index")
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            return value + 1
+    return None
 
 
 def is_public_version(record, concept):
@@ -70,7 +81,18 @@ def latest_record_id(record):
     return int(match.group(1)) if match else None
 
 
-def read_json(url, timeout=9, attempts=2):
+def retry_wait(error, attempt):
+    """Seconds before the next attempt, or None when repeating cannot help."""
+    if isinstance(error, urllib.error.HTTPError):
+        if error.code == 429:
+            value = (error.headers.get("Retry-After") or "") if error.headers else ""
+            return min(int(value), MAX_RETRY_WAIT) if value.isdecimal() else MAX_RETRY_WAIT
+        if error.code < 500:
+            return None
+    return 0.5 * (attempt + 1)
+
+
+def read_json(url, timeout=9, attempts=3):
     # URLs are constructed locally from strictly parsed numeric IDs; no remote
     # metadata link is ever used for network requests.
     req = urllib.request.Request(url, headers={
@@ -90,8 +112,11 @@ def read_json(url, timeout=9, attempts=2):
             return obj
         except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
             last_error = exc
+            wait = retry_wait(exc, attempt)
+            if wait is None:
+                break
             if attempt + 1 < attempts:
-                time.sleep(0.5 * (attempt + 1))
+                time.sleep(wait)
     raise last_error
 
 
@@ -105,7 +130,7 @@ def read_versions(record_id):
     found = []
     page = 1
     while page <= 10:
-        payload = read_json(f"{API_ROOT}{record_id}/versions?allversions=true&size=100&page={page}")
+        payload = read_json(f"{API_ROOT}{record_id}/versions?size={PAGE_SIZE}&page={page}")
         hits = payload.get("hits") or {}
         entries = hits.get("hits") if isinstance(hits, dict) else None
         if not isinstance(entries, list):
@@ -116,7 +141,7 @@ def read_versions(record_id):
             total = total.get("value")
         if not isinstance(total, int):
             # A shorter page signals the end of the list even when total omitted.
-            if len(entries) < 100:
+            if len(entries) < PAGE_SIZE:
                 return found, True
         elif len(found) >= total:
             return found, True
@@ -260,6 +285,11 @@ def build(source, output):
         f"{payload['first_published_resolved']} first dates, "
         f"{payload['version_label_resolved']} release numbers; curated fallback for the rest."
     )
+    incomplete = [p["code"] for p, meta in zip(entries, checked)
+                  if not meta or "release_count" not in meta]
+    if incomplete:
+        # Never blocks the deploy, but must be visible on the Actions run page.
+        print("::warning title=Zenodo history incomplete::" + ", ".join(incomplete))
 
 
 if __name__ == "__main__":
