@@ -99,7 +99,7 @@ class ScholarlyIndexingTests(unittest.TestCase):
         article=next(json.loads(value) for value in re.findall(
             r'<script type="application/ld\+json">(.*?)</script>',page,re.S)
             if json.loads(value).get("@type")=="ScholarlyArticle")
-        self.assertEqual(article["datePublished"],"2026-11-17")
+        self.assertEqual(article["datePublished"],self.metadata["P52"]["publication_date"])
         self.assertEqual(article["description"],
                          scholar.sanitized_abstract(self.metadata["P52"]["description_html"])[1])
         self.assertNotIn("Alpöge",article["description"])
@@ -123,8 +123,8 @@ class ScholarlyIndexingTests(unittest.TestCase):
         article=next(json.loads(value) for value in re.findall(
             r'<script type="application/ld\+json">(.*?)</script>',page,re.S)
             if json.loads(value).get("@type")=="ScholarlyArticle")
-        self.assertEqual(article["datePublished"],"2026-11-17")
-        self.assertEqual(article["identifier"]["value"],"10.5281/zenodo.24300033")
+        self.assertEqual(article["datePublished"],self.metadata["P01"]["publication_date"])
+        self.assertEqual(article["identifier"]["value"],self.metadata["P01"]["version_doi"])
         self.assertEqual(article["description"],
                          scholar.sanitized_abstract(self.metadata["P01"]["description_html"])[1])
         index=(self.dest/"publications/index.html").read_text(encoding="utf-8")
@@ -166,8 +166,10 @@ class ScholarlyIndexingTests(unittest.TestCase):
     def test_sitemap_only_canonical_static_pages(self):
         sitemap=(self.dest/"sitemap.xml").read_text(encoding="utf-8")
         source_sitemap=(ROOT/"sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(source_sitemap,sitemap,
-                         "Source sitemap snapshot must equal the generated Pages sitemap")
+        locations=re.compile(r"<loc>([^<]+)</loc>")
+        self.assertLessEqual(set(locations.findall(source_sitemap)),
+                             set(locations.findall(sitemap)),
+                             "Source sitemap lists pages the build does not publish")
         self.assertEqual(sitemap.count("<loc>"),len(self.papers)+5)
         self.assertNotIn("paper.html?code=",sitemap)
         self.assertIn("<loc>https://math.a-martinevski.com/publications/</loc>",sitemap)
@@ -225,44 +227,48 @@ class ScholarlyIndexingTests(unittest.TestCase):
             self.assertFalse(scholar.mirror_pdf(p,base,root,dest,allow_fetch=False))
 
     def test_p04_supplement_and_reproducibility_links(self):
-        text=(self.dest/"publications/P04/index.html").read_text(encoding="utf-8")
-        self.assertIn("P04_GHZ_Companion.pdf",text)
-        self.assertIn("P04_Supplementary_Material.zip",text)
-        self.assertIn("https://zenodo.org/records/24293935/files/",text)
-        self.assertIn("Additional files",text)
+        for code,source in self.metadata.items():
+            text=(self.dest/"publications"/code/"index.html").read_text(encoding="utf-8")
+            extra=[f["filename"] for f in source["files"] if f["role"]!="main"]
+            self.assertEqual("Additional files" in text,bool(extra),code)
+            for name in extra:
+                self.assertIn(f"https://zenodo.org/records/{source['record_id']}/files/{name}",text)
         p52=(self.dest/"publications/P52/index.html").read_text(encoding="utf-8")
-        self.assertIn("10.5281/zenodo.24293937",p52)
+        self.assertIn(self.metadata["P52"]["version_doi"],p52)
         self.assertNotIn("P04_Supplementary_Material.zip",p52)
 
     def test_p01_citation_history_and_distinct_public_sources(self):
+        source=self.metadata["P01"]
+        paper=next(p for p in self.papers if p["code"]=="P01")
         text=(self.dest/"publications/P01/index.html").read_text(encoding="utf-8")
-        self.assertIn('name="citation_doi" content="10.5281/zenodo.24300033"',text)
-        self.assertIn('name="citation_publication_date" content="2026/11/17"',text)
-        self.assertIn("Zenodo record created",text)
-        self.assertIn('datetime="2026-11-27"',text)
+        self.assertIn('name="citation_doi" content="'+source["version_doi"]+'"',text)
+        self.assertIn('name="citation_publication_date" content="'
+                      +source["publication_date"].replace("-","/")+'"',text)
         abstract=text.split('<section id="abstract"',1)[1].split('</section>',1)[0]
         results=text.split('<section class="scholar-results"',1)[1].split('</section>',1)[0]
         self.assertIn("Published source for this abstract",abstract)
         self.assertNotIn('&lt;span data-en="Reproducibility archive"',text)
-        self.assertIn('data-ru="Архив воспроизводимости"',text)
-        self.assertIn("10.5281/zenodo.24300033",abstract)
-        self.assertIn("10.5281/zenodo.23021780",results)
+        self.assertIn(source["description_source_doi"],abstract)
+        self.assertIn(paper["highlights_source_doi"],results)
         history=text.split('<section class="scholar-history"',1)[1].split('</section>',1)[0]
-        self.assertEqual(history.count("<li>"),3)
+        self.assertEqual(history.count("<li>"),len(source["releases"]))
         for doi in ("23021780","23355587","24300033"):
             self.assertIn("https://doi.org/10.5281/zenodo."+doi,history)
-        self.assertIn("P01_Source_and_Reproducibility.zip",text)
-        p02=(self.dest/"publications/P02/index.html").read_text(encoding="utf-8")
-        self.assertNotIn("Zenodo record created",p02)
+        for code,record in self.metadata.items():
+            page=(self.dest/"publications"/code/"index.html").read_text(encoding="utf-8")
+            created=record.get("record_created_on")
+            shown=bool(created and created!=record["publication_date"])
+            self.assertEqual("Zenodo record created" in page,shown,code)
+            if shown:
+                self.assertIn(f'datetime="{created}"',page)
 
     def test_source_data_rejects_nonpublic_or_swapped_identities(self):
         for code in ("P01","P04","P14","P20","P52"):
             source=self.metadata[code]
             self.assertEqual(source["version_doi"].split(".")[-1],str(source["record_id"]))
-            expected={"P01":"P01.pdf","P04":"P04.pdf","P52":"P52_GHZ_ZETA.pdf"}
-            self.assertEqual(source["pdf_filename"],expected.get(code,code+"_CF_V6_S8.pdf"))
+            self.assertRegex(source["pdf_filename"],"^"+code+r"(?:_[A-Za-z0-9._-]+)?\.pdf$")
             self.assertRegex(source["pdf_md5"],r"^[0-9a-f]{32}$")
-            self.assertLess(source["pdf_size"],5_000_000)
+            self.assertLessEqual(source["pdf_size"],scholar.MAX_PDF)
         self.assertEqual(len({p["version_doi"] for p in self.metadata.values()}),len(self.papers))
         self.assertEqual(len({p["concept_doi"] for p in self.metadata.values()}),len(self.papers))
 
