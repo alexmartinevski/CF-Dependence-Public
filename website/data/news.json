@@ -6,12 +6,12 @@
       "kind": "collection_update",
       "source": "https://doi.org/10.5281/zenodo.24300033",
       "title": {
-        "en": "P01: third public version added to the catalogue",
-        "ru": "P01: в каталог добавлена третья публичная версия"
+        "en": "P01: new version",
+        "ru": "P01: новая версия"
       },
       "summary": {
-        "en": "The catalogue now links to the third P01 release, its updated abstract and source archive. The revision is dated 17 November 2026; the Zenodo record was created on 27 November. Earlier versions remain in the history, and the collection still contains 22 research preprints.",
-        "ru": "Каталог обновлён до третьего выпуска P01, его аннотации и архива исходников. Редакция датирована 17 ноября 2026 года; запись Zenodo создана 27 ноября. Предыдущие версии сохранены в истории; в коллекции по-прежнему 22 научных препринта."
+        "en": "Minor corrections and a citation of the author's original work.",
+        "ru": "Мелкие исправления и цитирование исходной работы автора."
       }
     },
     {
