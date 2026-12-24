@@ -152,6 +152,66 @@ def load_data(root):
     return papers,scholarly
 
 
+def load_reader_pages(source,codes):
+    """Curated plain-language texts, related papers and external citations.
+
+    Optional per paper: a newly released paper builds before it has an entry.
+    """
+    path=Path(source)/"data/reader_pages.json"
+    if not path.is_file():
+        return {"papers":{},"cited_by":[]}
+    doc=json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("schema")!="cf-reader-pages/v1":
+        raise ValueError("Unknown reader pages schema")
+    def bilingual(value):
+        return (isinstance(value,dict) and set(value)=={"en","ru"}
+                and all(isinstance(x,str) and x.strip() for x in value.values()))
+    pages=doc["papers"]
+    for code,entry in pages.items():
+        if code not in codes or set(entry)!={"description","plain","related"}:
+            raise ValueError("Invalid reader page: "+code)
+        if not 70<=len(entry["description"])<=170 or not bilingual(entry["plain"]):
+            raise ValueError("Invalid reader text: "+code)
+        related=entry["related"]
+        if code in related or len(set(related))!=len(related) or not set(related)<=set(codes):
+            raise ValueError("Invalid related papers: "+code)
+    for work in doc["cited_by"]:
+        if set(work)!={"authors","title","date","url","papers","note"} or not bilingual(work["note"]):
+            raise ValueError("Invalid external citation")
+        if not work["url"].startswith("https://") or not work["papers"] or not set(work["papers"])<=set(codes):
+            raise ValueError("Invalid external citation target")
+        if "Martinevski" in work["authors"]:
+            raise ValueError("Self-citations are not external citations")
+    return {"papers":pages,"cited_by":doc["cited_by"]}
+
+
+def related_codes(code,pages):
+    """Papers this one refers to, plus papers that refer to it."""
+    forward=pages.get(code,{}).get("related",[])
+    backward=[other for other,entry in pages.items() if code in entry["related"]]
+    return sorted(set(forward)|set(backward),key=lambda x:int(x[1:]))
+
+
+def short_description(text,limit=160):
+    """Cut at a word boundary for papers without a curated description."""
+    if len(text)<=limit:
+        return text
+    return text[:limit-1].rsplit(" ",1)[0].rstrip(" ,;:.")+"…"
+
+
+def cited_by_section(works):
+    if not works:
+        return ""
+    items="".join(
+        f'<li><a href="{esc(w["url"])}" rel="noopener noreferrer">{esc(w["title"])}</a>'
+        f'<div class="scholar-list-meta">{esc(w["authors"])} · '
+        f'<time datetime="{esc(w["date"])}">{esc(w["date"])}</time></div>'
+        f'<p>{localized(w["note"]["en"],w["note"]["ru"])}</p></li>' for w in works)
+    return ('<section class="scholar-cited-by" id="cited-by"><h2>'
+        +localized("Cited by other authors","Кто цитирует")
+        +'</h2><ul>'+items+'</ul></section>')
+
+
 def file_signature(path,source):
     if not path.is_file() or path.stat().st_size!=source["pdf_size"]:
         return False
@@ -226,11 +286,12 @@ def page_head(title,description,canonical,asset_prefix,assets,scholar=False,reco
         '<!doctype html><html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         meta("robots","index,follow"),
-        meta("description",description[:350]),
+        meta("description",description),
         f'<link rel="canonical" href="{esc(canonical)}">',
         f'<link rel="alternate" hreflang="en" href="{esc(canonical)}">',
         meta("og:type","article" if scholar else "website",True),
         meta("og:title",title,True),
+        meta("og:description",description,True),
         meta("og:url",canonical,True),
         f"<title>{esc(title)} — CF Dependence</title>",
         f'<link rel="stylesheet" href="{asset_prefix}assets/site.css?v={assets["css"]}">',
@@ -273,10 +334,10 @@ def licence_url(code):
 
 def site_nav(asset_prefix):
     return f"""<header class="scholar-top"><div class="wrap scholar-nav">
-      {langlink(asset_prefix+"index.html","CF Dependence","scholar-brand")}
+      {langlink(asset_prefix,"CF Dependence","scholar-brand")}
       <nav aria-label="Research navigation">
-        {langlink(asset_prefix+"publications/index.html","All papers")}
-        {langlink(asset_prefix+"author/index.html","Author & ORCID")}
+        {langlink(asset_prefix+"publications/","All papers")}
+        {langlink(asset_prefix+"author/","Author & ORCID")}
         <button type="button" class="language" data-lang-toggle aria-label="Переключить интерфейс на русский">Русский</button>
       </nav></div></header>"""
 
@@ -284,11 +345,11 @@ def site_nav(asset_prefix):
 def page_footer(asset_prefix):
     return f"""<footer class="scholar-footer"><div class="wrap">
       <span>© CF Dependence · {esc(AUTHOR)}</span>
-      <span>{langlink(asset_prefix+"index.html","Research programme")}</span>
+      <span>{langlink(asset_prefix,"Research programme")}</span>
     </div></footer>"""
 
 
-def paper_page(p,rec,assets,has_pdf):
+def paper_page(p,rec,assets,has_pdf,reader=None,titles=None):
     code=p["code"]
     canonical=f"{DOMAIN}/publications/{code}/"
     abstract,plain=sanitized_abstract(rec["description_html"])
@@ -374,7 +435,23 @@ def paper_page(p,rec,assets,has_pdf):
                       +'</h3><ul class="scholar-keyword-list">'+''.join(extra)+'</ul>')
     bib_key="Martinevski"+rec["publication_date"][:4]+code
     bib=f"@misc{{{bib_key},\n  author = {{Martinevski, Alexandr}},\n  title = {{{title}}},\n  year = {{{rec['publication_date'][:4]}}},\n  doi = {{{rec['version_doi']}}},\n  url = {{{version}}}\n}}"
-    head=page_head(title,plain,canonical,"../../",assets,scholar=True,record=rec,local_pdf=has_pdf)
+    reader=reader or {"papers":{},"cited_by":[]}
+    entry=reader["papers"].get(code)
+    plain_markup=""
+    if entry:
+        plain_markup=('<section class="scholar-plain" id="in-plain-words"><h2>'
+            +localized("In plain words","Простыми словами")+'</h2><p>'
+            +localized(entry["plain"]["en"],entry["plain"]["ru"])+'</p></section>')
+    related=related_codes(code,reader["papers"]) if titles else []
+    related_markup=""
+    if related:
+        related_markup=('<section class="scholar-related" id="related-papers"><h2>'
+            +localized("Related papers","Связанные работы")+'</h2><ul>'
+            +"".join(f'<li><span class="code">{x}</span> '+langlink(f"../{x}/",titles[x])+'</li>'
+                     for x in related)+'</ul></section>')
+    cited_markup=cited_by_section([w for w in reader["cited_by"] if code in w["papers"]])
+    description=entry["description"] if entry else short_description(p["summary"]["en"])
+    head=page_head(title,description,canonical,"../../",assets,scholar=True,record=rec,local_pdf=has_pdf)
     return "\n".join([
         head,ld_script(data),"</head><body class=\"scholar-paper\">",site_nav("../../"),
         '<main class="wrap scholar-layout"><article>',
@@ -386,9 +463,12 @@ def paper_page(p,rec,assets,has_pdf):
         context_markup,
         f'<section id="abstract" class="scholar-abstract"><h2>{localized("Abstract","Аннотация")}</h2>',
         abstract,abstract_provenance,"</section>",
+        plain_markup,
         '<section class="scholar-keywords"><h2>'+localized("Keywords","Ключевые слова")+'</h2>',
         '<ul class="scholar-keyword-list">'+sources+"</ul></section>",
         '<section class="scholar-results"><h2>'+localized("Selected results","Основные результаты")+'</h2><ol>'+facts+"</ol>"+results_provenance+"</section>",
+        related_markup,
+        cited_markup,
         history_markup,
         '<section class="scholar-cite"><h2>'+localized("Citation and full text","Цитирование и полный текст")+'</h2>',
         f'<p><a class="news-all-link" href="{esc(download)}">{localized("Read the full PDF","Открыть полный PDF")} ↗</a></p>',
@@ -454,7 +534,7 @@ def earlier_publications_section(works):
     return "\n".join(out)
 
 
-def bibliography_page(papers,records,assets,earlier=()):
+def bibliography_page(papers,records,assets,earlier=(),cited_by=()):
     canonical=DOMAIN+"/publications/"
     count=len(papers)
     head=page_head("Research papers and scholarly abstracts",f"{count} research preprints with full abstracts, version DOIs, keywords and public PDFs.",canonical,"../",assets)
@@ -489,6 +569,7 @@ def bibliography_page(papers,records,assets,earlier=()):
            f"{count} научных препринтов. Для каждой работы доступна отдельная индексируемая страница с полным описанием, DOI и ссылками на Zenodo.",
            tag="span")+'</p>',
         '<ol class="scholar-papers-list">'+listing+'</ol>',
+        cited_by_section(cited_by),
         earlier_publications_section(earlier),
         '</article></main>',page_footer("../"),"</body></html>"
     ])
@@ -523,7 +604,7 @@ def author_page(papers,records,assets,earlier=()):
         earlier_publications_section(earlier),
         f'<p>{localized("Author's scientific programme and research transparency statement:",
                         "Научная программа и информация об участии ИИ:")} '
-        +langlink("../index.html#about","CF Dependence")+"</p>",
+        +langlink("../#about","CF Dependence")+"</p>",
         '</article></main>',page_footer("../"),"</body></html>"
     ])
 
@@ -534,6 +615,8 @@ def build(source,dest,repo_root=None,fetch_pdfs=False,cache_dir=None):
     repo_root=Path(repo_root) if repo_root else source.parent
     papers,records=load_data(source)
     earlier=load_earlier_publications(source)
+    reader=load_reader_pages(source,{p["code"] for p in papers})
+    titles={code:rec["title"] for code,rec in records.items()}
     styles=(dest/"assets/site.css").read_bytes()
     scholar_js=(dest/"assets/scholar.js").read_bytes()
     hashes={"css":hashlib.sha256(styles).hexdigest()[:16],"js":hashlib.sha256(scholar_js).hexdigest()[:16]}
@@ -550,9 +633,9 @@ def build(source,dest,repo_root=None,fetch_pdfs=False,cache_dir=None):
         folder=dest/"publications"/code
         folder.mkdir(parents=True,exist_ok=True)
         (folder/"index.html").write_text(
-            paper_page(p,records[code],hashes,pdf_status[code]),encoding="utf-8")
+            paper_page(p,records[code],hashes,pdf_status[code],reader,titles),encoding="utf-8")
     (dest/"publications"/"index.html").write_text(
-        bibliography_page(papers,records,hashes,earlier),encoding="utf-8")
+        bibliography_page(papers,records,hashes,earlier,reader["cited_by"]),encoding="utf-8")
     (dest/"author").mkdir(parents=True,exist_ok=True)
     (dest/"author"/"index.html").write_text(
         author_page(papers,records,hashes,earlier),encoding="utf-8")

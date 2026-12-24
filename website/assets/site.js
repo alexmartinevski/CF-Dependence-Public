@@ -427,6 +427,8 @@ function metadataValueLine(label, value, date=false) {
 }
 function lastVersionDate(p) { return p.last_version_on || p.published_on || ""; }
 let language = new URLSearchParams(location.search).get("lang") === "ru" ? "ru" : "en";
+// English pages live at the canonical address; only Russian adds a parameter.
+function pageLink(path, hash="") { return path+(language==="ru"?"?lang=ru":"")+hash; }
 let papers = [];
 let news = [];
 let newsLoaded = false;
@@ -455,21 +457,21 @@ function applyLanguage() {
   }
   const search=$("search"); if(search) search.placeholder=COPY[language].searchPlaceholder;
   for (const link of document.querySelectorAll("[data-achievements-link]"))
-    link.href="achievements.html?lang="+language+(link.hash||"");
+    link.href=pageLink("achievements.html",link.hash||"");
   for (const link of document.querySelectorAll("[data-achievement-home-link]"))
-    link.href="index.html?lang="+language+"#achievements";
+    link.href=pageLink("./","#achievements");
   for (const link of document.querySelectorAll("[data-catalogue-home-link]"))
-    link.href="index.html?lang="+language+"#papers";
+    link.href=pageLink("./","#papers");
   for (const link of document.querySelectorAll("[data-home-link]"))
-    link.href="index.html?lang="+language;
+    link.href=pageLink("./");
   for (const link of document.querySelectorAll("[data-scholarly-index-link]"))
-    link.href="publications/index.html?lang="+language;
+    link.href=pageLink("publications/");
   for (const link of document.querySelectorAll("[data-author-profile-link]"))
-    link.href="author/index.html?lang="+language;
+    link.href=pageLink("author/");
   for (const link of document.querySelectorAll("[data-news-link]"))
-    link.href="news.html?lang="+language;
+    link.href=pageLink("news.html");
   for (const link of document.querySelectorAll("[data-news-home-link]"))
-    link.href="index.html?lang="+language+"#updates";
+    link.href=pageLink("./","#updates");
   // Static fallback cards are visible even if news.json cannot be retrieved.
   // Keep their internal destinations in the selected language as well.
   for (const link of document.querySelectorAll("[data-news-source]")) {
@@ -477,7 +479,7 @@ function applyLanguage() {
     if(citation?.internal)link.href=citation.url;
   }
   for (const btn of document.querySelectorAll("[data-lang-switch]")) btn.textContent=COPY[language].otherLang;
-  const url=new URL(location.href); url.searchParams.set("lang",language);
+  const url=new URL(location.href); if(language==="ru")url.searchParams.set("lang","ru");else url.searchParams.delete("lang");
   history.replaceState(null,"",url);
 }
 function doiLink(doi, label=doi) {
@@ -515,7 +517,7 @@ function renderAreas(visiblePapers=papers) {
       const main=node("div","area-row-main");
       const headline=node("div","area-headline");
       const link=node("a","area-paper-link",p.title);
-      link.href="publications/"+encodeURIComponent(p.code)+"/index.html?lang="+language;
+      link.href=pageLink("publications/"+encodeURIComponent(p.code)+"/");
       headline.append(node("span","code",p.code),link);
       main.append(headline,node("p","area-paper-summary",p.summary[language]||p.summary.en));
       const highlights=node("ul","area-highlights");
@@ -527,7 +529,7 @@ function renderAreas(visiblePapers=papers) {
       main.append(resultHeading,highlights);
       if(p.editorial_context) {
         const contextLink=node("a","area-paper-link",COPY[language].researchContextLink);
-        contextLink.href="publications/"+encodeURIComponent(p.code)+"/?lang="+language+"#research-context";
+        contextLink.href=pageLink("publications/"+encodeURIComponent(p.code)+"/","#research-context");
         main.appendChild(contextLink);
       }
       const meta=node("div","area-row-meta");
@@ -580,11 +582,11 @@ function updateSource(source) {
   // News is a reader-facing scientific history, not an engineering change log.
   // Site targets are allowlisted literally; do not forward arbitrary URLs.
   if(source==="achievements.html#ghz-exact")
-    return {url:"achievements.html?lang="+language+"#ghz-exact",label:COPY[language].newsFormulasLink,internal:true};
+    return {url:pageLink("achievements.html","#ghz-exact"),label:COPY[language].newsFormulasLink,internal:true};
   if(source==="achievements.html")
-    return {url:"achievements.html?lang="+language,label:COPY[language].newsAchievementsLink,internal:true};
+    return {url:pageLink("achievements.html"),label:COPY[language].newsAchievementsLink,internal:true};
   if(source==="publications/")
-    return {url:"publications/index.html?lang="+language,label:COPY[language].newsPublicationsLink,internal:true};
+    return {url:pageLink("publications/"),label:COPY[language].newsPublicationsLink,internal:true};
   if(source.startsWith("https://doi.org/") && DOI.test(source.slice("https://doi.org/".length)))
     return {url:source,label:source.slice("https://doi.org/".length),internal:false};
   return null;

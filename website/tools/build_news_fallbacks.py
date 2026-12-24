@@ -17,11 +17,11 @@ import sys
 DOI=re.compile(r"^https://doi\.org/10\.5281/zenodo\.[1-9][0-9]*$")
 TITLE_SOURCE={
     "achievements.html#ghz-exact":(
-        "View the formulas ↗","Смотреть формулы ↗","achievements.html?lang=en#ghz-exact"),
+        "View the formulas ↗","Смотреть формулы ↗","achievements.html#ghz-exact"),
     "achievements.html":(
-        "Explore research achievements ↗","Открыть достижения ↗","achievements.html?lang=en"),
+        "Explore research achievements ↗","Открыть достижения ↗","achievements.html"),
     "publications/":(
-        "Browse publications ↗","Перейти к публикациям ↗","publications/index.html?lang=en"),
+        "Browse publications ↗","Перейти к публикациям ↗","publications/"),
 }
 KIND={
     "site_update":("Website update","Обновление сайта"),

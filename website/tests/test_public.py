@@ -415,7 +415,7 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn('id="achievements-preview-heading"',home)
         self.assertEqual(home.count('class="achievement-preview-item"'),4)
         self.assertIn('href="#achievements" data-i18n="achievementNav"',home)
-        self.assertIn('href="achievements.html?lang=en"',home)
+        self.assertIn('href="achievements.html"',home)
         self.assertIn('data-page="achievements"',article)
         self.assertIn('href="https://math.a-martinevski.com/achievements.html"',article)
         self.assertEqual(article.count('class="achievement-feature"'),6)
@@ -645,7 +645,7 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertIn('datetime="'+item["date"]+'"',updates)
                 self.assertIn(item["title"]["en"],updates)
                 self.assertIn(item["title"]["ru"].replace("&","&amp;"),updates)
-            self.assertIn('href="news.html?lang=en"',updates)
+            self.assertIn('href="news.html"',updates)
             self.assertNotIn("GitHub PR #",updates)
             self.assertIn('data-news-en=',updates)
             self.assertIn('data-news-ru=',updates)
@@ -732,12 +732,23 @@ class PublicSiteTests(unittest.TestCase):
             self.assertEqual(len(matches),1,path)
             link=matches[0]
             self.assertIn('data-home-link',link,path)
-            self.assertIn('href="index.html?lang=en"',link,path)
-            self.assertNotIn('href="index.html"',link,path)
+            self.assertIn('href="./"',link,path)
         script=(ROOT/"assets/site.js").read_text(encoding="utf-8")
         self.assertIn('document.querySelectorAll("[data-home-link]")',script)
-        self.assertIn('link.href="index.html?lang="+language',script)
-        self.assertIn('link.href="index.html?lang="+language+"#papers"',script)
+        self.assertIn('link.href=pageLink("./")',script)
+        self.assertIn('link.href=pageLink("./","#papers")',script)
+        self.assertIn('language==="ru"?"?lang=ru":""',script)
+
+    def test_internal_links_use_canonical_addresses(self):
+        # Google was sent to ?lang=en duplicates of every page.
+        for path in ("index.html","paper.html","achievements.html","news.html"):
+            html=(ROOT/path).read_text(encoding="utf-8")
+            for bad in ("lang=en",'href="index.html','/index.html'):
+                self.assertNotIn(bad,html,path)
+        for path in ("assets/site.js","assets/scholar.js"):
+            script=(ROOT/path).read_text(encoding="utf-8")
+            self.assertNotIn('?lang="+language',script,path)
+            self.assertNotIn('searchParams.set("lang",language)',script,path)
 
     def test_news_history_page_and_translations(self):
         import shutil
@@ -773,7 +784,7 @@ class PublicSiteTests(unittest.TestCase):
                     self.assertIn('data-news-source="'+event["source"]+'"',html)
             self.assertIn('href="https://math.a-martinevski.com/news.html"',html)
         self.assertIn('function renderNewsPage()',script)
-        self.assertIn('news.html?lang=',script)
+        self.assertIn('pageLink("news.html")',script)
         self.assertIn('[data-news-en][data-news-ru]',script)
         self.assertIn('.news-page .news-all-grid{grid-template-columns:repeat(2,minmax(0,1fr))',css)
         self.assertIn('.news-page .news-all-grid{grid-template-columns:1fr',css)

@@ -182,15 +182,48 @@ class ScholarlyIndexingTests(unittest.TestCase):
         home=(ROOT/"index.html").read_text(encoding="utf-8")
         old=(ROOT/"paper.html").read_text(encoding="utf-8")
         script=(ROOT/"assets/site.js").read_text(encoding="utf-8")
-        self.assertIn('href="publications/index.html?lang=en"',home)
-        self.assertIn('href="author/index.html?lang=en"',home)
+        self.assertIn('href="publications/"',home)
+        self.assertIn('href="author/"',home)
         self.assertIn('data-scholarly-index-link',home)
         self.assertIn('data-author-profile-link',home)
-        self.assertIn('publications/"+encodeURIComponent(p.code)+"/index.html?lang="+language',script)
-        self.assertIn('link.href="publications/index.html?lang="+language',script)
-        self.assertIn('link.href="author/index.html?lang="+language',script)
+        self.assertIn('pageLink("publications/"+encodeURIComponent(p.code)+"/")',script)
+        self.assertIn('link.href=pageLink("publications/")',script)
+        self.assertIn('link.href=pageLink("author/")',script)
         self.assertIn('<meta name="robots" content="noindex,follow">',old)
         self.assertIn('id="paper-title"',old)
+
+    def test_descriptions_links_and_reader_sections(self):
+        reader=scholar.load_reader_pages(ROOT,set(self.metadata))
+        descriptions=set()
+        for code in self.metadata:
+            text=(self.dest/"publications"/code/"index.html").read_text(encoding="utf-8")
+            tags=Tags();tags.feed(text)
+            description=next(v["content"] for k,v in tags.tags
+                             if k=="meta" and v.get("name")=="description")
+            self.assertLessEqual(len(description),170,code)
+            self.assertNotIn("\\(",description,code)
+            descriptions.add(description)
+            hrefs=[v.get("href","") for k,v in tags.tags if k=="a"]
+            self.assertFalse([h for h in hrefs if "index.html" in h or "lang=" in h],code)
+            for other in scholar.related_codes(code,reader["papers"]):
+                self.assertIn(f"../{other}/",hrefs,code)
+            self.assertEqual('id="in-plain-words"' in text,code in reader["papers"],code)
+            self.assertLess(text.index('id="abstract"'),text.index('class="scholar-keywords"'))
+        self.assertEqual(len(descriptions),len(self.metadata))
+        listing=(self.dest/"publications/index.html").read_text(encoding="utf-8")
+        for work in reader["cited_by"]:
+            self.assertIn(work["url"],listing)
+            for code in self.metadata:
+                text=(self.dest/"publications"/code/"index.html").read_text(encoding="utf-8")
+                self.assertEqual(work["url"] in text,code in work["papers"],code)
+
+    def test_new_paper_without_reader_entry_still_builds(self):
+        paper=self.papers[1];record=self.metadata[paper["code"]]
+        page=scholar.paper_page(paper,record,{"css":"t","js":"t"},False,
+                                {"papers":{},"cited_by":[]},{})
+        self.assertNotIn('id="in-plain-words"',page)
+        self.assertNotIn('id="related-papers"',page)
+        self.assertLessEqual(len(scholar.short_description("word "*90)),160)
 
     def test_unsafe_description_markup_is_rejected(self):
         for value in (
