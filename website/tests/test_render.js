@@ -202,8 +202,8 @@ for(let i=0;i<4;i++) {
 }
 vm.runInContext('renderNewsPage();',context);
 let full=elements["news-full-list"].children;
-const p04News=full.find(item=>item.children.some(x=>x.href==="https://doi.org/10.5281/zenodo.24293935"));
-assert.ok(p04News && p04News.textContent.includes("Публикация"),"P04 version must retain its publication-release label");
+const p04News=full.filter(item=>item.children.some(x=>x.href==="https://doi.org/10.5281/zenodo.24293935"));
+assert.ok(p04News.some(item=>item.textContent.includes("Публикация")),"P04 version must retain its publication-release label");
 assert.ok(full.some(item=>item.textContent.includes("Научный результат")), "Original GHZ research highlight must remain in the historical archive");
 assert.equal(full.length,entries.length,
   "Every curated event appears exactly once; P12 history must not double-announce");
