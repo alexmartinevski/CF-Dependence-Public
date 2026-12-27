@@ -26,7 +26,7 @@ are not asserted by these three selected declarations.
 open Finset Polynomial IntermediateField
 open scoped BigOperators
 
-namespace CF.P33
+namespace P33Contract
 
 /-- Exponent of the final power-of-two weight, chosen from the parity of M and the 2-adic valuation of M+1. -/
 def e (M : ℕ) : ℕ := if Odd M then padicValNat 2 (M + 1) else 2
@@ -127,11 +127,11 @@ noncomputable def beta (ε : ℝ) : ℝ := min ε (1 / 2) * (1 - min ε (1 / 2))
 /-- Sharp dimension-dependent factor M²/(M+1)^(2+2/M). -/
 noncomputable def CM (M : ℕ) : ℝ := (M : ℝ) ^ 2 / ((M : ℝ) + 1) ^ (2 + 2 / (M : ℝ))
 
-end CF.P33
+end P33Contract
 
 namespace P33Palomar
 
-open CF.P33 Finset IntermediateField
+open P33Contract Finset IntermediateField
 
 variable {M : ℕ} {p : ℕ → ℝ}
 

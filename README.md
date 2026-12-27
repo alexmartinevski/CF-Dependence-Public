@@ -17,3 +17,7 @@ The statements do not include the Gaussian probabilistic reduction (Proposition 
 Lean 4.35.0; Mathlib f0b4c8150aa0dbc758aff1291410c5ae335aff3a. `lake exe cache get` and `lake build Challenge Solution`. The external mechanical preflight uses the pinned official Palomar workflow; a successful clean build is not an official Comparator or registry result. No independent human fidelity review is claimed.
 
 License: Apache-2.0.
+
+
+## Comparator repair (R07)
+The standalone Challenge enumerates the same definitions in a dedicated `P33Contract` namespace. The copy of these declarations in `P33Contract.lean` is text-identical to the contract prefix of Challenge and imports exactly the same allowlisted Mathlib modules. Solution imports both this contract and the unchanged original 22 proof modules. Explicit equivalences for Law and Good, an equality for Hmin, and definitional equality bridges connect the three original statements to the independently stated versions. No theorem scope is weakened. Mechanical acceptance is pending the official run.

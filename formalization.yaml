@@ -50,7 +50,7 @@ fidelity:
 review:
   status: "self-assessed"
   notes: >-
-    The selected statements were internally checked. No independent human fidelity review is claimed; the article's independent review was waived by the author. A clean Lake build of the proof project has passed. Official mechanical preflight on this public commit is a separate step.
+    The selected statements were internally checked. No independent human fidelity review is claimed; the article's independent review was waived by the author. R06 clean Lake build passed but Comparator rejected the copied Good constructor. R07 has an isolated statement contract with explicit equivalence bridges; official mechanical preflight on this public commit is a separate step and its verdict is pending.
 
 alignment:
   namespace: "P33Palomar"
