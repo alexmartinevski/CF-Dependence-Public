@@ -5,8 +5,8 @@
   "files": [
     {
       "path": ".github/workflows/palomar-preflight.yml",
-      "sha256": "63e9e2c2f18114a0e18599ebcec7d564b2a418dfafc0316ec30a2ae2c758e561",
-      "bytes": 792
+      "sha256": "a338c59bcafeb74ec983c4143c10542cd832e4aa4cea17a79c87e146777e89ae",
+      "bytes": 796
     },
     {
       "path": "CF/P33/BaseCost.lean",
@@ -124,14 +124,14 @@
       "bytes": 7719
     },
     {
-      "path": "comparator.json",
+      "path": "comparator-P33.json",
       "sha256": "7b645cc4849bc09e9c2168f6cadae2a02bea26643efdff2c79b85158f2123f56",
       "bytes": 341
     },
     {
       "path": "formalization.yaml",
-      "sha256": "6beb707b74125a6d71931598476dd1dc00763759697ea251c78ebb8e02749a27",
-      "bytes": 4032
+      "sha256": "21db9a502571ab46116af9ba283690a2d64f9387df25bb803a72380fd8edfeb3",
+      "bytes": 4123
     },
     {
       "path": "lake-manifest.json",
@@ -165,8 +165,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "785108c6bce155a1b3ea39ca9da85dcd5875daf883b4c6bbc8911963b206d417",
-      "bytes": 3435
+      "sha256": "7d226556a50a759d8e7a5c970228305cce19fdd71b6ed6c1928da27342b78bde",
+      "bytes": 3799
     },
     {
       "path": "Solution.lean",

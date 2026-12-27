@@ -50,7 +50,7 @@ fidelity:
 review:
   status: "self-assessed"
   notes: >-
-    The selected statements were internally checked. No independent human fidelity review is claimed; the article's independent review was waived by the author. R06 clean Lake build passed but Comparator rejected the copied Good constructor. R08 has an isolated statement contract with explicit equivalence bridges, and local Lean compilation of contract and Solution passed; the official mechanical preflight on this public commit is a separate step and its verdict is pending.
+    The selected statements were internally checked. No independent human fidelity review is claimed; the article's independent review was waived by the author. R06 clean Lake build passed but Comparator rejected the copied Good constructor. R08 has an isolated statement contract with explicit equivalence bridges, and local Lean compilation of contract and Solution passed; R08 passed official mechanical preflight run 52127935029. R09 changes only the registration-path packaging and the historical note; a separate official preflight for the new commit is required.
 
 alignment:
   namespace: "P33Palomar"
