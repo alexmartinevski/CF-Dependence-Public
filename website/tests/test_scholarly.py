@@ -76,6 +76,7 @@ class ScholarlyIndexingTests(unittest.TestCase):
             self.assertIn(scholar.sanitized_abstract(source["description_html"])[0],text)
             self.assertEqual(text.count("<h1"),1)
             self.assertIn("https://doi.org/"+source["version_doi"],text)
+            self.assertIn("https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/papers/"+code,text)
             self.assertIn("https://doi.org/"+source["concept_doi"],text)
             self.assertIn("https://orcid.org/0009-0000-4230-4414",text)
             self.assertIn('"@type":"ScholarlyArticle"',text)

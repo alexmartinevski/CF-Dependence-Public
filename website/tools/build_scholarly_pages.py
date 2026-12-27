@@ -473,6 +473,7 @@ def paper_page(p,rec,assets,has_pdf,reader=None,titles=None):
         '<section class="scholar-cite"><h2>'+localized("Citation and full text","Цитирование и полный текст")+'</h2>',
         f'<p><a class="news-all-link" href="{esc(download)}">{localized("Read the full PDF","Открыть полный PDF")} ↗</a></p>',
         extra_markup,
+        f'<p><a href="https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/papers/{esc(code)}" rel="noopener noreferrer">{localized("Article and materials on GitHub","Статья и материалы в GitHub")} ↗</a></p>',
         f'<p>{localized("Fixed version DOI","DOI фиксированной версии")}: <a href="{esc(version)}">{esc(rec["version_doi"])}</a></p>',
         f'<p>{localized("All versions (concept DOI)","Все версии (Concept DOI)")}: <a href="{esc(concept)}">{esc(rec["concept_doi"])}</a></p>',
         '<h3>BibTeX</h3><pre class="scholar-bibtex"><code>'+esc(bib)+"</code></pre>",

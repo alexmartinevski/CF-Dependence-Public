@@ -11,3 +11,7 @@ Each companion documents the statements it covers and how to rebuild their proof
 The Lean companion covers 17 statements in the third edition with 32 declarations. The same statement blocks appear verbatim in the second edition. The first edition is outside this comparison.
 
 [Build instructions](https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/formal/P01) · [Statement map](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/formal/P01/STATEMENTS.md) · [Lean 1.0.0 ZIP](https://math.a-martinevski.com/software/P01-Lean-1.0.0.zip)
+
+## [Fourier dependence maxima of prescribed odd degree in Gaussian scale mixtures](../papers/P33/)
+
+[Scope, source and build instructions](P33/)

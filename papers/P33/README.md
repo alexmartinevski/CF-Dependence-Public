@@ -19,6 +19,7 @@ How complicated can a measure of dependence be when all the mixing probabilities
 - [Published PDF (local copy)](P33_v1.pdf)
 - [TeX source](P33_v1.tex)
 - [Build instructions](REPRODUCE.md)
+- [Lean 4 proofs and build instructions](../../formal/P33/)
 
 ## Related papers
 
