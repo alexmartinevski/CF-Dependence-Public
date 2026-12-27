@@ -5,8 +5,8 @@
   "files": [
     {
       "path": ".github/workflows/palomar-preflight.yml",
-      "sha256": "798ea1bd51ebb074a10aa99026b0cb3f0a8f74f77d668e92310afa4dda4f5b6f",
-      "bytes": 791
+      "sha256": "caa1ad2165e8ef27eb9639fbbe5bcf7e8090eb20bc1f893584e6407b434d2767",
+      "bytes": 792
     },
     {
       "path": "CF/P33/BaseCost.lean",
