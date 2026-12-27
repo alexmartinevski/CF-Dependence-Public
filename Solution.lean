@@ -29,10 +29,12 @@ private theorem good_iff : Good M p ↔ CF.P33.Good M p := by
 private theorem Hmin_eq (M : ℕ) : Hmin M = CF.P33.Hmin M := by
   have hs : {p | Good M p} = {p | CF.P33.Good M p} := Set.ext fun p => good_iff
   unfold Hmin CF.P33.Hmin
-  rw [hs] <;> rfl
+  rw [hs]
+  rfl
 
 private theorem pw_eq (w : ℕ → ℕ) (M : ℕ) : pw w M = CF.P33.pw w M := rfl
 private theorem b_eq (M j : ℕ) : b M j = CF.P33.b M j := rfl
+private theorem b_fun_eq (M : ℕ) : b M = CF.P33.b M := funext (b_eq M)
 private theorem Lstep_eq (M : ℕ) : Lstep M = CF.P33.Lstep M := rfl
 private theorem denom_eq (M : ℕ) (p : ℕ → ℝ) : denom M p = CF.P33.denom M p := rfl
 private theorem Sb_eq (M : ℕ) : Sb M = CF.P33.Sb M := rfl
@@ -52,7 +54,22 @@ theorem prescribed_degree (hM : 3 ≤ M) :
       ∀ j ≤ M, pw (fun j => b M j + Lstep M * z j) M j = pw (b M) M j) ∧
     Sb M ≤ 10 * M - 3 ∧
     (Sb M = 10 * M - 3 ↔ ∃ j, 1 ≤ j ∧ M = 2 ^ (2 * j + 1) - 1) := by
-  simpa only [good_iff, Hmin_eq, pw_eq, b_eq, Lstep_eq, denom_eq, Sb_eq] using CF.P33.main_theorem hM
+  rcases CF.P33.main_theorem hM with ⟨hg, hlo, hhi, hleast, heq, hb, hs⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro z
+    apply good_iff.mpr
+    exact hg z
+  · rw [Hmin_eq]
+    exact hlo
+  · rw [Hmin_eq, Sb_eq]
+    exact hhi
+  · simpa only [pw_eq, b_eq, b_fun_eq, Lstep_eq, denom_eq, Sb_eq] using hleast
+  · intro z
+    simpa only [pw_eq, b_eq, b_fun_eq, Lstep_eq, denom_eq, Sb_eq] using heq z
+  · rw [Sb_eq]
+    exact hb
+  · rw [Sb_eq]
+    exact hs
 
 theorem derivative_generates (hM : 3 ≤ M) (hp : InClass M p) {d : ℕ → ℚ}
     (hd : ∃ j ≤ M, d j ≠ 0) (hs : ∑ j ∈ range (M + 1), d j = 0) :
