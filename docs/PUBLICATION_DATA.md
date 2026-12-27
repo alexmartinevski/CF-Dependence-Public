@@ -34,3 +34,22 @@ New scientific results, historical claims and public catalogue changes require r
 Scientific publication is a **manual author action in Zenodo**; GitHub Actions in this public repository only build/read/validate the site. Updates should arrive in a PR with data and tests, then pass the site workflow before deployment. The private source-of-truth research and Zenodo transport machinery are not replicated in the public repository.
 
 The initial GitHub release notes and `SHA256SUMS` describe the 28 September 2026 snapshot. They must not be interpreted as a checksum manifest of current `main`; current Zenodo filenames and MD5 are pinned per published version in the canonical catalogue.
+
+## GitHub reading catalogue and new releases
+
+The [paper catalogue](../papers/README.md) and [Lean catalogue](../formal/README.md) give an English reading route within GitHub. Each subject entry uses the same English summary as the website. Longer introductions and related titles come from `website/data/reader_pages.json`. The two existing, hand-written release guides for P04 and P52 retain their original file descriptions.
+
+For new releases, deposit the paper PDF and any scientific PDF supplements together in Zenodo. Link to the corresponding GitHub article directory in the record. Place the matching PDF, buildable TeX, bibliography and figures as needed, and reproducibility instructions under `papers/Pxx/`. Include computational materials where relevant. Put Lean sources, pinned dependencies, statement coverage and build instructions under `formal/Pxx/`. Record the reviewed release commit and tag. Earlier deposits retain their historical files and DOIs.
+
+A new paper with local files supplies `papers/Pxx/materials.json` containing the verified `version_doi` and a list named `files`. Each item records a relative `path`, a short English link `label`, `bytes` and `sha256`. The primary PDF must match the published filename, byte count and MD5. Run the website metadata checks before rebuilding the GitHub pages. From the repository root, use a fresh directory outside the checkout.
+
+```sh
+out=$(mktemp -d)
+python3 tools/build_catalogue.py --root . --output "$out"
+python3 tools/test_catalogue.py --root .
+# Review the Markdown in "$out" before copying the two indexes and paper guides.
+cp -R "$out/papers" "$out/formal" .
+python3 tools/build_catalogue.py --root . --output . --check
+```
+
+The root README is editorial. A hand-written guide marked `<!-- cf:custom-page -->` must include its current version DOI. Never copy a private preview into a public branch. Submit the reviewed public changes through a pull request.
