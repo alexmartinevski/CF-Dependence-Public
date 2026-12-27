@@ -1,0 +1,141 @@
+{
+  "source_repository": "alexmartinevski/CF-Dependence-Public",
+  "source_commit": "320c48f6d30e616b31fdeaaac994e8cbad447055",
+  "source_path": "formal/P33",
+  "projection_scope": "22 proof modules, public import and module wrappers; unchanged proof bodies",
+  "modules": {
+    "CF.P33.BaseCost": {
+      "path": "CF/P33/BaseCost.lean",
+      "original_sha256": "84f5c6ebd5c65a9b20c1ea4135d6b1f08d77552e456f7e489b652368848809eb",
+      "projected_sha256": "efb4272894fa6dde1636e957f10c6025338e317eed983b4c331ea971e4eebb05",
+      "unchanged_body_sha256": "980e5c60b38bc1b6e3380c382ee13c1d5870d99efb4d944e5379b5e41d38d814"
+    },
+    "CF.P33.Denominator": {
+      "path": "CF/P33/Denominator.lean",
+      "original_sha256": "5c788f9eb48486527e8ede4be7fe323e425ee3f29cc1212b32360b94f088fa2f",
+      "projected_sha256": "d3e42564830f379cbb3f477ba36010ca91af0209546dbd7e788488bf0f8735a8",
+      "unchanged_body_sha256": "58d1c65a99e1e85744b22eae6fa91f3dcf6851b744def85b0ba90f588904faf6"
+    },
+    "CF.P33.Envelope": {
+      "path": "CF/P33/Envelope.lean",
+      "original_sha256": "67af7aa38a1555ffb369becd49a290e9977837e94162ae9a595340385d6c825c",
+      "projected_sha256": "3bea5246df9cc16219d7bae18faf36d949b47c3e78b286a13a82892643628c59",
+      "unchanged_body_sha256": "d17afbcd5089a251a73150c88e328532d770f9943827c4a0909207a90d262f32"
+    },
+    "CF.P33.Field": {
+      "path": "CF/P33/Field.lean",
+      "original_sha256": "33d4097f6468d74d9e3aa3a0d329b211e49a71b28c9fc5f0ef0a72ac247bef50",
+      "projected_sha256": "71bf86623e36528222c6670f402f2fda70f9b60a06482681a0681eb625e26cea",
+      "unchanged_body_sha256": "ec260d6d66cc780d3a7cd35f6ee82df36dc3a73787e1ca2fb74e59f10b9187ea"
+    },
+    "CF.P33.Independence": {
+      "path": "CF/P33/Independence.lean",
+      "original_sha256": "97f62a42d771a91888b17746df2c9b086af39ed6da45a5b4ceb88377daca7882",
+      "projected_sha256": "13cfe1dc12b2a819c1d3b82145863ae13365fcb82aa5e8ba7b57b1d465989258",
+      "unchanged_body_sha256": "4995e16baea88cfd25faddcd72893aae8431fff19ad4543a61aaa32aad8449b8"
+    },
+    "CF.P33.Inertia": {
+      "path": "CF/P33/Inertia.lean",
+      "original_sha256": "d25d761ac381aa000ee6c4ef400352745f49ed1819b080e6fb70bf07b7bd1da3",
+      "projected_sha256": "9b8d1c5d4fe7abd57174085c40ab0c51ea94bddcdff8d38531062f0ad5d210f6",
+      "unchanged_body_sha256": "9346983db864488670eb30c7d8ef94a5fd9a08cdd30a105425e3aff2b40c600b"
+    },
+    "CF.P33.InertiaQ": {
+      "path": "CF/P33/InertiaQ.lean",
+      "original_sha256": "539de4bbc243986892a7c13ffe7188c5eeab2934ab7f35c4367cd32859c95003",
+      "projected_sha256": "c00f8788788f4909f4078d8f65ff1984e3e29c182f902f4dccc29596eb36e2cf",
+      "unchanged_body_sha256": "42640c317032902dfba9def0e0ac60779795da32108336d3ac6e7554889ab563"
+    },
+    "CF.P33.Irreducible": {
+      "path": "CF/P33/Irreducible.lean",
+      "original_sha256": "8909885ac4a8e4dce71fc6fc4b41997faa79a311e80b1dcc789c143f4c1be7b7",
+      "projected_sha256": "26d28867b446579dcc54b15cf9b0b53e9cb83b59fa1c5aa87550dcdb25c6b05b",
+      "unchanged_body_sha256": "1ac9da26ad4d8bb33a04bc2bea3da2baf91c0e96f4ef82982ba23c5bd124e547"
+    },
+    "CF.P33.Local": {
+      "path": "CF/P33/Local.lean",
+      "original_sha256": "579a1c8464070949298b02158dffb8a1db590defd321bccec225b7b65cef4028",
+      "projected_sha256": "0a18b2fcf708f96a3841228fd86d3b4630c9fd9d0d58b0862ff429ebaf9f39a4",
+      "unchanged_body_sha256": "dbae7b0f733183b801a00f317d0f036630e71998d87579a01ae2cb220922424b"
+    },
+    "CF.P33.Main": {
+      "path": "CF/P33/Main.lean",
+      "original_sha256": "c6cdc398d5655c7c50616581312603be0815b86cd12c09f9717dc269e22595f1",
+      "projected_sha256": "1de081cf279c4a5e15f0b5d627101b53c91b8cd487930b999166ae83dbf02df7",
+      "unchanged_body_sha256": "7b6d46156f1b152a3e28ab17cd03de7451927249f9262ec33460c610fc6b1646"
+    },
+    "CF.P33.Model": {
+      "path": "CF/P33/Model.lean",
+      "original_sha256": "834ed792062ccfa4976a0c407416f722f1d7f8fe0723688b1ef3a535965ab47f",
+      "projected_sha256": "b3696c3c3da8212b257a2983fbdacda9e35a140c8b4e5cbdfef07bd71c8c2b5e",
+      "unchanged_body_sha256": "ec909c72302f05d3fe62edbc94d1cdc12c9ac44e69bdf55bb2f574153aaf4c2b"
+    },
+    "CF.P33.Modulus": {
+      "path": "CF/P33/Modulus.lean",
+      "original_sha256": "ed40a9c65cbfe20cd0e44895ab8baabc2390294ef1b723990b62d8020b0dfc96",
+      "projected_sha256": "bc039b931d5f84c79f35f9327484f75fd67bf20f64a39f703cc6b14a8181e76e",
+      "unchanged_body_sha256": "0ec90792d9ce5ab6bbe70eaf9a1d74d7647834a98408f29f5eececfd38ccef9b"
+    },
+    "CF.P33.PairPoly": {
+      "path": "CF/P33/PairPoly.lean",
+      "original_sha256": "56878b110a2925df22b24e9ddfad01f764716ee49098053701c4ec6b0e08444b",
+      "projected_sha256": "9abd450e729a787b2918cf604bf8a16b5f1ad1f71778433e37cac4739b0ca26b",
+      "unchanged_body_sha256": "a83a0ce647e958c34d00099b094412c7818a0671ca4d20a9aecc4ddc97679ef4"
+    },
+    "CF.P33.Perm": {
+      "path": "CF/P33/Perm.lean",
+      "original_sha256": "edec219ea7170d6a8104db7bea0a7f613a44c832329f430a8e7d3ce803b68b0a",
+      "projected_sha256": "484f7597b2d6a238720863202700212701eb461e6b9eecf3f4955b3224cef0b9",
+      "unchanged_body_sha256": "7a4e9a8b147cce75f875f109455f0180da3de8a8fb998d1a58d58b961d4a3326"
+    },
+    "CF.P33.Residue": {
+      "path": "CF/P33/Residue.lean",
+      "original_sha256": "cda64c0290456f30ad68dab4e488cf28e23f85cae18518c9102f67b3e14e12d4",
+      "projected_sha256": "e655c9bb168505313c04d7ac79a02ab28e7845edaec719f9a501fb84296cac0e",
+      "unchanged_body_sha256": "48af27d87cb2ac51c1bd104458fc5081e64aa013dedfa0fe40e9ef16244ed285"
+    },
+    "CF.P33.Response": {
+      "path": "CF/P33/Response.lean",
+      "original_sha256": "a9e2272062fa4f0d2130ccc80f7d16ed01286b39a6d69d39fef28b1ad0109d3d",
+      "projected_sha256": "0e5a033ce8899d0c5341bf7f963fe86efa5cb209c1defbd4b58e5d616d5a2c2e",
+      "unchanged_body_sha256": "961abefd33cd93a348670ad996f7f4385994c78c860480b5f7fb75061612dadc"
+    },
+    "CF.P33.Side": {
+      "path": "CF/P33/Side.lean",
+      "original_sha256": "ce9d6ad8b3f60b444e090a562830bb05d0fc87631b1722cb0487f806b3d5125b",
+      "projected_sha256": "73d37d8629d0df6bafc872887b487c68bab494e68c9c2ea1a57ad42f6e5d35d7",
+      "unchanged_body_sha256": "62bd80c1b909bcd8c25d79762d20e60f0b5cf28317f64806a6736dd88f3b937d"
+    },
+    "CF.P33.Source": {
+      "path": "CF/P33/Source.lean",
+      "original_sha256": "009ee0f9f462dbdd1ca246e8b84da5f2afb831e9f3f11b58d99faa2ef7d37f62",
+      "projected_sha256": "c1dba2e8878c08d8f774c8ceea398ef55db31a2b1dd07caeaad328c160cedb05",
+      "unchanged_body_sha256": "94f8079734a26a80962bee2b08669a857fce4d5a0f4ab095fec54dc25e368209"
+    },
+    "CF.P33.Symmetric": {
+      "path": "CF/P33/Symmetric.lean",
+      "original_sha256": "cbfaa2e1784fff528d163fc6e8d2258897417d05f6ae3e82679671d6870b646a",
+      "projected_sha256": "1edb32fbd35f14920f0fb52bfe8ef965d4fe15ac8754fa33c0726a4d38b39913",
+      "unchanged_body_sha256": "d78c97f634db05bbf3ca82da68966f086e5b15d06aab8be9b4607fe87c153ce6"
+    },
+    "CF.P33.Tail": {
+      "path": "CF/P33/Tail.lean",
+      "original_sha256": "f9c761872d07cf37093af35a6cb32ee7779b9e3167b539ab4c3dfbd61c56a30a",
+      "projected_sha256": "b01711b829879e6ab95828cd2f76229b2367184d4518c0f3d1aa7479bcb6ab47",
+      "unchanged_body_sha256": "7881057c0789da270de4794d750962880566043be3e83284ebb8a9863b285bae"
+    },
+    "CF.P33.Variance": {
+      "path": "CF/P33/Variance.lean",
+      "original_sha256": "8a4947d31dfe075cb684239d25216534491e50b95ea39d864d0c19f956389cc4",
+      "projected_sha256": "2b00129d9b0f9affea4cbf4a76790fe7629128df1ad8d4b0599f2c8dfad8af0a",
+      "unchanged_body_sha256": "dc3c12823df4ec749be4de41517a9d8cc472fa588d3483d22b0f6748f449c21f"
+    },
+    "CF.P33.Weights": {
+      "path": "CF/P33/Weights.lean",
+      "original_sha256": "fe8e2b5c79db2c43f02036274db1ed5d2df2fabe300d5cb7b87ffe190d174b0c",
+      "projected_sha256": "d735f700fdb69a1afcb02c20155a29afa489b509bb412913818e8bc306c974cb",
+      "unchanged_body_sha256": "ad73056ca027775842b0bf5e839eabaca5392f540264b8122718b192138bbf24"
+    }
+  },
+  "public_origin_hashes_verified": 22
+}

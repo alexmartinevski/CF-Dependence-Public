@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Fourier dependence maxima of prescribed odd degree in Gaussian scale mixtures"
+  description: >-
+    For probability weights p on 0 through M, let D be the maximum on [0,1] of the variance profile u²(F(u²) − F(u)²), where F is their probability generating polynomial. For every M ≥ 3 the prescribed congruence family has positive rational weights, a unique interior maximizing point, the same field for that point and D, degree 2M − 1 and full symmetric Galois group. Its least denominator is the base weight sum, at most 10M − 3. Every nonzero rational zero-sum redistribution in this family has a directional derivative generating the same field. On the full simplex for M ≥ 1 and radius ε ≥ 0, the greatest attainable change in D at total variation distance at most ε is M²/(M+1)^(2+2/M) times t(1−t), where t = min(ε,1/2).
+  authors: ["Alexandr Martinevski"]
+  responsible_maintainers: ["Alexandr Martinevski"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60E10", "11R32", "11S15", "12F10"]
+
+sources:
+  - title: "Fourier dependence maxima of prescribed odd degree in Gaussian scale mixtures"
+    authors: ["Alexandr Martinevski"]
+    id: "https://doi.org/10.5281/zenodo.25674199"
+    type: "paper"
+    location: "Version 1, 27 December 2026, Theorems 1.1, 1.2 and 1.3 (selected parts)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: >-
+      The first declaration concerns the arithmetic profile, the second the field generation by a nonzero rational zero-sum redistribution, and the third the full-simplex greatest attainable change. These do not assert all parts of the three source theorems.
+
+related_formalizations:
+  - id: "https://github.com/alexmartinevski/CF-Dependence-Public/tree/320c48f6d30e616b31fdeaaac994e8cbad447055/formal/P33"
+    relationship: "builds-on"
+    note: >-
+      The larger public development by the same author supplies the unchanged proof bodies. ORIGIN.json records the 22 projected modules.
+
+status:
+  scope: >-
+    Three selected arithmetic and continuity statements about the variance profile; not the entire manuscript or the Gaussian probabilistic reduction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT"
+      tool_setup: >-
+        AI-assisted proof development, review, Lean 4 and Mathlib compilation, module projection and preparation of the standalone challenge under the author's direction. Specific model-level history is not asserted.
+
+fidelity:
+  divergences: >-
+    Theorem 1.1 is limited to the arithmetic variance profile; Proposition 2.1 gives its Gaussian interpretation in the paper. Theorem 1.2 is restricted to the indicated field-generation claim, not all derivative independence assertions. Theorem 1.3 is limited to the closed simplex, not nonattainment in the dense family.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The selected statements were internally checked. No independent human fidelity review is claimed; the article's independent review was waived by the author. A clean Lake build of the proof project has passed. Official mechanical preflight on this public commit is a separate step.
+
+alignment:
+  namespace: "P33Palomar"
+  statements:
+    - source: "Theorem 1.1 (arithmetic profile)"
+      lean: "P33Palomar.prescribed_degree"
+      module: "Solution"
+    - source: "Theorem 1.2 (field generation)"
+      lean: "P33Palomar.derivative_generates"
+      module: "Solution"
+    - source: "Theorem 1.3 (closed simplex)"
+      lean: "P33Palomar.modulus_simplex"
+      module: "Solution"

@@ -1,40 +1,19 @@
-# CF Dependence
+# Fourier dependence maxima of prescribed odd degree
 
-**[Research papers](papers/README.md) · [Lean 4 proofs](formal/README.md) · [Research website](https://math.a-martinevski.com/) · [Publication updates](https://math.a-martinevski.com/news.html)**
+[Alexandr Martinevski](https://orcid.org/0009-0000-4230-4414) · [Article v1, DOI](https://doi.org/10.5281/zenodo.25674199) · [Article page](https://github.com/alexmartinevski/CF-Dependence-Public/tree/320c48f6d30e616b31fdeaaac994e8cbad447055/papers/P33) · [Full Lean release](https://github.com/alexmartinevski/CF-Dependence-Public/tree/320c48f6d30e616b31fdeaaac994e8cbad447055/formal/P33)
 
-How far can the mean of a product deviate from the product of the means? Which joint laws attain the largest gap, and how does the answer change when we prescribe each marginal distribution? CF Dependence studies these questions using probability, harmonic analysis and extremal geometry.
+Three standalone selected statements for Palomar. For a law p on 0 through M, set F(u) = Σ p_j u^j, H(u) = u²(F(u²) − F(u)²), and D(p) = sup H(u) for 0 ≤ u ≤ 1.
 
-[Alexandr Martinevski](https://math.a-martinevski.com/author/) · Independent researcher, Lithuania · [ORCID](https://orcid.org/0009-0000-4230-4414) · math@a-martinevski.com
+- **Prescribed degree (Theorem 1.1, arithmetic part).** For M ≥ 3, the explicit congruence family consists of positive rational laws with a unique interior maximum. D and the maximizing argument generate the same number field, of degree 2M − 1. Its normal closure has full symmetric Galois group. The global denominator bounds and the exact least denominator within the family, including equality cases for the base sum ≤ 10M − 3, are asserted.
+- **Field generation (Theorem 1.2, selected part).** In the same family, every nonzero rational redistribution with zero total mass has directional derivative of D generating Q(D).
+- **Sharp full-simplex modulus (Theorem 1.3, selected part).** For M ≥ 1 and radius ε ≥ 0, the greatest attainable |D(p) − D(q)| at total variation distance ≤ ε equals M²/(M+1)^(2+2/M) times t(1−t), t = min(ε,1/2).
 
-## Explore the research
+The statements do not include the Gaussian probabilistic reduction (Proposition 2.1 in the paper), all derivative independence claims, or nonattainment inside the dense family. The reference article supplies the scientific results; this selection makes no independent novelty claim.
 
-The [paper catalogue](papers/README.md) groups preprints by subject and gives a short summary of each result. The [bilingual website](https://math.a-martinevski.com/publications/) adds English and Russian introductions, full abstracts and publication history.
+[Challenge.lean](Challenge.lean) contains the explicit definitions and statements with three intentional proof holes. [Solution.lean](Solution.lean) proves them using the included modules, and [comparator.json](comparator.json) selects exactly those declarations. No hole is asserted in Solution. [formalization.yaml](formalization.yaml) identifies the release and scope. [ORIGIN.json](ORIGIN.json) maps the 22 adapted modules to the published source; proof bodies are unchanged.
 
-- [Sharp dependence profiles](papers/P01/) give the largest possible gap for complex variables of modulus at most one with prescribed mean moduli. The paper describes all extremizers.
-- [Prescribed marginals](papers/P02/) link sharp bounds to complete mixability, with exact results for uniform and spline laws and a strict gap for Gaussian laws.
-- [Fourier factorization and planar GHZ correlations](papers/P04/) determine the constants for four or more parties. The three-party lower bound includes computer verification. The exact three-party constant remains open.
-- The paper on [three qubits and zeta zeros](papers/P52/) derives conditional arithmetic restrictions on admissible Bell functionals. This paper proves neither the Riemann hypothesis nor the exact three-party constant.
+## Reproduce
 
-[Selected mathematical results](https://math.a-martinevski.com/achievements.html) · [Bibliography and version DOIs](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/CITATION.md)
+Lean 4.35.0; Mathlib f0b4c8150aa0dbc758aff1291410c5ae335aff3a. `lake exe cache get` and `lake build Challenge Solution`. The external mechanical preflight uses the pinned official Palomar workflow; a successful clean build is not an official Comparator or registry result. No independent human fidelity review is claimed.
 
-## Formal proofs
-
-The [Lean 4 catalogue](formal/README.md) links statements in the papers to their formal counterparts and build instructions. The [first companion](https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/formal/P01) covers [17 statements and 32 declarations](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/formal/P01/STATEMENTS.md) in the [third edition of the universal profile paper](https://doi.org/10.5281/zenodo.24300033). The same statement blocks appear verbatim in the second edition. See the [version history](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/formal/P01/README.md) for the scope of comparison. [Lean 1.0.0](https://math.a-martinevski.com/software/P01-Lean-1.0.0.zip) is distributed under Apache-2.0.
-
-## Earlier published research
-
-A. V. Martinevskii and Yu. S. Kharin. *Estimation of stochastic dependence and testing for the N-dimensional uniformity by sample characteristic functions.* In *Probabilistic Methods in Discrete Mathematics*, 2002, starting p. 227. The [German National Library contents listing](https://d-nb.info/964176513/04) documents the chapter title and starting page. A chapter DOI has not been verified. This work is listed separately from the Zenodo preprints.
-
-## Publication and reproducibility
-
-Use the published title and version DOI when citing a paper. Each version has a distinct DOI. The concept DOI links its release history. Supplementary PDFs belong to the same publication, including the [GHZ proof supplement](papers/P04/). Computation-dependent results are identified explicitly. Numerical exploration alone does not establish a proof.
-
-The public catalogue lists verified Zenodo releases. Manuscript drafts, research logs and publication operations stay private. For new releases, Zenodo holds the article PDF and any scientific supplements in PDF. The paper page in GitHub connects these files with the corresponding TeX sources, dependencies, computational materials and formal proofs where available. Earlier records keep their original attachments.
-
-**Historical files.** The three original folders under `papers/01-…` through `papers/03-…` and the root `SHA256SUMS` belong to the GitHub release of 28 September 2026. Consult the article page for the current PDF. The original checksums apply only to that historical release.
-
-[Website source](https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/website) · [Publication data](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/website/data/publications.json) · [Updates](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/website/data/news.json) · [Publication checks](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/docs/PUBLICATION_DATA.md) · [Historical release notes](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/RELEASE_NOTES.md)
-
-## Authorship and AI disclosure
-
-AI systems assisted with mathematical exploration, proof critique, symbolic and numerical checking, literature searches and manuscript preparation, as disclosed in the individual papers. Alexandr Martinevski is responsible for the mathematical content. The preprints carry no claim of journal peer review unless explicitly documented in their records.
+License: Apache-2.0.

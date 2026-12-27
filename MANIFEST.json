@@ -1,0 +1,172 @@
+{
+  "source_public_commit": "320c48f6d30e616b31fdeaaac994e8cbad447055",
+  "article_doi": "10.5281/zenodo.25674199",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "CF/P33/BaseCost.lean",
+      "sha256": "efb4272894fa6dde1636e957f10c6025338e317eed983b4c331ea971e4eebb05",
+      "bytes": 9891
+    },
+    {
+      "path": "CF/P33/Denominator.lean",
+      "sha256": "d3e42564830f379cbb3f477ba36010ca91af0209546dbd7e788488bf0f8735a8",
+      "bytes": 13357
+    },
+    {
+      "path": "CF/P33/Envelope.lean",
+      "sha256": "3bea5246df9cc16219d7bae18faf36d949b47c3e78b286a13a82892643628c59",
+      "bytes": 6624
+    },
+    {
+      "path": "CF/P33/Field.lean",
+      "sha256": "71bf86623e36528222c6670f402f2fda70f9b60a06482681a0681eb625e26cea",
+      "bytes": 14443
+    },
+    {
+      "path": "CF/P33/Independence.lean",
+      "sha256": "13cfe1dc12b2a819c1d3b82145863ae13365fcb82aa5e8ba7b57b1d465989258",
+      "bytes": 24948
+    },
+    {
+      "path": "CF/P33/Inertia.lean",
+      "sha256": "9b8d1c5d4fe7abd57174085c40ab0c51ea94bddcdff8d38531062f0ad5d210f6",
+      "bytes": 18357
+    },
+    {
+      "path": "CF/P33/InertiaQ.lean",
+      "sha256": "c00f8788788f4909f4078d8f65ff1984e3e29c182f902f4dccc29596eb36e2cf",
+      "bytes": 8902
+    },
+    {
+      "path": "CF/P33/Irreducible.lean",
+      "sha256": "26d28867b446579dcc54b15cf9b0b53e9cb83b59fa1c5aa87550dcdb25c6b05b",
+      "bytes": 14171
+    },
+    {
+      "path": "CF/P33/Local.lean",
+      "sha256": "0a18b2fcf708f96a3841228fd86d3b4630c9fd9d0d58b0862ff429ebaf9f39a4",
+      "bytes": 15173
+    },
+    {
+      "path": "CF/P33/Main.lean",
+      "sha256": "1de081cf279c4a5e15f0b5d627101b53c91b8cd487930b999166ae83dbf02df7",
+      "bytes": 13480
+    },
+    {
+      "path": "CF/P33/Model.lean",
+      "sha256": "b3696c3c3da8212b257a2983fbdacda9e35a140c8b4e5cbdfef07bd71c8c2b5e",
+      "bytes": 18264
+    },
+    {
+      "path": "CF/P33/Modulus.lean",
+      "sha256": "bc039b931d5f84c79f35f9327484f75fd67bf20f64a39f703cc6b14a8181e76e",
+      "bytes": 26214
+    },
+    {
+      "path": "CF/P33/PairPoly.lean",
+      "sha256": "9abd450e729a787b2918cf604bf8a16b5f1ad1f71778433e37cac4739b0ca26b",
+      "bytes": 12297
+    },
+    {
+      "path": "CF/P33/Perm.lean",
+      "sha256": "484f7597b2d6a238720863202700212701eb461e6b9eecf3f4955b3224cef0b9",
+      "bytes": 16135
+    },
+    {
+      "path": "CF/P33/Residue.lean",
+      "sha256": "e655c9bb168505313c04d7ac79a02ab28e7845edaec719f9a501fb84296cac0e",
+      "bytes": 12994
+    },
+    {
+      "path": "CF/P33/Response.lean",
+      "sha256": "0e5a033ce8899d0c5341bf7f963fe86efa5cb209c1defbd4b58e5d616d5a2c2e",
+      "bytes": 14601
+    },
+    {
+      "path": "CF/P33/Side.lean",
+      "sha256": "73d37d8629d0df6bafc872887b487c68bab494e68c9c2ea1a57ad42f6e5d35d7",
+      "bytes": 13272
+    },
+    {
+      "path": "CF/P33/Source.lean",
+      "sha256": "c1dba2e8878c08d8f774c8ceea398ef55db31a2b1dd07caeaad328c160cedb05",
+      "bytes": 17561
+    },
+    {
+      "path": "CF/P33/Symmetric.lean",
+      "sha256": "1edb32fbd35f14920f0fb52bfe8ef965d4fe15ac8754fa33c0726a4d38b39913",
+      "bytes": 10317
+    },
+    {
+      "path": "CF/P33/Tail.lean",
+      "sha256": "b01711b829879e6ab95828cd2f76229b2367184d4518c0f3d1aa7479bcb6ab47",
+      "bytes": 6680
+    },
+    {
+      "path": "CF/P33/Variance.lean",
+      "sha256": "2b00129d9b0f9affea4cbf4a76790fe7629128df1ad8d4b0599f2c8dfad8af0a",
+      "bytes": 15506
+    },
+    {
+      "path": "CF/P33/Weights.lean",
+      "sha256": "d735f700fdb69a1afcb02c20155a29afa489b509bb412913818e8bc306c974cb",
+      "bytes": 11568
+    },
+    {
+      "path": "Challenge.lean",
+      "sha256": "446c347d0568877b6d2d635e031ab3e618edbcd42a0c7d8c48157697cb7cfa13",
+      "bytes": 7704
+    },
+    {
+      "path": "Solution.lean",
+      "sha256": "08f8b04f5e9d3c3b52cf02f42d64b3c42c8ad6ee6ac09aa0cbde6b24af4fe9c2",
+      "bytes": 1341
+    },
+    {
+      "path": "comparator.json",
+      "sha256": "7b645cc4849bc09e9c2168f6cadae2a02bea26643efdff2c79b85158f2123f56",
+      "bytes": 341
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "f5e6b6258c6cdb401824b61d087c6dd090fbc704d419ea80ffedae886a2f2f7d",
+      "bytes": 3545
+    },
+    {
+      "path": "lakefile.lean",
+      "sha256": "0028113daee269dd615c1e81d4698d10f750120f8114811227f400bdfb72e741",
+      "bytes": 700
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "bytes": 25
+    },
+    {
+      "path": "formalization.yaml",
+      "sha256": "b73f9328530d0d67719049c2d991f30388c80b05b2d127511165ec4eee207914",
+      "bytes": 3838
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "README.md",
+      "sha256": "610350d496e2f99071dce6a1b1c6dbfadfd0119573ea8cac58073641aaf9d008",
+      "bytes": 2607
+    },
+    {
+      "path": "ORIGIN.json",
+      "sha256": "d5f63fbde4d7132839acf5966639db384d4a176ca6acc359945066da0a56caf9",
+      "bytes": 8089
+    },
+    {
+      "path": ".github/workflows/palomar-preflight.yml",
+      "sha256": "35031f82f66b272ae75042e17344fa5de6ee1653b6961a23919cec4370d571fb",
+      "bytes": 792
+    }
+  ]
+}
