@@ -1,7 +1,7 @@
 {
   "schema": "cf-publications/v3",
   "source_repo": "alexmartinevski/CF-Dependence-Public",
-  "curated_on": "2026-12-18",
+  "curated_on": "2026-12-27",
   "editorial_policy": {
     "source": "Claims summarized from published manuscript snapshots, not independently re-proved",
     "latest_reconciliation": "Keep source DOI fixed until highlights are checked against a newer public version",
@@ -1680,6 +1680,83 @@
               "md5": "13630a19f1bd509fcaa0c54b3f3dbb1a",
               "size_bytes": 472077
             }
+          }
+        ]
+      }
+    },
+    "P33": {
+      "identity": {
+        "title": "Fourier dependence maxima of prescribed odd degree in Gaussian scale mixtures",
+        "area": "harmonic",
+        "topics": [
+          "Fourier dependence",
+          "Gaussian scale mixtures",
+          "Algebraic degree"
+        ],
+        "keywords": [
+          "Characteristic functions",
+          "Fourier dependence",
+          "Gaussian scale mixtures",
+          "Algebraic degree",
+          "Critical values",
+          "Galois groups",
+          "Newton polygons",
+          "Total variation",
+          "Modulus of continuity"
+        ]
+      },
+      "science": {
+        "summary": {
+          "en": "A finite Gaussian mixture with rational weights can have a Fourier dependence maximum of any odd algebraic degree from five onwards. A single rational transfer of mass reveals the same number field through its derivative.",
+          "ru": "У конечной гауссовской смеси с рациональными весами максимум фурье-меры зависимости может иметь любую нечётную алгебраическую степень от пяти. Производная по рациональному переносу массы порождает то же числовое поле."
+        },
+        "results": [
+          {
+            "en": "For every M ≥ 3 there are M + 1 positive rational weights of common denominator at most 10M − 3 giving degree N = 2M − 1 and normal closure group S_N. The minimum denominator is determined within the constructed congruence family.",
+            "ru": "Для каждого M ≥ 3 построены M + 1 положительных рациональных весов с общим знаменателем не более 10M − 3. Степень максимума равна N = 2M − 1, группа нормального замыкания равна S_N. Минимальный знаменатель найден внутри построенного класса сравнений.",
+            "evidence": "thm:main"
+          },
+          {
+            "en": "In that dense family the maximum and every directional derivative along a nonzero rational zero-sum vector generate the same field. The unit, the maximum and the M coordinate derivatives are linearly independent over the rationals.",
+            "ru": "В этом плотном семействе максимум и производная по любому ненулевому рациональному направлению с нулевой суммой порождают одно поле. Единица, максимум и M координатных производных линейно независимы над полем рациональных чисел.",
+            "evidence": "thm:response"
+          },
+          {
+            "en": "At total variation radius ε ≥ 0 the exact modulus on the simplex for M ≥ 1 is M²t(1−t)/(M+1)^(2+2/M), where t = min(ε, 1/2). For M ≥ 3 the same supremum holds within the family and is unattained there at positive radius.",
+            "ru": "Для M ≥ 1 на симплексе точный модуль по полной вариации при ε ≥ 0 равен M²t(1−t)/(M+1)^(2+2/M), где t = min(ε, 1/2). Для M ≥ 3 в построенном классе супремум тот же, но при положительном радиусе он не достигается.",
+            "evidence": "thm:modulus"
+          }
+        ],
+        "abstract_html": "<p>For each odd integer N = 2M − 1 ≥ 5, we construct a bivariate Gaussian scale mixture whose uniform Fourier dependence measure has algebraic degree N over the rationals. The M + 1 mixing probabilities are positive and rational, with a common denominator at most 10M − 3.</p>\n<p>The maximum and the transformed maximizing frequency generate the same number field. Its normal closure has the full symmetric group of degree N as its Galois group. On a dense family of mixing laws, every nonzero rational redistribution of mass gives a directional derivative generating this field. We determine the least denominator within this family and show that it equals 10M − 3 for infinitely many M.</p>\n<p>We also determine the exact modulus of continuity of the maximum in total variation of the mixing law. The supremum is unchanged in the dense family, where no pair attains it at positive radius.</p>",
+        "results_source_record_id": 25674199
+      },
+      "publication": {
+        "status": "published",
+        "concept_doi": "10.5281/zenodo.25674198",
+        "first_published_on": "2026-12-27",
+        "last_version_on": "2026-12-27",
+        "version_index": 1,
+        "version_index_evidence": "Public Zenodo record 25674199 verified after author Publish via public-record API; published status, DOI lineage, metadata and exact PDF MD5/size match.",
+        "changes": [],
+        "releases": [
+          {
+            "record_id": 25674199,
+            "version_doi": "10.5281/zenodo.25674199",
+            "published_on": "2026-12-27",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P33_v1.pdf",
+              "size_bytes": 505034,
+              "md5": "349d9104e65278cd64877fbd1feb4542"
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P33_v1.pdf",
+                "size_bytes": 505034,
+                "md5": "349d9104e65278cd64877fbd1feb4542"
+              }
+            ]
           }
         ]
       }

@@ -238,6 +238,16 @@
         "P21"
       ]
     },
+    "P33": {
+      "description": "Rational Gaussian mixtures whose maximum Fourier dependence has any prescribed odd algebraic degree from five onwards.",
+      "plain": {
+        "en": "How complicated can a measure of dependence be when all the mixing probabilities are rational? Take two independent standard normal variables and multiply both by the same random scale. The resulting variables have zero covariance, but their squares move together. We measure dependence by the largest gap between their joint characteristic function and the product of its marginals. For example, choose variances 1, 2, 3 and 4 with probabilities (4,5,10,4)/23. The maximum has algebraic degree five. Moving a small amount of mass from variance 1 to variance 2 reveals the whole quintic field through the rate of change of the maximum.",
+        "ru": "Две независимые стандартные нормальные величины умножаем на один и тот же случайный масштаб. Их ковариация нулевая, но квадраты зависимы. Измерим зависимость максимальным отклонением совместной характеристической функции от произведения маргинальных. Если дисперсии 1, 2, 3, 4 выбраны с вероятностями (4, 5, 10, 4)/23, то алгебраическая степень максимума равна пяти. Скорость изменения максимума при переносе вероятности с первой дисперсии на вторую порождает то же поле степени пять."
+      },
+      "related": [
+        "P01"
+      ]
+    },
     "P52": {
       "description": "Conditional links between the planar three-qubit GHZ constant and zeros of the Riemann zeta function. The conjectured exact value of κ₃ is not proved.",
       "plain": {

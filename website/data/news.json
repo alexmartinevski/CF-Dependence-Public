@@ -2,6 +2,19 @@
   "schema": "cf-publication-updates/v1",
   "entries": [
     {
+      "date": "2026-12-27",
+      "kind": "publication_release",
+      "source": "https://doi.org/10.5281/zenodo.25674199",
+      "title": {
+        "en": "P33: new paper",
+        "ru": "P33: новая статья"
+      },
+      "summary": {
+        "en": "A finite Gaussian mixture with rational weights can have a Fourier dependence maximum of any odd algebraic degree from five onwards. A single rational transfer of mass reveals the same number field through its derivative.",
+        "ru": "У конечной гауссовской смеси с рациональными весами максимум фурье-меры зависимости может иметь любую нечётную алгебраическую степень от пяти. Производная по рациональному переносу массы порождает то же числовое поле."
+      }
+    },
+    {
       "date": "2026-11-30",
       "kind": "collection_update",
       "source": "https://doi.org/10.5281/zenodo.24300033",

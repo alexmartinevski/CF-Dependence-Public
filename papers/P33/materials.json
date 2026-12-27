@@ -1,0 +1,23 @@
+{
+  "version_doi": "10.5281/zenodo.25674199",
+  "files": [
+    {
+      "path": "P33_v1.pdf",
+      "label": "Published PDF (local copy)",
+      "bytes": 505034,
+      "sha256": "9471f313be5a9c76b89e99a72d03d0f5771859c1c4adf2226ab826c152c43d28"
+    },
+    {
+      "path": "P33_v1.tex",
+      "label": "TeX source",
+      "bytes": 63846,
+      "sha256": "8bb988107e0855915f7bd049a7478f4410f8dd0bc008d688553155fe4796d7a4"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "label": "Build instructions",
+      "bytes": 1135,
+      "sha256": "a8eb0bd94baa8d1d86c35a626d6573010d3eb6361c02f4018452df5d260d3430"
+    }
+  ]
+}

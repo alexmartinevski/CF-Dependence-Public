@@ -2,7 +2,7 @@
 
 # Research papers
 
-**22 published preprints** · [Lean 4 proofs](../formal/README.md) · [Bilingual catalogue](https://math.a-martinevski.com/publications/) · [Citations](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/CITATION.md)
+**23 published preprints** · [Lean 4 proofs](../formal/README.md) · [Bilingual catalogue](https://math.a-martinevski.com/publications/) · [Citations](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/CITATION.md)
 
 Choose a paper for its results, files and publication history. Cite its published title and version DOI.
 
@@ -93,6 +93,10 @@ Exact intrinsic Fourier geodesics for scalar Gaussian location–scale laws, wit
 **[Gaussian Free-Shear Geodesics and Fourier Contact Thresholds](P27/)**
 
 Coupled Gaussian covariance shear has a finite interval of zero extra intrinsic Fourier length; the exact threshold reduces to convex control and has fifth-order asymptotics. [DOI](https://doi.org/10.5281/zenodo.23406555)
+
+**[Fourier dependence maxima of prescribed odd degree in Gaussian scale mixtures](P33/)**
+
+A finite Gaussian mixture with rational weights can have a Fourier dependence maximum of any odd algebraic degree from five onwards. A single rational transfer of mass reveals the same number field through its derivative. [DOI](https://doi.org/10.5281/zenodo.25674199)
 
 ## Statistical inference
 
