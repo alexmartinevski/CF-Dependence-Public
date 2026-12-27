@@ -1,0 +1,40 @@
+name: P33 R09 public artifact readback
+on:
+  push:
+    branches: ['palomar/audit-p33-r09']
+    paths: ['.github/workflows/palomar-artifact-readback-r09.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  readback:
+    if: github.repository == 'alexmartinevski/CF-Dependence-Public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Fetch already public official artifact; verify immutable ZIP digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api --method GET repos/alexmartinevski/CF-Dependence-Public/actions/artifacts/17987172304/zip > "$RUNNER_TEMP/report.zip"
+          echo "9ab5bebf2350326a74718a63bce4d26743ad812e9fe47c24cb58785bee41f09e  $RUNNER_TEMP/report.zip" | sha256sum --check
+      - name: Read and verify exact official JSON; emit public evidence only
+        run: |
+          python3 -I - <<'PY'
+          import zipfile, json, os, hashlib, base64
+          with zipfile.ZipFile(os.environ["RUNNER_TEMP"] + "/report.zip") as z:
+              assert z.namelist()==["mechanical-report.json"]
+              assert z.getinfo("mechanical-report.json").file_size < 4*1024*1024
+              raw=z.read("mechanical-report.json")
+          r=json.loads(raw)
+          assert r["status"]=="pass" and r["stage"]=="complete" and r["errors"]==[]
+          assert r["source"]["commit"]=="4562f98b31b867cd8a30c7565feba19498cb9de6"
+          assert r["comparator"]["path"]=="comparator-P33.json"
+          assert r["workflow_url"]=="https://github.com/alexmartinevski/CF-Dependence-Public/actions/runs/52136355294"
+          assert r["submission"]["submission_id"]=="p33preflr009"
+          print("PUBLIC_REPORT_SHA256="+hashlib.sha256(raw).hexdigest())
+          enc=base64.b64encode(raw).decode("ascii")
+          for i in range(0,len(enc),2000):
+              print("PUBLIC_REPORT_B64="+enc[i:i+2000])
+          PY
