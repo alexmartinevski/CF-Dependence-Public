@@ -149,6 +149,11 @@ def load_data(root):
         if len(s["keywords"])<4 or len(set(s["keywords"]))!=len(s["keywords"]):
             raise ValueError("Missing or duplicated keywords")
         sanitized_abstract(s["description_html"])
+        sanitized_abstract(s["description_html_ru"])
+        if not s.get("title_ru") or s["title_ru"] != p.get("title_ru"):
+            raise ValueError("Missing or inconsistent Russian title")
+        if len(s["keywords_ru"]) != len(s["keywords"]) or len(set(s["keywords_ru"])) != len(s["keywords_ru"]):
+            raise ValueError("Missing or duplicated Russian keywords")
     return papers,scholarly
 
 
@@ -276,9 +281,10 @@ def localized(en,ru,tag="span",class_name=""):
     return f'<{tag}{cls} data-en="{esc(en)}" data-ru="{esc(ru)}">{esc(en)}</{tag}>'
 
 
-def langlink(href,label,css=""):
+def langlink(href,label,css="",ru=None):
     cls=f' class="{css}"' if css else ""
-    return f'<a{cls} data-preserve-lang data-base-href="{esc(href)}" href="{esc(href)}">{esc(label)}</a>'
+    content=localized(label,ru) if ru else esc(label)
+    return f'<a{cls} data-preserve-lang data-base-href="{esc(href)}" href="{esc(href)}">{content}</a>'
 
 
 def page_head(title,description,canonical,asset_prefix,assets,scholar=False,record=None,local_pdf=None,kind="WebPage"):
@@ -336,8 +342,8 @@ def site_nav(asset_prefix):
     return f"""<header class="scholar-top"><div class="wrap scholar-nav">
       {langlink(asset_prefix,"CF Dependence","scholar-brand")}
       <nav aria-label="Research navigation">
-        {langlink(asset_prefix+"publications/","All papers")}
-        {langlink(asset_prefix+"author/","Author & ORCID")}
+        {langlink(asset_prefix+"publications/","All papers",ru="Все статьи")}
+        {langlink(asset_prefix+"author/","Author & ORCID",ru="Автор и ORCID")}
         <button type="button" class="language" data-lang-toggle aria-label="Переключить интерфейс на русский">Русский</button>
       </nav></div></header>"""
 
@@ -345,7 +351,7 @@ def site_nav(asset_prefix):
 def page_footer(asset_prefix):
     return f"""<footer class="scholar-footer"><div class="wrap">
       <span>© CF Dependence · {esc(AUTHOR)}</span>
-      <span>{langlink(asset_prefix,"Research programme")}</span>
+      <span>{langlink(asset_prefix,"Research programme",ru="Научная программа")}</span>
     </div></footer>"""
 
 
@@ -353,6 +359,7 @@ def paper_page(p,rec,assets,has_pdf,reader=None,titles=None):
     code=p["code"]
     canonical=f"{DOMAIN}/publications/{code}/"
     abstract,plain=sanitized_abstract(rec["description_html"])
+    abstract_ru,_=sanitized_abstract(rec["description_html_ru"])
     filename=rec["pdf_filename"]
     direct=f"https://zenodo.org/records/{rec['record_id']}/files/{urllib.parse.quote(filename)}?download=1"
     download=urllib.parse.quote(filename) if has_pdf else direct
@@ -371,8 +378,8 @@ def paper_page(p,rec,assets,has_pdf,reader=None,titles=None):
         data["license"]=licence_url(rec["license"])
     if pdf:
         data["encoding"]={"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":pdf}
-    sources="".join(f'<li>{esc(x)}</li>' for x in rec["keywords"])
-    facts="".join(f"<li>{esc(h['en'])}</li>" for h in p["highlights"])
+    sources="".join(localized(en,ru,tag="li") for en,ru in zip(rec["keywords"],rec["keywords_ru"],strict=True))
+    facts="".join(localized(h["en"],h["ru"],tag="li") for h in p["highlights"])
     abstract_doi=rec.get("description_source_doi",rec["version_doi"])
     abstract_provenance=('<p class="scholar-caution">'
         +localized("Published source for this abstract", "Опубликованный источник аннотации")
@@ -447,7 +454,7 @@ def paper_page(p,rec,assets,has_pdf,reader=None,titles=None):
     if related:
         related_markup=('<section class="scholar-related" id="related-papers"><h2>'
             +localized("Related papers","Связанные работы")+'</h2><ul>'
-            +"".join(f'<li><span class="code">{x}</span> '+langlink(f"../{x}/",titles[x])+'</li>'
+            +"".join(f'<li><span class="code">{x}</span> '+langlink(f"../{x}/",titles[x]["en"],ru=titles[x]["ru"])+'</li>'
                      for x in related)+'</ul></section>')
     cited_markup=cited_by_section([w for w in reader["cited_by"] if code in w["papers"]])
     description=entry["description"] if entry else short_description(p["summary"]["en"])
@@ -456,13 +463,16 @@ def paper_page(p,rec,assets,has_pdf,reader=None,titles=None):
         head,ld_script(data),"</head><body class=\"scholar-paper\">",site_nav("../../"),
         '<main class="wrap scholar-layout"><article>',
         f'<div class="overline">{esc(code)} · {localized("RESEARCH PREPRINT","НАУЧНЫЙ ПРЕПРИНТ")}</div>',
-        f'<h1 class="scholar-title">{esc(title)}</h1>',
+        f'<h1 class="scholar-title">{localized(title,rec["title_ru"])}</h1>',
         f'<p class="scholar-author citation_author">{esc(AUTHOR)} · <a href="https://orcid.org/{ORCID}" rel="me noopener noreferrer">ORCID {ORCID}</a></p>',
         f'<p class="scholar-date">{localized("Published version","Опубликованная версия")}: <time datetime="{esc(rec["publication_date"])}">{esc(rec["publication_date"])}</time> · DOI <a href="{esc(version)}">{esc(rec["version_doi"])}</a></p>',
         creation_note,
         context_markup,
         f'<section id="abstract" class="scholar-abstract"><h2>{localized("Abstract","Аннотация")}</h2>',
-        abstract,abstract_provenance,"</section>",
+        '<div data-show-lang="en" lang="en">'+abstract+'</div>',
+        '<div data-show-lang="ru" lang="ru" hidden>'+abstract_ru+'</div>',
+        '<p data-show-lang="ru" lang="ru" hidden class="scholar-caution">Русский перевод опубликованной аннотации.</p>',
+        abstract_provenance,"</section>",
         plain_markup,
         '<section class="scholar-keywords"><h2>'+localized("Keywords","Ключевые слова")+'</h2>',
         '<ul class="scholar-keyword-list">'+sources+"</ul></section>",
@@ -550,10 +560,10 @@ def bibliography_page(papers,records,assets,earlier=(),cited_by=()):
                 +localized("Updated research context", "Обновлённый научный контекст")+'</a></p>')
         items.append(
             f'<li class="scholar-list-item"><span class="code">{p["code"]}</span> '
-            +langlink(href,r["title"])
+            +langlink(href,r["title"],ru=r["title_ru"])
             +f'<div class="scholar-list-meta">{esc(AUTHOR)} · {esc(r["publication_date"])} · '
             +f'<a href="https://doi.org/{esc(r["version_doi"])}">DOI: {esc(r["version_doi"])}</a></div>'
-            +f'<p>{esc(p["summary"]["en"])}</p>'+context_link+'</li>'
+            +localized(p["summary"]["en"],p["summary"]["ru"],tag="p")+context_link+'</li>'
         )
     listing="".join(items)
     data={"@context":"https://schema.org","@type":"CollectionPage","name":"CF Dependence research papers",
@@ -563,7 +573,7 @@ def bibliography_page(papers,records,assets,earlier=(),cited_by=()):
     return "\n".join([
         head,ld_script(data),"</head><body class=\"scholar-index\">",site_nav("../"),
         '<main class="wrap scholar-layout"><article>',
-        '<div class="overline">CF DEPENDENCE · PUBLICATIONS</div>',
+        '<div class="overline">'+localized("CF DEPENDENCE · PUBLICATIONS","CF DEPENDENCE · ПУБЛИКАЦИИ")+'</div>',
         '<h1 class="scholar-title">'+localized("Research papers","Научные статьи")+"</h1>",
         '<p class="scholar-lead">'+localized(
            f"{count} research preprints. Each paper has a permanent, machine-readable page with its full published description, citation identifiers and links to the original Zenodo version.",
@@ -588,12 +598,12 @@ def author_page(papers,records,assets,earlier=()):
     rows=[]
     for p in sorted(papers,key=lambda x:int(x["code"][1:])):
         rec=records[p["code"]]
-        rows.append(f'<li>{langlink("../publications/"+p["code"]+"/",rec["title"])}'
+        rows.append(f'<li>{langlink("../publications/"+p["code"]+"/",rec["title"],ru=rec["title_ru"])}'
                     +f' · <a href="https://doi.org/{esc(rec["version_doi"])}">{esc(rec["version_doi"])}</a></li>')
     return "\n".join([
         head,ld_script(data),"</head><body class=\"scholar-author-page\">",site_nav("../"),
         '<main class="wrap scholar-layout"><article>',
-        '<div class="overline">RESEARCHER · ORCID</div>',
+        '<div class="overline">'+localized("RESEARCHER · ORCID","ИССЛЕДОВАТЕЛЬ · ORCID")+'</div>',
         f'<h1 class="scholar-title">{AUTHOR}</h1>',
         '<p class="scholar-lead">'+localized("Independent researcher","Независимый исследователь")+'</p>',
         f'<p><strong>ORCID:</strong> <a rel="me noopener noreferrer" href="https://orcid.org/{ORCID}">{ORCID}</a></p>',
@@ -617,7 +627,7 @@ def build(source,dest,repo_root=None,fetch_pdfs=False,cache_dir=None):
     papers,records=load_data(source)
     earlier=load_earlier_publications(source)
     reader=load_reader_pages(source,{p["code"] for p in papers})
-    titles={code:rec["title"] for code,rec in records.items()}
+    titles={code:{"en":rec["title"],"ru":rec["title_ru"]} for code,rec in records.items()}
     styles=(dest/"assets/site.css").read_bytes()
     scholar_js=(dest/"assets/scholar.js").read_bytes()
     hashes={"css":hashlib.sha256(styles).hexdigest()[:16],"js":hashlib.sha256(scholar_js).hexdigest()[:16]}

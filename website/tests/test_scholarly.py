@@ -42,6 +42,10 @@ class ScholarlyIndexingTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.temp.cleanup()
 
+    def test_runtime_language_switch(self):
+        import subprocess
+        subprocess.run(["node", str(ROOT/"tests/test_scholar_language.js")],check=True)
+
     def test_every_paper_has_unique_crawlable_html(self):
         self.assertGreaterEqual(len(self.papers),18)
         codes=set()
@@ -66,7 +70,15 @@ class ScholarlyIndexingTests(unittest.TestCase):
             self.assertNotIn("citation_pdf_url",metas)
             self.assertEqual(metas["robots"],"index,follow")
             self.assertIn('rel="canonical" href="https://math.a-martinevski.com/publications/'+code+'/"',text)
-            self.assertIn('<h1 class="scholar-title">'+scholar.esc(source["title"])+"</h1>",text)
+            self.assertIn('<h1 class="scholar-title">'+scholar.localized(source["title"],source["title_ru"])+"</h1>",text)
+            self.assertIn('<div data-show-lang="ru" lang="ru" hidden>',text)
+            self.assertIn(scholar.sanitized_abstract(source["description_html_ru"])[0],text)
+            self.assertIn('data-ru="Все статьи"',text)
+            self.assertIn('data-ru="Автор и ORCID"',text)
+            for result in paper["highlights"]:
+                self.assertIn(scholar.localized(result["en"],result["ru"],tag="li"),text)
+            for en,ru in zip(source["keywords"],source["keywords_ru"],strict=True):
+                self.assertIn(scholar.localized(en,ru,tag="li"),text)
             self.assertIn('class="scholar-author citation_author"',text)
             self.assertIn('id="abstract"',text)
             # Native MathML is emitted before crawling, without JS or CDNs.

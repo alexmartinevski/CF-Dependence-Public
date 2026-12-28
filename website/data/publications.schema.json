@@ -106,7 +106,10 @@
         "title",
         "area",
         "topics",
-        "keywords"
+        "keywords",
+        "title_ru",
+        "topics_ru",
+        "keywords_ru"
       ],
       "additionalProperties": false,
       "properties": {
@@ -133,6 +136,16 @@
         },
         "keywords": {
           "$ref": "#/$defs/strings"
+        },
+        "title_ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topics_ru": {
+          "$ref": "#/$defs/strings"
+        },
+        "keywords_ru": {
+          "$ref": "#/$defs/strings"
         }
       }
     },
@@ -142,7 +155,8 @@
         "summary",
         "abstract_html",
         "results",
-        "results_source_record_id"
+        "results_source_record_id",
+        "abstract_html_ru"
       ],
       "additionalProperties": false,
       "properties": {
@@ -169,6 +183,32 @@
           "type": "integer",
           "minimum": 1,
           "description": "Published record in this paper's lineage supplying the abstract; defaults to the latest release. Independent of the selected-results source."
+        },
+        "abstract_html_ru": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Full Russian translation of abstract_html for the same published source; never changes the original Zenodo description."
+        },
+        "selected_result": {
+          "type": "object",
+          "required": [
+            "title",
+            "text",
+            "formula"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/bilingual"
+            },
+            "text": {
+              "$ref": "#/$defs/bilingual"
+            },
+            "formula": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     },

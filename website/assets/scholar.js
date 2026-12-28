@@ -9,10 +9,16 @@
     else url.searchParams.delete("lang");
   }
   function applyLanguage() {
+    document.documentElement.lang=language;
+    document.querySelectorAll("[data-show-lang]").forEach(el=>{
+      el.hidden=el.getAttribute("data-show-lang")!==language;
+    });
     document.querySelectorAll("[data-en][data-ru]").forEach(el=>{
       el.textContent=el.getAttribute(language==="ru"?"data-ru":"data-en");
       el.setAttribute("lang",language);
     });
+    const heading=document.querySelector("h1.scholar-title");
+    if(heading)document.title=heading.textContent.trim()+" — CF Dependence";
     document.querySelectorAll("[data-preserve-lang]").forEach(el=>{
       const href=el.getAttribute("data-base-href");
       if(!href)return;

@@ -118,12 +118,42 @@ def splice(source,beg,end,replacement):
     return source[:i+len(beg)]+"\n"+replacement+"\n      </div>\n      "+source[j:]
 
 
+def selected_results(root):
+    """Use the canonical publication view; no duplicate manually maintained cards."""
+    catalogue=json.loads((root/"data/papers.json").read_text(encoding="utf-8"))
+    cards=[]
+    for paper in catalogue["papers"]:
+        result=paper.get("selected_result")
+        if result is None:
+            continue
+        code=paper["code"]
+        if paper["status"]!="published" or not re.fullmatch(r"P[0-9]{2}",code):
+            raise ValueError("Invalid selected-result paper")
+        title,text,formula=result["title"],result["text"],result["formula"]
+        cards.append(
+            f'<article class="achievement-preview-item" data-selected-result="{code}">'
+            f'<div class="achievement-preview-meta">{code} <span {localized_attrs("Exact under stated assumptions","Точно при указанных условиях")}>Exact under stated assumptions</span></div>'
+            f'<h3><a href="publications/{code}/" data-key-work-code="{code}" {localized_attrs(title["en"],title["ru"])}>{e(title["en"])}</a></h3>'
+            f'<p {localized_attrs(text["en"],text["ru"])}>{e(text["en"])}</p>'
+            f'<div class="achievement-preview-formula" role="math">{e(formula)}</div>'
+            '</article>')
+    return "\n".join(cards)
+
+
 def build(root):
     root=Path(root)
     events=entries(root)
     index=root/"index.html"
     news=root/"news.html"
     home=index.read_text(encoding="utf-8")
+    begin="<!-- SELECTED_RESULTS_BEGIN -->"
+    end="<!-- SELECTED_RESULTS_END -->"
+    if home.count(begin)!=1 or home.count(end)!=1:
+        raise ValueError("Missing or duplicated selected-result markers")
+    first,last=home.index(begin)+len(begin),home.index(end)
+    if first>last:
+        raise ValueError("Selected-result markers out of order")
+    home=home[:first]+"\n"+selected_results(root)+"\n"+home[last:]
     full=news.read_text(encoding="utf-8")
     home=splice(home,
         '<div class="news-items" id="news-items" aria-live="polite">',

@@ -180,9 +180,25 @@ def project(publications):
         require(identity.get("area") in AREA, code + ": unknown science area")
         unique_strings(identity.get("topics"), code + ": topics")
         unique_strings(identity.get("keywords"), code + ": keywords")
+        require(nonempty(identity.get("title_ru")) and re.search(r"[А-Яа-яЁё]", identity["title_ru"]),
+                code + ": Russian title required")
+        for field in ("topics", "keywords"):
+            unique_strings(identity.get(field + "_ru"), code + ": " + field + " in Russian")
+            require(len(identity[field + "_ru"]) == len(identity[field]),
+                    code + ": bilingual " + field + " count differs")
         bilingual(science.get("summary"), code + ": summary")
         require(nonempty(science.get("abstract_html")),
                 code + ": approved abstract missing")
+        require(nonempty(science.get("abstract_html_ru")) and
+                re.search(r"[А-Яа-яЁё]", science["abstract_html_ru"]),
+                code + ": complete Russian abstract required")
+        featured = science.get("selected_result")
+        if featured is not None:
+            require(isinstance(featured, dict) and set(featured) == {"title", "text", "formula"},
+                    code + ": invalid selected result")
+            bilingual(featured["title"], code + ": selected result title")
+            bilingual(featured["text"], code + ": selected result text")
+            require(nonempty(featured["formula"]), code + ": selected result formula missing")
         if "editorial_context" in paper:
             checked_editorial_context(paper["editorial_context"], code,
                                       publications["curated_on"])
@@ -276,8 +292,10 @@ def project(publications):
         row = {
             "code": code,
             "title": display_title,
+            "title_ru": identity["title_ru"],
             "summary": science["summary"],
             "topics": identity["topics"],
+            "topics_ru": identity["topics_ru"],
             "status": pub["status"],
             "version_doi": latest["version_doi"],
             "concept_doi": concept,
@@ -294,6 +312,8 @@ def project(publications):
             "published_version_dois": [v["version_doi"] for v in releases],
             "releases": history,
         }
+        if featured is not None:
+            row["selected_result"] = featured
         if "record_created_on" in latest:
             row["record_created_on"] = latest["record_created_on"]
         if "editorial_context" in paper:
@@ -306,9 +326,12 @@ def project(publications):
         rows.append(row)
         detailed[code] = {
             "title": title,
+            "title_ru": identity["title_ru"],
             "description_html": science["abstract_html"],
+            "description_html_ru": science["abstract_html_ru"],
             "description_source_doi": "10.5281/zenodo." + str(abstract_source_id),
             "keywords": identity["keywords"],
+            "keywords_ru": identity["keywords_ru"],
             "publication_date": pub["last_version_on"],
             "version_doi": latest["version_doi"],
             "concept_doi": concept,
