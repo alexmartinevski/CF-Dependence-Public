@@ -1,0 +1,1161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The cost of a common choice in arithmetic averages and Dirichlet series},pdfauthor={Alexandr Martinevski},
+  pdfsubject={Preprint, CC BY 4.0},pdfkeywords={Logarithmic density, Dirichlet series, extremal sets, divisibility, common minimizers},
+  pdfdisplaydoctitle=true,bookmarksopen=false,pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rpart}{\operatorname{Re}}
+\title{The cost of a common choice in arithmetic averages\\ and Dirichlet series}
+\author{Alexandr Martinevski\\
+\small Independent Researcher, Lithuania\\
+\small \href{mailto:math@a-martinevski.com}{\texttt{math@a-martinevski.com}}\\
+\small ORCID: \href{https://orcid.org/0009-0000-4230-4414}{0009-0000-4230-4414}}
+\date{28 December 2026}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\AddToHook{env/thebibliography/begin}{\small}
+\AddToHook{env/thebibliography/after}{\normalsize}
+\AddToHook{cmd/thebibliography/after}{\raggedright\setlength{\itemsep}{0.5pt}\addcontentsline{toc}{section}{References}}
+\begin{document}
+\maketitle
+\noindent\small\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.25723086}{10.5281/zenodo.25723086}\normalsize\par\smallskip
+\begin{abstract}
+How much is lost by using one arithmetic sequence over a whole range of scales?
+For a bounded family of nonnegative losses on a set defined by prime exponent bounds, we assume that coprime dilations cannot lower the optimum.
+The separately optimized averages converge in logarithmic mean to a constant $\mathcal J(k)$, while harmonic truncations and the real boundary of the optimized Dirichlet series give a second constant $D$.
+For a profile $k$ of mass $m_k$, the least mean excess of a common choice tends to $m_kD-\mathcal J(k)$.
+The formula holds for every nonnegative integrable profile. For packing inequalities on multiples with uniformly small tails, one infinite sequence attains this limiting minimum for every such profile.
+The ratio $D/\mathcal J(k)$ for unit-mass profiles can be arbitrarily large even for disjoint pairs.
+We also treat sets avoiding prescribed quotients and forbidden configurations.
+\end{abstract}
+\noindent\textbf{Keywords:} Logarithmic density, Dirichlet series, extremal sets, divisibility, common minimizers.\\
+\textbf{MSC2020:} 11N37, 11N25, 11M41.
+
+\section{Two orders of optimization}
+On the odd squarefree integers fix an odd prime $p$ and pair $m$ with
+$pm$ whenever $p\nmid m$. On each pair choose losses $(p^{-2},0)$
+or $(0,1)$. A short prefix that sees only $m$ can make its loss zero.
+A longer prefix can reverse that decision. What does it cost to use
+the same decisions for all prefixes? In this example the ratio of
+the two limiting costs will be exactly $p$.
+
+Let $\N=\{1,2,\ldots\}$, $S\subseteq\N$, $C>0$ and let $\Lcal$ be a
+nonempty subset of $[0,C]^S$. For $v\in\ell^1(S)$ define
+\[
+ g(v)=\inf_{\ell\in\Lcal}\sum_{n\in S}v_n\ell_n .
+\]
+For a probability vector this is the infimum of expected loss under a test on the
+coordinates. For finitely many tests $v_i$ and probabilities $\theta_i$,
+\[
+ g\Big(\sum_i\theta_i v_i\Big)-\sum_i\theta_i g(v_i)
+ =\inf_{\ell\in\Lcal}\sum_i\theta_i
+       \big(\langle v_i,\ell\rangle-g(v_i)\big).
+\]
+In the finite convex setting of \cite{Recovery}, the choice is a point
+$x$ and the coordinates are its losses $\ell_i(x)$. Maximizing the
+test value then measures the cost of a common witness. Here the
+tests are prescribed by arithmetic weights and the family of
+loss sequences need not be convex.
+Our question is what this identity becomes when the tests are
+arithmetic averages and their range grows without bound.
+
+The three expressions
+\[
+ H(x)=\inf_{\ell\in\Lcal}\sum_{n\le x}\ell_n,\qquad
+ A(x)=\inf_{\ell\in\Lcal}\sum_{n\le x}\frac{\ell_n}{n},\qquad
+ V(s)=\inf_{\ell\in\Lcal}\sum_{n\in S}\frac{\ell_n}{n^s}\quad(s>1)
+\]
+allow a new choice at each $x$ or $s$. Sums involving $\ell$ run over $S$.
+Partial summation gives $A(x)\ge H(x)/x+\int_1^x H(t)t^{-2}\dd t$.
+An optimizer for the left side must pay for all the prefixes at once.
+How large can the difference be?
+
+We give conditions implying
+\begin{align}
+ \liminf_{x\to\infty}\frac{H(x)}x
+ &=\lim_{T\to\infty}\frac1{\log T}\int_1^T\frac{H(x)}x\,\frac{\dd x}x
+ =J,\label{eq:J}\\
+ \lim_{x\to\infty}\frac{A(x)}{\log x}
+ &=\lim_{s\downarrow1}(s-1)V(s)=D,\qquad J\le D .\label{eq:D}
+\end{align}
+The logarithmic mean in \eqref{eq:J} also converges in absolute deviation.
+Theorem~\ref{thm:regret} identifies the difference:
+\[
+ D-J=\lim_{T\to\infty}\inf_{\ell\in\Lcal}
+ \frac1{\log T}\int_1^T
+ \frac{\sum_{n\le x}\ell_n-H(x)}x\,\frac{\dd x}x .
+\]
+The choice may depend on $T$ but must be the same throughout $[1,T]$.
+Can one even dispense with the dependence on $T$?
+Theorem~\ref{thm:glue} does so for a class of inequalities on multiples,
+by combining optimizers on successive intervals of $\log n$.
+
+\subsection{Idea of the proof}
+Separate the prime factors at a cutoff $y$. Restricting one decision
+to all the resulting blocks gives a lower bound by their separate
+minima. The key is to retain the nonnegative difference.
+Its integral is exactly the increase in the truncated constant, up to normalization.
+This gives the local limit in Theorem~\ref{thm:scale} and isolates the
+obstruction to ordinary convergence in Theorem~\ref{thm:largest}.
+For one decision over a whole interval the same factorization has
+harmonic weights (Theorem~\ref{thm:series}). A change of variables
+then identifies the cost of the common decision for any integrable profile.
+The optimized value $V$ is a real infimum. Complex arguments will be
+used only for series with fixed coefficients.
+
+\subsection{Relation to earlier work}
+For a set of multiples, Davenport and Erd\H os \cite{DE} identified the logarithmic density with the lower natural density. Balazard \cite[Proposition~4]{Bal} gave the corresponding formula for a fixed arithmetic function increasing under divisibility, using integers with small prime factors. The singleton case of our nonnegative theorem includes the bounded nonnegative version of that result. A set of multiples can also give examples where an ordinary limit fails.
+
+Chung, Erd\H os and Graham \cite[Theorem~2]{CEG} and Khovanova and Konyagin \cite{KK} use decompositions by prime factors in extremal problems. See also Veselinov \cite[Corollary~1.2]{Ves} for forbidden configurations. McNew \cite[Theorem~3]{McN} treats statistics determined by components of a divisor graph. Davis \cite[Theorem~1]{Dav} obtains ordinary asymptotics for classes with a decomposition property. These results have stronger conclusions in their respective settings. Our argument uses a one-sided comparison with block minima. It applies even if no admissible sequence realizes those choices jointly. Sections~\ref{sec:scales} and~\ref{sec:global} explain how to control the resulting error in two different averages.
+
+\subsection{Hypotheses}
+Choose $h_p\in\{0,1,\ldots,\infty\}$ for each prime and let
+\[
+ S=\{n\ge1:\ v_p(n)\le h_p\ \text{for all primes }p\},\qquad
+ \rho=\prod_p(1-p^{-h_p-1})>0
+\]
+with $p^{-\infty}=0$. A finite sieve followed by the union bound for multiples of the remaining forbidden prime powers gives natural density $\rho$. For $m\in S$ put $(D_m v)_{mn}=v_n$, zero elsewhere, whenever $v$ is supported on indices coprime to $m$. Our only structural hypothesis is
+\begin{equation}\label{eq:dilation}
+                  g(D_m v)\ge g(v)\qquad (v\ge0).
+\end{equation}
+For example, it suffices that for every $\ell\in\Lcal$ some $\ell'\in\Lcal$ satisfies
+$\ell'_n\le \ell_{mn}$ for all $n\in S$ coprime to $m$. If these restrictions can be matched exactly, \eqref{eq:dilation} holds for signed $v$ as well.
+In the scale theorem the signed version of the hypothesis allows signed profiles. No closure or convexity of $\Lcal$ is needed. The functional $g$ is superadditive, positively homogeneous, monotone and $C$-Lipschitz in $\ell^1$.
+
+\section{Restricting the primes}
+For real $y\ge1$ write $S_y$ for the elements of $S$ supported on primes at most $y$, and $M_y$ for those supported on primes greater than $y$. Both contain $1$. Set
+\[
+ Z_y=\sum_{d\in S_y}d^{-1}
+ =\prod_{p\le y}\sum_{a=0}^{h_p}p^{-a},
+ \qquad \rho_y=\rho/Z_y .
+\]
+Each $n\in S$ has a unique factorization $n=md$ with $m\in M_y$ and $d\in S_y$. The same sieve shows that $M_y$ has density $\rho_y$. The notation $M_{y,z}=M_y\cap S_z$ for $z\ge y$ gives
+$\sum_{m\in M_{y,z}}1/m=Z_z/Z_y$.
+
+\begin{lemma}\label{lem:product}
+Uniformly in the allowed prime powers, $Z_y\ll 1+\log y$.
+\end{lemma}
+\begin{proof}
+It suffices to take all $h_p=\infty$. Under the probability weights
+$1/(Z_y d)$ on the resulting $S_y$, the expectation of $\log d$ is
+$\sum_{p\le y}(\log p)/(p-1)\le4\log y$.
+Indeed $\lfloor y/p\rfloor\ge y/(2p)$ and
+$\sum_{p\le y}\lfloor y/p\rfloor\log p\le\log(\lfloor y\rfloor!)$.
+At least half the mass lies on $d\le y^8$ by Markov's inequality. Thus $Z_y/2\le1+8\log y$.
+\end{proof}
+For $v\in\ell^1(S)$, nonnegative unless we impose the signed version of \eqref{eq:dilation}, let $v^{(m)}$ have value $v_{md}$ at $d\in S_y$ and zero elsewhere. Splitting a sum according to $m$ gives
+\begin{equation}\label{eq:split}
+ g(v)\ge\sum_{m\in M_y}g(v^{(m)}).
+\end{equation}
+Indeed, use superadditivity and then \eqref{eq:dilation}, passing to the limit by continuity. The series converges absolutely. This inequality permits different optimizers on its right side.
+
+\section{Optimization at each scale}\label{sec:scales}
+
+Let $k$ be a bounded Riemann integrable function supported in $[0,B]$ with $B\ge1$. Take $k\ge0$ under \eqref{eq:dilation}, or allow signed $k$ under its signed version. Put
+\[
+ H_k(X)=\frac{g((k(n/X))_{n\in S})}{X},\quad
+ h_y(t)=g((k(dt)\one_{d\in S_y})_{d\in S}),\quad
+ J_y(k)=\rho_y\int_0^\infty h_y(t)\dd t .
+\]
+Here $k$ is taken to vanish outside its support. Only $t>0$ enters the definition of $h_y$. Since
+$\int_0^\infty\sum_{d\in S_y}|k(dt)|\dd t=Z_y\|k\|_1$,
+these integrals exist even for infinite $S_y$.
+
+\begin{theorem}\label{thm:scale}
+The $J_y(k)$ increase to a finite limit $\J(k)$. Moreover,
+\[
+ \liminf_{X\to\infty}H_k(X)=\J(k),\qquad
+ \lim_{T\to\infty}\frac1{\log T}
+ \int_1^T |H_k(X)-\J(k)|\,\frac{\dd X}{X}=0.
+\]
+The same assertions hold on integer scales, with $\sum_{N\le T}/N$ in place of integration with $\dd X/X$.
+\end{theorem}
+
+\begin{proof}
+For $z\ge y$, \eqref{eq:split} gives the nonnegative remainder
+\[
+ R_{y,z}(t)=h_z(t)-\sum_{m\in M_{y,z}}h_y(mt)\ge0.
+\]
+Integrating and using $\sum_{m\in M_{y,z}}1/m=Z_z/Z_y$ gives
+\begin{equation}\label{eq:surplus}
+ \int_0^\infty R_{y,z}(t)\dd t
+       =\frac{Z_z}{\rho}\big(J_z(k)-J_y(k)\big).
+\end{equation}
+Thus $J_y(k)$ is increasing and $|J_y(k)|\le C\rho\|k\|_1$.
+
+For fixed $y$ apply \eqref{eq:split} again to obtain
+\[
+ H_k(X)\ge B_y(X):=\frac1X\sum_{m\in M_y}h_y(m/X)
+                    \longrightarrow J_y(k).
+\]
+To verify the limit first retain only $d\le L$ in $h_y$. The resulting compactly supported function is Riemann integrable since $g$ is Lipschitz. Its Riemann sums over $M_y$ have the asserted limit by natural density, first on intervals and then by upper and lower sums.
+The discarded terms in the discrete average contribute at most
+$CB\|k\|_\infty\sum_{d\in S_y,\ d>L}d^{-1}$, by counting $m\le BX/d$.
+The corresponding integral has the same bound.
+
+For $1\le X\le T$ choose $z=\max(y,BT)$. All relevant integers have prime factors at most $z$, so $H_k(X)-B_y(X)=R_{y,z}(1/X)/X$. Hence
+\[
+ 0\le\int_1^T (H_k-B_y)\,\frac{\dd X}{X}
+   =\int_{1/T}^1R_{y,z}(t)\dd t
+   \le \frac{Z_z}{\rho}\big(J_z(k)-J_y(k)\big).
+\]
+Divide by $\log T$, use Lemma~\ref{lem:product}, and apply
+$|H_k-\J(k)|\le H_k-B_y+|B_y-J_y(k)|+\J(k)-J_y(k)$.
+Taking $T\to\infty$ then $y\to\infty$ proves the mean assertion. The lower limit is at least every $J_y(k)$, and the mean assertion gives the opposite inequality.
+For step profiles with finitely many intervals, changing $X$ within $[N,N+1]$ changes only a bounded number of terms at the endpoints and the normalization, giving $H_k(X)-H_k(N)=O_k(C/N)$. For general bounded Riemann integrable $k$ use step bounds $u\le k\le v$ with arbitrarily small $\int(v-u)$. Monotonicity and $0\le\J(v)-\J(u)\le C\rho\int(v-u)$ give the two integer assertions by squeezing.
+\end{proof}
+
+For $k=\one_{(0,1]}$ this proves \eqref{eq:J}, with $J=\J(k)$.
+For a bounded nonnegative function $f$ increasing under divisibility take $S=\N$, $\Lcal=\{f\}$. Then $J_y(k)=Z_y^{-1}\sum_{d\in S_y}f(d)/d$ for this profile, recovering the smooth-number formula in \cite{Bal}. The choice $f=\one_{\cup_{a\in A}a\N}$ recovers \cite{DE}.
+
+\begin{corollary}\label{cor:tail}
+For $\beta>0$ let $k_\beta(t)=\beta t^{-1-\beta}\one_{t>1}$. Theorem~\ref{thm:scale} holds for this profile, including integer scales. In particular
+\[
+ \liminf_{N\to\infty}\beta N^\beta
+        \inf_{\ell\in\Lcal}\sum_{n>N}\frac{\ell_n}{n^{1+\beta}}
+ =\J(k_\beta).
+\]
+The same normalized sequence converges to $\J(k_\beta)$ in logarithmic mean absolute deviation.
+\end{corollary}
+\begin{proof}
+Truncating at $B>1$ costs $O_{\beta,C}(B^{-\beta})$ uniformly for $X\ge1$ by integral comparison. It costs at most $C\rho B^{-\beta}$ in $J_y$. On each interval $[N,N+1)$ the untruncated sum before the factor $\beta X^\beta$ is constant, giving the required $O_{\beta,C}(1/N)$ variation.
+\end{proof}
+
+
+\begin{proposition}[A sufficient condition for ordinary convergence]\label{prop:ordinary}
+Let $k$ be as in Theorem~\ref{thm:scale}, or $k=k_\beta$. Use $S_1=\{1\}$ and write $p^-$ for the preceding prime, with $2^-=1$. If
+\[
+           \sum_{p} Z_p\big(J_p(k)-J_{p^-}(k)\big)<\infty,
+\]
+then $H_k(X)\to\J(k)$ in the ordinary sense. This condition permits dependent choices on different blocks.
+\end{proposition}
+\begin{proof}
+Put $R_p=R_{p^-,p}$. Factoring off powers of $p$ gives
+\[ B_p(X)-B_{p^-}(X)=X^{-1}\sum_{m\in M_p} R_p(m/X). \]
+For fixed $X$, $B_z(X)\to H_k(X)$, first by finite support and for $k_\beta$ by truncation, since the total absolute discarded weight bounds the error after summation over the disjoint blocks, up to $C$. Similarly $B_y(X)\to J_y(k)$ as $X\to\infty$ for fixed $y$. For $U\ge1$ we have
+\[
+ \int_U^{2U}(H_k-B_y)\,\frac{\dd X}X
+ =\sum_{p>y}\int_0^\infty R_p(t)
+       \sum_{\substack{m\in M_p\\Ut\le m\le2Ut}}\frac1m\,\dd t
+ \le \frac{2}{\rho}\sum_{p>y} Z_p(J_p-J_{p^-}).
+\]
+Here we used nonnegativity, the substitution $t=m/X$ and \eqref{eq:surplus}. Taking $U$ then $y$ to infinity gives vanishing absolute mean error on every doubling interval.
+Finally $H_k$ is asymptotically uniformly continuous in $\log X$. For step functions this follows by counting changed terms, with error $O_k(C(|\log(X'/X)|+1/X))$ when $X\le X'\le2X$. For Riemann integrable profiles use step bounds with small integral gap and ordinary Riemann sums over all integers to bound the difference. For $k_\beta$ use uniform truncation. Thus a deviation bounded away from zero would persist on an interval of fixed positive logarithmic length, a contradiction.
+\end{proof}
+
+\subsection{The largest prime factor and ordinary convergence}
+There is a way to isolate the part that may prevent ordinary convergence without a rate hypothesis. For each largest prime $p$ and each exact exponent $a\ge1$ allowed at $p$, first remove $p^a$ and optimize on the remaining coordinates. Include the singleton $1$.
+
+\begin{theorem}\label{thm:largest}
+For $k$ as in Theorem~\ref{thm:scale} or $k=k_\beta$, without the summability hypothesis of Proposition~\ref{prop:ordinary}, put
+\[
+ K_k(X)=\frac{h_1(1/X)}X+
+       \frac1X\sum_p\sum_{1\le a\le h_p^{\rm cap}}h_{p^-}(p^a/X),
+\]
+where $h_p^{\rm cap}$ denotes the exponent cap $h_p$ of Section~1, as distinct from the function $h_p(t)$. Then
+\[
+ K_k(X)\longrightarrow\J(k),\qquad
+ H_k(X)-K_k(X)=\frac1X\sum_p R_p(1/X)\ge0 .
+\]
+When \eqref{eq:dilation} is an equality on the weights in use, $K_k$ is the cost of allowing separate choices on the classes with fixed largest prime and fixed exponent. Thus ordinary convergence of $H_k$ is equivalent to disappearance of the displayed excess.
+\end{theorem}
+\begin{proof}
+The identity follows by telescoping the differences $h_p(1/X)-h_{p^-}(1/X)$. Absolute convergence of the separate costs follows by partitioning the indices, also for the power profile. Subtract this identity from the expansion of Proposition~\ref{prop:ordinary}. The result is
+\[
+ K_k(X)=B_1(X)+X^{-1}\sum_p\sum_{\substack{m\in M_p\\m>1}}R_p(m/X).
+\]
+Only the remainders must have a sign, since they compare one choice with separate choices under the signed dilation hypothesis. Infinite caps cause no extra truncation error as each integer occurs once in the partition. Removing $m=1$ allows us to use, uniformly in $u>0$,
+\begin{equation}\label{eq:rough}
+ \sum_{\substack{m\in M_p,\ m>1\\u\le m\le2u}}m^{-1}\ll1/Z_p .
+\end{equation}
+Indeed, only $u>p/2$ matters. Let $z=p^{1/8}$ and let $\mathcal D$ be the squarefree integers up to $z$. With $\varphi$ denoting Euler's totient, set
+\[
+ W=\sum_{r\in\mathcal D}1/\varphi(r),\qquad
+ a_r=\frac{\mu(r)}{\varphi(r) W},\qquad
+ \lambda_d=d\sum_{r\in\mathcal D,\ d\mid r}\mu(r/d)a_r .
+\]
+Grouping the harmonic sum up to $z$ by the product of distinct prime factors gives $W\ge\log z$. We have $\lambda_1=1$, $|\lambda_d|\le d$, and $\sum_{d\in\mathcal D:\,r\mid d}\lambda_d/d=a_r$ for $r\in\mathcal D$ where the sum runs over $d\in\mathcal D$. Squaring the divisor sum as in the elementary upper-bound sieve gives
+\[
+ \#\{m\le2u:m\in M_p\}
+ \le\sum_{n\le2u}\left(\sum_{d\in\mathcal D,\ d\mid n}\lambda_d\right)^2
+ =2u\sum_{r\in\mathcal D}\varphi(r)a_r^2+O(z^4)
+ =2u/W+O(\sqrt p).
+\]
+Here the identity $\gcd(d,e)=\sum_{r\mid d,\ r\mid e}\varphi(r)$ evaluates the main term. Divide by $u$ and use $Z_p\ll\log p$ from Section~2.
+
+Truncate the expansion for $K_k$ at $p\le y$. The resulting $K_{k,y}$ tends to $J_y(k)$ since it equals $B_y-X^{-1}\sum_{p\le y}R_p(1/X)$. Each subtracted term tends to zero by dominated convergence on $S_p$ with majorant a constant times $1/d$, since $t|k(t)|$ is bounded and tends to zero at zero. By \eqref{eq:rough}, \eqref{eq:surplus} and the substitution in Proposition~\ref{prop:ordinary},
+\[
+ 0\le\int_U^{2U}(K_k-K_{k,y})\,\frac{\dd X}X
+ \ll \rho^{-1}\sum_{p>y}(J_p-J_{p^-}).
+\]
+The right hand side tends to zero. The same asymptotic uniform continuity argument applies to $K_k$ since the classes partition the support and their errors add up to at most the full absolute error. This gives the ordinary limit. The interpretation under equality follows by putting back each removed prime power.
+\end{proof}
+
+\section{One choice for a whole series}\label{sec:global}
+
+Write $a_y=g((\one_{d\in S_y}/d)_d)$ and $D_y=\rho_y a_y$.
+By \eqref{eq:split}, $a_z\ge (Z_z/Z_y)a_y$ for $z\ge y$, so
+$D_y\uparrow D\le C\rho$. The same comparison for profiles is
+\begin{equation}\label{eq:ineq}
+             \J(k)\le D\int_0^\infty k(t)\dd t\qquad (k\ge0).
+\end{equation}
+It follows by taking the limit in the next identity. For any nonnegative
+integrable $k$ write $L_y(\ell,t)=\sum_{d\in S_y}\ell_d k(dt)$, using
+the same $h_y,J_y$ as in Section~\ref{sec:scales}.
+\begin{lemma}[Excess on a prime cutoff]\label{lem:gap35}
+Writing $m_k=\int_0^\infty k$, we have
+\[
+ m_kD_y-J_y(k)=\rho_y\inf_{\ell\in\Lcal}
+       \int_0^\infty\big(L_y(\ell,t)-h_y(t)\big)\dd t .
+\]
+All costs are defined off a single null set independent of the choice.
+If $a_y$ is attained, the excess vanishes precisely when a minimizer of $a_y$
+also minimizes $L_y$ at almost every $t$. In that case every minimizer
+of $a_y$ does so.
+\end{lemma}
+\begin{proof}
+The weight vector is summable almost everywhere by Tonelli, and measurable
+as an $\ell^1$ limit of finite truncations. Thus $h_y$ is measurable by
+continuity of $g$ even when $\Lcal$ is uncountable.
+Integrating each column gives $\int_0^\infty k(dt)\dd t=m_k/d$.
+Subtract the integral of $h_y$ and take the infimum.
+The integrand is nonnegative, so any attaining choice gives the equality criterion.
+\end{proof}
+
+\subsection{Logarithmic profiles}
+On a logarithmic scale a fixed factor $d$ changes the argument by
+only $(\log d)/T$. The crucial point is to control the total cost
+of the poorly fitting blocks without choosing a different sequence
+on each block.
+
+\begin{theorem}\label{thm:series}
+For any nonnegative bounded Riemann integrable $f$ supported in $[0,B]$,
+\begin{equation}\label{eq:log}
+ \lim_{T\to\infty}\inf_{\ell\in\Lcal}
+ \frac1T\sum_{n\in S}\frac{\ell_n}{n}
+                  f\left(\frac{\log n}{T}\right)
+   =D\int_0^\infty f(u)\dd u .
+\end{equation}
+This holds also for $f(u)=e^{-u}$. In particular \eqref{eq:D} holds with $D=\sup_yD_y$.
+\end{theorem}
+
+\begin{proof}
+First take $f$ continuous on $[0,\infty)$ with compact support, and $B\ge1$.
+Fix $y$. For $T$ large take $z=e^{BT}\ge y$. All terms in \eqref{eq:log} come from $S_z$. After factoring $n=md$, replace $f((\log m+\log d)/T)$ by $f(\log m/T)$ in the sum extended over $m\in M_{y,z}$, $d\in S_y$. Uniformly over $\ell$, the error is bounded by
+\[
+ \frac{CZ_z}{TZ_y}\sum_{d\in S_y}\frac{\omega_f((\log d)/T)}{d}=o_y(1)
+\]
+by Lemma~\ref{lem:product} and dominated convergence, where $\omega_f$ is the modulus of continuity. Define
+\[
+ e_m(\ell)=\sum_{d\in S_y}\frac{\ell_{md}}{d}-a_y\ge0.
+\]
+Nonnegativity follows from \eqref{eq:dilation}. The part containing $a_y$ tends to $D_y\int f$ by partial summation from the density of $M_y$, since $m\le z$ already implies $m\in M_{y,z}$ for $m\in M_y$. More explicitly,
+$T^{-1}\sum_{m\in M_y,\ \log m\le uT}1/m\to\rho_y u$.
+Choose $\ell$ within $1$ of the infimum $a_z$. Then
+\[
+ 0\le\frac1T\sum_{m\in M_{y,z}}\frac{f((\log m)/T)}m e_m(\ell)
+ \le\frac{\|f\|_\infty}T
+       \left(1+\frac{Z_z}{\rho}(D_z-D_y)\right).
+\]
+First let $T$ tend to infinity and then let $y$ tend to infinity. The lower and upper bounds agree. For bounded Riemann integrable $f$, use upper and lower continuous approximations with arbitrarily small integral difference. For $e^{-u}$, the omitted tail beyond $B$ costs $O(Ce^{-B})$ for $T\ge1$ by integral comparison. Now take $f=\one_{[0,1]}$ with $T=\log x$ and $f=e^{-u}$ with $T=1/(s-1)$.
+\end{proof}
+
+\begin{corollary}[Complex scaling of near-minimizers]\label{cor:complex}
+Suppose $\ell^{(T)}\in\Lcal$ satisfies
+\[\sum_n\ell_n^{(T)}n^{-1-1/T}=V(1+1/T)+o(T).\]
+Then, locally uniformly for $\rpart z>0$,
+\[
+ \frac1T\sum_n\ell_n^{(T)}n^{-1-z/T}\longrightarrow\frac D z.
+\]
+The convergence also holds after any fixed number of derivatives in $z$.
+\end{corollary}
+\begin{proof}
+Let $\nu_T=T^{-1}\sum_n(\ell_n^{(T)}/n)\delta_{(\log n)/T}$.
+For $f$ nonnegative continuous of compact support, Theorem~\ref{thm:series} gives
+$\liminf\int f\dd\nu_T\ge D\int f$. By the hypothesis,
+$\int e^{-u}\dd\nu_T\to D$. Apply the lower bound to compact cutoffs of
+$Ke^{-u}-f(u)\ge0$ for large $K$, and let the cutoff grow. This gives
+$\limsup\int f\dd\nu_T\le D\int f$. On every compact subset of $\rpart z>0$, all the tails with factors $u^j e^{-zu}$ are uniformly small by comparison with a constant times $e^{-\varepsilon u}$ for some $\varepsilon>0$, using $\int e^{-\varepsilon u}\dd\nu_T\le C(1+1/\varepsilon)$ for $T\ge1$. On a bounded interval, convergence is uniform for this compact family of test functions by finite approximation and the uniform local mass bound. The limit follows by integrating the exponential and its derivatives.
+\end{proof}
+This is a statement on a rescaled right half-plane. It supplies neither meromorphic continuation nor a pole for the real infimum $V$.
+
+\section{The cost of using one sequence}\label{sec:gap}
+Write $L_k(\ell,X)=X^{-1}\sum_{n\in S}\ell_n k(n/X)$ and
+$A_\ell(T)=\sum_{n\le T}\ell_n/n$. We allow every nonnegative
+$k\in L^1(0,\infty)$ and put $m_k=\int_0^\infty k$.
+The integral estimate of Section~\ref{sec:scales} gives
+$|J_y(k)-J_y(l)|\le C\rho\|k-l\|_1$.
+Thus monotonicity in $y$ extends by density and $\J(k)=\lim_y J_y(k)$
+exists on this cone.
+
+\begin{theorem}[One choice across scales]\label{thm:regret}
+For every such $k$, $H_k$ is defined almost everywhere and
+\[
+ \frac1{\log T}\int_1^T |H_k(X)-\J(k)|\,\frac{\dd X}X\longrightarrow0 .
+\]
+Uniformly over $\ell\in\Lcal$ and $k$ in any fixed compact
+subset of the nonnegative cone of $L^1(0,\infty)$,
+\[
+ \frac1{\log T}\int_1^T\big(L_k(\ell,X)-H_k(X)\big)\frac{\dd X}X
+ =m_kD-\J(k)+m_k\frac{A_\ell(T)-A(T)}{\log T}+o(1).
+\]
+Thus the infimum of the left side tends to $m_kD-\J(k)$.
+For $m_k>0$ the asymptotically minimizing families $\ell^{(T)}$ are exactly those
+with harmonic excess $o(\log T)$. The same choices therefore work for
+each fixed profile of positive mass.
+\end{theorem}
+\begin{proof}
+With $u=n/X$, Tonelli's theorem gives
+\begin{equation}\label{eq:moving}
+ \int_1^T L_k(\ell,X)\frac{\dd X}X
+ =\int_0^\infty k(u)\sum_{u\le n\le Tu}\frac{\ell_n}n\,\dd u .
+\end{equation}
+The inner sum is at most $C(1+\log T)$ by integral comparison.
+Taking constant coefficients equal to one shows that the weight vector
+belongs to $\ell^1$ almost everywhere. It is measurable by truncation,
+as is its image under the Lipschitz map $g$.
+For $T\ge e$ the mean absolute difference of $H_k$ and $H_l$
+is at most $2C\|k-l\|_1$, by the same bound applied to $|k-l|$.
+The first assertion now follows from Theorem~\ref{thm:scale} by density.
+
+Write $W(u)$ for the inner sum. A segment $[a,b]$ with $0<a\le b$
+costs at most $C(1+\log(b/a))$, counting its first term separately.
+When the window moves from $[1,T]$ to $[u,Tu]$, the entering and
+departing parts each have endpoint ratio at most $\min(T,e^{|\log u|})$
+if nonempty. Their costs are nonnegative, so
+\[
+ |W(u)-A_\ell(T)|\le C\big(1+\min(\log T,|\log u|)\big).
+\]
+After division by $\log T$ this bound tends to zero pointwise and is
+at most $2C$ for $T\ge e$. Integration against $k$ gives $o(1)$ by
+dominated convergence, without a logarithmic moment. Both this estimate
+and the first limit are uniform on compact profile families by finite
+$L^1$ nets and the bounds above. Subtract the first limit and use
+\eqref{eq:D}. Approximate minimizers of $A(T)$ suffice.
+\end{proof}
+
+For $k=\one_{(0,1]}$ the limiting excess is $D-J$.
+More generally, any nonnegative decreasing integrable $k$ satisfies
+$m_kJ\le\J(k)\le m_kD$. Indeed $k$ is an $L^1$ limit of positive
+combinations of initial interval indicators. Use superadditivity and
+$\J(\one_{(0,a]})=aJ$. In particular $D=J$ is equivalent to zero
+limiting excess for all such profiles.
+The almost-everywhere qualification matters. With $S=\N$, the single
+loss sequence $\ell_n=1$ and $k$ the indicator of the irrationals
+in $(0,1]$, one has $\J(k)=1$ but $H_k(N)=0$ for every integer $N$.
+
+\subsection{Tails and decreasing weights}
+
+\begin{proposition}\label{prop:bridge}
+The function $\beta\mapsto\J(k_\beta)$ is nonincreasing on $(0,\infty)$ and
+$\lim_{\beta\downarrow0}\J(k_\beta)=D$.
+\end{proposition}
+\begin{proof}
+The functional $\J$ on nonnegative $L^1(0,\infty)$ is concave
+and invariant under $k(t)\mapsto k(t/a)/a$ for $a>0$, since
+these statements hold before passing to the limit in $y$.
+Under $t\mapsto\log t$, the density $k_\beta$ becomes an exponential density of rate $\beta$. For $0<\beta<\gamma$, direct convolution gives
+\[
+ \operatorname{Exp}(\beta)=\operatorname{Exp}(\gamma)*
+ \big((\beta/\gamma)\delta_0+(1-\beta/\gamma)\operatorname{Exp}(\beta)\big).
+\]
+Thus $k_\beta$ is a probability mixture of dilates of $k_\gamma$. Concavity gives the assertion, first for finite mixtures and then by $L^1$ approximation using continuity of translations on the log scale.
+For fixed $y$,
+\[
+ |J_y(k_\beta)-D_y|\le C\rho_y\sum_{d\in S_y}
+ \int_0^\infty|k_\beta(dt)-k_\beta(t)/d|\dd t
+ =2C\rho_y\sum_{d\in S_y}\frac{1-d^{-\beta}}{d}\longrightarrow0.
+\]
+Use $J_y(k_\beta)\le\J(k_\beta)\le D$ and then let $y\to\infty$.
+\end{proof}
+
+Define $H(0)=0$ and $b_n=H(n)-H(n-1)$ for integers $n\ge1$. Extend all sequences by zero outside $S$. We have $0\le b_n\le C$.
+\begin{proposition}\label{prop:abel}
+On the cone of nonnegative decreasing summable weights on $\N$, $\sum b_n v_n$ is the greatest continuous linear minorant of $g$ (acting by restriction to $S$). For $B(s)=\sum_{n\ge1}b_n n^{-s}$,
+\[
+ \lim_{s\downarrow1}(s-1)B(s)=J,\qquad
+ \lim_{s\downarrow1}(s-1)(V(s)-B(s))=D-J .
+\]
+\end{proposition}
+\begin{proof}
+A linear minorant is bounded by $H(j)$ on each prefix indicator. Conversely, $v$ is the $\ell^1$ sum of these indicators with coefficients $v_j-v_{j+1}\ge0$. Superadditivity gives the conclusion since $b$ attains every prefix bound. For real $s>1$, partial summation gives
+\[
+ (s-1)B(s)=s(s-1)\int_0^\infty e^{-(s-1)u}e^{-u}H(e^u)\dd u.
+\]
+By Theorem~\ref{thm:scale}, $\int_0^U |e^{-u}H(e^u)-J|\dd u=o(U)$. Integrating by parts against the exponential shows that replacing $e^{-u}H(e^u)$ by $J$ costs $o(1)$. Now use \eqref{eq:D}.
+\end{proof}
+
+In particular, if the minimum for a strictly decreasing summable positive weight is attained and equals the minorant, that minimizer must attain every prefix minimum. Indeed every prefix excess enters with a strictly positive coefficient. Conversely, a common prefix minimizer gives equality for all decreasing weights.
+
+\begin{example}\label{ex:pairs}
+Let $S$ consist of the odd squarefree integers, with $\rho=4/\pi^2$. Fix an odd prime $p$, set $c=p^{-2}$, and partition $S$ into pairs $m,pm$ with $p\nmid m$. Allow either $(c,0)$ or $(0,1)$ as losses on each pair, independently. A dilation prime to $p$ takes eligible pairs to distinct pairs. For a dilation divisible by $p$ only the first member is eligible and it can always be assigned zero. Thus \eqref{eq:dilation} holds. With $Z_*(s)=\sum_{m\in S,\ p\nmid m}m^{-s}$, one obtains
+\[
+ H(x)=c\#\{m\in S:p\nmid m,\ m\le x/p\},\quad
+ B(s)=cp^{-s}Z_*(s),\quad V(s)=\min(c,p^{-s})Z_*(s).
+\]
+The density of eligible $m$ is $\rho p/(p+1)$, whence
+$J=\rho c/(p+1)$ and $D=pJ$. Even though both series inside the minimum are analytic near $2$, the real optimum has a corner there.
+\end{example}
+
+\section{Forbidden prime quotients}\label{sec:prime}
+Now take $S=\N$. For a set $Q\subset\{2,3,\ldots\}$ call $A\subset\N$ admissible if no $n,qn$ are both in $A$ for $q\in Q$. The losses $\ell_n=\one_{n\notin A}$ satisfy even the signed dilation hypothesis, since $\{n:mn\in A\}$ is admissible. Complementation converts the two infima in \eqref{eq:D} to suprema for the mass of $A$ with common limiting fraction $1-D$.
+
+\begin{theorem}\label{thm:prime}
+For an arbitrary set of primes $P$, take $Q=P$. For real $s>1$,
+\[
+ \max_A\sum_{n\in A}n^{-s}
+   =\frac{\zeta(s)}2\left(1+\prod_{p\in P}\frac{1-p^{-s}}{1+p^{-s}}\right).
+\]
+The unique maximizer is $A_*=\{n:\Omega_P(n)\text{ is even}\}$, where $\Omega_P(n)=\sum_{p\in P}v_p(n)$. If $A$ differs from $A_*$ at $n=m\prod_{p\in P}p^{a_p}$, with $p\nmid m$ for $p\in P$, its deficit from the maximum is at least
+\[
+       m^{-s}\prod_{p\in P}\frac{p^{-2s\lceil a_p/2\rceil}}{1+p^{-s}}>0.
+\]
+\end{theorem}
+\begin{proof}
+For finite $P$ use the exponent grid for each $m$. Khovanova and Konyagin \cite[Lemma~19 and Theorem~5]{KK} establish weighted parity optimality by slicing the grid. We give a rectangle proof that also quantifies a discrepancy. Put $r_p=p^{-s}$. The weight $\prod r_p^{a_p}$ equals the sum of $\prod (1-r_p)r_p^{k_p}$ over rectangles $\prod[0,k_p]$ containing the lattice point $a$. Each rectangle admits a path through all vertices, starting at zero, with consecutive vertices differing by one coordinate step. Construct it by traversing successive parallel slices in alternating directions. An admissible set occupies at most half the vertices rounded up. The even points attain this simultaneously on every rectangle.
+
+If all $k_p$ are even, the path has odd order and its maximum independent set is unique, consisting of alternate points starting at zero. A discrepancy at $a$ loses at least one vertex on every such rectangle containing $a$. Summing their weights gives the asserted deficit. Finally the series for the even points follows from $\one_{A_*}=(1+(-1)^{\Omega_P})/2$ and the Euler product. Exhaust an infinite $P$ by finite subsets. Each admissible $A$ remains admissible for the finite problems, and the even-point masses converge by dominated convergence. For a fixed discrepancy all relevant prime divisors of $n$ are eventually included. The lower bound stays positive since $\sum_{p\in P}p^{-s}<\infty$.
+\end{proof}
+
+For $P=\{3\}$ the answer at $s=2$ is $3\pi^2/20$. For all primes together the optimum is $(\zeta(s)+\zeta(2s)/\zeta(s))/2$, giving $7\pi^2/60$ at $s=2$.
+
+\section{Forbidden products and distances}\label{sec:dist}
+Suppose $\sum_{p\in P}1/p=\infty$. Let $B\subset\N$ be any set of positive lengths. Require $Q$ to contain all products of $b$ distinct primes in $P$, for every $b\in B$, and permit any additional products of primes in $P$ of lengths in $B$ counting repetitions. No other quotients are forbidden.
+Let $a_L$ be the largest size of a subset of $\{0,\ldots,L-1\}$ with no positive difference in $B$. Subadditivity gives
+$\delta(B)=\lim_{L\to\infty}a_L/L=\inf_{L\ge1}a_L/L$.
+
+\begin{theorem}\label{thm:dist}
+For these quotients the two limits are
+\[
+ \lim_{s\downarrow1}\sup_A \frac1{\zeta(s)}\sum_{n\in A}n^{-s}
+ =\lim_{x\to\infty}\sup_A\frac1{\log x}\sum_{\substack{n\le x\\n\in A}}\frac1n
+ =\delta(B).
+\]
+For $s>1$, put $\Lambda=\sum_{p\in P}p^{-s}$. The first supremum before passage to the limit lies between $\delta(B)$ and
+\[
+        \frac{a_L}L+\frac{L-1}{4\sqrt{\Lambda}}
+        +\binom{L-1}{2}\frac{\sum_{p\in P}p^{-2s}}{\Lambda^2}
+            \qquad (L\ge1).
+\]
+\end{theorem}
+\begin{proof}
+Identify a set of allowed positions with its binary word, called legal if it avoids the differences in $B$. On the compact space of legal words take a subsequential weak limit as $M\to\infty$ of the laws
+obtained by shifting an optimal length-$M$ word, padded by zeros to
+the right, by a uniform number of positions from $0$ to $M-1$.
+This law is shift invariant by telescoping and has mean $\delta(B)$.
+For every probability law on the positive integers, the corresponding expected
+mass of $A_W=\{n:\Omega_P(n)\in W\}$ equals $\delta(B)$.
+Every $A_W$ is admissible, proving the lower bound.
+
+For the upper bound start $n_0$ with law $\pi_s(n)=n^{-s}/\zeta(s)$ and multiply successively by independent primes with probabilities $p^{-s}/\Lambda$ up to $n_{L-1}$, cf.\ \cite[Example~2.10]{Ale}. The one-step density relative to $\pi_s$ is $\omega_P(n)/\Lambda$. The number $\omega_P$ of distinct divisors in $P$ is a sum of independent Bernoulli variables of means $p^{-s}$ under $\pi_s$. Thus by Cauchy--Schwarz and contraction the total variation distance at step $i$ is at most $i\,\mathbb E|\omega_P-\Lambda|/(2\Lambda)\le i/(2\sqrt\Lambda)$.
+
+Except when a chosen prime is repeated, the positions $i$ with $n_i\in A$ avoid differences in $B$. The collision probability is at most the last term of the displayed bound. Compare the expected proportion of visits to $A$ with $\pi_s(A)$ using the average of the total variation bounds. This proves the estimate. Since $\Lambda\to\infty$, first let $s\downarrow1$ and then $L\to\infty$. The harmonic conclusion follows by complementation and Theorem~\ref{thm:series}, using $(s-1)\zeta(s)\to1$.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+For finite $B$, a single admissible set attains both limiting fractions.
+\end{corollary}
+\begin{proof}
+If $B$ is empty take $\N$. Otherwise put $h=\max B$. Use the finite directed graph of legal binary words of length $h$, shifting by one bit and appending a bit whenever the resulting length $h+1$ word is legal. Give the edge the appended bit as weight. Here legal means that the positions of ones avoid all forbidden differences. Removing cycles leaves a path of bounded length, so $\delta(B)$ is at most the largest cycle mean. Repeating a maximizing simple cycle gives a periodic legal sequence attaining the reverse inequality with period $q\le2^h$.
+Each residue class of $\Omega_P$ modulo $q$ avoids all lengths $1,\ldots,q-1$. Theorem~\ref{thm:dist} for those lengths bounds its upper limiting mass by $1/q$ under both averages. The masses sum to a quantity tending to one, so each tends to $1/q$. Select the residues of the ones in the periodic sequence.
+\end{proof}
+For $B=\{1,\ldots,h\}$ the value is $1/(h+1)$ by consecutive intervals of length $h+1$ and their first points. In particular forbidding ratios $p$ and $pq$ with distinct primes in $P$ gives $1/3$, whether or not squares are forbidden. For $B=\N$ the answer is zero even if only squarefree products are forbidden. These conclusions concern weighted averages. They make no assertion about the largest count in every interval $[1,x]$.
+
+
+\subsection{An exact reduction at fixed exponent}
+Let $\pi_s(n)=n^{-s}/\zeta(s)$ and let $W_Q(s)=\max_A\pi_s(A)$. The maximum exists by compactness in the product topology and uniform summability. Write
+\[
+  \mathcal M_B(X)=\max_W\Pr(X\in W),
+\]
+where $W\subset\{0,1,\ldots\}$ avoids positive differences in $B$. Under $\pi_s$, the $v_p$ are independent geometric variables with $\Pr(v_p\ge j)=p^{-sj}$. Put
+\[
+ K=\sum_{p\in P}v_p,\qquad
+ U=\sum_{p\in P}(v_p\bmod 2).
+\]
+We use the classical normalized matching principle for products of log-concave chains, in the following elementary form. This is the discrete monotonicity principle of Efron, see \cite[Theorem~6.1 and Remark~6.2]{SW}.
+
+\begin{lemma}\label{lem:chain}
+Let $X_1,\ldots,X_r$ be independent variables on nonnegative integers with log-concave probability sequences supported on initial intervals. There is a random increasing chain of vectors whose vector at each possible level $j$ has the conditional law of $(X_1,\ldots,X_r)$ given $\sum X_i=j$. Each step increases a single coordinate by one.
+\end{lemma}
+\begin{proof}
+Convolutions retain log-concavity. Indeed for a sequence $a$ as above, extended by zero, the matrix $(a_{j-i})_{i,j\ge0}$ has nonnegative two-row, two-column minors by the monotone ratios of successive terms. Multiplication corresponds to convolution and preserves the minor signs by Cauchy--Binet on finite principal truncations.
+
+For two independent variables of laws $a,b$, the conditional mass at first coordinate $i$ given total $j$ is proportional to $a_i b_{j-i}$. On going from $j$ to $j+1$, the ratio of the two normalized masses is nondecreasing in $i$ on the overlap, with both support endpoints moving to the right or staying fixed. Thus the new first coordinate dominates the old in stochastic order by a single crossing. Applying the same reasoning to the second coordinate shows that the new first coordinate is stochastically bounded above by the old one plus one. Coupling all levels by a common uniform quantile gives increments zero or one in each coordinate. Induct on $r$ by first coupling the sum of the first $r-1$ variables with the last one and using an independent conditional chain for the first group at the prescribed levels.
+\end{proof}
+
+\begin{theorem}\label{thm:rank}
+For the quotient systems of this section without the divergence assumption, for every $s>1$ and any $P$, including sets with convergent reciprocal sum,
+\[
+   \mathcal M_B(K)\ \le\ W_Q(s)\ \le\ \mathcal M_B(U).
+\]
+The lower bound is exact when every product of a forbidden length is forbidden, including repetitions. For general $Q$ as above,
+\[
+ 0\le \mathcal M_B(U)-\mathcal M_B(K)
+    \le 2\max_j \Pr(U=j)\sum_{p\in P}\frac{p^{-2s}}{1-p^{-2s}} .
+\]
+\end{theorem}
+\begin{proof}
+The lower bound uses $A=\{n:\Omega_P(n)\in W\}$. The empty prime set is immediate. For finite nonempty $P$ fix the exponents outside $P$ and apply Lemma~\ref{lem:chain} to the remaining coordinates. If all products with repetitions are also forbidden, the occupied levels on each chain avoid the distances in $B$. Weight the levels by the law of $K$ and average over chains. This gives the matching upper bound.
+
+For the other upper bound write $v_p=2N_p+\epsilon_p$. The two parts are independent, with $N_p$ geometric of ratio $p^{-2s}$ and $\Pr(\epsilon_p=1)=p^{-s}/(1+p^{-s})$. Fix the $N_p$ and apply the lemma to the bits. Every interval of the chain now gives a squarefree quotient. Exhaust infinite $P$ by finite subsets for the upper bounds, dropping constraints outside each finite subset. The level laws converge in total variation since the probability of a nonzero omitted exponent tends to zero. The functional $\mathcal M_B$ is $1$-Lipschitz in total variation.
+
+Finally $K=U+2\sum N_p$ with independent summands. The total variation distance from the law of $U$ to its unit shift equals its largest atom by unimodality, inherited from log-concavity. Average the shift bound over the $N_p$. The difference has the asserted sign because conditioning on the shift can only improve the choice of $W$.
+\end{proof}
+
+\begin{corollary}\label{cor:rate}
+When $\Lambda=\sum_{p\in P}p^{-s}\to\infty$ the gap in Theorem~\ref{thm:rank} is $O(\Lambda^{-1/2})$ uniformly in $B$. For $B=\N$,
+\[
+             W_Q(s)\sim (2\pi\Lambda)^{-1/2}
+\]
+even if only squarefree quotients are forbidden.
+\end{corollary}
+\begin{proof}
+Both $U$ and $K$ satisfy, with $\varphi(x)=e^{-x^2/2}/\sqrt{2\pi}$,
+\begin{equation}\label{eq:local}
+ \sup_j\left|\sqrt{\Lambda}\Pr(X=j)-
+            \varphi((j-\Lambda)/\sqrt{\Lambda})\right|\to0 .
+\end{equation}
+For $U$, put $b_p=p^{-s}/(1+p^{-s})$. Its mean and variance equal $\Lambda+O(1)$ since $\sum p^{-2s}$ is bounded. The modulus of the characteristic function at $t\in[-\pi,\pi]$ is bounded by
+$\exp(-2\sum b_p(1-b_p)\sin^2(t/2))$.
+At $t=u/\sqrt{\Lambda}$ the logarithm after centering at $\Lambda$ is
+$it(\sum b_p-\Lambda)-t^2\sum b_p(1-b_p)/2+O(|t|^3\sum b_p)$ for fixed $u$, by Taylor expansion of $\log(1+b_p(e^{it}-1))$. Fourier inversion and dominated convergence with a Gaussian majorant give \eqref{eq:local} uniformly in $j$, as the oscillating factor has modulus one. The independent shift for $K$ has bounded mean, so the same proof applies. Use Theorem~\ref{thm:rank} and note that $B=\N$ permits at most one level.
+\end{proof}
+
+\subsection{One set for all exponents}
+Return to $\sum_{p\in P}p^{-1}=\infty$. The scale for a single choice of levels is the square root of the level, as opposed to the whole initial interval.
+
+\begin{theorem}\label{thm:windows}
+Let $W$ avoid differences in $B$ and $A_W=\{n:\Omega_P(n)\in W\}$. The following three conditions are equivalent.
+\begin{enumerate}
+\item $\pi_s(A_W)\to\delta(B)$ as $s\downarrow1$.
+\item $(\log x)^{-1}\sum_{n\le x,\ n\in A_W}1/n\to\delta(B)$.
+\item For every fixed $a<b$,
+\[
+ \frac{\#(W\cap[x+a\sqrt{x},x+b\sqrt{x}))}{\sqrt{x}}
+        \longrightarrow (b-a)\delta(B).
+\]
+\end{enumerate}
+There exists such a $W$ if $a_L-L\delta(B)=o(\sqrt L)$. For any prescribed countable collection of sequences $s\downarrow1$ or $x\to\infty$ there is a single subsequence of indices along which one legal $W$ gives convergence to $\delta(B)$ simultaneously for all the sequences.
+\end{theorem}
+\begin{proof}
+Write $\delta=\delta(B)$. For any fixed set $A$, the first limit implies the second by considering the measures
+$T^{-1}\sum_{n\in A}n^{-1-1/T}\delta_{n^{-1/T}}$ on $[0,1]$.
+Their moments of order $j\ge0$ tend to $\delta/(j+1)$ by using $s=1+(j+1)/T$. Polynomial approximation gives weak convergence to $\delta$ times Lebesgue measure. Integrate $u^{-1}\one_{[e^{-1},1]}(u)$, whose discontinuity has zero limiting mass, and take $T=\log x$. The converse follows by partial summation, which also bounds the Dirichlet upper limit by the harmonic upper limit.
+
+For any $x\to\infty$ the measures
+\[
+  \nu_x=\frac1{\sqrt{x}}\sum_{j\in W}\delta_{(j-x)/\sqrt{x}}
+\]
+are locally bounded and every vague subsequential limit $\nu$ satisfies $0\le\nu\le\delta\,du$, by counting points in an interval of $L$ consecutive integers using $a_L$. Since $\Lambda(s)$ is continuous and increases to infinity as $s\downarrow1$, set $x=\Lambda(s)$. Along a converging subsequence, \eqref{eq:local} gives $\pi_s(A_W)\to\int\varphi\,\dd\nu$. Indeed the error on each compact interval tends to zero, and the tails are uniformly small by the mean and variance estimates for $U$ and the bounded mean shift. This integral equals $\delta$ exactly when $\nu=\delta\,du$, by strict positivity of $\varphi$. Subsequence compactness and the absence of atoms in the limit give the equivalence with the interval condition.
+
+In any nonempty compact forward shift invariant family $X$ with
+maximum prefix counts $a_m(X)$ satisfying $a_m(X)/m\to\delta$, some word has at least $m\delta$ ones on
+every prefix of length $m$. Otherwise compactness gives a uniform
+length bound $L$ for a deficient prefix and a uniform positive
+deficit $\epsilon$ among these finitely many prefix types. Parsing
+successive deficient prefixes then gives upper density at most
+$\delta-\epsilon/L$ uniformly on $X$, a contradiction.
+On $[m,m+l)$ the chosen word has at least
+$l\delta-(a_m(X)-m\delta)$ ones. For the family of all legal words
+this proves the stated sufficient condition.
+
+Use the invariant law from Theorem~\ref{thm:dist} for all the sequences.
+Write $X_{ij}(W)$ for the mass of $A_W$ at index $j$ in sequence $i$,
+dividing by $\zeta(s)$ or by $\sum_{n\le x}1/n\sim\log x$, respectively.
+By invariance $\mathbf E X_{ij}=\delta$, and by that theorem
+$\sup_W X_{ij}\to\delta$ for each $i$. Hence
+$\mathbf E|X_{ij}-\delta|=2\mathbf E(X_{ij}-\delta)_+\to0$.
+Starting with $j_0=0$, choose $j_k>j_{k-1}$ so that $\sum_{i\le k}\mathbf E|X_{i j_k}-\delta|<2^{-k}$.
+By Tonelli, almost every $W$ satisfies
+$\sum_k\sum_{i\le k}|X_{i j_k}(W)-\delta|<\infty$.
+For any such $W$, each fixed $i$ occurs for every $k\ge i$, giving the common subsequence.
+\end{proof}
+
+There are also aperiodic examples with an exact limit. For irrational $\alpha$ and $0<r<1/3$ take $B=\{j\ge1:\|j\alpha\|_{\R/\mathbb Z}\ge r\}$ and $W=\{j\ge0:\{j\alpha\}<r\}$, using fractional parts. Any finite legal set gives points on the circle at pairwise distances less than $r$. They fit into an arc of length $r$. Center the coordinates at one point in $(-r,r)$ and use $2r<1-r$. Equidistribution of the irrational rotation, uniform in the starting point and the position of the arc, now gives $\delta(B)=r$ and the interval condition. Uniformity follows by bounding arcs with a fixed fine partition and summing each nonconstant Fourier mode as a geometric progression. No periodic word of positive density works here since $B$ contains a multiple of every positive integer.
+
+
+\begin{proposition}\label{prop:windows30}
+Let $X$ be a nonempty compact forward shift invariant family of legal words, with maximal and minimal counts $a_m(X),b_m(X)$ on intervals of length $m$. Suppose $a_m(X)/m\to\delta(B)=\delta$. With $h=\lfloor\sqrt m\rfloor$, the existence conclusion of Theorem~\ref{thm:windows} holds if
+\[
+ \min\left\{(a_m(X)-m\delta)/\sqrt m,\ (\delta-b_h(X)/h)_+\right\}\to0 .
+\]
+This condition is strictly weaker than $a_m-m\delta=o(\sqrt m)$ on all legal words.
+\end{proposition}
+\begin{proof}
+Superadditivity gives a limit for $b_h(X)/h$. If it is $\delta$,
+every word of $X$ meets the interval condition by the two count
+bounds. Otherwise the minimum forces $a_m(X)-m\delta=o(\sqrt m)$
+and the prefix argument above applies.
+
+Taking all legal words recovers the earlier sufficient condition. For strictness take the preceding rotation with $r=1/4$, $\alpha=\sum_{j\ge1}5^{-j!}$ and $X$ the orbit closure of its word. Uniformity gives $b_h(X)/h\to r$. For large $k$, the truncation at $k$ has reduced denominator $q=5^{k!}\equiv1\bmod4$ and error between zero and $2q^{-k-1}$. On the first $N=q^3$ iterates the positive displacement is less than $1/(4q)$. Thus every truncated residue from $0$ through $(q-1)/4$ in units of $1/q$ remains inside the arc. This gives $a_N\ge N/4+3N/(4q)$, violating the earlier bound.
+\end{proof}
+
+\begin{corollary}[A test using finite distance graphs]\label{cor:graphs31}
+The existence of a family satisfying Proposition~\ref{prop:windows30} is equivalent to the following condition on $B$. Fix one of the two rules below once and for all. There must exist increasing integers $L_i$, $i\ge1$, such that the following holds for every $k$. On some interval of length $M\ge k$ the graph with edge distances in $B$ has an independent set of at least $(\delta-1/k)M$ points. For every $i\le k$ and each subinterval of length $l\ge L_i$, its count $c_l$ must satisfy the chosen rule:
+\[
+ {\rm (U)}\quad c_l\le l\delta+\sqrt l/i,\qquad
+ {\rm (L)}\quad c_l\ge l(\delta-1/i).
+\]
+Here $\delta=\inf_m a_m/m$ is also defined by the finite distance graphs. In rule (L) the total count requirement can be dropped.
+\end{corollary}
+\begin{proof}
+Superadditivity gives a limit for $b_h(X)/h$. If it is $\delta$, use (L). Otherwise the minimum in Proposition~\ref{prop:windows30} forces (U). In both cases take a word of maximal count.
+
+Conversely, from a sequence of the finite sets take a uniform random starting point, read to the right, and pad with zeros. Any weak subsequential limit of these laws is shift invariant by telescoping, has mean $\delta$ by the total counts and the bound $a_M$, and is supported on legal words satisfying every fixed interval constraint. Indeed the padding affects a fixed window with probability tending to zero. Under (L) the lower bound on the mean follows by using the entire interval for each fixed $i$ and then taking $i\to\infty$. The support is compact and forward invariant. Its maximal counts are at least $m\delta$ by averaging, and their ratios tend to $\delta$ by the unrestricted bound. The chosen rule now gives the proposition.
+\end{proof}
+This test characterizes the hypothesis of Proposition~\ref{prop:windows30}. Necessity for the limit in Theorem~\ref{thm:windows} itself is a separate question.
+
+\begin{proposition}[A count distribution test]\label{prop:count34}
+Let $\nu$ be an ergodic invariant measure on legal words of
+maximal mean $\delta$, with support $K$. Write $C_m$ for the
+initial count, $D_m=\int(C_m-m\delta)_+\dd\nu$, and $\beta_m$ for
+the smallest positive atom of the distribution of $C_m$.
+If $\liminf_m D_m/(m^2\beta_m)=0$, then $K$ satisfies (L).
+In particular it suffices that $\limsup m\beta_m>0$.
+\end{proposition}
+\begin{proof}
+A typical orbit visits every positive cylinder. The count changes
+by at most one per shift, so all integer values from $b_m(K)$
+to $a_m(K)$ occur with positive probability. Since its mean is
+$m\delta$, the negative and positive deviations have equal integrals.
+Writing $u=m\delta-b_m(K)$ gives
+\[
+ D_m\ge\beta_m\sum_{j\ge0}(u-j)_+\ge\beta_m u^2/2 .
+\]
+Superadditivity of $b_m(K)$ now gives (L) from the indicated
+subsequence. Finally $D_m\le a_m-m\delta=o(m)$.
+\end{proof}
+
+\section{Prices for inequalities on multiples}\label{sec:qudits}
+The preceding sets have binary coordinates. Here a decision $b$ can take any
+value in $[0,1]$ and the loss is $1-b$. Raising one coordinate spends
+part of the capacity of other rows. A single price per row accounts for
+all these effects, even with cycles and even when the row sum reaches one.
+The positive-part equation has a finite analogue in the network games
+of Bramoull\'e, Kranton and D'Amours \cite[Eq.~(2)]{BKD}.
+Here the transpose acts on summable prices, and a second equation
+produces a maximizing decision for the original inequalities.
+
+\begin{theorem}[Prices and active rows]\label{thm:triangular}
+Let $K$ be a nonnegative matrix on a countable set, with every row sum
+at most one. For each real $v\in\ell^1$ there is a price
+$p=(v-K^\top p)_+$ in $\ell^1$. Here $(\cdot)_+$ denotes the coordinatewise positive part. For any such price,
+\[
+ \max_{b\ge0,\ b+Kb\le\mathbf1}\langle v,b\rangle=\sum_i p_i .
+\]
+An optimizer is obtained by solving $b_i=\one_{p_i>0}(1-(Kb)_i)$ in the unit cube.
+In particular, on a multiplicative submonoid $S$ of the positive
+integers with $a_1=1$, $a_r\ge0$ and $\sum_{r>1}a_r\le1$, the
+constraints $\sum_r a_r b(mr)\le1$ give
+\[
+ p_j=\left(v_j-\sum_{mr=j,\ r>1}a_r p_m\right)_+,\qquad
+ b(m)=\one_{p_m>0}\left(1-\sum_{r>1}a_r b(mr)\right).
+\]
+Here the prices are uniquely determined in increasing order, since $mr=j$ with $r>1$ implies $m<j$.
+\end{theorem}
+\begin{proof}
+For any feasible $b$ and price $p$,
+\[
+ \sum_i p_i-\langle v,b\rangle
+ =\langle p,\mathbf1-b-Kb\rangle
+  +\langle p+K^\top p-v,b\rangle .
+\]
+Both terms are nonnegative. Equality holds precisely when rows with positive price are tight and $b_i$ vanishes wherever $(p+K^\top p-v)_i>0$. The proposed response enforces both conditions. All exchanges are absolute since $0\le p\le v_+$ and
+$\|K^\top p\|_1\le\|p\|_1$.
+
+The same iteration yields both fixed points, even with cycles.
+For the price map $F(z)=(v-K^\top z)_+$ on $[0,v_+]$ and then
+the response map $F(z)_i=\one_{p_i>0}(1-(Kz)_i)$ on $[0,\mathbf1]$,
+start at zero. Each map reverses order. Thus the even iterates
+increase to $x$ and the odd ones decrease to $y\ge x$ coordinatewise,
+giving a direct version of the fixed point argument for $F^2$ \cite{Tarski}.
+Dominated convergence gives $F(x)=y$ and $F(y)=x$, using $v_+\in\ell^1$
+for the prices and summable rows for the response.
+
+For the price map $d=y-x$ satisfies $0\le d\le K^\top d$.
+Since $\|K^\top d\|_1\le\|d\|_1$, equality holds in every coordinate.
+The positive part therefore preserves each coordinate difference
+between $v-K^\top y$ and $v-K^\top x$, so is affine on these intervals.
+For the response the map itself is affine.
+In both cases $(x+y)/2$ is a fixed point. Inactive rows of the
+response are feasible by the row sum bound.
+Finally take $K_{m,mr}=a_r$ for $r>1$ and zero otherwise.
+\end{proof}
+
+\subsection{A dilation identity for the selector problem}
+Here is a source of such inequalities in Fourier analysis. Take $d\ge3$, $n\ge2$ and $S=\{q:(q,d)=1\}$. A fractional selector on the circle with normalized measure satisfies $s\ge0$ and $\sum_{a=0}^{d-1}s(\theta+2\pi a/d)=1$ almost everywhere. Write $\alpha=\sin(\pi/d)/\pi$. For a bounded real sequence $b$ supported on $S$ impose
+\[
+ V_b(s_1,\ldots,s_n)=\alpha^{-n}\sum_{q\in S} b(q)\Re\prod_{i=1}^n\widehat s_i(q)\le1
+\]
+for every tuple of fractional selectors. The series converges absolutely by Parseval and H\"older. Restriction to indicators gives the same test by sampling a representative on each orbit using a common uniform variable for that party, independently across parties.
+
+\begin{proposition}\label{prop:selector}
+For the admissible box $0\le b\le1$ let $\ell_q=1-b(q)$. Then $g(D_m v)=g(v)$ for all $m\in S$ and all signed summable weights, even without the coprimality restriction on the support of $v$. If $n$ is even, put $q=d+1$. Then
+\[
+ g(\mathbf e_1+q^{-n}\mathbf e_q)=q^{-n},\qquad
+ D\ge\frac{\varphi(d)/d}{q^n+q}.
+\]
+\end{proposition}
+\begin{proof}
+For $m\in S$ the selectors $s_i(m\theta)$ give the test for $b(m\,\cdot)$. Conversely set $b^\uparrow(mj)=b(j)$ and zero elsewhere. Its test is that of $b$ on the averages of $s_i$ over the $m$ preimages of each point. These are fractional selectors because multiplication by $m$ permutes the shifts modulo $d$, and their Fourier coefficients at $j$ equal $\widehat s_i(mj)$. This gives the two directions of the identity. Both maps work also on a fixed symmetric box.
+
+Each single coordinate vector is admissible, since any selector has integral $1/d$ and $|\widehat s(j)|\le\alpha$ for $j\ge1$ by integrating the largest $1/d$ fraction of a cosine. For even $n$ take all selectors equal to the centered arc of length $2\pi/d$, composed with multiplication by $m$. Every term is nonnegative, so $b(m)+q^{-n} b(mq)\le1$. This proves the finite formula, attained at $b=\mathbf e_1$. Multiply the loss inequality by $1/m$ and sum over $m\in S$, $m\le X/q$. For every choice the left side is at most $(1+q^{1-n})\sum_{j\le X}\ell_j/j$, whereas the right side is asymptotic to $q^{-n}(\varphi(d)/d)\log X$. Minimize and use \eqref{eq:D}.
+\end{proof}
+Theorem~\ref{thm:largest} now computes the cost of allowing separate choices in each class for this family. The positive box is a restriction of the selector problem. This lower bound does not determine the unrestricted visibility.
+
+\subsection{The multiplicative row problem}
+Take $d=3$ and $S=\{m\ge1:3\nmid m\}$. For even $n\ge2$,
+testing on the same centred arc composed with multiplication by $m$
+in every coordinate gives the necessary row inequalities below, since
+$|\sin(\pi r/3)/\sin(\pi/3)|=1$ on $S$.
+We optimize directly over nonnegative solutions of the rows.
+They satisfy $b(m)\le1$, and $b(m\,\cdot)$ is again feasible, giving
+\eqref{eq:dilation} for $\ell=1-b$ even for signed weights.
+
+\begin{theorem}[Three-level row constants]\label{thm:qutrit}
+For the arithmetic problem we may take any real $n\ge2$. The rows are
+\begin{equation}\label{eq:qrow}
+              \sum_{r\in S}r^{-n} b(mr)\le1\qquad(m\in S).
+\end{equation}
+For $P_s=(1-3^{-s})\zeta(s)$ the losses in this family give
+\[
+ J=\tfrac23(1-P_{n+1}^{-1}) < D=\tfrac23(1-P_n^{-1}),\qquad
+ V(s)=
+ \begin{cases}P_s(1-P_n^{-1})&1<s\le n,\\P_s-1&s\ge n.\end{cases}
+\]
+In fact $H(X)=JX+O(1)$ and $A(X)=D\log X+O(1)$.
+\end{theorem}
+\begin{proof}
+For every $0\le s\le n$ the same truncated choice
+\[
+ b_X(m)=\sum_{r\in S,\ r\le X/m}\mu(r)r^{-n}
+\]
+is optimal for weights $v_m=m^{-s}\one_{m\le X}$, $X\ge1$.
+Indeed $\sum_{r\ge2}r^{-n}\le 1/4+\int_2^\infty t^{-2}\dd t=3/4$
+even at $n=2$. Hence $b_X\ge0$, and the left side of \eqref{eq:qrow}
+is $\one_{m\le X}$ by M\"obius inversion. The prices in
+Theorem~\ref{thm:triangular} are
+\[
+ p_m=v_m\prod_{p\mid m}(1-p^{s-n}).
+\]
+They are nonnegative, and $\sum_{mr=j}p_m r^{-n}=v_j$ for $j\le X$
+by telescoping on prime powers. For $j>X$ the sum is strictly positive
+by $p_1=1$. Thus $b_X$ meets both equality conditions and
+\[
+ g(v)=\sum_{m\in S,\ m\le X}m^{-s}\left(1-\prod_{p\mid m}(1-p^{s-n})\right).
+\]
+For $s<n$ optimality forces every row up to $X$ to be tight and the tail to vanish,
+so inversion gives uniqueness.
+Expanding the product gives
+$\sum p_m=\sum_{r\in S,\ r\le X}\mu(r)r^{-n}\sum_{l\in S,\ l\le X/r}l^{-s}$.
+For $s=0,1$ use the elementary counting and harmonic sums on $S$.
+The errors are bounded since $\sum r^{-n}(1+\log r)<\infty$.
+
+For $1<s\le n$ the price formula remains valid at $X=\infty$,
+with $\sum p_m=P_s/P_n$ by absolute convergence.
+The constant $b_*=1/P_n$ makes all rows tight.
+For $s<n$ all prices are positive, so this optimizer is unique by
+absolutely convergent M\"obius inversion.
+At $s=n$ any feasible choice tight in the first row is optimal.
+For $s>n$ the first row gives the sharp upper bound $1$ on the
+retained weight, with equality only at $b=\mathbf e_1$.
+\end{proof}
+Thus the gap between the constants persists even when a single choice works for all these exponents at each fixed cutoff. The choice changes with the cutoff.
+
+At the cutoff $X=2$ this formula gives $1-2^{1-n}/3$ as the maximum
+of $(2b(1)+b(2))/3$ over the three-level rows, by taking $s=1$.
+This conclusion uses only the rows. Sufficiency of the rows for the
+original selector constraints is a separate Fourier problem.
+
+\subsection{One sequence independent of the horizon}
+
+There are two distinct ways to combine choices on smaller sets.
+Splitting by primes gives an ordinary limit. Splitting by size gives
+a single sequence attaining the best limiting mean excess.
+
+\begin{theorem}[Uniformly small row tails]\label{thm:glue}
+On any $S$ of Section~1 take all $b\in[0,1]^S$ satisfying
+\[
+  \sum_{r:\,mr\in S}a_r b(mr)\le1
+          \qquad(m\in S,\ a\in\mathcal A),
+\]
+where $\mathcal A$ is a nonempty family of nonnegative sequences on
+$S$, $a_1=1$, and $\epsilon(R)=\sup_{a\in\mathcal A}\sum_{r>R}a_r\to0$.
+Put $\ell=1-b$. No bound on the total mass of a row is required.
+\begin{enumerate}
+\item For every profile of Theorem~\ref{thm:scale}, including signed
+profiles, and for $k_\beta$, we have $H_k(X)\to\J(k)$. More precisely,
+with $\eta_y=\sup_{a\in\mathcal A}\sum_{r\in S\setminus S_y}a_r$ and
+$C_k(X)=X^{-1}\sum_{j\in S}k(j/X)$,
+\[
+ 0\le H_k(X)-B_y(X)
+   \le \frac{\eta_y}{1+\eta_y}\big(C_k(X)-B_y(X)\big)
+\]
+whenever $\eta_y$ is finite.
+\item There is one feasible $b$ for which $A_\ell(T)/\log T\to D$.
+It attains the limiting minimum in Theorem~\ref{thm:regret} for
+every fixed nonnegative integrable profile.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Extend $b$ by zero outside $S$. Since $S$ is closed under divisors,
+$b(m\,\cdot)$ is feasible for every $m\in S$. This proves the
+signed dilation inequality. The family is compact since each
+constraint is an intersection of finite partial sum constraints.
+
+For each $m\in M_y$ choose a minimizer for $h_y(m/X)$ and use its
+values at $d\in S_y$ on the block $md$. In a row at $md$ the terms
+with $r\in S_y$ cost at most one by the row at $d$ of this same
+choice, since $mdr\in S$ exactly when $dr\in S$ for these $r$.
+The other terms cost at most $\eta_y$. Dividing all chosen values
+of $b$ by $1+\eta_y$ gives a feasible sequence with loss
+$(B_y(X)+\eta_y C_k(X))/(1+\eta_y)$ after averaging.
+Use $B_y(X)\to J_y(k)$ for fixed $y$, boundedness of $C_k(X)$
+and $\eta_y\le\epsilon(y)\to0$.
+
+For the second assertion put $t_j=2^j$. Choose $b^{(j)}$ minimizing
+the harmonic loss up to $\exp(2t_j)$. Uniformly for $0\le x\le2$,
+\[
+ A_{1-b^{(j)}}(\exp(xt_j))=Dxt_j+o(t_j).
+\]
+Indeed Theorem~\ref{thm:series} applied to $[0,x]$ and $(x,2]$
+bounds each cost from below, and their sum has the limiting
+minimum. Monotonicity and a finite mesh give uniformity.
+
+Start at $j_0$ with $\epsilon(e^{j_0})<1$. On
+$t_j+j\le\log n<t_{j+1}$, $j\ge j_0$, take
+$b(n)=(1-\epsilon(e^{j+1}))b^{(j)}(n)$, and set $b(n)=0$ elsewhere.
+For $t_j\le\log m<t_{j+1}$ the terms of a row in this same interval
+cost at most $1-\epsilon(e^{j+1})$. Every nonzero later term has
+$r>e^{j+1}$. Rows before $t_{j_0}$ cost at most $\epsilon(e^{j_0})$.
+Thus all constraints hold. Omitting the initial strip and rescaling
+cost at most $j+1+\epsilon(e^{j+1})(1+t_j)=o(t_j)$ in harmonic
+weight, even on a partial interval. The errors sum to $o(t_J)$
+through interval $J$ by geometric growth. This proves the limit,
+and Theorem~\ref{thm:regret} gives the last assertion.
+\end{proof}
+
+\section{A transition for forbidden configurations}\label{sec:star}
+
+There is a different problem in which a set is forbidden to contain an entire configuration, but its pairs are allowed. For $\{n,2n,3n\}$, Li, Li and Yang \cite[Theorems~1.1--1.2]{LLY} treat the optimal unweighted count at each cutoff. Nistal \cite[Lemma~2 and Theorems~1, 3]{Nis} proves the logarithmic optimum $3/4$ and stability using a weighted covering. We extend the covering to a criterion on the weight sequence itself.
+
+Fix distinct primes $p_1<\cdots<p_{d-1}<q$ with $d\ge2$.
+For each $n$ we forbid the configuration consisting of $n$, all $p_i n$ and $qn$ together. Write $E=\{j:v_q(j)\text{ even}\}$. Let $w$ be positive on $\N$ and summable, or positive up to a finite cutoff and zero beyond it. In the latter case we compare subsets of the cutoff interval. For $j\in E$ put
+\[
+  T_j=\{qj\}\cup\{qj/p_i:p_i\mid j\},\qquad
+  c_j=w(j)-\sum_{t\in T_j}w(t).
+\]
+
+\begin{theorem}\label{thm:cone}
+For $d\ge3$ the set $E$ (restricted to the support) maximizes the retained weight if and only if $c_j\ge0$ for every $j\in E$ in the support. Strict positivity of all these differences is equivalent to unique optimality. For $d=2$ the sufficient conditions still hold.
+\end{theorem}
+\begin{proof}
+For any admissible $A$, an added odd-level point $t\in A\setminus E$ forces the omission of at least one of $t/q,p_i t/q$. All are even-level, smaller than $t$, and each possible omission $j$ has $t\in T_j$. Thus
+\[
+             w(E)-w(A)\ge\sum_{j\in E\setminus A}c_j .
+\]
+This proves sufficiency, including uniqueness since $E$ cannot be enlarged.
+
+For necessity remove a single $j$ and insert all of $T_j$ in the support. A configuration based at an even level with its last point inserted is missing $j$. For an odd base in $T_j$, at least one of its $p_k$-multiples is outside $T_j$. For $qj$ any $k$ works, and for $qj/p_i$ take $k\ne i$, using unique factorization. The new set is admissible and its loss is exactly $c_j$.
+\end{proof}
+
+\begin{corollary}\label{cor:transition}
+For $d\ge3$ and $w(n)=n^{-s}$, $s>1$, the maximal weight $V_*(s)$ equals
+\[
+ V_E(s)=\frac{\zeta(s)}{1+q^{-s}}
+ \quad\text{if and only if}\quad
+ F(s):=q^{-s}+\sum_{i<d}(p_i/q)^s\le1 .
+\]
+If $F(1)>1$, there is a unique $s_0>1$ with $F(s_0)=1$. At this point
+\[
+ V'_{*,+}(s_0)-V'_{*,-}(s_0)\ \ge\
+ -h^{-s_0} F'(s_0)>0,\qquad h=\prod_{i<d}p_i .
+\]
+\end{corollary}
+\begin{proof}
+The largest relative charge occurs at $j=h$, so Theorem~\ref{thm:cone} applies. Sum the geometric series over even levels to obtain $V_E$. The continuous function $F$ decreases strictly to zero. The supremum of the convex series is finite and convex on $s>1$, hence has finite one-sided derivatives there. It agrees with $V_E$ on the right of $s_0$, whereas the swap at $h$ gives the lower bound $V_E(s)+h^{-s}(F(s)-1)$ on the left. Subtract the common value at $s_0$ and divide by the negative increment to obtain the assertion.
+\end{proof}
+In particular $\{n,2n,3n,5n\}$ has a genuine corner at $5^{s_0}=1+2^{s_0}+3^{s_0}$. For $\{n,2n,3n\}$ the sufficient condition holds even on every finite cutoff for $s\ge1$ by $3^s\ge1+2^s$. At $s=1$ this gives the known harmonic fraction $3/4$ in the limit. The question of irrationality for the unweighted cutoff problem is separate.
+\section*{What the two constants measure}
+The cost of a common decision is visible in the order of the infimum
+and the average. One need not assume any global optimizer to measure it.
+The paired example permits an arbitrarily large ratio, while the
+multiplicative rows give an explicit gap even when all exponents
+in an interval share the same optimizer at each cutoff.
+Theorem~\ref{thm:glue} gives one sequence of asymptotically
+minimal harmonic cost even for families of rows to which the
+price recursion need not apply. Which other closed families admit
+such a sequence? When can the largest-prime obstruction in
+Theorem~\ref{thm:largest} be ruled out without a rate assumption?
+The appendices separate the cost
+of using one optimizer from the cost of the tail itself.
+
+\appendix
+\section{Finite tests and decreasing weights}\label{app:weights}
+For this appendix take $\Lcal$ compact and convex in the product topology. One may always pass to the closed convex hull without changing $g$, since the series for an $\ell^1$ weight converges uniformly on $[0,C]^S$. Loss thresholds below concern this convex family. Write $S^{(b)}=\{j\in S:(j,b)=1\}$ for an integer $b\ge1$.
+For $\varnothing\ne E\subset S$ write $r(E)=\min_{\ell\in\Lcal}\sup_{j\in E}\ell_j$, where the minimum exists by lower semicontinuity.
+
+\begin{proposition}\label{prop:diffuse}
+We have $r(E)=\sup_v g(v)$ over finitely supported probability weights on $E$. For $E=S^{(b)}$ we may further impose $\max_j v_j\le\varepsilon$ for any $\varepsilon>0$ and exclude a prescribed set of lower natural density zero. For $0\le q<r(S^{(b)})$ there are $a>0$ and $X_0$ such that
+\[
+  \#\{j\in S^{(b)}:j\le X,\ \ell_j>q\}\ge aX
+       \qquad(X\ge X_0,\ \ell\in\Lcal).
+\]
+\end{proposition}
+\begin{proof}
+A minimizer gives the upper bound. For $0\le q<r(E)$ compactness gives a finite $F\subset E$ on which the projection of $\Lcal$ misses $(-\infty,q]^F$. Strict separation gives a nonzero normal with nonnegative coordinates, since the box extends indefinitely downwards. Normalize its sum to one to obtain $g(v)>q$.
+
+Take such an $F$ for $S^{(b)}$. The multipliers $m\in S$ coprime to $b\prod_{j\in F}j$ have positive density by the sieve of Section~2. For each such $m\le X/\max F$, \eqref{eq:dilation} forces at least one loss above $q$ on $mF$. An index is counted at most $|F|$ times. This proves the claimed bound. Along a subsequence where a deleted set has density tending to zero, every $\ell$ still has losses above $q$ outside it. Let $q\uparrow r(S^{(b)})$ to get equality of the radii. One can now choose $k\ge1/\varepsilon$ finite tests successively, excluding all previous supports each time. Their average works by concavity. If $r(S^{(b)})=0$, use any $k$ distinct remaining indices, which exist by positive density along the same subsequence.
+\end{proof}
+
+For decreasing nonnegative summable weights $u$ on $\N$ write $G_u(E)=g(u\one_E)$, $F_N=S^{(b)}\cap[1,N]$, $E_N=S^{(b)}\setminus F_N$ and $R_u(N)=G_u(S^{(b)})-G_u(F_N)$.
+\begin{theorem}\label{thm:weight-tail}
+If $r(S^{(b)})=0$, then $G_u(E_N)=R_u(N)=0$. Otherwise choose $0<q<r(S^{(b)})$ and let $a,X_0$ be as above, allowing the count to be weakened to $aX-c$ with $c\ge0$. For $M_N=1+\lceil\max\{X_0,(N+c)/a\}\rceil$,
+\[
+ qa\sum_{j\ge M_N}u_j\le G_u(E_N)\le R_u(N)\le C\sum_{j>N}u_j .
+\]
+Equality in the middle holds exactly when the two blocks admit a common minimizer.
+\end{theorem}
+\begin{proof}
+The zero case follows by attainment. Count losses above $q$ on $E_N$ up to $k$ by $N_\ell(k)$. For $k\ge M_N$ this is at least $ak-c-N\ge a(k-M_N+1)$. Write $u_j=\sum_{k\ge j}(u_k-u_{k+1})$ and sum nonnegative terms in either order to obtain
+\[
+ \sum_{j\in E_N}u_j\ell_j
+ \ge q\sum_{k>N}(u_k-u_{k+1})N_\ell(k)
+ \ge qa\sum_{j\ge M_N}u_j.
+\]
+Use superadditivity, then a prefix minimizer on both blocks for the upper bound. A minimizer on the union has zero excess precisely if it minimizes on both parts.
+\end{proof}
+
+With positive radius these quantities have order $N^{-\beta}$ for $u_j=j^{-1-\beta}$, $\beta>0$, and order $1/\log N$ for $u_j=1/(j\log^2(j+1))$, by integral comparison. Restricting to $S^{(b)}$ just sets the exponent caps at primes dividing $b$ to zero. Corollary~\ref{cor:tail} therefore identifies the lower limit of $N^\beta G_u(E_N)$ for power weights as $\J_b(k_\beta)/\beta$, using the restricted system. This argument does not identify a limit for $N^\beta R_u(N)$.
+
+For example, on odd squarefree indices let $\ell_j=1-\mu(j)Y(j)$, where $\mu$ is the M\"obius function and $Y$ ranges over a compact convex family in $[-1,1]^S$. It suffices that $j\mapsto\mu(m)Y(mj)$ on indices coprime to $m$ extend to a member of the family for every $m\in S$. Multiplicativity of $\mu$ gives the one-sided inequality \eqref{eq:dilation} on these coordinates. Equality need not hold. For example $Y(j)=x\one_{j=1}$, $0\le x\le1$, has the extension property but $g(\mathbf e_1)=0$ and $g(\mathbf e_m)=1$ for $m>1$ in $S$. Here $C=2$. A finite set on which simultaneous zero loss is impossible gives a positive radius by compactness.
+
+
+\begin{proposition}[Cost of using a single minimizer]\label{prop:interaction}
+Take $b=1$, $u_j=j^{-1-\beta}$, $\beta>0$, and $I_N=R_u(N)-G_u(E_N)$. Extend losses by zero off $S$. For any minimizer $\ell^*$ for the full weight put
+\[
+ P_N=\sum_{j\le N}u_j\ell_j^*-G_u(F_N),\qquad
+ Q_T=\sum_{j\le T}\ell_j^*/j-A(T).
+\]
+Then
+\[
+ \frac{\sum_{N\le T}N^{\beta-1}I_N}{\log T}
+ =\frac{D-\J(k_\beta)}{\beta}
+ +\frac{\sum_{N\le T}N^{\beta-1}P_N}{\log T}
+ +\frac{Q_T}{\beta\log T}+o(1).
+\]
+All three main terms are nonnegative. In particular $I_N=o(N^{-\beta})$ requires $\J(k_\gamma)=D$ for every $0<\gamma\le\beta$.
+\end{proposition}
+\begin{proof}
+Exactly $R_u(N)=P_N+\sum_{j>N}u_j\ell^*_j$. In the weighted sum of these tails the contribution of $j>T$ is $O_{\beta,C}(1)$ by integral comparison. For $j\le T$ use
+$\sum_{1\le N<j} N^{\beta-1}=j^\beta/\beta+O_\beta(1+j^{\beta-1})$.
+Thus the tails contribute $(A(T)+Q_T)/\beta+O_{\beta,C}(1)$.
+Apply Theorem~\ref{thm:series} to $A(T)$ and Corollary~\ref{cor:tail} to $G_u(E_N)$. Use \eqref{eq:ineq} for the sign of the first term and Proposition~\ref{prop:bridge} for the last assertion.
+\end{proof}
+
+\section{When a full optimizer also minimizes every tail}\label{app:qtail}
+Return to the positive three-level family of Theorem~\ref{thm:qutrit}. Here $F_N=S\cap[1,N]$, $E_N=S\setminus F_N$ and $R_u(N)=g(u)-G_u(F_N)$. Write $c_v=1-P_v^{-1}$ for $v>1$, with $c_1=1$. Fix real $n\ge2$, $1<s\le n$, $\lambda=n-s$, $u_m=m^{-s}$ on $S$, and $U_N=\sum_{m>N,\ m\in S}u_m$. The constant test $b_*=1/P_n$ minimizes the full loss.
+
+\begin{theorem}\label{thm:tailcritical}
+There is a universal $\lambda_*\in(1,4/3)$, independent of $n$, with
+\[
+ \frac{G_u(E_N)}{U_N}\longrightarrow T_{n,s}\le c_n,\qquad
+ \frac{R_u(N)}{U_N}\longrightarrow c_{1+\lambda}> c_n.
+\]
+Equality $T_{n,s}=c_n$ holds exactly for $\lambda\ge\lambda_*$. In that range $b_*$ minimizes every tail. The threshold is the least $\lambda\ge0$ for which
+\[
+             M_\lambda(x)=\sum_{r\in S,\ r\le x}\mu(r)r^{-\lambda}\ge0
+             \qquad(x\ge1).
+\]
+Thus $I_N/U_N$ has a strictly positive limit throughout. At $s=3$ the constant test loses for every sufficiently large $N$ when $n=4$ and is optimal on every tail for all even $n\ge6$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:glue} applies with $a_r=r^{-n}$. Thus
+$H_{k_{s-1}}(N)\to\J(k_{s-1})$. Since $U_N\sim(2/3)N^{1-s}/(s-1)$,
+this gives $T_{n,s}=\tfrac32\J(k_{s-1})$. The constant choice gives
+the upper bound.
+
+By the finite formula in Theorem~\ref{thm:qutrit}, $R_u(N)$ is the tail sum with loss $1-\prod_{p\mid m}(1-p^{-\lambda})$. For $\lambda>0$ the product has mean $1/P_{1+\lambda}$ relative to $S$, by expanding it and summing the absolutely convergent mean contributions $\mu(r)/r^{1+\lambda}$. For $\lambda=0$ it vanishes off $1$. Partial summation gives the second limit.
+
+For any admissible $b$ use slack $z_m=1-\sum_{r\in S}r^{-n} b(mr)$. By absolute convergence and M\"obius inversion,
+\[
+ b(m)=b_*-\sum_{r\in S}\mu(r)r^{-n}z_{mr},\quad
+ \sum_{m>N,\ m\in S}u_m(b_*-b(m))
+ =\sum_{j>N,\ j\in S}u_j z_j
+    \sum_{\substack{r\mid j\\r<j/N}}\mu(r)r^{-\lambda}.
+\]
+If all $M_\lambda$ are nonnegative then the inner sums are nonnegative. Indeed restricting the support of $\mu$ to divisors of $j$ amounts to convolution with the indicator of integers in $S$ coprime to $j$, as is seen on prime powers. The restricted partial sums are positive-weight sums of unrestricted partial sums, including for strict cutoffs.
+
+Conversely, if $M_\lambda(h)<0$ at an integer $h\ge1$, let $Q$ be the product of the primes in $S$ up to $h$. Set $z_j=P_n^{-2}$ for $j\in S$, $Q\mid j$, $hN<j\le(h+1)N$, and zero otherwise. The inversion formula gives $b\ge0$ since $\sum r^{-n}=P_n$ on $S$, and substitution gives precisely the prescribed slacks, so $b$ is admissible. Every selected inner sum equals $M_\lambda(h)$. Their weighted mass divided by $U_N$ tends to $(h^{1-s}-(h+1)^{1-s})/Q>0$. This gives a strict limiting improvement. Small cutoffs may behave differently.
+For $N=1$ and $\lambda=1$ the inner coefficient is
+$(\varphi(j)-\mu(j))/j\ge0$ for every $j>1$.
+
+Finally the admissible exponents for the partial sums form a closed upper interval by continuity and partial summation. Pair each odd squarefree term with its double when possible.
+The only odd products of two distinct allowed primes up to $73$ are
+$35,55,65$, and no longer odd product occurs. Thus
+\[
+ M_1(73)=\frac12\left(1+\frac1{35}-\sum_{5\le p\le31}\frac1p\right)
+      +\frac1{55}+\frac1{65}-\sum_{37\le p\le73}\frac1p<-\frac9{1000}.
+\]
+
+For the other direction take $s=4/3$, $a=2^{-s}<2/5$ and
+$A=\sum_{p\ge5}p^{-s}$ over primes. By the Euler product and integral comparison,
+\[
+ e^A\le(1-a)(1-3^{-s})\zeta(s)
+ \le(1-a)(1-3^{-s})(1+7a)<e^{3/5}.
+\]
+Indeed $(1-a)(1+7a)$ increases up to $3/7$, $3^{-s}>23/100$,
+and $(3/5)(19/5)(77/100)<1+3/5+(3/5)^2/2$.
+Thus the total mass $B=a+A$ of the allowed primes is less than one.
+Let $E_j(x)$ be the sum of $r^{-s}$ over products $r\le x$ of $j$
+distinct allowed primes. Deleting one factor gives
+$(j+1)E_{j+1}(x)\le B E_j(x)$. Pair consecutive terms in the
+alternating sum to obtain $M_s(x)\ge1-B>0$ uniformly.
+By absolute convergence this persists for some smaller exponent.
+\end{proof}
+In particular the two sources of the excess in Proposition~\ref{prop:interaction} have different behavior. For the constant full optimizer they have normalized limits $c_{1+\lambda}-c_n$ on the prefix and $c_n-T_{n,s}$ on the tail. Ordinary convergence of the tail alone does not make the common choice free.
+
+\begin{thebibliography}{99}
+\bibitem{Ale} B.~Alexeev, K.~Barreto, Y.~Li, J.~D.~Lichtman, L.~Price, J.~I.~Shah, Q.~Tang and T.~Tao, \emph{Primitive sets and von Mangoldt chains: Erd\H os Problem \#1196 and beyond}, \href{https://arxiv.org/abs/2605.00301}{arXiv:2605.00301}.
+\bibitem{Bal} M.~Balazard, \emph{Fonctions arithm\'etiques multiplicativement monotones}, \href{https://arxiv.org/abs/1809.08868}{arXiv:1809.08868}.
+\bibitem{BKD} Y.~Bramoull\'e, R.~Kranton and M.~D'Amours, \emph{Strategic interaction and networks}, \href{https://doi.org/10.1257/aer.104.3.898}{American Economic Review \textbf{104} (2014), 898--930}.
+\bibitem{CEG} F.~Chung, P.~Erd\H os and R.~Graham, \emph{On sparse sets hitting linear forms}, in \emph{Number Theory for the Millennium, I}, A K Peters, Natick, MA, 2002, 257--272.
+\bibitem{DE} H.~Davenport and P.~Erd\H os, \emph{On sequences of positive integers}, J. Indian Math. Soc. \textbf{15} (1951), 19--24.
+\bibitem{Dav} D.~Davis, \emph{Forbidden subgraphs in divisor graphs and an Erd\H os divisibility problem}, \href{https://arxiv.org/abs/2604.17613}{arXiv:2604.17613}.
+\bibitem{KK} T.~Khovanova and S.~Konyagin, \emph{Sequences of integers with missing quotients and dense points without neighbors}, Discrete Math. \textbf{312} (2012), 1776--1787, \href{https://arxiv.org/abs/1104.0441}{arXiv:1104.0441}.
+\bibitem{LLY} J.~Li, S.~Li and X.~Yang, \emph{An exact formula for the density of sets without $\{n,2n,3n\}$}, \href{https://arxiv.org/abs/2612.11149}{arXiv:2612.11149}.
+\bibitem{McN} N.~McNew, \emph{Counting primitive subsets and other statistics of the divisor graph of $\{1,\ldots,n\}$}, European J. Combin. \textbf{92} (2021), 103237, \href{https://arxiv.org/abs/1808.04923}{arXiv:1808.04923}.
+\bibitem{Nis} J.~Nistal, \href{https://conjectures.nist.al/results/erdos-graham-1979-infinite-triplefree-density/}{\emph{Sharp natural and logarithmic densities of infinite triple-free sets}}, manuscript, 2026.
+\bibitem{Recovery} A.~Martinevski, \emph{The price of agreement. From local witnesses to a common decision}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.23355648}{doi:10.5281/zenodo.23355648}.
+\bibitem{SW} A.~Saumard and J.~A.~Wellner, \emph{Log-concavity and strong log-concavity: a review}, Statist. Surv. \textbf{8} (2014), 45--114, \href{https://arxiv.org/abs/1404.5886}{arXiv:1404.5886}.
+\bibitem{Tarski} A.~Tarski, \emph{A lattice-theoretical fixpoint theorem and its applications}, Pacific J. Math. \textbf{5} (1955), 285--309.
+\bibitem{Ves} N.~Veselinov, \emph{Extremal densities for forbidden configurations in $S$-smooth numbers}, \href{https://arxiv.org/abs/2604.15515}{arXiv:2604.15515}.
+\end{thebibliography}
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize
+\textbf{AI assistance disclosure.} OpenAI ChatGPT was used for mathematical exploration, proof development and checking, literature searches, drafting and editing. Selected auxiliary statements were checked with Lean. AI systems are not authors.
+\end{minipage}\par
+\end{document}

@@ -10,6 +10,8 @@ How far can the mean of a product deviate from the product of the means? Which j
 
 The [paper catalogue](papers/README.md) groups preprints by subject and gives a short summary of each result. The [bilingual website](https://math.a-martinevski.com/publications/) adds English and Russian introductions, full abstracts and publication history.
 
+- [The price of agreement](papers/P10/) gives sharp local-to-global bounds for convex losses, optimal checks and a covering description of the common price.
+- [A common arithmetic choice across scales](papers/P54/) and [almost primes](papers/P60/) develop the same type of question for arithmetic averages and Dirichlet series, with exact cost and endpoint-selection laws.
 - [Sharp dependence profiles](papers/P01/) give the largest possible gap for complex variables of modulus at most one with prescribed mean moduli. The paper describes all extremizers.
 - [Prescribed marginals](papers/P02/) link sharp bounds to complete mixability, with exact results for uniform and spline laws and a strict gap for Gaussian laws.
 - [Fourier factorization and planar GHZ correlations](papers/P04/) determine the constants for four or more parties. The three-party lower bound includes computer verification. The exact three-party constant remains open.

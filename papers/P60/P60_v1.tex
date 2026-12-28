@@ -1,0 +1,1364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Optimal levels of almost primes and monotone crossings of translated Erd\H os sums},pdfauthor={Alexandr Martinevski},
+  pdfsubject={Preprint, CC BY 4.0},pdfkeywords={Almost primes, primitive sets, Dirichlet series, translated Erd\H os sums, Poisson approximation},
+  pdfdisplaydoctitle=true,bookmarksopen=false,pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rpart}{\operatorname{Re}}
+\title{Optimal levels of almost primes and monotone\\ crossings of translated Erd\H os sums}
+\author{Alexandr Martinevski\\
+\small Independent Researcher, Lithuania\\
+\small \href{mailto:math@a-martinevski.com}{\texttt{math@a-martinevski.com}}\\
+\small ORCID: \href{https://orcid.org/0009-0000-4230-4414}{0009-0000-4230-4414}}
+\date{28 December 2026}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\AddToHook{env/thebibliography/begin}{\small}
+\AddToHook{env/thebibliography/after}{\normalsize}
+\AddToHook{cmd/thebibliography/after}{\raggedright\setlength{\itemsep}{0.5pt}\addcontentsline{toc}{section}{References}}
+\begin{document}
+\maketitle
+\noindent\small\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.25723150}{10.5281/zenodo.25723150}\normalsize\par\smallskip
+\begin{abstract}
+As the Dirichlet exponent decreases to one, every level of almost
+primes wins in turn. After integration against $e^{-ht}$ only the endpoints
+of any finite set of levels can win. For the first $N$ levels, the gain from choosing the level
+separately at each exponent is asymptotic to $\sqrt{2N/\pi}$ for
+fixed $h$. We give a uniform formula for all $h\ge0$, including
+the transition near $\log(1+h)=N$, and a cubic law on intervals as short as two consecutive ranks.
+An estimate with vanishing relative error extends beyond the transition. The shifts where a translated
+Erd\H os sum equals the prime sum decrease strictly to their limit.
+We determine the crossing displacement and the unshifted deficit
+through order $2^{-k}/k$, extend the expansion to shifts of order $k$,
+and obtain a Poisson approximation for derivatives of growing order.
+\end{abstract}
+\noindent\textbf{Keywords:} Almost primes, primitive sets, Dirichlet series, translated Erd\H os sums, Poisson approximation.\\
+\textbf{MSC2020:} 11N25, 11M41, 11N37.
+
+\section{Which level wins?}
+Let $\N=\{1,2,\ldots\}$. For a set of primes $P$ put
+$\Omega_P(n)=\sum_{p\in P}v_p(n)$, counting multiplicities, and
+write $\Omega(n)$ for the count over all primes. For $s>1$ and $h\ge0$ write, initially over all primes,
+\[
+ H_k(s)=\sum_{\Omega(n)=k}n^{-s},\qquad
+ f_k(h)=\sum_{\Omega(n)=k}\frac1{n(\log n+h)}\quad(k\ge1).
+\]
+They are related by
+$f_k(h)=\int_0^\infty e^{-ht}H_k(1+t)\dd t$. Section~\ref{sec:price}
+compares the two orders of maximization and integration uniformly in $h$.
+
+Which $k\ge1$ maximizes $H_k(s)$? Gorodetsky, Lichtman and Wong \cite[Remark~4]{GLW} pose this question below the first change of level. Theorem~\ref{thm:primitive} and Corollary~\ref{cor:two} determine all adjacent transitions $\sigma_j$, with just two candidate levels at any fixed $s$. They also give the optimum among primitive sets. The crossings $\tau_k$ compare each level to the fixed prime level. For an extremal theorem on odd primitive sets with weight $1/(n\log n)$ see Alexeev et al.\ \cite[Theorem~1.3]{ABL}.
+
+Lichtman \cite[\S2]{Lic} and Laib \cite[p.~485]{Lai} discuss the shifts $h_k$
+at which $f_k(h_k)=f_1(h_k)$. We locate the five adjacent switches, classify the winning
+rank on every finite set and deduce $h_2>h_3>\cdots>h_\infty$.
+The resulting cost formula applies even to two consecutive ranks
+(Corollary~\ref{cor:window}). Near the transition
+we obtain a cubic law (Corollary~\ref{cor:cubic}).
+
+Sections~2--5 give the selection rules and their cost.
+Section~\ref{sec:quant} returns to the rate of convergence of the crossings.
+Gorodetsky, Lichtman and Wong \cite[Theorem~2]{GLW} determined the leading
+coefficient of $1-f_k(0)$ with error $O(2^{-k}k\log(k+1))$.
+We compute the terms through order $2^{-k}/k$ for bounded shifts.
+A change of rank and a quadratic correction then describe moving shifts.
+For higher derivatives we locate a Poisson transition at
+$2\log((k\log 2+h)/(m-1))\sim k$, uniformly even for growing $m=o(k)$.
+The proofs of the two uniform expansions are in Appendices~\ref{app:fp}
+and~\ref{app:poisson}. The selection rules require neither expansion.
+
+\section{Rank weights and a divisibility chain}\label{sec:chain}
+On the integers generated by $P$ put
+\[
+  H_j(s)=\sum_{\substack{\Omega_P(n)=j\\p\mid n\Rightarrow p\in P}}n^{-s},
+  \qquad \Lambda_i(s)=\sum_{p\in P}p^{-is},\qquad H_0(s)=1.
+\]
+Write $Z_P(s)=\sum_{j\ge0}H_j(s)=\prod_{p\in P}(1-p^{-s})^{-1}$.
+Under $\pi_s(n)=n^{-s}/\zeta(s)$ on $\N$, summing out the other primes
+gives $\Pr(\Omega_P=j)=H_j(s)/Z_P(s)$, the rank law used in
+\cite[Theorem~7.4]{Arithmetic}. For all primes $Z_P(s)=\zeta(s)$.
+
+For finite nonempty $P$ the independent geometric exponents of ratios
+$p^{-s}$ have log-concave masses on $\{0,1,\ldots\}$. By
+\cite[Lemma~7.3]{Arithmetic} we may therefore sample $n_j$ with
+probability $n_j^{-s}/H_j(s)$ at rank $j$ so that $n_{j+1}/n_j$
+is always a prime. For the underlying discrete monotonicity principle
+see \cite[Theorem~6.1 and Remark~6.2]{SW}.
+
+\section{Optimal levels for primitive sets}\label{sec:primitive}
+A primitive set contains no two distinct integers one of which divides
+the other. We restrict to integers generated by $P$ of rank at least
+$r\ge1$, thus excluding rank zero.
+Banks and Martin \cite[Theorem~6]{BM} give a sufficient condition for the first allowed rank to be optimal. We follow the optimum through all changes of rank.
+
+\begin{theorem}\label{thm:primitive}
+Suppose $\sum_{p\in P}1/p=\infty$. The greatest weight $\sum_{n\in A}n^{-s}$ of a primitive set in these ranks is $\max_{j\ge r}H_j(s)$. For every $j\ge r$ there is exactly one $\sigma_j>1$ with $H_j(\sigma_j)=H_{j+1}(\sigma_j)$. These exponents decrease strictly to $1$. Set $\sigma_{r-1}=+\infty$ as an endpoint convention. Rank $j$ alone maximizes the rank weight for $\sigma_j<s<\sigma_{j-1}$. At $\sigma_j$ the optimum has a corner with right derivative minus left derivative at least $(\log\min P)H_j(\sigma_j)$. Moreover,
+\[
+ \Lambda_1(\sigma_j)=j+1-\sum_{p\in P}\frac1{p(p-1)}+O(1/j).
+\]
+For $P$ the set of all primes this gives
+\[
+ \sigma_j-1=
+ \exp\left(-j-1+\sum_{p}\sum_{i\ge2}\frac{1-1/i}{p^i}\right)\big(1+O(1/j)\big).
+\]
+\end{theorem}
+\begin{proof}
+The chain of Section~\ref{sec:chain} meets $A$ at most once. Thus
+$\sum_{n\in A}n^{-s}/H_{\Omega_P(n)}(s)\le1$ for finite $P$.
+Exhausting $P$ gives the bound first for each finite subset of $A$,
+then for $A$ itself. A full level realizes the maximum.
+
+Write $R_j=H_{j+1}/H_j$. On the finite chain let $\omega(n)$ count
+distinct prime divisors. Dividing by each possible prime factor gives
+$\mathbb E\omega(n_j)=\Lambda_1/R_{j-1}$ for $j\ge1$.
+This count never decreases and increases whenever $n_{j+1}$ is squarefree.
+For each fixed $j$, the probability of any one product of $j+1$ distinct
+primes of $P$ tends to a positive limit under exhaustion. Hence
+$R_j<R_{j-1}$ for the infinite set $P$. On the finite chain we also have
+\[
+ -(\log R_j)'(s)=\mathbb E(\log n_{j+1}-\log n_j)\ge\log\min P
+\]
+since each step multiplies by a prime. Exhaust $P$ using absolute convergence of the series and their derivatives. Thus $R_j$ decreases strictly and tends to zero at infinity. The generating product $\prod_{p\in P}(1-zp^{-s})^{-1}$ gives
+\[
+ (j+1)H_{j+1}=\sum_{i=1}^{j+1}\Lambda_i H_{j+1-i}.
+\]
+It follows that $R_j\ge\Lambda_1/(j+1)$, which tends to infinity at the other endpoint. The strict ordering of the ratios gives all the asserted transitions. Their limit is one since $\sum H_j(s)<\infty$ for every $s>1$. The derivative estimate at equality gives the corner size.
+
+At $s=\sigma_j$ divide the recurrence by $H_j$. Every quotient on the right is at most one by maximality. Hence
+$0\le j+1-\Lambda_1(\sigma_j)\le\sum_{p\in P}1/(p(p-1))$.
+No local limit estimate is needed. Write $C_0=\sum_{p\in P}1/(p(p-1))$. At the crossing, for $1\le m\le j$ the recurrence and the increase up to $j$ give
+\[
+ 1\le H_m/H_{m-1}\le(\Lambda_1+C_0)/m\le(j+1+C_0)/m .
+\]
+Thus, with $E_j=\Lambda_1(\sigma_j)-j-1+C_0$,
+\[
+ 0\le E_j\le
+ \frac{\sum_{i\ge2}((i-1)C_0+i(i-1)/2)\Lambda_i(1)}{j+1+C_0}
+ +\frac{\sum_{i\ge2}(-\Lambda_i'(1))}{e^{j+1-C_0}-1}.
+\]
+Indeed the error $1-H_{j+1-i}/H_j$ is at most the sum of the deficits of $i-1$ reciprocal ratios, giving the first summand by the recurrence. For $i>j+1$ the same bound dominates one. The second follows by the mean value theorem and $\Lambda_1(s)\le\log\zeta(s)\le\log(1+1/(s-1))$. All numerator sums converge. For all primes use
+$\log\zeta(s)=\Lambda_1(s)+\sum_{i\ge2}\Lambda_i(s)/i$ and $(s-1)\zeta(s)=1+O(s-1)$.
+\end{proof}
+
+\begin{corollary}[Two candidate levels]\label{cor:two}
+With $\lambda=\Lambda_1(s)$ the best rank among $j\ge1$ is among
+$\lfloor\lambda\rfloor,\lfloor\lambda\rfloor+1$, discarding zero. Both are optimal exactly at a tie.
+\end{corollary}
+\begin{proof}
+If rank $1$ wins, $2H_2=\lambda^2+\Lambda_2\le2\lambda$, hence $\lambda<2$. If a rank $j\ge2$ wins then the ratios force $H_1>H_0$, so $H_j$ is a maximum even including rank zero. Apply the recurrence at $j$ and $j-1$ to get
+\[
+  \lambda< j+1,\qquad
+  j\le\lambda+\sum_{p\in P}\frac{p^{-2s}}{1-p^{-s}}
+   <\lambda+\sum_{n\ge2}\frac1{n(n-1)}=\lambda+1 .
+\]
+This proves the claim.
+\end{proof}
+
+\subsection{What integration preserves}
+From now on take all primes. The integral defining $f_j$ converges
+since $H_j\le\Lambda_1^j$ near $s=1$ and $n\ge2^j$ at infinity.
+We shall use the regular factor
+\begin{equation}\label{eq:regular}
+ E(t,z)=\big(t\zeta(1+t)\big)^z\prod_p\frac{(1-p^{-1-t})^z}{1-zp^{-1-t}},
+ \qquad \sum_{j\ge0}H_j(1+t)z^j=t^{-z}E(t,z).
+\end{equation}
+On compact subsets of $|z|<2$ this factor is analytic near $t=0$,
+since the first powers of $p^{-1-t}$ cancel. In particular $E(0,1)=1$.
+
+\begin{lemma}\label{lem:ratio}
+For $1\le i<j$ the ratio $f_j/f_i$ increases strictly to infinity on $h\ge0$.
+On bounded $h$-intervals, $f_j(h)=1+O_b(b^{-j})$ for each $1<b<2$.
+\end{lemma}
+\begin{proof}
+The ratio is the mean of the strictly decreasing $H_j/H_i$ under
+the density proportional to $e^{-ht}H_i(1+t)$. Its derivative is
+the negative covariance with $t$, strictly positive by taking two
+independent copies. These measures concentrate at zero as $h\to\infty$,
+where $H_j/H_i\to\infty$.
+
+For $|z|<1$ sum the Laplace integrals. On $0<t<1$ subtract
+$t^{-z}E(0,z)$ from $e^{-ht}t^{-z}E(t,z)$. The extra factor $t$
+in the difference gives an integral analytic on $|z|<2$.
+On $t\ge1$ the series without its constant term is $O_b(2^{-t})$
+for $|z|\le b$ by the Euler product. Thus
+$\sum_{j\ge1} f_j(h)z^j-1/(1-z)$ is analytic on $|z|<2$,
+locally bounded uniformly for bounded $h$. Apply Cauchy's estimate.
+\end{proof}
+
+\section{Which levels survive integration?}
+The ratios in Lemma~\ref{lem:ratio} reduce all shifts to comparisons at
+five fixed arguments. In particular we need the growth at zero proved
+by Padhi \cite[Theorem~1.1]{Pad}. Appendix~\ref{app:init} gives a separate
+proof using the time spent at each rank by the odd part.
+
+\begin{theorem}\label{thm:all}
+There are exactly five positive shifts $\alpha_j$ at which neighbours
+$f_j,f_{j+1}$ agree, one for each $1\le j\le5$, and
+\[
+ \alpha_1>1>\alpha_2>3/4>\alpha_3>1/2>\alpha_4>1/5>\alpha_5>0.
+\]
+For every finite nonempty set $S$ of positive ranks and $h\ge0$,
+only $\min S$ and $\max S$ can maximize $f_j(h)$ over $j\in S$.
+For endpoints $m<N$ a switch from $m$ to $N$ occurs precisely when
+\[
+ m\le3,\qquad\text{or}\quad m=4,\ N\le10,
+ \qquad\text{or}\quad (m,N)=(5,6).
+\]
+Otherwise $N$ always wins. For each fixed $m$ the switch decreases
+strictly with $N$ wherever it exists. In particular the roots
+$f_k(h_k)=f_1(h_k)$ for $k\ge2$ and $f_1(h_\infty)=1$ are unique and
+\[
+ h_2>1>h_3>h_4>\cdots>h_\infty>3/4,\qquad h_k\longrightarrow h_\infty .
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:initial}
+At zero, $f_6<f_7<\cdots\to1$, $f_{10}<f_4<f_{11}$,
+$f_6<f_5<f_7$ and $f_3>1$. Also $f_1(3/4)>1$ and $f_1(1)<f_3(1)$.
+For $(c_1,c_2,c_3,c_4)=(1,3/4,1/2,1/5)$,
+\[
+ f_j(c_j)>f_{j+1}(c_j)<f_{j+2}(c_j)\qquad(1\le j\le4).
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Each ratio $f_{j+1}/f_j$ increases to infinity. The signs in
+Lemma~\ref{lem:initial} bracket its crossing for $j\le5$ and exclude
+a crossing thereafter. Thus the sequence in $j$ first decreases,
+then increases, with a possible adjacent tie only at the minimum. This excludes every interior maximizer, even with gaps.
+
+A switch exists exactly when $f_m(0)>f_N(0)$. In particular this recovers the strict prime optimum at zero shift \cite{Zha}.
+The list follows from
+Lemma~\ref{lem:initial} and $f_1(0)>f_2(0)>f_3(0)$.
+At the switch every intermediate rank is strictly below $m$, so its
+switch against $m$ comes later. In particular $h_3<1<h_2$.
+For $k\ge3$ we have $f_k(3/4)<1$ by strict increase to one.
+Now $f_1$ decreases from above one at $3/4$ to zero and
+$f_1(h_k)=f_k(h_k)\to1$ by Lemma~\ref{lem:ratio}.
+\end{proof}
+
+\section{Choosing a level before or after integration}\label{sec:price}
+
+For all primes, $N\ge2$ and $h\ge0$, compare
+\[
+ A_N(h)=\int_0^\infty e^{-ht}\max_{1\le j\le N} H_j(1+t)\dd t,
+ \qquad B_N(h)=\max_{1\le j\le N} f_j(h),\qquad \Delta_N=A_N-B_N.
+\]
+The loss of one full level $j$ is the pointwise maximum minus $H_j(1+t)$.
+Its least integrated value is $\Delta_N$. As in \cite{Arithmetic}, the weights
+are prescribed. The best single primitive set is a different problem.
+
+The normalized loss is the value of a prescribed test in \cite[\S1]{Agree}.
+Partition $t>0$ into the winning intervals $J_i$ of levels $1\le i\le N$,
+ignoring ties. Put $a_{ij}=\int_{J_i}e^{-ht}H_j(1+t)\dd t$.
+Each $a_{ii}>0$ by Theorem~\ref{thm:primitive}.
+For a probability vector $x$ on levels take losses
+$\ell_i(x)=1-\sum_j x_j a_{ij}/a_{ii}$ and weights $\pi_i=a_{ii}/A_N$.
+Since $\sum_i a_{ij}=f_j$,
+\[
+ G(\pi)=\min_x\sum_i\pi_i\ell_i(x)=1-B_N/A_N=\Delta_N/A_N.
+\]
+A pure choice suffices by linearity. Equivalently, take the loss
+vectors $\ell(x)$ in the finite identity of \cite[\S1]{Arithmetic}.
+Then $g(\pi)=G(\pi)$ and $g(\mathbf e_i)=0$ for every coordinate vector.
+Write $r=\max_\rho G(\rho)$, where $\rho$ ranges over all probability
+vectors on the same rows.
+
+\begin{corollary}[Only the endpoints survive]\label{cor:endpoints}
+We have $B_N(h)=\max\{f_1(h),f_N(h)\}$. Below $h_N$ only level one
+wins, above $h_N$ only level $N$ wins, and at $h_N$ precisely these two tie.
+Thus $\sup_{j\ge1}f_j(h)=\max\{f_1(h),1\}$, with no maximizer for $h>h_\infty$.
+For the above normalization,
+\[
+ G(\pi)=r\quad\Longleftrightarrow\quad N=2\ \text{and}\ h=h_2 .
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:all} gives the rule and strictness.
+Now let $N\to\infty$ and use $f_j(h_\infty)<1$ for $j>1$.
+
+Off the tie the best column $j$ is unique. Moving a little mass
+from row $j$ (loss zero) to any other row (positive loss) increases
+$G$ since that column stays best. For two rows the two mean payoffs
+are affine functions of the first weight with opposite slopes.
+Their maximum is minimized at equality, which holds for $\pi$ at $h_2$.
+For $N\ge3$ Appendix~\ref{app:init} gives a transfer that decreases
+both active payoffs at the tie.
+\end{proof}
+
+
+The rule also compares the two losses explicitly. Abbreviate $H_j=H_j(1+t)$
+and put
+\[
+ P_j=\int_0^\infty e^{-ht}(H_{j+1}-H_j)_+\dd t,\qquad
+ Q_j=\int_0^\infty e^{-ht}(H_j-H_{j+1})_+\dd t .
+\]
+By unimodality, climbing from either end to the maximum gives
+$A_N=f_1+\sum_{j<N}P_j=f_N+\sum_{j<N}Q_j$, with sums starting at one.
+Consequently
+\begin{equation}\label{eq:jumps}
+ \Delta_N=\min\left\{\sum_{j<N}P_j,\sum_{j<N}Q_j\right\}.
+\end{equation}
+Each integral is positive and strictly decreasing in $h$ because
+adjacent levels cross. Thus $\Delta_N$ increases strictly in $N$ and
+decreases strictly in $h$.
+Equivalently, twice the cost is the integrated total variation across
+ranks minus the absolute change between the two integrated endpoints,
+\[
+ 2\Delta_N=\sum_{1\le j<N}\int_0^\infty e^{-ht}|H_{j+1}-H_j|\dd t-|f_N-f_1|.
+\]
+On either side of $h_N$ we have $(-1)^q\Delta_N^{(q)}>0$ for every
+integer $q\ge0$, by differentiating the active sum. All moments exist
+by the bounds at zero and infinity in Section~\ref{sec:primitive}.
+There is one corner, with
+$\Delta_N'(h_N+)-\Delta_N'(h_N-)=f'_1(h_N)-f'_N(h_N)<0$
+by the positive ratio derivative in Lemma~\ref{lem:ratio}.
+
+
+Put $y=\log(1+h)$, $d_v=(v-y)_+$ and let $\phi,\Phi$ be the standard
+normal density and distribution function. For $v>0$ define
+\[
+ T(v,y)=2\phi(0)(\sqrt v-\sqrt y)_+-\Phi(d_v/\sqrt v)+\tfrac12 .
+\]
+The term depending on $h$ alone is most conveniently given by a convergent
+series of errors in the successive increments.
+
+\begin{theorem}[Cost of a common level]\label{thm:price}
+Write $E_n^*=Q_{n-1}-T(n,y)+T(n-1,y)$ for $n\ge2$. Then
+\[
+ C_*(h)=\sum_{n\ge2}E_n^*-T(1,y)-(f_1(h)-1)_+
+\]
+is continuous and $O((1+y)^{-1/2})$. Uniformly for all $h\ge0$,
+\begin{equation}\label{eq:cost}
+ \Delta_N(h)=T(N,y)+C_*(h)+O(N^{-1/2}).
+\end{equation}
+In particular $A_N(h)\sim\Delta_N(h)\sim\sqrt{2N/\pi}$ at fixed $h$.
+If $y=N-u\sqrt N+o(\sqrt N)$ for fixed $u\in\R$, then
+\[
+ \Delta_N(h)\ \longrightarrow\ F(u_+),\qquad
+ F(z)=\int_0^z(\phi(0)-\phi(v))\dd v\quad(z\ge0).
+\]
+\end{theorem}
+\begin{proof}
+The main estimate, for an absolute $c>0$, is
+\begin{equation}\label{eq:increment}
+ |E_n^*|\ll n^{-3/2}(1+d_n e^{-c d_n^2/n})e^{-(y-n)_+}.
+\end{equation}
+Set $t=e^{-x}$, $w=e^{-ht}$, $g_j=tH_j(1+t)$ and
+$b_n=-\log(\sigma_{n-1}-1)=n+O(1)$ by Theorem~\ref{thm:primitive}.
+Then $Q_{n-1}=\int_{-\infty}^{b_n} w(g_{n-1}-g_n)\dd x$.
+For $x\ge0$ put $p_j=e^{-x}x^j/j!$ ($p_{-1}=0$) and write
+\[
+ E(0,z)=\sum c_i z^i=1+(z-1)\sum e_i z^i,\qquad
+ U_n(x)=\sum_{i=0}^n c_i p_{n-i}(x).
+\]
+Both coefficient sequences are $O((2/3)^i)$ by \eqref{eq:regular}.
+Since $p'_j=p_{j-1}-p_j$, we have
+\[
+ U_n-p_n=\sum_{i=0}^n e_i p'_{n-i},\qquad
+ g_{n-1}-g_n=U_n'+O((2/3)^n e^{-x/2}).
+\]
+The error and its $x$-derivative follow by Cauchy's bound on $|z|=3/2$
+applied to $(z-1)e^{x(z-1)}(E(t,z)-E(0,z))$, since the last factor
+and its derivative are $O(t)$. For $x<0$ the integral of $g_j$, $j\ge1$,
+is at most $H_j(2)/(j\log2)\le(\zeta(2)-1)^j/(j\log2)$.
+Thus for large $n$ we can integrate $wU_n'$ from $0$ to $b_n$ with
+exponentially small error, also gaining $e^{-(y-n)_+}$ since
+$w\ll e^{x-y}$ on $x\ge0$ and $w\le e^{-h}$ on $x<0$.
+
+For $0\le x\le n+O(1)$ and $r=(n-x)_+$,
+\begin{equation}\label{eq:twoest}
+ |U_n-p_n|+|U'_n|\ll n^{-3/2}(1+r)e^{-cr^2/n}.
+\end{equation}
+Indeed, for $j=n-i\ge n/2$ use $p'_j=(j-x)p_{j-1}/j$.
+Stirling's formula gives $p_{j-1}\ll n^{-1/2}e^{-(j-1-x)_+^2/(2n)}$
+by $\log(1-u)+u\le-u^2/2$ for $0\le u<1$. For $i+1\le r/2$
+this retains a Gaussian factor. For larger $i$ use the geometric
+coefficient tail, with $|p'_j|\le2$ if $j<n/2$. We may decrease $c$.
+
+If $y>n$, integrate \eqref{eq:twoest} with $w\ll e^{x-y}$ to get
+\eqref{eq:increment}. Otherwise replace $w$ by $\one_{x>y}$.
+The error is bounded by the right side of \eqref{eq:increment}, since
+$|w-\one_{x>y}|\ll e^{-|x-y|}$ on $x\ge0$ and
+$|r^2-d_n^2|\le2n|x-y|$, taking $c<1/4$.
+Moving $b_n$ to $n$ and replacing $U_n$ by $p_n$ at both ends cost
+the same by \eqref{eq:twoest}. Each successive difference in the list
+\[
+ Q_{n-1},\qquad p_n(n)-p_n(y),\qquad
+ \frac{\phi(0)-\phi(d_n/\sqrt n)}{\sqrt n},\qquad T(n,y)-T(n-1,y)
+\]
+therefore has the required bound once we check the last two steps.
+For the middle step use Stirling's formula and
+$\log(p_n(y)/p_n(n))=-d_n^2/(2n)+O(d_n^3/n^2)$
+with nonpositive remainder for $d_n\le n/2$.
+For $d_n>n/2$ both tails are exponentially small. For the last step use
+\[
+ T_v=\frac{\phi(0)-\phi(d_v/\sqrt v)}{\sqrt v}
+       +\frac{d_v}{2v^{3/2}}\phi(d_v/\sqrt v).
+\]
+On $[n-1,n]$ the second term and the variation of the first obey
+the required bound by $|\phi'(z)|=z\phi(z)$ for $z\ge0$.
+This proves \eqref{eq:increment}, the finitely many small $n$ being
+covered by $Q_{n-1}(h)\le e^{-h\exp(-b_n)}Q_{n-1}(0)$.
+
+In particular $|E_n^*|\ll1/n$ and
+$\sum_{n>m}|E_n^*|\ll(1+\max(m,y))^{-1/2}$.
+Indeed below $y$ sum the geometric tail, above $2y$ use $O(n^{-3/2})$,
+and in between sum $d_n e^{-c d_n^2/(2y)}$ at cost $O(1+y)$.
+This proves the assertions on $C_*$. Finally
+$\Delta_N=\sum_{n=2}^N Q_{n-1}-(f_1-f_N)_+$.
+The positive part may be replaced by $(f_1-1)_+$ with exponentially
+small error by Lemma~\ref{lem:ratio} up to $h_2$, and both vanish
+thereafter. Telescoping gives \eqref{eq:cost} and the two limits.
+\end{proof}
+
+\begin{corollary}[Any interval of ranks]\label{cor:window}
+Write $A_{m,N},B_{m,N},\Delta_{m,N}$ for the same quantities restricted
+to $m\le j\le N$.
+Uniformly for $h\ge0$ and $2\le m<N$,
+\begin{align}
+ 0\le \Delta_N-\Delta_m-\Delta_{m,N}
+ &=\min(B_m,B_{m,N})-f_m=O_b(b^{-m})\quad(1<b<2),\label{eq:join}\\
+ \Delta_{m,N}&=T(N,y)-T(m,y)
+ +O\left(\min\left\{m^{-1/2},\frac{N-m}m\right\}\right).\label{eq:win}
+\end{align}
+In particular if $N-m=o(\sqrt m)$ and $y=m-u\sqrt m+o(\sqrt m)$
+for fixed real $u$, then
+\[
+ \frac{\sqrt m}{N-m}\Delta_{m,N}\ \longrightarrow\ \phi(0)-\phi(u_+).
+\]
+\end{corollary}
+\begin{proof}
+The two pointwise maxima on $[1,m]$ and $[m,N]$ have minimum $H_m$
+by unimodality. Thus $A_N=A_m+A_{m,N}-f_m$. Subtract
+$B_N=\max(B_m,B_{m,N})$. For $h\ge h_m$ the defect vanishes since
+$B_m=f_m$. For $h\le h_m\le h_2$, Lemma~\ref{lem:ratio} gives
+$B_{m,N}-f_m=O_b(b^{-m})$. This proves \eqref{eq:join}.
+For \eqref{eq:win} use
+$\Delta_{m,N}=\sum_{m<n\le N}Q_{n-1}-(B_{m,N}-f_N)$.
+The last difference is exponentially small in $m$ up to $h_2$ by
+Lemma~\ref{lem:ratio}, and zero thereafter. Sum \eqref{eq:increment}
+using both bounds on the errors from the proof of Theorem~\ref{thm:price}.
+The formula for $T_v$ gives the limit.
+\end{proof}
+
+\begin{corollary}[Cubic transition]\label{cor:cubic}
+Uniformly for $1\le m<N$ and $y\ge N-C\sqrt N$ with $C>0$ fixed,
+\begin{align}
+ \Delta_{m,N}
+ &=F(d_N/\sqrt N)-F(d_m/\sqrt m)
+   +O_C\left(\frac{(1+d_N)\min(N-m,1+d_N)}{N^{3/2}}\right).
+ \label{eq:cubic}
+\end{align}
+For $d_N\to\infty$, $d_N=o(\sqrt N)$ set
+$\beta_0=E_z(0,1)+\gamma-1/2$ and $\widetilde d_v=(v-y-\beta_0)_+$, where
+$\gamma$ is Euler's constant. Uniformly in $m$,
+\[
+ \Delta_{m,N}=\frac{\widetilde d_N^3-\widetilde d_m^3}{6\sqrt{2\pi}\,N^{3/2}}
+ \left(1+O\left(\frac1{d_N^2}+\frac{d_N^2}{N}\right)\right).
+\]
+A relative estimate also holds on the far side of the transition.
+Put $z_n=h(\sigma_{n-1}-1)$ and $I_q(z)=\int_0^\infty v^q e^{-ze^v}\dd v$
+for $z>0$, $q\ge0$. For $y\ge N-C\sqrt N$, as $N\to\infty$,
+\begin{equation}\label{eq:fine}
+ \Delta_{m,N}=\frac{\phi(0)}{N^{3/2}}
+ \left(\sum_{m<n\le N} I_1(z_n)\right)
+ \left(1+O_C\left(\frac{1+d_N^2}{N}\right)\right).
+\end{equation}
+Thus the relative error tends to zero if $d_N=o(\sqrt N)$, in particular
+throughout $y\ge N$. For $d_N$ comparable to $\sqrt N$ use \eqref{eq:cubic}.
+\end{corollary}
+\begin{proof}
+Here $h>h_2$ for large $N$, so $\Delta_{m,N}=\sum_{m<n\le N}Q_{n-1}$.
+On $y<v<N$ the derivatives of $T(v,y)$ and $F(d_v/\sqrt v)$
+differ by $\phi(0)d_v/(2v^{3/2})$. Both vanish for $v<y$. Sum \eqref{eq:increment} over the interval. Below $y$
+the geometric tail costs $O_C(N^{-3/2})$ and above it there are at most
+$\min(N-m,1+d_N)$ terms, each costing $O_C((1+d_N)N^{-3/2})$,
+including the derivative correction. This proves \eqref{eq:cubic}.
+
+For \eqref{eq:fine} keep the exact zero $b_n$ from the proof of
+Theorem~\ref{thm:price}. Uniformly for $v\ge0$,
+\[
+ (g_{n-1}-g_n)(b_n-v)=\frac{\phi(0)v}{n^{3/2}}
+ \left(1+O\left(\frac{1+v^2}{n}\right)\right).
+\]
+Indeed for $x=b_n-v\ge n/2$ differentiate the approximation by $U_n'$.
+Use $p_j''=p_j((j-x)^2-j)/x^2$ and, for $i\le n/2$,
+$p_{n-i}(x)=\phi(0)n^{-1/2}(1+O((1+i^2+v^2)/n))$
+by Stirling for $i+v\le\sqrt n$ and the maximum bound otherwise.
+Sum with $\sum c_i=1$ and a geometric tail, then integrate back from
+$b_n$. For $x<n/2$ and large $n$ the error alone suffices since
+$g_j\le t(\zeta(1+t)-1)\le1$ for $j\ge1$. Fixed small $n$ follow by
+smoothness and the same bound.
+
+Integrating gives each term with relative error
+$O((1+I_3(z_n)/I_1(z_n))/n)$. This ratio of integrals decreases in $z_n$
+by the covariance of $v^2$ and $e^v$ under the normalized $I_1$ weight.
+For $D=-\log z_n>1$, splitting at $D$ gives $I_3\ll D^4$ and
+$I_1\ge D^2/(2e)$, with $D\le d_N+O(1)$.
+Finally $I_1(z_n)/I_1(z_N)\le e^{-(z_n-z_N)}$.
+For $N-n\ge d_N+C_0$ with $C_0$ large enough,
+$z_n-z_N\ge z_n/2\gg e^{N-n-d_N}$ since $b_n=n+O(1)$.
+Thus ranks below $N/2$ are negligible even relatively, and the weighted
+mean of $N-n$ is $O(1+d_N)$. Replacing $n^{-3/2}$ by $N^{-3/2}$
+now proves \eqref{eq:fine}.
+
+Finally, for a unit exponential $X$,
+$I_1(z)=\tfrac12\mathbb E(\log X-\log z)_+^2$ by integration.
+From \eqref{eq:regular},
+$E_z(0,1)=\sum_{i\ge2}(1-1/i)\Lambda_i(1)$.
+For $d_N\to\infty$ with $d_N=o(\sqrt N)$ and $n>y$ we have $-\log z_n=n-y-E_z(0,1)+O(1/n)$.
+Since $\mathbb E\log X=-\gamma$, $\log X$ has finite variance and
+$(u_+^2)'$ is Lipschitz, centering and the midpoint rule give
+\[
+ 2I_1(z_n)=(n-y-\beta_0-1/2)_+^2+O(1)
+ =\int_{n-1}^n \widetilde d_v^2\dd v+O(1).
+\]
+Below $y$ the sum of $I_1(z_n)$ is bounded by the exponential tail
+and $\widetilde d_v=0$ since $\beta_0>0$.
+The total error is $O(\min(N-m,d_N))$ against a main term of order
+$d_N^2\min(N-m,d_N)$. This proves the shifted cubic law.
+
+\end{proof}
+
+\section{Rates for crossings and translated sums}\label{sec:quant}
+We now estimate $h_k-h_\infty$ and the crossing $\tau_k$ of $H_k$ with
+$H_1$. Recall that $\sigma_j$ compares neighbours. Put
+\[
+ L=\log2,\qquad d=\frac14\prod_{p>2}\frac{(1-1/p)^2}{1-2/p}.
+\]
+Lichtman \cite[Lemma~4 and end of \S2]{Lic} discusses the two sequences of crossings, for Dirichlet series and for translated sums. Laib \cite[Theorem~2 and p.~485]{Lai} gives the translated crossing for all $k>1$ and asks about its decrease and rate of convergence.
+
+Remove the pole due to the prime two in \eqref{eq:regular} by writing
+\begin{equation}\label{eq:oddregular}
+ e^{U(t,z)}=(1-z/2^{1+t})E(t,z)
+ =\big(t\zeta(1+t)(1-2^{-1-t})\big)^z\prod_{p>2}\frac{(1-p^{-1-t})^z}{1-zp^{-1-t}}.
+\end{equation}
+Use logarithms real at $(0,2)$, where $e^{U(0,2)}=d$.
+The odd logarithms converge normally near $t=0$ on each closed
+$z$-disc of radius less than three. With all derivatives taken at $(0,2)$ set
+\[
+ u=U_z,\qquad v=U_t,\qquad
+ A=\frac{\pi^2}6+U_{zz}+\frac{U_{zt}}{L},\qquad
+ s_k=\log(kL)+\gamma+u ,
+\]
+where $\gamma$ is Euler's constant. In this section put $X_k=k/2-s_k$, $y=(v-h)/L$, $E_k=\log^3(k+1)/k^2$ and set
+\begin{align}
+ D_k(h)&=X_k^2+\frac{5k}{4}+A-y\left(X_k+\frac12\right)\notag\\
+ &\qquad-\frac1k\left(2(s_k+y/2)^2+s_k+2A+\frac{U_{tt}}{2L^2}\right).
+ \label{eq:D}
+\end{align}
+
+\begin{theorem}\label{thm:roots}
+For every $k\ge2$, $H_k(\tau_k)=H_1(\tau_k)$ has exactly one solution $\tau_k>1$. These exponents decrease strictly, and
+\[
+             \tau_k-1\sim\sqrt{\frac{2d}{L}}\,
+                             \frac{2^{-k/2}}{\sqrt k}.
+\]
+Uniformly for $0\le h\le B$ with $B$ fixed,
+\begin{align}
+ 1-f_k(h)&=dL\,2^{-k}\big(D_k(h)+O_B(E_k)\big),\label{eq:deficit}\\
+ f_k(0)-f_k(h)&=hd\,2^{-k}\left(X_k+\frac12+
+       \frac{2s_k+(v-h/2)/L}{k}+O_B(E_k)\right).\label{eq:shift}
+\end{align}
+For the unique roots $f_k(h_k)=f_1(h_k)$ and $f_1(h_\infty)=1$,
+\begin{equation}\label{eq:cross}
+ -f'_1(h_\infty)(h_k-h_\infty)
+   =dL\,2^{-k}\big(D_k(h_\infty)+O(E_k)\big).
+\end{equation}
+In particular the deviations have successive ratio tending to $1/2$.
+\end{theorem}
+
+The first three orders of \eqref{eq:D} are
+\[
+ \frac{k^2}4-k\log k+
+ \left(\frac54-\log L-\gamma-u+\frac{h-v}{2L}\right)k+O_B(\log^2(k+1)).
+\]
+Translation first enters at the linear order. Differentiating \eqref{eq:oddregular} gives
+\[
+ u=-\frac12-\sum_{m\ge2}\frac{\Lambda_m(1)}m+
+   \frac12\sum_{p>2}\frac{(2/p)^2}{1-2/p},\qquad
+ \frac v2=\gamma+L-\sum_{p>2}\frac{\log p}{(p-1)(p-2)}.
+\]
+The coefficient $dv/2$ also occurs in the expansion for odd integers in \cite[(4)--(5)]{Pad}.
+
+\begin{proof}
+The product $H_k/H_1=R_1\cdots R_{k-1}$ decreases strictly from infinity to zero. At its crossing the next ratio $R_k$ is strictly less than one by strict log-concavity. This proves uniqueness and strict ordering.
+
+For $s=1+t$ put $B(t)=2^{1+t}$ and $Z(s)=\prod_{p>2}(1-(2/p)^s)^{-1}$.
+Let $M_t$ be the sum of independent geometric variables of ratios $(2/p)^s$
+over odd primes. Separating powers of two and using \eqref{eq:oddregular} gives
+\[
+ H_k(s)=2^{-ks}Z(s)\Pr(M_t\le k),\qquad W(t)=t^2Z(1+t)/d,
+\]
+\[
+ \log W(t)=U(t,B(t))-U(0,2)-(B(t)-2)\log t=O(t(1+|\log t|))
+ \quad(t\downarrow0).
+\]
+At $s=1+c\,2^{-k/2}k^{-1/2}$ with $c>0$ fixed we have
+$\Lambda_1(s)\sim k(\log2)/2$. The mean and variance of $M_t$ both equal $2^s\Lambda_1(s)+O(1)\sim k\log2$, so $\Pr(M_t\le k)\to1$. Hence $H_k/H_1\to2d/(c^2\log2)$. Bracketing the crossing proves its asymptotic.
+
+We finish using Theorem~\ref{thm:uniform} below. Its proof uses only the Euler product and the coefficient identity above. Let $F(K)=D_K(0)$ with real rank $K$. Direct differentiation gives
+\begin{align*}
+ F'(k)&=X_k+\frac14-\frac v{2L}+\frac{2s_k+v/L}{k}
+                +O(\log^2(k+1)/k^2),\\
+ F''(k)&=\frac12-\frac1k+O(\log(k+1)/k^2),\qquad F'''(k)=O(k^{-2}).
+\end{align*}
+For bounded $q=h/L$, Taylor expansion of $F(k+q)$ with the quadratic correction in \eqref{eq:uniform} gives $D_k(h)+O_B(qE_k)$. In the proof of that theorem, differentiating the remainder once with respect to a bounded real $h$ preserves the $O_B(E_k)$ estimate. Indeed the differentiated contour estimates retain their geometric factor, with $-t$ multiplying $A$ before subtraction of its first two coefficients. In the error integral from \eqref{eq:diag} the extra factor $t$ even saves a factor $1/\lambda$ by the same scaling. This proves \eqref{eq:deficit} and, by integration from zero to $h$, \eqref{eq:shift} with its factor $h$.
+
+
+Finally Theorem~\ref{thm:all} and \eqref{eq:deficit} give $h_k-h_\infty=O(k^2 2^{-k})$ since $f'_1(h_\infty)<0$. Taylor expansion of $f_1$ and replacement of $h_k$ by $h_\infty$ in $D_k$ cost $O(k^4 4^{-k})$ in total, absorbed by the error in \eqref{eq:cross}.
+\end{proof}
+
+\begin{corollary}[Translations of order $k$]\label{cor:growing}
+For each fixed integer $m\ge2$, uniformly on $0\le h\le Bk$ with $B$ fixed,
+\[
+ (-1)^m f_k^{(m)}(h)
+ =\frac{d\,2^{-k}\Gamma(m-1)}{(kL+h)^{m-1}}
+   \left(1+O_{B,m}\left(\frac{\log(k+1)}k\right)\right).
+\]
+In particular, on the same interval,
+\begin{align*}
+ f_k(h)-f_k(0)-hf'_k(0)
+ &=d\,2^{-k}\left((kL+h)\log\left(1+\frac{h}{kL}\right)-h\right)\\
+ &\qquad\times\left(1+O_B\left(\frac{\log(k+1)}k\right)\right).
+\end{align*}
+\end{corollary}
+\begin{proof}
+Put $\lambda=kL+h$. From the separation of powers of two above,
+\[
+ (-1)^mf_k^{(m)}(h)=2^{-k}\int_0^\infty
+ t^{m-2} e^{-\lambda t}\,t^2Z(1+t)\Pr(M_t\le k)\dd t .
+\]
+For $0<t\le1$ the product estimate gives
+$t^2Z(1+t)=d+O(t(1+|\log t|))$. Also $\mathbb E M_t\ll 1+|\log t|$. By Markov's inequality the cost of replacing $t^2Z\Pr(M_t\le k)$ by $d$ is bounded pointwise by $O((t+1/k)(1+|\log t|))$. Integrate with $x=\lambda t$, using $\lambda\asymp_B k$. For $t\ge1$ use $Z(1+t)\le Z(2)$, giving an exponentially small tail. This proves the first formula. Integrate the case $m=2$ against the nonnegative weight $h-r$ at shifts $0\le r\le h$ to get the second.
+\end{proof}
+
+\subsection{The complete deficit for moving translations}
+
+The normalized deficit has an especially simple dependence on $h$ if the rank is allowed to be real in the approximation. For real $K>0$, $D_K(0)$ denotes the expression in \eqref{eq:D} at zero translation with $k$ replaced throughout by $K$.
+
+\begin{theorem}[Uniform translation]\label{thm:uniform}
+For $k\ge2$ and $h\ge0$ put $q=h/L$, $K=k+q$, $\lambda=KL$.
+With $Y=15+\log\lambda$ and $\mu=\lambda-1/5$ define
+\[
+ E(\lambda)=\min\left\{
+ \frac{140Y^3}{\lambda^2},\
+ \frac{6.6Y^3}{\lambda^2}+
+ \frac{6\cdot10^5}{\mu^2}(1+\mu/32)e^{-\mu/32}\right\}.
+\]
+Then
+\begin{align}
+ \frac{2^k(1-f_k(h))}{dL}
+ &= D_K(0)+\left(\frac14+\frac{v}{2L}\right)q-\frac{q^2}{4}+\mathcal R,\label{eq:uniform}\\
+ |\mathcal R|&\le
+ E(\lambda)
+       +2\cdot10^{10}(1+h)^2(4/5)^k .\label{eq:effective}
+\end{align}
+In particular $|\mathcal R|<0.96$ for $k\ge360$ and $0\le h\le k^2$.
+The error is $O_B(\log^3(k+1)/k^2)$ uniformly for $0\le h\le Bk$.
+More generally it is $O_B((1+\log\lambda)^3/\lambda^2)$ for $0\le h\le k^B$.
+\end{theorem}
+
+For $q=\alpha k$ with $\alpha$ in a compact subset of $[0,\infty)$ the first terms are
+\[
+ \frac{1+2\alpha}{4}k^2-(1+\alpha)k\log k+
+ \left(\frac54+\frac{3\alpha}2-\frac{v}{2L}
+ -(1+\alpha)(\log((1+\alpha)L)+\gamma+u)\right)\!k
+ +O(\log^2(k+1)).
+\]
+In particular a direct substitution of $h=\alpha kL$ into the truncated expansion for bounded shifts would miss part of the linear coefficient.
+
+The proof in Appendix~\ref{app:fp} separates the coefficient at the
+prime two from the regular part. Its integral depends on $k,h$ only
+through $\lambda$. The residue at the second pole supplies exactly
+the quadratic correction in \eqref{eq:uniform}.
+
+\subsection{The transition for derivatives}
+
+Let $m\ge2$ be a fixed integer, $\lambda=kL+h$, $\rho=2\log\lambda$, and write
+\[
+ V_{k,m}=\frac{2^k\lambda^{m-1}(-1)^m f_k^{(m)}(h)}{d\Gamma(m-1)},
+ \quad p_\rho(j)=e^{-\rho}\rho^j/j!,\quad
+ G_m(z)=e^{U(0,2z)-U(0,2)}\frac{\Gamma(m+1-2z)}{\Gamma(m-1)} .
+\]
+Let $\Phi,\phi$ be the standard normal distribution function and density,
+$\psi=\Gamma'/\Gamma$, and $\mathcal H_j=(-1)^j\phi^{(j)}/\phi$ the
+probabilists' Hermite polynomials. Set
+\[
+ G=G_m,\quad g_i=[z^i]G,\quad
+ d_1=G'(1)=2u-2\psi(m-1),\quad
+ d_2=G''(1)=d_1^2+4U_{zz}+4\psi'(m-1).
+\]
+The absolute expansion below uses the finite differences of the Poisson
+law familiar from mod-discrete expansions \cite{BKN}. For a relative
+estimate in the far left tail we instead control products of successive
+conditional probabilities.
+
+\begin{theorem}[Poisson corrections and small probabilities]\label{thm:poisson}
+Write $C_j=\sum_{i=0}^j p_\rho(i)$ with $C_j=0$ for $j<0$,
+$a_j=C_{j-1}/C_j$ for $j\ge0$, $a_j=0$ for $j<0$, and $a=a_k$.
+As $k\to\infty$, uniformly for $h\ge0$,
+\begin{equation}\label{eq:relative}
+ \frac{V_{k,m}}{C_k}
+ =G(a)+\sum_{i\ge2}g_i a^{i-1}
+       \sum_{\ell=1}^{i-1}(a_{k-\ell}-a)+O_m(\rho^{-2}).
+\end{equation}
+The correction is $O_m(\rho^{-1})$. The error is relative even when
+$C_k$ is arbitrarily small. The corresponding absolute expansion is
+\begin{equation}\label{eq:poiscorr}
+ V_{k,m}=C_k-d_1 p_\rho(k)
+      +\frac{d_2}{2}\big(p_\rho(k)-p_\rho(k-1)\big)+O_m(\rho^{-3/2}).
+\end{equation}
+For $x=(k-\rho)/\sqrt{\rho}$ in any fixed bounded interval put
+\begin{align*}
+ A_m(x)&=\tfrac12-\mathcal H_2(x)/6-d_1,\\
+ B_m(x)&=-x/12+\mathcal H_3(x)/24-\mathcal H_5(x)/72
+             -d_1\mathcal H_3(x)/6-d_2 x/2 .
+\end{align*}
+Then
+\[
+ V_{k,m}=\Phi(x)+\phi(x)\left(\frac{A_m(x)}{\sqrt\rho}
+                +\frac{B_m(x)}{\rho}\right)+O_m(\rho^{-3/2}).
+\]
+If $k=\lfloor y\rfloor$ and $x$ is instead computed with the real
+threshold $y$, put $\beta=\{y\}$ locally. Replace $A_m$ by $A_m-\beta$ and
+$B_m$ by $B_m+\beta(x A_m-A_m')-x\beta^2/2$.
+For $b=k/\rho\le1-\epsilon$ with any fixed $0<\epsilon<1$ put
+$J_m(z)=G(z)/(1-z)$. Then
+\begin{equation}\label{eq:smallprob}
+ V_{k,m}=p_\rho(k)\left(J_m(b)-\frac{b}{2\rho}J_m''(b)
+                      +O_{m,\epsilon}(\rho^{-2})\right).
+\end{equation}
+
+These formulas also hold for variable $m\ge2$ with the replacements
+\[
+ r=m-1,\qquad w=\lambda/r,\qquad
+ \rho\mapsto\eta=2\log w,\qquad
+ G\mapsto\widehat G(z)=r^{2(z-1)}G_m(z)
+\]
+throughout, recomputing the Poisson probabilities, ratios and derivatives.
+In particular $\widehat d_1=d_1+2\log r$ and
+$\widehat d_2=\widehat d_1^2+4U_{zz}+4\psi'(r)$.
+As $w\to\infty$ the implied constants are independent of $m$.
+This includes all $h\ge0$ if $m=o(k)$.
+
+In the original variables let $Q$ denote the correction sum in
+\eqref{eq:relative} and $R=V_{k,m}/C_k-G_m(a)-Q$.
+For all $k,m\ge2$ and $h\ge0$ we have
+\[
+ \frac{|Q|}{G_m(a)}\ll \frac{a r^{4a}(1+\log r)^2}{\rho},\qquad
+ \frac{|R|}{G_m(a)}\ll \frac{r^{4a}(1+\log r)^4}{\rho^2}
+\]
+with absolute constants.
+\end{theorem}
+For the proof in Appendix~\ref{app:poisson}, the change of scale
+amounts to dividing a gamma variable by its mean. A single analytic
+estimate then gives both the absolute and the relative formulas.
+The variance of a truncated Poisson variable controls the ratios $a_j$.
+The appendix also shows why the original scale
+cannot give a vanishing uniform error for all linear orders.
+
+\appendix
+\section{The increasing tail and finite comparisons}\label{app:init}
+\begin{proof}[Proof of Lemma~\ref{lem:initial}]
+Write $s=1+t$, $P(t)=\Lambda_1(s)$, $H_j=H_j(s)$, $L=\log2$,
+$B=2^s$, $L_i=\sum_p(\log p)p^{-is}$ and $C=1/t+P'(t)$.
+
+\paragraph{Elementary bounds.}
+For $0<t\le1$,
+\[
+ C=\frac1t+\frac{\zeta'(s)}{\zeta(s)}+\sum_{i\ge2}L_i
+ \le\frac7{12}+\sum_{i\ge2}L_i,\qquad BC<4L.
+\]
+Indeed for $Y$ gamma of shape $s+1$ and rate one, Mellin integration gives
+$u=\zeta(s)-1/t=1/2+s\mathbb E W(Y)$ with
+$W(v)=(\frac12\coth(v/2)-1/v)/v$.
+The function $W$ decreases from $1/12$ to zero by
+$v^2+v\sinh v\ge4(\cosh v-1)$, term by term. Adding a gamma increment
+gives $u'\le1/12$, so $(u+tu')/(1+tu)\le7/12$.
+After multiplication by $B$ the upper bound for $C$ is convex in $t$.
+At $t=0,1$ it is less than $4L$ by keeping $2,3,5,7$ and using
+\[
+ \sum_{p>7}\frac{\log p}{(p-1)^2}\le
+ \frac16\sum_{b=7,9}\left(\frac{\log(b+1)}b+\log(1+1/b)\right)<\frac17 .
+\]
+Here average the convex function $\log(v+1)/v^2$ over intervals
+of length six centred at $p-1$ for $p=11+6j,13+6j$, $j\ge0$.
+At $t=1$ the tail of $\sum_{i\ge2}L_i$ gains another factor $11^{-2}$.
+
+\paragraph{The odd part.}
+For $k\ge16$ integrate $(tH_{k+1})'$ on $(0,1)$, using
+$-H'_{k+1}=\sum_{i=1}^{k+1}L_iH_{k+1-i}$. The boundary term
+$H_{k+1}(2)\ge H_k(2)/4$ exceeds $\int_1^\infty H_k(1+t)\dd t
+\le H_k(2)/(kL)$. Hence
+\[
+ f_{k+1}(0)-f_k(0)>
+ \int_0^1t\left(\sum_{i=2}^{k+1}L_i H_{k+1-i}-C H_k\right)\dd t.
+\]
+For odd primes set $q_p=(2/p)^s$, $Z=\prod_{p>2}(1-q_p)^{-1}$ and
+let $M$ sum independent geometric variables of ratios $q_p$.
+Then $H_j=B^{-j}Z\Pr(M\le j)$. Multiplying the parentheses by
+$B^{k+1}/(LZ)$ gives
+\[
+ S=\sum_{\ell=0}^k\Pr(M=k-\ell)
+ \left(\ell-BC/L+\sum_{p>2}\frac{\log p}L\sum_{i=2}^{\ell+1}q_p^i\right).
+\]
+The term $\ell$ counts powers of two. Put $x=-\log t$, $y=\sum q_p=BP-1$.
+For $t\le1/16$ we have $x-1<P\le x$, since
+$P=x-b+\int_0^t C(v)\dd v$ with $b=\sum_{i\ge2}\Lambda_i(1)/i\in(1/4,1/2)$
+and $\int_0^t C=\log(t\zeta(1+t))+
+ \sum_{i\ge2}(\Lambda_i(1)-\Lambda_i(s))/i>0$.
+For $b$ keep $2,3,5$ below and sum $1/(2n(n-1))$ above.
+Thus $y\le2x-2/3$ since $B-2\le3t/2$.
+Also $\mathbb EM-y\le\sum_{p>2}4/(p(p-2))<2$ by summing over odd integers
+and omitting nine. For $1/16\le t\le1$ monotonicity now gives
+$S\ge k-4-\mathbb EM>0$.
+
+For $t\le1/16$ and $\ell\ge2$ the prime three contributes more than one,
+since $q_3>0.63$. Thus, writing $P_j=\Pr(M=j)$, we get
+\[
+ S\ge\mathbb E(k-3-M)_+-4P_k-3P_{k-1}-P_{k-2}.
+\]
+Each rank costs at most one unit of $y$. Indeed the generating function
+is $\exp(\sum_{i\ge1}\lambda_i(z^i-1))$ with
+$\lambda_i=\sum_{p>2}q_p^i/i$. Differentiate the cumulative probability
+(the series and its derivative converge locally uniformly) to obtain
+\[
+ -\frac{d}{dy}\Pr(M\le j)
+ =\sum_{i\ge1}\lambda_i'(y)\Pr(j-i<M\le j)\ge P_j,
+\]
+since $\lambda_1=y$ and every $\lambda_i$ increases.
+
+Write $d=\lim_{t\downarrow0}t^2Z$ and $U=t^2Z/d$.
+Since $\log Z=y+\sum_{i\ge2}\lambda_i$,
+\[
+ 0\le\log U\le (3x/2+3)t .
+\]
+Indeed $\log U=(B-2)P+2\int_0^t C+\sum_{i\ge2}(\lambda_i(t)-\lambda_i(0))$
+where the last sum is between $-2t$ and zero by
+$\sum_{p>2}4\log(p/2)/(p(p-2))<2$ (use the same prime tail bound).
+Here $\lambda_i(t)$ denotes evaluation at the indicated $t$.
+Use $B-2\ge2Lt$ and $x\ge\log16$ for the lower bound.
+In the integral it remains to average $S$ against $Ue^{-(k+1)Lt}\dd x$,
+up to the positive factor $dL2^{-k-1}$.
+Since $dy/dx=B(1-t(C+LP))>3/2$ and
+$Ue^{-(k+1)Lt}\le\exp((3x/2-8)e^{-x})<21/20$,
+the negative terms cost at most $8(21/20)(2/3)=28/5$.
+For the positive term keep $x=\log k+v$, $0\le v\le3$.
+Then $k-3-\mathbb EM\ge k-13/3-2\log k-2v\ge6-2v$.
+Its contribution is at least
+$\int_0^3(6-2v)(1-3e^{-v}/4)\dd v=6-3e^{-3}/2>28/5$.
+
+\paragraph{The five arguments.}
+For each required $j,c$ write $F(t)=e^{-ct}H_j(1+t)$.
+Periodizing $e^{x-b e^x}$ with period $L$ gives
+\begin{equation}\label{eq:quad}
+ \left|L\sum_{a\in\mathbb Z}2^a F(2^a)-f_j(c)\right|
+ \le f_j(c)/90000.
+\end{equation}
+Indeed for one exponential $e^{-bt}$, $b>0$, the Fourier coefficients
+times $L$ are $b^{-1+im\xi}\Gamma(1-im\xi)$, $\xi=2\pi/L$.
+By reflection the relative error is at most
+$2\sum_{m\ge1}(\pi m\xi/\sinh(\pi m\xi))^{1/2}<1/90000$
+using $\pi\xi>28.47$ and a ratio below $10^{-4}$. Sum by positivity.
+
+Keep $-21\le a\le3$. The omitted upper sum before multiplication by $L$
+is below $10^{-8}$ by $H_j\le(2^{-s}(1+2/t))^j$ and geometric summation
+($c\ge3/4$ if $j=1$). The lower sum differs by at most $8\delta$ from
+\[
+ [z^j]\frac{\delta^{1-z}E(0,z)}{1-2^{z-1}},\qquad \delta=2^{-22}.
+\]
+Indeed on $|z|=1$ the change in the logarithm of the generating function
+from $t^{-z}E(0,z)$ to $e^{-ct}t^{-z}E(t,z)$ is at most
+$t(1+2L+\sum_{i\ge2}L_i(0))<7t/2$.
+The original modulus is at most $1/t$ by positivity of the coefficients
+of its logarithm and $E(0,1)=1$. Thus each coefficient changes by at
+most four, giving the bound by summing $4t$.
+
+For clarity we give details of the finite arithmetic. Use
+\[
+ \Lambda_i(s)=\sum_{r\le24/i}\frac{\mu(r)}r\log\zeta(irs)+\theta_i,
+ \qquad |\theta_i|\le2^{-24},\quad 1\le i\le16.
+\]
+At $s=i=1$ omit $r=1$ to get $-b$. The tail after M\"obius inversion
+is bounded by $\frac12\sum_{v\ge25}(1+2/(v-1))2^{-v}$.
+For $w>1$ and $a=16$ use
+\[
+ \zeta(w)=\sum_{n\le a}n^{-w}
+ +a^{-w}\max\left(0,\frac a{w-1}-\frac12+
+ \frac w{12a}-\theta\,\frac{w(w+1)(w+2)}{720a^3}\right),\quad 0\le\theta\le1 .
+\]
+This follows by integrating $e^{-av}(1/v-1/2+vW(v))$ against
+$v^{w-1}\dd v/\Gamma(w)$ and using $1/12-v^2/720\le W(v)\le1/12$
+by the power series after clearing $\sinh(v/2)$.
+Use positive bounds in $jH_j=\sum_{i=1}^j\Lambda_i H_{j-i}$,
+truncating negative lower bounds at zero. For the lower tail take
+$\Lambda_1=22L-b$, $\Lambda_i=\Lambda_i(1)$ for $i>1$, then divide
+the series times $\delta$ by $1-e^{Lz}/2$.
+
+In units of $10^{-6}$ this gives
+\[
+\begin{array}{c|rrrr}
+ j&1&2&3&4\\ \hline
+ \min(f_j,f_{j+2})(c_j)-f_{j+1}(c_j)>&4800&7000&4200&2500
+\end{array}
+\]
+and $f_1(3/4)>1.02$, $f_3(1)-f_1(1)>0.004$ in ordinary units.
+At zero each value of $10^6 f_j$ differs from the entry below by less than $20$:
+\[
+\begin{array}{c|rrrrrrr}
+ j&3&4&5&6&7&8&9\\ \hline
+ &1030835&997342&988882&988754&991021&993537&995621\\
+ j&10&11&12&13&14&15&16\\ \hline
+ &997150&998199&998888&999326&999598&999763&999862
+\end{array}
+\]
+To reproduce the bounds, use $bT(2)+T(v)$ for the lower logarithm of
+$2^b v$, $b\ge0$, $1\le v<2$, and add $(b+1)10^{-12}$ for the upper,
+where $T(v)=2\sum_{j=0}^{11}((v-1)/(v+1))^{2j+1}/(2j+1)$.
+The error follows by geometric summation. To bound $e^{-u}$, $0\le u\le64$,
+raise the Taylor bounds of degrees 13 and 14 for $e^{-u/64}$ to power 64.
+Compute $n^{-1-t}$ first, then take powers through 24.
+These rational bounds suffice for every strict comparison above.
+The limit at zero shift follows from Lemma~\ref{lem:ratio}.
+\end{proof}
+
+\paragraph{Equality for the prescribed test in Section~\ref{sec:price}.}
+Suppose $h=h_N$ and $N\ge3$, so $3/4<h<1$.
+Write $u_i=a_{i1}/a_{ii}$ and $v_i=a_{iN}/a_{ii}$.
+Only these two columns attain the maximal mean payoff.
+It suffices to decrease both by moving a small mass between rows.
+We use $u_2>5/6$, $u_3<5/9$ and the strict bounds
+\[
+\begin{array}{c|ccccc}
+ N&3&4&5&6&\ge7\\ \hline
+ v_1<&.50&.30&.15&-&-\\
+ v_2>&.80&.60&.36&.21&-\\
+ v_3<&-&-&.70&.471&1/3
+\end{array}
+\]
+For $3\le N\le5$ move mass from row two to
+$(5\mathbf e_1+3\mathbf e_3)/8$, using $v_3\le1$ for $N\le4$ and $v_3<.70$ for $N=5$.
+For $N\ge6$ move it from $(2\mathbf e_2+\mathbf e_N)/3$ to row three.
+The weights follow from $(1-5/6)/(1-5/9)=3/8$ and $(5/9)/(5/6)=2/3$.
+
+Here are details to verify the bounds with the same prime sums.
+Put $t_i=\sigma_i-1$. Substitution into $H_i-H_{i+1}$ gives opposite
+signs, negative first, at the ends of the respective intervals
+\[
+ (.14,.141),\quad(.0537,.054),\quad(.0207,.0209)
+\]
+for $t_1,t_2,t_3$. A quotient of integrals on $[a,b]$ is a weighted
+average of the pointwise ratio. For a smaller numerator rank it
+increases with either endpoint and decreases with $h$, by
+Theorem~\ref{thm:primitive} and covariance. For a larger rank reverse
+these directions. Thus the following triples $(a,b,h)$ suffice:
+\[
+\begin{array}{c|ccc}
+ &a&b&h\\ \hline
+ u_2&.0537&.14&1\\
+ u_3&.0209&.054&3/4\\
+ v_1&.14&.4&1\\
+ v_2&.054&.141&3/4\\
+ v_3&.0207&.0537&1
+\end{array}
+\]
+For $N=3$ row three extends to zero, which only lowers $u_3$.
+For $N\ge7$ first use $H_N\le H_7$ on row three.
+With midpoint $a_0$ and half-length $b_0$ bound the average of each
+$F$ from below by its mean at $a_0\pm4b_0/7$ and from above by
+$(F(a)+4F(a_0)+F(b))/6$. Indeed
+$\cosh(4v/7)\le\sinh(v)/v\le(2+\cosh v)/3$ termwise.
+Apply this to each exponential and divide opposite bounds.
+
+\section{Proof of the uniform translation formula}\label{app:fp}
+\begin{proof}
+Our coefficient extraction keeps the factor $e^{-ht}$ on the positive real axis. Write $\operatorname{FP}$ for the constant Laurent coefficient at $r=0$ and put
+\[
+ J(\lambda)=\operatorname{FP}\int_0^\infty t^r e^{-\lambda t} Z(1+t)\dd t,
+ \qquad B(t)=2e^{Lt}.
+\]
+The continuation defining this integral is given below. We first prove
+\begin{align}
+ \frac{2^k(1-f_k(h))}{dL}
+ &= P(k,h)-\frac{J(\lambda)}{dL}+\mathcal E,\label{eq:fp}\\
+ P(k,h)&=(u-k/2)^2+\frac k4+U_{zz}+\frac{U_{zt}}{L}
+      +\frac{v-h}{L}\left(u-\frac{k+1}{2}\right),\notag\\
+ |\mathcal E|&\le 2\cdot10^{10}(1+h)^2(4/5)^k.\notag
+\end{align}
+Let $R=5/2$, $\delta=1/32$, and denote the integral
+$(2\pi i)^{-1}\int_{|z|=R} F(z)z^{-k-1}\dd z$ by $C_k(F)$.
+For $0<t<\delta$ put
+\[
+ A(t,z)=\frac{e^{U(t,z)-ht}}{1-z/B(t)},\qquad A_j(z)=[t^j]A(t,z).
+\]
+Move the coefficient circle out past the pole at $B(t)$. This gives
+\[
+ e^{-ht}H_k(1+t)=2^{-k}e^{-\lambda t} Z(1+t)+ C_k(t^{-z}A(t,z)).
+\]
+Insert $t^r$ and integrate first with $\rpart r>R-1$. For the last term subtract
+$A_0+tA_1$ inside the contour. The integral with the subtracted remainder is regular at $r=0$. Each of the two removed terms continues near zero as
+\[
+ C_k\left(A_j(z)\frac{\delta^{z_j-z}}{z_j-z}\right)
+   +A_j(z_j)z_j^{-k-1},\qquad z_j=r+j+1.
+\]
+Indeed the initial contour integral is the sum of residues at zero and two.
+For small nonzero $r$ the contour encloses also $z_j$, whose residue has negative sign. This explains the plus sign in the continuation.
+
+The $j=0$ extra term tends to one. For $j=1$ the extra term times $2^k$ is, with $w=1+r/2$,
+\[
+ -e^{U(0,2+r)}
+ \left(\frac{(U_t(0,2+r)-h)w^{-k-1}}r
+                 +\frac{2L w^{-k}}{r^2}\right).
+\]
+Its finite part is $-dL P(k,h)$. The integral of the original coefficient is regular at zero since $H_k(1+t)\ll_k (1+|\log t|)^k$ there.
+
+Here are bounds for all discarded integrals in \eqref{eq:fp}. On $|t|\le1/8$, $|z|=R$ we have $|U(t,z)|<14$ and $|1-z/B(t)|>1/8$.
+Indeed
+\[
+ |t\zeta(1+t)-1|\le |t|(1+|1+t|/(1+\rpart t))\le 2/7
+\]
+by integrating the fractional part in the sum for $\zeta$. The first two logarithms of \eqref{eq:oddregular}, multiplied by $z$, cost less than $3$ in total. The factor at three costs less than $5$ by $R3^{-7/8}<0.96$. The remaining logarithms cost at most
+\[
+ \frac{R^2+R}{2(1-R5^{-7/8})}\int_4^\infty x^{-7/4}\dd x<6.
+\]
+Consequently $|A(t,z)e^{ht}|\le M=10^7$. Cauchy's bound followed by the real Taylor estimate for $e^{-ht}$ gives
+\[
+ |A_0|\le M,\quad |A_1|\le M(8+h),\quad
+ |A-A_0-tA_1|\le M(128+8h+h^2/2)t^2\quad(0<t<\delta).
+\]
+Thus the three contour terms before normalization cost at most
+\[
+ R^{-k}M\left(\frac{\delta^{1-R}}{R-1}
+ +(8+h)\frac{\delta^{2-R}}{R-2}
+ +(128+8h+h^2/2)\frac{\delta^{3-R}}{3-R}\right)
+ \le 260 M(1+h)^2R^{-k}.
+\]
+For $t\ge\delta$ the difference between $e^{-ht}H_k(1+t)$ and the term containing $Z$ is bounded in absolute value by
+\[
+ R^{-k}e^{-\lambda t}\prod_{p>2}(1-(R/2)(2/p)^{1+\delta})^{-1}.
+\]
+This follows by weighting the discarded odd levels $j>k$ by $(R/2)^j$. The logarithm of the product is at most
+\[
+ R2^\delta\log(1+1/\delta)+\frac{R^2}{2(1-R/3)}
+                        \int_2^\infty x^{-2}\dd x<\log(10^8).
+\]
+Now $\lambda>1$, $d\ge1/4$ and $1/(dL)<6$, proving \eqref{eq:fp}.
+
+To compute $J$ set $V(t)=U(t,B(t))$, $a=V'(0)=v+2Lu$ and
+$c=V''(0)/2=U_{tt}/2+2LU_{zt}+2L^2U_{zz}+L^2u$. Put
+\[
+ W(t)=\frac{t^2 Z(1+t)}d,\qquad P_1=a-2L\log t,\qquad P_2=c-L^2\log t .
+\]
+We record the elementary bound valid for every $t>0$
+\begin{equation}\label{eq:diag}
+ |W(t)-1-tP_1-t^2(P_2+P_1^2/2)|
+ \le 2\cdot10^5 t^3(1+|\log t|/13)^3.
+\end{equation}
+For $|t|\le1/4$ the above bound for $t\zeta(1+t)-1$ becomes $2/3$. In the odd factors now $|B(t)p^{-1-t}|\le(2/p)^{3/4}$. Hence
+\[
+ |V(t)|\le 2.4(\log3+1)+
+ \frac{2^{3/2}+2.4}{2(1-(2/3)^{3/4})}\int_2^\infty x^{-3/2}\dd x<21 .
+\]
+Also $|a|\le5$ since $-\log2\le u\le-\log2+\sum_{j\ge3}2/(j(j-2))$ and
+$\sum_{j\ge1}\log(j+2)/(j(j+1))\le\log3+1$ by summation by parts in the formula for $v$.
+Cauchy's bound gives $|c|\le336$. For $0<t\le\delta$ put $l=|\log t|$.
+The identity $\log W=V(t)-V(0)-(B(t)-2)\log t$ gives
+\[
+ |\log W-tP_1-t^2P_2|\le(1600+l)t^3,\qquad
+ |\log W|\le t(18+2l)<1.
+\]
+Here the third and higher terms of $V$ cost at most $21\cdot4^3t^3/(1-4\delta)$.
+Expanding the exponential bounds the left side of \eqref{eq:diag} divided by $t^3$ by
+\[
+ 1600+l+(386+l)(23+3.5l)/2+(18+2l)^3/2\le10^4(1+l/13)^3 .
+\]
+For $t\ge\delta$ use the decrease of $Z$ to obtain $W(t)\le 3072t^2$ from $W(\delta)<e$. Together with $1/t\le32$, $|P_1|\le5+1.5l$ and $|P_2|\le336+l/2$, this proves \eqref{eq:diag} there as well.
+
+Every removed term now integrates by differentiating
+$\Gamma(r+j-1)\lambda^{1-r-j}$, $j=0,1,2$.
+Writing $T=\log\lambda+\gamma$ yields
+\begin{align*}
+ \frac{J(\lambda)}d
+ &=\lambda(T-1)-aT-L(T^2+\pi^2/6)\\
+ &\quad+\frac{c+L^2 T+(a+2LT)^2/2+L^2\pi^2/3}{\lambda}
+ +\mathcal E_1,\qquad
+ |\mathcal E_1|\le\frac{2\cdot10^5}{\lambda^2}
+ \left(\frac{15+\log\lambda}{13}\right)^3 .
+\end{align*}
+Indeed the remaining integral converges at $r=0$. After $x=\lambda t$ apply the triangle inequality in $L^3(xe^{-x}\dd x)$ and
+$\int_0^\infty xe^{-x}|\log x|^3\dd x\le6/16+81/(4e^3)<2$.
+Here $\log^3 x\le27x^2/(8e^3)$ for $x\ge1$. We can also keep the smaller constant $10^4$ from the proof of
+\eqref{eq:diag} on $0<t<\delta$, extending just this positive majorant
+to the whole axis in the integral. Its contribution to $|\mathcal E_1|/L$
+is at most $6.6Y^3/\lambda^2$, since $10^4/(13^3L)<6.6$.
+On $t\ge\delta$ we have $|\log t|\le\log32+t$ and hence
+\[
+ \frac{2\cdot10^5}{L}(1+|\log t|/13)^3
+ \le \frac{2\cdot10^5}{L}(1+\log32/13)^3
+          e^{3t/(13+\log32)}
+ \le 6\cdot10^5 e^{t/5}.
+\]
+Integrating $t e^{-\mu t}$ from $\delta$ to infinity gives the second
+term of the improved bound. The original bound remains available for
+small $\lambda$, giving $|\mathcal E_1|/L\le E(\lambda)$.
+Finally $P(k,h)-P(K,0)=q(1/4+v/(2L))-q^2/4$. Substitution at $K$ in \eqref{eq:fp} gives \eqref{eq:uniform} and \eqref{eq:effective}.
+For $k\ge360$ we have $\lambda>249$. Both terms in the second choice
+of $E$ decrease with $\lambda$. At $249$ they are respectively less
+than $0.920$ and $0.037$, using $\log249<5.52$ and
+$e^{248.8/32}>2300$ (the positive exponential series through degree
+$20$ suffices). The remaining term is at most
+$2\cdot10^{10}(1+k^2)^2(4/5)^k$, decreasing and below $10^{-12}$
+already at $360$.
+\end{proof}
+
+\paragraph{Effective bounds for the roots and the nonlinear term.}
+Write $D^*(k,h)$ for the right side of \eqref{eq:uniform} without $\mathcal R$, $R(k,h)$ for the right side of \eqref{eq:effective}, and
+$B_i=dL2^{-k}(|D^*(k,i)|+R(k,i))$ for $i=0,1$. For $k\ge3$ one has
+\[
+ \left|-f'_1(h_\infty)(h_k-h_\infty)-dL2^{-k}D^*(k,h_\infty)\right|
+ \le dL2^{-k}R(k,h_\infty)+36B_1^2+8B_1(B_0+B_1).
+\]
+Indeed Theorem~\ref{thm:all} and Lemma~\ref{lem:initial} give $3/4<h_\infty<h_k<1$.
+On $[h_\infty,h_k]$ one has $-f'_1\ge1/6$ from the prime two and $0<f''_1\le2f_1\le2$. Thus $h_k-h_\infty\le6B_1$.
+Convexity gives $-f'_k(h)\le(f_k(0)-f_k(h))/h\le4(B_0+B_1)/3$ there. Taylor's estimate for $f_1$ gives the result.
+
+For the derivatives the normalized quantity $V_{k,m}$ of Theorem~\ref{thm:poisson} satisfies for $m,k\ge2$ and all $h\ge0$
+\begin{align*}
+ |V_{k,m}-1|&\le
+ \frac{m-1}{\lambda}(50+6\log\lambda+6(m+1))
+  +\frac{3072m(m-1)}{\lambda^2}\\
+ &\quad +(4/5)^k
+ \left(4\cdot10^5\sqrt\lambda+\frac{4\cdot10^8m(m-1)}{\lambda^2}\right).
+\end{align*}
+Indeed $|W(t)-1|\le t(50+6|\log t|)+3072t^2$ by the bounds on $\log W$ below $\delta$ and on $W$ above it. For $0<t\le\delta$, weighting odd levels as in \eqref{eq:fp} costs the factor $(4/5)^k$ times a product whose logarithm is at most
+\[
+ R2^t\log(1+1/t)+75/8
+ \le R\log(1/t)+R/e+R2^\delta\delta+75/8 .
+\]
+Thus $W(t)\Pr(M_t>k)\le (4/5)^k 2\cdot10^5t^{-1/2}$ there, with $M_t$ as in the proof of Theorem~\ref{thm:roots}. Above $\delta$ use $(4/5)^k4\cdot10^8t^2$.
+Integrate with $t=x/\lambda$ against $x^{m-2}e^{-x}\dd x/\Gamma(m-1)$ as in Corollary~\ref{cor:growing}, using $|\log x|\le x+1/x$ for the term with factor $x$ and $\Gamma(m-3/2)/\Gamma(m-1)\le\sqrt{\pi}$. For $m=2$, taking the supremum of this bound over $kL\le\lambda\le kL+h$ bounds the relative error in the nonlinear term of Corollary~\ref{cor:growing} for $h>0$, by integration with the nonnegative weight.
+
+
+
+\section{Proof of the derivative formulas}\label{app:poisson}
+\begin{proof}
+Put $\delta=1/32$ and use the law of $M_t$ from the proof of Theorem~\ref{thm:roots} at $s=1+t$. For $t=x/\lambda$ and $W(t)=t^2Z(1+t)/d$ put
+\[
+ F_\lambda(z)=\int_0^\infty W(t)\,\mathbb E z^{M_t}
+                 \frac{x^{m-2}e^{-x}}{\Gamma(m-1)}\dd x,\qquad
+ V_{k,m}=[z^k]\frac{F_\lambda(z)}{1-z}.
+\]
+Inside this coefficient extraction $\lambda$ is held fixed.
+The gamma variable $x$ is a sum of $r$ independent exponentials of
+mean one. Its average $Y=x/r$ satisfies
+$\mathbb E(Y^{-1/5}+Y^8)\le\Gamma(4/5)+8!$ by convexity.
+For $|z|\le11/10$ put
+\[
+ A(t,z)=t^{2z}Z(1+t)\mathbb E z^{M_t}/d,\qquad
+ A(0,z)=e^{U(0,2z)-U(0,2)} .
+\]
+For $0<t\le\delta$, writing $B(t)=2e^{Lt}$ gives
+\[
+ A(t,z)=\exp\{U(t,B(t)z)-U(0,2)-(B(t)-2)z\log t\}.
+\]
+Thus $|A(t,z)-A(0,z)|\ll t(1+t^2)(1+|\log t|)$ on the whole
+positive axis. Indeed regularity gives the bound near zero. For
+$t\ge\delta$ the odd product is bounded by its value at
+$(\delta,11/10)$, leaving at most $O(1+t^{11/5})$.
+
+Since $t=Y/w$, for $w\ge1$ this gives
+\begin{equation}\label{eq:mod}
+ e^{-\eta(z-1)}F_\lambda(z)
+ =\mathbb E[Y^{2-2z}A(t,z)]
+ =\widehat G(z)+O((1+\log w)/w).
+\end{equation}
+Indeed $\widehat G(z)=A(0,z)\mathbb E Y^{2-2z}$ and the pointwise
+error is bounded by a constant times $(1+Y^8)(1+\log w)/w$.
+In particular $\widehat G$ is uniformly bounded on the disc and
+bounded below by a positive constant on $[0,1]$.
+For the latter use $\Pr(Y\ge1/2)\ge1/8$ by Cauchy--Schwarz
+and $\mathbb E Y^2\le2$.
+
+We first prove the formulas with the replacements, writing $\rho,G$
+temporarily for $\eta,\widehat G$. Cauchy's bound on $|z|=11/10$
+in \eqref{eq:mod} gives $\sum_{i\ge0}(1+i)^4|g_i|\ll1$ and bounds
+the sum of absolute error coefficients by $O((1+\rho)e^{-\rho/2})$.
+Since $C_{k-i}\le C_k$,
+\[
+ \frac{V_{k,m}}{C_k}=\sum_{i\ge0}g_i\frac{C_{k-i}}{C_k}
+                  +O((1+\rho)e^{-\rho/2}).
+\]
+For $X\sim\operatorname{Pois}(\rho)$, the mean
+$\mathbb E[X\mid X\le j]=\rho a_j$ increases with $j\ge0$.
+For $j\ge1$ the second factorial moment is $\rho^2a_ja_{j-1}$, so
+\[
+ 0\le\operatorname{Var}(X\mid X\le j)
+ =\rho a_j\big(1-\rho(a_j-a_{j-1})\big).
+\]
+Thus $0\le a_j-a_{j-1}\le1/\rho$, also true for $j\le0$ by convention.
+
+Write $\Delta_\ell=a_{k-\ell}-a$. For each $i\ge2$ expand
+$\prod_{0\le\ell<i}(a+t\Delta_\ell)$ from $t=0$ to $1$.
+Every factor is in $[0,a]$ throughout, so the second derivative has
+modulus at most $a^{i-2}(\sum_{\ell<i}|\Delta_\ell|)^2$. Hence
+\[
+ \left|\frac{C_{k-i}}{C_k}-a^i-a^{i-1}
+           \sum_{0\le\ell<i}\Delta_\ell\right|
+ \le\frac{i^2(i-1)^2}{8\rho^2}\,a^{i-2}.
+\]
+The product includes a zero factor for $i>k$, so this argument needs
+no truncation. Summing proves \eqref{eq:relative}, with the stated
+correction size since $|\Delta_\ell|\le\ell/\rho$.
+Positivity of $G$ on $[0,1]$ makes the error relative.
+
+For \eqref{eq:poiscorr} expand $G(z)$ through degree two at $1$.
+After division by $1-z$ the first three terms are
+$1/(1-z)-d_1+d_2(1-z)/2$. The remaining analytic function is
+$O(|1-z|^2)$ on the unit circle by the moment bound. Its product with the Poisson
+generating function contributes to any coefficient at most a constant times
+\[
+ \int_{-\pi}^{\pi}|\theta|^2\exp(-2\rho\theta^2/\pi^2)\dd\theta
+ =O(\rho^{-3/2}).
+\]
+The error in \eqref{eq:mod} is already smaller by the preceding
+coefficient bound.
+
+For completeness let $s=\rho^{-1/2}$ and $y_j=(j-\rho)s$. On
+$|y_j|\le\rho^{1/12}$, Stirling's formula with the $1/(12j)$ term
+in the logarithm gives, at $y=y_j$,
+\[
+ p_\rho(j)=s\phi(y)\left[
+ 1+\frac{s\mathcal H_3(y)}6+
+ s^2\left(\frac{\mathcal H_4(y)}{24}+\frac{\mathcal H_6(y)}{72}\right)
+ +O\big(s^3(1+|y|^9)\big)\right].
+\]
+Indeed the logarithm after removing $s\phi(y)$ has linear coefficient
+$\mathcal H_3(y)/6$, quadratic coefficient $-y^4/12+y^2/4-1/12$
+and remainder $O(s^3(1+|y|^5))$. The discarded tails are exponentially
+small in $\rho^{1/6}$ by the exponential moment at
+$\pm\rho^{-5/12}/2$ and the Gaussian bound.
+Sum each Gaussian polynomial $F$ to the included endpoint $x$ using
+\[
+ s\sum_{j\le k} F(y_j)=\int_{-\infty}^x F(t)\dd t+
+          sF(x)/2+s^2F'(x)/12+O_F(s^4),
+\]
+by Euler--Maclaurin with integrable fourth derivative. The extended
+sum includes negative indices only in the negligible Gaussian tail.
+Using $(\phi\mathcal H_j)'=-\phi\mathcal H_{j+1}$ gives the indicated
+$A_m,B_m$ with $d_1=d_2=0$ for $C_k$. Now
+$p_\rho(k)-p_\rho(k-1)=-xs p_\rho(k)$, proving the full formula.
+Taylor expansion at $x-\beta s$ gives both rounding terms.
+
+Finally extract the coefficient after moving $1/(1-z)$ into $J_m$.
+On division by $p_\rho(k)$ the error from \eqref{eq:mod} is still
+$O_{\epsilon}((1+\rho)e^{-\rho/2})$, since
+$C_k/p_\rho(k)\le 1/(1-b)$. For $i\ge2$, using zero probabilities
+at negative indices,
+\[
+ \left|\frac{p_\rho(k-i)}{p_\rho(k)}
+       -b^i+\binom i2 b^{i-1}/\rho\right|
+ \le \frac{i^2(i-1)^2}{8\rho^2}\,b^{i-2}.
+\]
+For $i\le k$ apply the same Taylor argument to
+$\prod_{0\le\ell<i}(b-t\ell/\rho)$, bounding each undifferentiated
+factor by $b$. For $i>k$ divide by $b^i$ and use
+$|1-S|\le S^2/2$ for $S=\binom i2/k\ge1$.
+The coefficients of $J_m$ are bounded partial sums of the $g_i$.
+Summing the estimate for $b\le1-\epsilon$ gives \eqref{eq:smallprob}.
+
+Return to $\rho=2\log\lambda$ and $G=G_m$.
+In the original scale both normalized functions in \eqref{eq:mod}
+acquire the factor $r^{2(1-z)}$. For fixed $m$ this preserves the
+disc bounds with constants depending on $m$, proving all fixed-order
+claims by the same argument.
+
+To track that dependence write $\|H\|_a=\sum_{i\ge0}|[z^i]H|a^i$.
+The norm of the extra factor is $r^{2(1+a)}$, so for $0\le j\le4$
+\[
+ \|G_m^{(j)}\|_a\ll r^{2(1+a)}(1+\log r)^j,\qquad
+ G_m(a)\gg r^{2(1-a)} .
+\]
+The correction costs at most $a\|G_m''\|_a/(2\rho)$, and the product
+remainder costs at most
+\[
+ \frac{a^2\|G_m^{(4)}\|_a+4a\|G_m^{(3)}\|_a+2\|G_m''\|_a}{8\rho^2}.
+\]
+Since $C_{k-i}/C_k\le a^i$, the other error costs at most
+$\|e^{-\rho(z-1)}F_\lambda-G_m\|_a$.
+For $w\ge1$ this is $O(r^{2(1+a)}(1+\log w)/w)$ by
+\eqref{eq:mod} and Cauchy's bound. Use
+$\rho^2(1+\log w)/w\ll(1+\log r)^2$.
+For $w<1$, positivity and $W(t)\ll1+t^2$ give
+\[
+ \|e^{-\rho(z-1)}F_\lambda\|_a
+ \le \lambda^{2(1+a)} F_\lambda(1)
+ \ll \lambda^{2(1+a)}(1+w^{-2})\ll r^{2(1+a)}.
+\]
+Here $\rho<2\log r$. Combining the bounds proves both inequalities.
+\end{proof}
+
+\paragraph{Why the scale matters.}
+If $k\to\infty$ and $r/\lambda\to t_0>0$, then
+$V_{k,m}\to W(t_0)$. Indeed $Y\to1$ in mean square,
+$t=Y/w\to t_0$ in probability and
+$\Pr(M_t>k)\le\mathbb E M_{t_0/2}/k$ for $t\ge t_0/2$.
+The bound $W(t)\ll1+t^2$ and the fourth moment of $Y$ justify
+taking expectations in $V_{k,m}=\mathbb E[W(t)\Pr(M_t\le k\mid t)]$.
+For sufficiently small fixed $t_0>0$, \eqref{eq:diag} gives
+$W(t_0)>1$. At $h=0$ and $r\sim t_0 kL$, the original Poisson terms
+in \eqref{eq:poiscorr} tend in sum to one since $\rho=O(\log k)$
+and $|d_j|\ll(1+\log r)^j$. Thus an order-independent error tending
+to zero in that formula cannot cover all linear orders.
+
+The same obstruction applies to the relative formula.
+For $j\ge k/2$, Markov's inequality applied to $2^X$ for
+$X\sim\operatorname{Pois}(\rho)$ gives $1-a_j\ll\lambda^2 2^{-k/2}$.
+Cauchy's bound gives $|g_i|\ll r^{21/5}(10/11)^i$.
+Thus $G_m(a)=G_m(1)+o(1)=1+o(1)$ and splitting $Q$ at $i=k/2$
+gives $Q=o(1)$. Since $C_k\to1$, we obtain
+$R/G_m(a)\to W(t_0)-1>0$.
+
+
+\begin{thebibliography}{99}
+\bibitem{ABL} B.~Alexeev, K.~Barreto, Y.~Li, J.~D.~Lichtman, L.~Price, J.~I.~Shah, Q.~Tang and T.~Tao, \emph{Primitive sets and von Mangoldt chains: Erd\H os Problem \#1196 and beyond}, \href{https://arxiv.org/abs/2605.00301}{arXiv:2605.00301}.
+\bibitem{GLW} O.~Gorodetsky, J.~D.~Lichtman and M.~D.~Wong, \emph{On Erd\H os sums of almost primes}, \href{https://doi.org/10.5802/crmath.650}{C. R. Math. \textbf{362} (2024), 1571--1596}.
+\bibitem{Agree} A.~Martinevski, \emph{The price of agreement. From local witnesses to a common decision}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.23355648}{doi:10.5281/zenodo.23355648}.
+\bibitem{Arithmetic} A.~Martinevski, \emph{The cost of a common choice in arithmetic averages and Dirichlet series}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25723086}{doi:10.5281/zenodo.25723086}.
+\bibitem{BKN} A.~D.~Barbour, E.~Kowalski and A.~Nikeghbali, \emph{Mod-discrete expansions}, \href{https://arxiv.org/abs/0912.1886}{arXiv:0912.1886}.
+\bibitem{BM} W.~D.~Banks and G.~Martin, \emph{Optimal primitive sets with restricted primes}, \href{https://arxiv.org/abs/1301.0948}{arXiv:1301.0948}.
+\bibitem{Lai} I.~Laib, \emph{New proof and generalization of some results on translated sums over $k$-almost primes}, \href{https://doi.org/10.5802/crmath.552}{C. R. Math. \textbf{362} (2024), 481--486}.
+\bibitem{Lic} J.~D.~Lichtman, \emph{Translated sums of primitive sets}, \href{https://doi.org/10.5802/crmath.285}{C. R. Math. \textbf{360} (2022), 409--414}.
+\bibitem{Zha} Z.~Zhang, \emph{On a problem of Erd\H os concerning primitive sequences}, Math. Comp. \textbf{60} (1993), 827--834.
+\bibitem{SW} A.~Saumard and J.~A.~Wellner, \emph{Log-concavity and strong log-concavity: a review}, Statist. Surv. \textbf{8} (2014), 45--114.
+\bibitem{Pad} J.~S.~Padhi, \emph{Monotonicity of Erd\H os sums}, \href{https://arxiv.org/abs/2611.11418}{arXiv:2611.11418}.
+\end{thebibliography}
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize
+\textbf{AI assistance disclosure.} OpenAI ChatGPT was used for mathematical exploration, proof development, literature searches, drafting and arithmetic checks. AI systems are not authors.
+\end{minipage}\par
+\end{document}
+

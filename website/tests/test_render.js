@@ -61,11 +61,12 @@ const brandPaper = new FakeElement("a");
 const brandAchievements = new FakeElement("a");
 const brandNews = new FakeElement("a");
 const homeLinks=[brandHome,brandPaper,brandAchievements,brandNews];
+const keyLinks=["P10","P01","P04","P54","P60","P33"].map(code=>{const el=new FakeElement("a");el.dataset.keyWorkCode=code;return el;});
 const document = {
   documentElement: {lang: "en"},
   getElementById: id => elements[id] || null,
   createElement: tag => new FakeElement(tag),
-  querySelectorAll: selector => selector==="[data-home-link]" ? homeLinks : [],
+  querySelectorAll: selector => selector==="[data-home-link]" ? homeLinks : selector==="[data-key-work-code]" ? keyLinks : [],
   addEventListener: () => {}
 };
 const context = vm.createContext({
@@ -77,7 +78,9 @@ vm.runInContext(code, context, {filename:"site.js"});
 vm.runInContext('language="ru"; applyLanguage();',context);
 for(const link of homeLinks)
   assert.equal(link.href,"./?lang=ru","Russian brand links must retain locale");
+for(const link of keyLinks) assert.equal(link.href,"publications/"+link.dataset.keyWorkCode+"/?lang=ru");
 vm.runInContext('language="en"; applyLanguage();',context);
+for(const link of keyLinks) assert.equal(link.href,"publications/"+link.dataset.keyWorkCode+"/");
 for(const link of homeLinks)
   assert.equal(link.href,"./","English brand links must retain locale");
 vm.runInContext('language="ru"; papers=__papers; catalogueDate="2026-10-14"; renderAreas();', context);

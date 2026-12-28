@@ -2,6 +2,45 @@
   "schema": "cf-publication-updates/v1",
   "entries": [
     {
+      "date": "2026-12-28",
+      "kind": "publication_release",
+      "source": "https://doi.org/10.5281/zenodo.23355648",
+      "title": {
+        "en": "P10: The price of agreement",
+        "ru": "P10: Цена согласования"
+      },
+      "summary": {
+        "en": "Sharp local-to-global guarantees for convex losses, optimal families of checks and stability of common decisions.",
+        "ru": "Точные локально-глобальные гарантии для выпуклых потерь, оптимальные семейства проверок и устойчивость общего решения."
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "publication_release",
+      "source": "https://doi.org/10.5281/zenodo.25723086",
+      "title": {
+        "en": "P54: One arithmetic choice across scales",
+        "ru": "P54: Один арифметический выбор на всех масштабах"
+      },
+      "summary": {
+        "en": "A sharp formula for the cost of using a single arithmetic sequence across scales, with common minimizers for packing inequalities under uniform row-tail control.",
+        "ru": "Точная предельная цена одной арифметической последовательности на разных масштабах и общие минимизаторы для упаковочных ограничений при равномерно малых хвостах строк."
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "publication_release",
+      "source": "https://doi.org/10.5281/zenodo.25723150",
+      "title": {
+        "en": "P60: Almost primes and Erdős sums",
+        "ru": "P60: Почти простые и суммы Эрдёша"
+      },
+      "summary": {
+        "en": "Exact endpoint selection for translated Erdős sums, five adjacent-level crossings, and sharp asymptotics for the gain from varying the rank.",
+        "ru": "Точный выбор крайних уровней для сдвинутых сумм Эрдёша, пять переходов между соседними уровнями и точная асимптотика выигрыша от изменения ранга."
+      }
+    },
+    {
       "date": "2026-12-27",
       "kind": "publication_release",
       "source": "https://doi.org/10.5281/zenodo.25674199",

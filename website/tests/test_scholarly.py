@@ -89,7 +89,7 @@ class ScholarlyIndexingTests(unittest.TestCase):
             self.assertNotIn("journalTitle",text)
         self.assertEqual(len(codes),len(self.papers))
         self.assertNotIn("P05",codes)
-        self.assertNotIn("P10",codes)
+        self.assertTrue({"P10","P54","P60"} <= set(codes))
 
     def test_external_context_does_not_rewrite_the_published_article(self):
         page=(self.dest/"publications/P52/index.html").read_text(encoding="utf-8")
