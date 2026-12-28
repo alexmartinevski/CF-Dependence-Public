@@ -2,7 +2,7 @@
 
 # Research papers
 
-**23 published preprints** · [Lean 4 proofs](../formal/README.md) · [Bilingual catalogue](https://math.a-martinevski.com/publications/) · [Citations](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/CITATION.md)
+**26 published preprints** · [Lean 4 proofs](../formal/README.md) · [Bilingual catalogue](https://math.a-martinevski.com/publications/) · [Citations](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/CITATION.md)
 
 Choose a paper for its results, files and publication history. Cite its published title and version DOI.
 
@@ -16,6 +16,10 @@ Exact dependence profiles for prescribed mean moduli, all complex extremizers an
 
 Exact planar GHZ constants for n ≥ 4, a stronger certified lower bound for n = 3, sharp mixing comparisons, and exact centred-interaction constants. [DOI](https://doi.org/10.5281/zenodo.24293935)
 
+**[The price of agreement. From local witnesses to a common decision](P10/)**
+
+Sharp local-to-global guarantees for convex losses, optimal families of checks and stability of common decisions. [DOI](https://doi.org/10.5281/zenodo.23355648)
+
 **[Sharp Wasserstein stability of a multivariate characteristic-function defect](P13/)**
 
 Optimal Wasserstein stability near maximal dependence: distance O(Δ^(1/(2p))) to the complete orbit of extremizers. [DOI](https://doi.org/10.5281/zenodo.23355678)
@@ -27,6 +31,14 @@ Sharp fourth-cumulant bound |κ₄|≤2 for balanced signs, all equality laws an
 **[The planar GHZ constant for three qubits and the zeros of the Riemann zeta function](P52/)**
 
 Conditional links between admissibility of extremal three-party GHZ Bell functionals and zero-free regions for the Riemann zeta function. P52 does not establish the required admissibility or the exact value of κ₃. [DOI](https://doi.org/10.5281/zenodo.24293937)
+
+**[The cost of a common choice in arithmetic averages and Dirichlet series](P54/)**
+
+A sharp formula for the cost of using a single arithmetic sequence across scales, with common minimizers for packing inequalities under uniform row-tail control. [DOI](https://doi.org/10.5281/zenodo.25723086)
+
+**[Optimal levels of almost primes and monotone crossings of translated Erdős sums](P60/)**
+
+Exact endpoint selection for translated Erdős sums, five adjacent-level crossings, and sharp asymptotics for the gain from varying the rank. [DOI](https://doi.org/10.5281/zenodo.25723150)
 
 ## Prescribed marginals and optimal transport
 

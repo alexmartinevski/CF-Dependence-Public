@@ -56,6 +56,19 @@ const COPY = {
   "achievementStabilityOrigin":"Exact inequalities identify the ceiling, but say nothing about almost-maximizing cases. Stability theory and optimal transport supply ways to measure distance to the equality cases.",
   "achievementStabilityWhy":"Real-world distributions rarely achieve a theoretical maximum exactly. Stability answers how confidently a nearly optimal numerical value reveals the underlying extremal structure.",
   "achievementStabilityAnswer":"For d≥3 and any finite p≥1, P13 bounds the Wasserstein distance to the full family of maximizers by a constant times Δ^(1/(2p)) for sufficiently small deficit Δ. The exponent cannot be improved.",
+  "keyWorksHeading":"Key papers",
+  "keyWorkP10Title":"The price of agreement",
+  "keyWorkP10Text":"A sharp local-to-global theorem for convex losses; 28 of 70 checks suffice in the eight-requirement case.",
+  "keyWorkP01Title":"Universal dependence profile",
+  "keyWorkP01Text":"Exact characteristic-function dependence bounds and the complete family of complex extremizers.",
+  "keyWorkP04Title":"Sharp Fourier and GHZ bounds",
+  "keyWorkP04Text":"Exact planar GHZ thresholds for n ≥ 4, with improved bounds for the still-open three-party case.",
+  "keyWorkP54Title":"One arithmetic choice across scales",
+  "keyWorkP54Text":"The limiting excess of using one sequence is mₖD − J(k) under the stated arithmetic hypotheses.",
+  "keyWorkP60Title":"Almost primes and Erdős sums",
+  "keyWorkP60Text":"Only the extreme ranks maximize translated Erdős sums; exactly five adjacent crossings occur.",
+  "keyWorkP33Title":"Gaussian mixtures and algebraic degree",
+  "keyWorkP33Text":"Fourier dependence maxima can have any prescribed odd algebraic degree from five onwards.",
   "achievementNav":"Achievements",
   "achievementHighlightLabel":"SELECTED RESULTS",
   "achievementHighlightHeading":"Major research achievements",
@@ -249,6 +262,19 @@ const COPY = {
   "achievementStabilityOrigin":"Обычное точное неравенство сообщает предел, но не описывает почти максимальные случаи. Теория устойчивости и расстояния Васерштейна позволяют измерить такую близость.",
   "achievementStabilityWhy":"Реальные данные редко дают идеальный максимум. Теорема показывает, что можно сказать о структуре распределения, если результат лишь немного не дотягивает до предельного.",
   "achievementStabilityAnswer":"При d≥3, конечном p≥1 и достаточно малом дефиците Δ работа P13 ограничивает расстояние Васерштейна до множества экстремалей величиной порядка Δ^(1/(2p)). Этот показатель оптимален.",
+  "keyWorksHeading":"Ключевые работы",
+  "keyWorkP10Title":"Цена согласования",
+  "keyWorkP10Text":"Точный принцип согласования выпуклых потерь; для восьми требований достаточно 28 из 70 проверок.",
+  "keyWorkP01Title":"Универсальный профиль зависимости",
+  "keyWorkP01Text":"Точные границы зависимости через характеристические функции и полное описание комплексных экстремалей.",
+  "keyWorkP04Title":"Точные границы Фурье и GHZ",
+  "keyWorkP04Text":"Точные планарные пороги GHZ для n ≥ 4 и улучшенные границы для открытого случая трёх частиц.",
+  "keyWorkP54Title":"Один арифметический выбор на всех масштабах",
+  "keyWorkP54Text":"При указанных арифметических предположениях предельная цена общей последовательности равна mₖD − J(k).",
+  "keyWorkP60Title":"Почти простые и суммы Эрдёша",
+  "keyWorkP60Text":"Максимум сдвинутых сумм Эрдёша достигается на крайних рангах; ровно пять переходов между соседними рангами.",
+  "keyWorkP33Title":"Гауссовские смеси и алгебраическая степень",
+  "keyWorkP33Text":"Максимум фурье-меры зависимости может иметь любую заданную нечётную алгебраическую степень от пяти.",
   "achievementNav":"Достижения",
   "achievementHighlightLabel":"ГЛАВНЫЕ РЕЗУЛЬТАТЫ",
   "achievementHighlightHeading":"Важные научные достижения",
@@ -466,6 +492,10 @@ function applyLanguage() {
     link.href=pageLink("./");
   for (const link of document.querySelectorAll("[data-scholarly-index-link]"))
     link.href=pageLink("publications/");
+  for (const link of document.querySelectorAll("[data-key-work-code]")) {
+    const code=link.dataset.keyWorkCode;
+    if (/^P[0-9]{2}$/.test(code)) link.href=pageLink("publications/"+code+"/");
+  }
   for (const link of document.querySelectorAll("[data-author-profile-link]"))
     link.href=pageLink("author/");
   for (const link of document.querySelectorAll("[data-news-link]"))

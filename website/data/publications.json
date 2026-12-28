@@ -1,7 +1,7 @@
 {
   "schema": "cf-publications/v3",
   "source_repo": "alexmartinevski/CF-Dependence-Public",
-  "curated_on": "2026-12-27",
+  "curated_on": "2026-12-28",
   "editorial_policy": {
     "source": "Claims summarized from published manuscript snapshots, not independently re-proved",
     "latest_reconciliation": "Keep source DOI fixed until highlights are checked against a newer public version",
@@ -732,6 +732,85 @@
               "md5": "4ceefafc7f0853df337562970fe4e22c",
               "size_bytes": 342264
             }
+          }
+        ]
+      }
+    },
+    "P10": {
+      "identity": {
+        "title": "The price of agreement. From local witnesses to a common decision",
+        "area": "extremal",
+        "topics": [
+          "Convex optimization",
+          "Local-to-global inequalities",
+          "Optimal tests"
+        ],
+        "keywords": [
+          "Convex losses",
+          "Minimax",
+          "Local-to-global principle",
+          "Sharp inequalities",
+          "Optimal tests",
+          "Stability",
+          "Fractional covering",
+          "Block designs",
+          "Observation complexity",
+          "Convex optimization"
+        ]
+      },
+      "science": {
+        "summary": {
+          "en": "Sharp local-to-global guarantees for convex losses, optimal families of checks and stability of common decisions.",
+          "ru": "Точные локально-глобальные гарантии для выпуклых потерь, оптимальные семейства проверок и устойчивость общего решения."
+        },
+        "abstract_html": "<p>If every small group of requirements can be met exactly, how well can a single decision meet them all?</p>\n<p>Let n nonnegative convex loss functions be defined on a convex set. Suppose that for each group of s requirements we are given a decision with zero loss on that group and total squared loss at most M<sup>2</sup> over all n requirements. A convex combination of at most n of these decisions keeps every loss at most M/(2√s). The bound is sharp already for n=2s.</p>\n<p>For eight requirements and M &gt; 0, the minimum number of four-element groups that must be checked in advance to guarantee M/4 is 28 out of 70. A choice of 28 distinct groups works if and only if every triple belongs to exactly two of them.</p>\n<p>For arbitrary families of exact checks we obtain a fractional covering formula and a quantitative bound on the distance from a nearly optimal test to a sparse test. We also give a composition law for checks on blocks. With positive tolerance and an ℓ<sub>q</sub> budget, 1 &lt; q &lt; ∞, we determine the sharp recovery rate, compute the full Euclidean error curve and reduce the general curve to a four-atom problem. For fixed n ≥ 2 and local observation sets in [0,2]<sup>n</sup>, the worst-case number of checks needed in advance to preserve the guaranteed price within δ is of order δ<sup>−(n−1)</sup>.</p>",
+        "results": [
+          {
+            "en": "If each s-element group of n requirements has a zero-loss witness with total squared loss at most M², a convex combination of at most n witnesses has all losses at most M/(2√s); sharp for n = 2s.",
+            "ru": "Если для каждой группы из s требований имеется свидетель с нулевыми потерями на группе и суммарной квадратичной потерей не более M², смесь не более n свидетелей обеспечивает потери не выше M/(2√s); оценка точна при n = 2s.",
+            "evidence": "thm:agreement"
+          },
+          {
+            "en": "For eight requirements and M > 0, exactly 28 of 70 four-element checks are needed in advance to guarantee M/4; a family of 28 works exactly when every triple belongs to two groups.",
+            "ru": "Для восьми требований и M > 0 предварительно достаточно и необходимо 28 из 70 проверок четвёрок для гарантии M/4. Семейство из 28 работает тогда и только тогда, когда каждая тройка входит ровно в две четвёрки.",
+            "evidence": "thm:28"
+          },
+          {
+            "en": "For arbitrary families of exact checks the worst common price is the reciprocal of a fractional covering optimum; each maximizing test comes from a minimizing vertex and has support at most the incidence rank.",
+            "ru": "Для произвольных семейств точных проверок наихудшая общая цена обратна оптимуму дробного покрытия. Каждый максимизирующий тест получается из минимизирующей вершины и имеет носитель не больше ранга матрицы инцидентности.",
+            "evidence": "thm:cover"
+          }
+        ],
+        "results_source_record_id": 23355648
+      },
+      "publication": {
+        "status": "published",
+        "concept_doi": "10.5281/zenodo.23355647",
+        "first_published_on": "2026-12-28",
+        "last_version_on": "2026-12-28",
+        "version_index": 1,
+        "version_index_evidence": "Public Zenodo API record 23355648 verified after author Publish on 2026-12-28: version and concept DOI, author, CC BY 4.0, metadata, PDF MD5 and exact byte size.",
+        "changes": [],
+        "releases": [
+          {
+            "record_id": 23355648,
+            "version_doi": "10.5281/zenodo.23355648",
+            "published_on": "2026-12-28",
+            "record_created_on": "2026-12-28",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P10_v1.pdf",
+              "size_bytes": 548117,
+              "md5": "bfaf9fca08b27b2cd1c945cb6bb671f8"
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P10_v1.pdf",
+                "size_bytes": 548117,
+                "md5": "bfaf9fca08b27b2cd1c945cb6bb671f8"
+              }
+            ]
           }
         ]
       }
@@ -1855,6 +1934,164 @@
           {
             "label": "Andrew Sutherland, MIT · verification",
             "url": "https://math.mit.edu/~drew/grh/"
+          }
+        ]
+      }
+    },
+    "P54": {
+      "identity": {
+        "title": "The cost of a common choice in arithmetic averages and Dirichlet series",
+        "area": "extremal",
+        "topics": [
+          "Arithmetic averages",
+          "Dirichlet series",
+          "Extremal sets"
+        ],
+        "keywords": [
+          "Logarithmic density",
+          "Dirichlet series",
+          "Extremal sets",
+          "Divisibility",
+          "Common minimizers",
+          "Arithmetic averages",
+          "Multiplicative configurations",
+          "Packing inequalities",
+          "Scale profiles",
+          "Primitive sets"
+        ]
+      },
+      "science": {
+        "summary": {
+          "en": "A sharp formula for the cost of using a single arithmetic sequence across scales, with common minimizers for packing inequalities under uniform row-tail control.",
+          "ru": "Точная предельная цена одной арифметической последовательности на разных масштабах и общие минимизаторы для упаковочных ограничений при равномерно малых хвостах строк."
+        },
+        "abstract_html": "<p>How much is lost by using the same arithmetic sequence over a whole range of scales? For ordinary prefix averages, the ratio of the two limiting costs can equal any prescribed odd prime p, even when choices are made independently on disjoint pairs. On the odd squarefree integers, each pair m,pm with p ∤ m admits just two loss vectors, (p<sup>−2</sup>,0) and (0,1).</p>\n<p>We consider uniformly bounded nonnegative losses on a set of natural numbers defined by bounds on prime exponents. The set is assumed to have positive density. We assume that dilating nonnegative weights by an admissible multiplier coprime to every index in their support cannot lower the optimum.</p>\n<p>For a nonnegative integrable profile k of mass m<sub>k</sub>, the separately optimized averages converge in logarithmic mean to 𝒥(k). Normalized optimal harmonic sums and the normalized real boundary values of optimized Dirichlet series give the same constant D. The infimum of the mean excess loss from using a single sequence on [1,T] tends to m<sub>k</sub>D − 𝒥(k) as T → ∞. For k = 1<sub>(0,1]</sub> the example above gives D/𝒥(k) = p.</p>\n<p>The choice may depend on T. For the class of packing inequalities on multiples with uniformly small row tails studied here, one infinite sequence attains this limit for every fixed nonnegative integrable profile. Applications include sets avoiding prescribed quotients and forbidden multiplicative configurations.</p>",
+        "results": [
+          {
+            "en": "Under the arithmetic hypotheses, separately minimized averages converge in logarithmic mean to J(k), while optimized harmonic sums and the real Dirichlet boundary give the same constant D.",
+            "ru": "При арифметических предположениях раздельно оптимизированные средние сходятся в логарифмическом среднем к J(k), а гармонические суммы и вещественная граница ряда Дирихле дают общую константу D.",
+            "evidence": "thm:scale; thm:series"
+          },
+          {
+            "en": "For every nonnegative integrable profile of mass m_k, the least mean excess of a common choice on [1,T] tends to m_k D − J(k) as T tends to infinity.",
+            "ru": "Для любого неотрицательного интегрируемого профиля массы m_k наименьшая средняя избыточная потеря общего выбора на [1,T] стремится к m_k D − J(k) при T → ∞.",
+            "evidence": "thm:regret"
+          },
+          {
+            "en": "For the specified packing inequalities on multiples with uniformly small row tails, one infinite feasible sequence attains the limiting minimum simultaneously for every fixed nonnegative integrable profile.",
+            "ru": "Для указанных упаковочных ограничений на кратных с равномерно малыми хвостами строк одна бесконечная допустимая последовательность достигает предельного минимума для каждого фиксированного неотрицательного интегрируемого профиля.",
+            "evidence": "thm:glue"
+          }
+        ],
+        "results_source_record_id": 25723086
+      },
+      "publication": {
+        "status": "published",
+        "concept_doi": "10.5281/zenodo.25723085",
+        "first_published_on": "2026-12-28",
+        "last_version_on": "2026-12-28",
+        "version_index": 1,
+        "version_index_evidence": "Public Zenodo API record 25723086 verified after author Publish on 2026-12-28: version and concept DOI, author, CC BY 4.0, metadata, PDF MD5 and exact byte size.",
+        "changes": [],
+        "releases": [
+          {
+            "record_id": 25723086,
+            "version_doi": "10.5281/zenodo.25723086",
+            "published_on": "2026-12-28",
+            "record_created_on": "2026-12-28",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P54_v1.pdf",
+              "size_bytes": 531657,
+              "md5": "c6482d59a3e706b616f329981d63c31a"
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P54_v1.pdf",
+                "size_bytes": 531657,
+                "md5": "c6482d59a3e706b616f329981d63c31a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "P60": {
+      "identity": {
+        "title": "Optimal levels of almost primes and monotone crossings of translated Erdős sums",
+        "area": "extremal",
+        "topics": [
+          "Almost primes",
+          "Dirichlet series",
+          "Erdős sums"
+        ],
+        "keywords": [
+          "Almost primes",
+          "Primitive sets",
+          "Dirichlet series",
+          "Translated Erdős sums",
+          "Rank selection",
+          "Monotone likelihood ratios",
+          "Poisson approximation",
+          "Asymptotic expansions",
+          "Common choice",
+          "Crossing thresholds"
+        ]
+      },
+      "science": {
+        "summary": {
+          "en": "Exact endpoint selection for translated Erdős sums, five adjacent-level crossings, and sharp asymptotics for the gain from varying the rank.",
+          "ru": "Точный выбор крайних уровней для сдвинутых сумм Эрдёша, пять переходов между соседними уровнями и точная асимптотика выигрыша от изменения ранга."
+        },
+        "abstract_html": "<p>Group the integers n ≥ 2 by their number of prime factors counted with multiplicity. As the Dirichlet exponent s decreases to one, every level in turn maximizes the sum of n<sup>−s</sup>. After substituting s=1+t and integrating over t &gt; 0 with weight e<sup>−ht</sup>, only the smallest and largest ranks in any finite nonempty set can maximize the translated Erdős sum for h ≥ 0, even if the set has gaps.</p>\n<p>There are exactly five positive crossings between adjacent ranks, one for each pair from (1,2) through (5,6). We characterize precisely when the maximum switches from the smallest to the largest rank. The shifts h<sub>k</sub> at which rank k ties the prime level decrease strictly to a limit h<sub>∞</sub>.</p>\n<p>For the first N ranks, the gain from choosing a level separately at each exponent is asymptotic to √(2N/π) for fixed h. We give a uniform estimate for h ≥ 0 and a shifted cubic law on intervals as short as two consecutive ranks when d = N − log(1+h) → ∞ and d = o(√N).</p>\n<p>Writing f<sub>k</sub>(h) for the translated sum at rank k, we expand h<sub>k</sub> − h<sub>∞</sub> and 1 − f<sub>k</sub>(0) through order 2<sup>−k</sup>/k. A separate uniform formula covers growing shifts. We also obtain a Poisson approximation for derivatives of order m ≥ 2, valid uniformly for h ≥ 0 when m=o(k).</p>",
+        "results": [
+          {
+            "en": "For any finite nonempty set of almost-prime ranks and h ≥ 0, only the smallest or largest can maximize the translated Erdős sum; there are exactly five positive adjacent-rank crossings.",
+            "ru": "Для любого конечного непустого множества рангов почти простых и h ≥ 0 максимум сдвинутой суммы Эрдёша достигается только на минимальном или максимальном ранге. Положительных пересечений соседних рангов ровно пять.",
+            "evidence": "thm:all"
+          },
+          {
+            "en": "For the first N ranks, the gain from varying the rank with the Dirichlet exponent is asymptotic to √(2N/π) at fixed shift; the estimate extends uniformly to h ≥ 0 with an explicit transition.",
+            "ru": "Для первых N рангов выигрыш от изменения ранга вместе с показателем Дирихле асимптотически равен √(2N/π) при фиксированном сдвиге. Оценка равномерно продолжается на h ≥ 0 с явным переходом.",
+            "evidence": "thm:price"
+          },
+          {
+            "en": "The shifts h_k where rank k ties the prime level decrease strictly to h_∞; the crossing displacements have successive ratio tending to 1/2, with explicit asymptotic expansions.",
+            "ru": "Сдвиги h_k, при которых ранг k сравнивается с уровнем простых, строго убывают к h_∞. Отношение последовательных отклонений от предела стремится к 1/2; получены явные асимптотические разложения.",
+            "evidence": "thm:all; thm:roots"
+          }
+        ],
+        "results_source_record_id": 25723150
+      },
+      "publication": {
+        "status": "published",
+        "concept_doi": "10.5281/zenodo.25723149",
+        "first_published_on": "2026-12-28",
+        "last_version_on": "2026-12-28",
+        "version_index": 1,
+        "version_index_evidence": "Public Zenodo API record 25723150 verified after author Publish on 2026-12-28: version and concept DOI, author, CC BY 4.0, metadata, PDF MD5 and exact byte size.",
+        "changes": [],
+        "releases": [
+          {
+            "record_id": 25723150,
+            "version_doi": "10.5281/zenodo.25723150",
+            "published_on": "2026-12-28",
+            "record_created_on": "2026-12-28",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P60_v1.pdf",
+              "size_bytes": 499908,
+              "md5": "e11d484258214ff096347f59a059f4dd"
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P60_v1.pdf",
+                "size_bytes": 499908,
+                "md5": "e11d484258214ff096347f59a059f4dd"
+              }
+            ]
           }
         ]
       }

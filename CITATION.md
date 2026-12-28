@@ -8,7 +8,7 @@ The linked resource is a **table of contents**, not a full-text chapter. No chap
 
 
 
-**Cite the specific scientific article, not this repository or a project-internal P-number.** The Version DOI identifies the released text used; the Concept DOI resolves to the publication's version lineage. Titles and links below follow the latest *publicly confirmed* versions as of 30 November 2026.
+**Cite the specific scientific article, not this repository or a project-internal P-number.** The Version DOI identifies the released text used; the Concept DOI resolves to the publication's version lineage. Titles and links below follow the latest *publicly confirmed* versions as of 28 December 2026.
 
 **Author:** Alexandr Martinevski · Independent Researcher, Lithuania · [ORCID 0009-0000-4230-4414](https://orcid.org/0009-0000-4230-4414). Unless a journal issue is independently recorded, these works are research preprints deposited in Zenodo.
 
@@ -22,6 +22,7 @@ The linked resource is a **table of contents**, not a full-text chapter. No chap
 | P07 | Observable quotients and deterministic inverse tomography for characteristic-function interactions | [10.5281/zenodo.23355619](https://doi.org/10.5281/zenodo.23355619) |
 | P08 | Critical values, resultants and norms of the Chebyshev defect | [10.5281/zenodo.23355626](https://doi.org/10.5281/zenodo.23355626) |
 | P09 | Deformations and local arithmetic of Lucas polynomial observations | [10.5281/zenodo.23355634](https://doi.org/10.5281/zenodo.23355634) |
+| P10 | The price of agreement. From local witnesses to a common decision | [10.5281/zenodo.23355648](https://doi.org/10.5281/zenodo.23355648) |
 | P11 | Truncation, Sampling, and Huber Geometry for Supremum Characteristic-Function Independence Testing | [10.5281/zenodo.23355657](https://doi.org/10.5281/zenodo.23355657) |
 | P12 | Harmonic observation quotients and stable recovery from translated class portraits | [10.5281/zenodo.23406562](https://doi.org/10.5281/zenodo.23406562) |
 | P13 | Sharp Wasserstein stability of a multivariate characteristic-function defect | [10.5281/zenodo.23355678](https://doi.org/10.5281/zenodo.23355678) |
@@ -35,7 +36,10 @@ The linked resource is a **table of contents**, not a full-text chapter. No chap
 | P21 | Intrinsic Fourier Geometry of Gaussian Laws | [10.5281/zenodo.23406541](https://doi.org/10.5281/zenodo.23406541) |
 | P22 | The Chebyshev–Monomial Oscillation Gap: Contact Geometry, Level Sets, and Gaussian Crossovers | [10.5281/zenodo.23406545](https://doi.org/10.5281/zenodo.23406545) |
 | P27 | Gaussian Free-Shear Geodesics and Fourier Contact Thresholds | [10.5281/zenodo.23406555](https://doi.org/10.5281/zenodo.23406555) |
+| P33 | Fourier dependence maxima of prescribed odd degree in Gaussian scale mixtures | [10.5281/zenodo.25674199](https://doi.org/10.5281/zenodo.25674199) |
 | P52 | The planar GHZ constant for three qubits and the zeros of the Riemann zeta function | [10.5281/zenodo.24293937](https://doi.org/10.5281/zenodo.24293937) |
+| P54 | The cost of a common choice in arithmetic averages and Dirichlet series | [10.5281/zenodo.25723086](https://doi.org/10.5281/zenodo.25723086) |
+| P60 | Optimal levels of almost primes and monotone crossings of translated Erdős sums | [10.5281/zenodo.25723150](https://doi.org/10.5281/zenodo.25723150) |
 
 For versioned papers, the stable Concept DOIs include:
 

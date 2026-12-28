@@ -1,0 +1,1289 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The price of agreement. From local witnesses to a common decision},
+  pdfauthor={Alexandr Martinevski},pdfsubject={Preprint, CC BY 4.0},
+  pdfkeywords={Convex losses, minimax, local-to-global principle, sharp inequalities, stability, fractional covering},
+  pdfdisplaydoctitle=true,bookmarksopen=false,pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{2em}
+\title{The price of agreement\\[3pt]\large From local witnesses to a common decision}
+\author{Alexandr Martinevski\\
+\small Independent Researcher, Lithuania\\
+\small \href{mailto:math@a-martinevski.com}{\texttt{math@a-martinevski.com}}\\
+\small ORCID: \href{https://orcid.org/0009-0000-4230-4414}{0009-0000-4230-4414}}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\noindent\small\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.23355648}{10.5281/zenodo.23355648}\normalsize\par\smallskip
+
+\begin{abstract}
+How well can one decision meet all requirements if every small group can be met separately?
+We give a sharp local-to-global principle for convex losses. If any $s$ of $n$ requirements can be met exactly with the sum of all squared losses at most $M^2$, a convex combination of at most $n$ chosen local decisions keeps every loss at most $M/(2\sqrt s)$.
+Which checks can be omitted? For eight requirements and $M>0$, the minimum number of four-element groups needed to guarantee $M/4$ is $28$ out of $70$. A choice of $28$ distinct groups works if and only if each triple lies in exactly two of them.
+For arbitrary families of exact checks we obtain a fractional covering formula, a sharp affinity inequality for the recovery of sparse tests, and a composition law for families of observations.
+When all groups of size $s$ are checked we allow positive tolerance and an $\ell_q$ budget, $1<q<\infty$.
+We determine the sharp recovery rate, compute the full Euclidean error curve, and reduce the general curve to four atoms.
+For local observation sets in $[0,2]^n$, the worst number of checks needed to preserve the guaranteed price within $\delta$ has order $\delta^{-(n-1)}$ for fixed $n$, although $n$ realized witnesses suffice to form a common decision.
+\end{abstract}
+\noindent\textbf{Keywords:} Convex losses, minimax, local-to-global principle, sharp inequalities, stability, fractional covering.\\
+\textbf{MSC2020:} 90C25, 49J35, 26D15, 05B05.
+
+\section{The agreement principle}
+
+Two requirements can each be satisfied exactly and still be incompatible. On $[0,1]$ take losses $x$ and $1-x$.
+The best common loss is $1/2$. What controls this price when there are many requirements?
+
+Let $X$ be a nonempty convex subset of a real vector space.
+Write $\ell=(\ell_1,\ldots,\ell_n)$, where the losses $\ell_i:X\to[0,\infty)$ are convex. A zero loss means that the corresponding requirement is met. Put $[n]=\{1,\ldots,n\}$.
+
+\begin{theorem}[Agreement principle]\label{thm:agreement}
+Let $1\le s\le n$ and $M\ge0$. Suppose that for each $S\subseteq[n]$ of size $s$ we have chosen a decision $x_S\in X$ with
+\[
+  \ell_i(x_S)=0\quad(i\in S),\qquad \sum_{i=1}^n\ell_i(x_S)^2\le M^2 .
+\]
+Then some convex combination $x_*$ of at most $n$ of these decisions satisfies
+\[
+  \boxed{\displaystyle\max_{i\in[n]}\ell_i(x_*)\le \frac{M}{2\sqrt s}.}
+\]
+The constant is sharp already for $n=2s$.
+\end{theorem}
+\begin{proof}
+Give the requirements arbitrary probability weights $\pi_i$ and take $S$ to consist of the $s$ largest. Write $P=\sum_{i\in S}\pi_i$. Each remaining weight is at most $P/s$. Thus
+\[
+ \sum_i\pi_i\ell_i(x_S)
+ \le M\left(\sum_{i\notin S}\pi_i^2\right)^{1/2}
+ \le M\sqrt{P(1-P)/s}\le M/(2\sqrt s).
+\]
+Form the finite matrix with rows $\ell(x_S)$ and columns indexed by the requirements. The finite minimax theorem gives a mixture of rows in which every entry is at most $M/(2\sqrt s)$. Apply the same mixture to the points $x_S$. Convexity bounds each loss by the corresponding entry.
+To see the support bound, minimize the largest coordinate on the convex hull of the rows. A minimizer lies in a face of dimension at most $n-1$, since an interior point in full dimension can be decreased in every coordinate. Carath\'eodory's theorem in that face gives at most $n$ rows.
+
+For sharpness set $u=M/\sqrt s$, take $X=\{v\in[0,u]^{2s}:\sum_i v_i=su\}$ and use coordinate losses.
+Every group of size $s$ can be set to zero with height $u$ on its complement.
+The mean is always $u/2$, and the constant vector attains it.
+\end{proof}
+
+The mixture can be chosen from the supplied decisions alone. No topology on $X$ is required.
+How much of the list must we request in advance? With eight requirements and $M>0$, checking all $70$ groups of four gives the bound $M/4$. Two lists of $65$ checks can give different sharp bounds, $M/4$ and $M/3$. Theorem~\ref{thm:28} shows how to keep the bound with just $28$ checks.
+
+\subsection*{From priorities to a common decision}
+
+For the rest of the paper we take $X$ compact and finite-dimensional and the losses continuous, so that minima are attained.
+
+Define the \emph{price of agreement} $r$ and the cost $G$ of a weighted test by
+\[
+ r=\min_{x\in X}\max_{i\in[n]}\ell_i(x),\qquad
+ G(\pi)=\min_{x\in X}\sum_i\pi_i\ell_i(x),\qquad
+ \Delta_n=\{\pi\in\R_+^n:\textstyle\sum_i\pi_i=1\}.
+\]
+The classical step is
+\begin{equation}\label{eq:minimax}
+ r=\max_{\pi\in\Delta_n}G(\pi).
+\end{equation}
+Indeed, $\ell(X)+\R_+^n$ is closed by compactness and convex by coordinatewise convexity.
+Separate this upper image from $\{v:v_i<r\text{ for all }i\}$. The separating normal towards the upper image is nonnegative since the image contains every positive translate of each of its points.
+Normalize the sum of its coordinates to one. The resulting $\pi$ gives $G(\pi)\ge r$, while every weighted average is bounded by the largest coordinate.
+We call any maximizing $\pi$ an \emph{optimal test}.
+
+\paragraph{How to apply the principle.}
+For continuous convex objectives $g_i$ on $X$, take $\ell_i=g_i-\min_X g_i$.
+If every $s$ objectives have a common minimizer whose other excess costs have squared sum at most $M^2$, all objectives admit simultaneous additive error $M/(2\sqrt{s})$.
+For nonempty closed convex sets $C_i$ in Euclidean space take $\ell_i(x)=\operatorname{dist}(x,C_i)$.
+It suffices that every $s$ sets intersect at a point with the prescribed sum of squared distances to the others. Take $X$ to be the convex hull of one such point per group.
+This gives a point within $M/(2\sqrt s)$ of every set. The dimension-free Helly theorem of \cite[Theorem~1.2]{ABMT} uses a common ball meeting the small intersections. Here the budget measures distances at each chosen point.
+
+\subsection*{Exact agreement, detection and measurement}
+
+For continuous convex objectives $g_i$ with minima $m_i$, setting $\ell_i=g_i-m_i$ identifies the weighted cost with the excess
+\[
+ G(\pi)=\min_{x\in X}\sum_i\pi_i g_i(x)-\sum_i\pi_i m_i.
+\]
+It is nonnegative, and is zero precisely when the objectives with positive weights have a common minimizer. Indeed each summand of the weighted excess is nonnegative and the minimum is attained.
+One can ask how many objectives are needed to exhibit a conflict, and how many to measure its full cost. For $\varnothing\ne S\subseteq[n]$ put
+\[
+ r(S)=\min_{x\in X}\max_{i\in S}\ell_i(x),\qquad
+ r_s=\max_{1\le |S|\le s} r(S).
+\]
+The following identities spell out the two questions.
+
+\begin{proposition}[Size of an exact test]\label{prop:test-size}
+For every $s$,
+\[
+ r_s=\max_{\pi\in\Delta_n,\ |\operatorname{supp}\pi|\le s}G(\pi),
+ \qquad
+ \min\{s:r_s=r\}=\min_{G(\pi)=r,\ \pi\in\Delta_n}|\operatorname{supp}\pi|.
+\]
+If $X$ has affine dimension $d$, then $r_{\min(n,d+1)}=r$.
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:minimax} on $S$ and extend the probability by zeros.
+The union of these faces of the simplex is compact, so the maxima are attained.
+For any $z<r$, the convex sets $\{x\in X:\ell_i(x)\le z\}$ have empty intersection.
+By Helly's theorem at most $d+1$ already have empty intersection. Hence $r_{\min(n,d+1)}>z$ for every $z<r$, proving the last assertion.
+\end{proof}
+
+\paragraph{Detecting a conflict can take fewer objectives than measuring it.}
+On $X=\Delta_3$ let $\ell_i(x)=1-x_i$.
+Then $r_1=0$, $r_2=1/2$ and $r_3=2/3$, by splitting mass equally on the tested coordinates.
+A pair detects the conflict. All three are needed for its price.
+For $n\ge2$ and $\ell_i(x)=x_i$ on $\Delta_n$ all proper groups have price zero but $r=1/n$.
+This also gives sharpness of the dimension bound.
+
+An energy budget adds information unavailable from $r_s$.
+For instance multiplying the latter coordinate losses by an arbitrary positive factor preserves $r_{n-1}=0$ while changing the common price by the same factor.
+Theorem~\ref{thm:agreement} quantifies the extra control supplied by the budget.
+A related problem in \cite{Arithmetic} asks for one choice across arithmetic scales. There the weights are prescribed by the averages and the loss family need not be convex. Here we optimize over probabilities and use convexity to pass to a common decision.
+Section~\ref{sec:complexity} will distinguish the size of a tested group from the length of a list of observations.
+
+\paragraph{What can be learned from the checks alone?}
+For a fixed problem, \eqref{eq:minimax} determines $r$.
+If only the checks are known we must maximize $r$ over all problems consistent with them.
+Section~\ref{sec:price} gives the exact answer and explains why the two lists of the same size have different prices.
+A converse question then arises. If one decision must cost nearly as much as the worst case permits, which local solutions are forced, and how accurately can their loss vectors be recovered?
+
+At zero tolerance the sharp number from all groups agrees with a known best-term approximation bound \cite{Gao,NN}. The emphasis here is on what the observations determine about an entire problem, including the geometry near equality.
+\paragraph{Two routes through the paper.}
+For the general theory of checks, read Section~\ref{sec:price} and go directly to Sections~\ref{sec:cover}--\ref{sec:complexity}. For the inverse problem, continue from Section~\ref{sec:price} through Sections~\ref{sec:tests}--\ref{sec:limit}. These sections ask how much can be recovered about a witness from the price alone.
+
+\section{The price implied by local information}\label{sec:price}
+
+For any nonempty compact $K\subset\R_+^n$, write $h_K(\pi)=\max_{v\in K}\pi\cdot v$.
+The following observation explains the order of the optimization.
+
+\begin{proposition}\label{prop:general}
+Suppose the information about a problem consists of a finite nonempty list of nonempty compact sets $K_j\subset\R_+^n$. For each $j$ some point of $X$ must have loss vector in $K_j$. The largest possible $r$ equals
+\[
+ \max_{\pi\in\Delta_n}\min_j h_{K_j}(\pi).
+\]
+It is attained on a polytope with coordinate losses and at most one generating point per set.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:minimax}, $r=\max_\pi G(\pi)$.
+Each observation gives $G(\pi)\le h_{K_j}(\pi)$.
+At a maximizer of the displayed formula, which exists by continuity, choose one maximizing vector in each $K_j$ for that same probability.
+On their convex hull the minimum of the linear form is the smallest of these support values.
+\end{proof}
+
+\paragraph{Which witnesses can occur together?}
+Fix a test $\pi$ and a price $z\ge0$. If only the stated local observations are required, the possible lists of designated witness vectors in problems with $G(\pi)=r=z$ form exactly
+\[
+  \prod_j\bigl(K_j\cap\{v:\pi\cdot v\ge z\}\bigr).
+\]
+Necessity follows by testing every witness. Conversely, take any such list and add the point $z\mathbf 1$ with all entries equal to $z$. On their convex hull with coordinate losses the test guarantees $z$, while the added point attains it.
+A global norm restriction could exclude that point. Lemma~\ref{lem:prefix} below handles this difficulty for the recovery problem.
+
+\subsection*{The price when every group of a given size is checked}
+
+Fix $1\le s\le n$, $1<q<\infty$, $M>0$ and $0\le a<1$.
+Set $t=aM s^{-1/q}$. We assume that each set $S\subset[n]$ of cardinality $s$ has a witness $x_S\in X$ satisfying
+\begin{equation}\label{eq:local}
+ \ell_i(x_S)\le t\quad(i\in S),\qquad \norm{\ell(x_S)}_q\le M .
+\end{equation}
+Different sets may use different witnesses. We call the norm bound \emph{global} if it holds throughout $X$.
+
+To describe the extremal scale, put $\rho=1-1/q$, $b=(1-a^q)^{1/q}$ and define $L\in(0,q-1]$ by
+\begin{equation}\label{eq:L}
+ a=bL^{-1/q}(\rho-L/q).
+\end{equation}
+The right side decreases strictly from infinity to zero.
+Write
+\begin{equation}\label{eq:Y}
+ c=bL^{-1/q},\qquad F=\rho c,\qquad
+ Y=a\ind_{[0,1)}+c\ind_{[1,1+L)} .
+\end{equation}
+Thus $F>a$, $\int Y^q=1$ and the mean of $Y$ on its defining interval $[0,1+L)$ is $F$.
+
+We show that $r s^{1/q}/M\le F$ and this bound is sharp over finite $n,s$.
+For \eqref{eq:local} take $K_S=\{v\ge0:\norm v_q\le M,\ v_i\le t\ (i\in S)\}$.
+At a decreasing probability the smallest support value occurs at $S=[s]$.
+Indeed, when a cap moves from index $i$ to a previously uncapped $j>i$, retain a candidate vector if $v_j\le t$. Otherwise exchange $v_i$ and $v_j$.
+The scalar product increases by $(\pi_i-\pi_j)(v_j-v_i)\ge0$.
+Repeated exchanges give the assertion.
+
+Let $u_k$ be uniform on $[k]$ and zero elsewhere.
+Every decreasing probability is a mixture
+\begin{equation}\label{eq:decomp}
+ \pi=\sum_{k=1}^n\alpha_k u_k,\qquad
+ \alpha_k=k(\pi_k-\pi_{k+1})\ge0,\quad
+ \pi_{n+1}=0,\quad \sum_k\alpha_k=1 .
+\end{equation}
+Thus convexity of $h_{K_{[s]}}$ reduces its maximum to these prefixes.
+
+\begin{proposition}[Exact finite value]\label{prop:finite}
+The largest possible $r s^{1/q}/M$ is $\max_{1\le k\le n}P(k/s)$, where
+\[
+ P(v)=
+ \begin{cases}
+ a,&0<v\le1,\\
+ f(x)=(a+bx^\rho)/(1+x),&v=1+x,\quad x>0,\quad bx^{-1/q}>a,\\
+ (1+x)^{-1/q},&v=1+x,\quad x>0,\quad bx^{-1/q}\le a .
+ \end{cases}
+\]
+The unique maximum of $P$ on the positive half-line occurs at $1+L$, with value $F$.
+The finite value is unchanged by the global norm bound.
+\end{proposition}
+\begin{proof}
+On the first $k$ cells maximize the average height under \eqref{eq:local} after scaling each loss by $s^{1/q}/M$. Each cell has length $1/s$, so the scaled energy is the sum of the $q$-th powers of the heights divided by $s$.
+For $k\le s$ this gives $a$.
+For $k>s$, averaging within the first unit and within the next $x=(k-s)/s$ units can only decrease the energy.
+Without the cap the best constant height is $(1+x)^{-1/q}$.
+If it exceeds $a$, the first height must equal $a$, since moving unequal heights closer at fixed energy increases their weighted mean until equality.
+The other height then equals $bx^{-1/q}$. This gives the stated formula.
+On the active branch the derivative of $f$ has the sign of
+$b x^{-1/q}(\rho-x/q)-a$. It changes sign at $L$, where $c>a$.
+When present, the remaining branch is decreasing. Substitution gives $f(L)=F$.
+The construction in Proposition~\ref{prop:general} lies in the convex norm ball.
+\end{proof}
+
+At $a=0$ put $q'=q/(q-1)$. For decreasing $\pi$, the support value divided by $M$ is $\norm{\pi_{>s}}_{q'}$ by H\"older's inequality.
+Keeping the largest $s$ coordinates gives a best $s$-term approximation in this norm.
+Rearranging absolute values therefore yields
+\[
+ \sup_{\norm{x}_1\le1}\inf_{\#\operatorname{supp}z\le s}
+ \norm{x-z}_{q'}=\max_{s<k\le n}\frac{(k-s)^{1/q'}}{k},
+\]
+with value zero when $s=n$.
+The finite diagonal case is discussed with reference to Gao \cite{Gao} immediately before Theorem~2.1 of \cite{NN}.
+For a direct comparison with part~(i) of that theorem, extend the finite unit diagonal by a constant $\delta\in(0,1)$.
+Replacing this tail by zeros changes the best error by at most $\delta$ on the $\ell_1$ unit ball.
+For $k=n+m$, $m\ge1$, the corresponding term in the infinite formula is bounded by
+$\delta(n+m)^{1/q'}/m$, uniformly tending to zero.
+The numerical identity above is included to locate the stability problem.
+
+\subsection*{How many checks, and which ones?}
+
+At zero tolerance write $C_{n,s}=\max_{s<k\le n}(k-s)^\rho/k$, with an empty maximum equal to zero.
+Suppose we want a guarantee $r\le M\delta$ with $\delta\ge0$. If all groups of the chosen size are checked, the least sufficient size is exactly
+\begin{equation}\label{eq:size}
+ s_{\min}=\max\left\{1,\ \left\lceil\max_{1\le k\le n}
+ \bigl(k-(k\delta)^{1/\rho}\bigr)\right\rceil\right\}.
+\end{equation}
+Indeed, $C_{n,s}\le\delta$ is equivalent to all these lower bounds on $s$.
+Group size and the number of groups checked are different quantities.
+
+Let $\mathcal B$ be a nonempty family of $s$-subsets, and require \eqref{eq:local} only for $B\in\mathcal B$.
+Define $d(U)=\max_{B\in\mathcal B}|U\cap B|$.
+For any ordering write $U_k$ for its first $k$ indices.
+Suppose that for every ordering there is one $B$ with
+\begin{equation}\label{eq:chain}
+ |B\cap U_k|=d(U_k)\qquad(1\le k\le n).
+\end{equation}
+Equivalently, $\mathcal B$ consists of all bases of a matroid with rank function $d$ (compare \cite{Edmonds}).
+Indeed, the greedy algorithm in a matroid attains the rank of each prefix. Conversely, call subsets of members of $\mathcal B$ independent. For independent $I,J$ with $|I|<|J|$, order $I$ first and $J\setminus I$ next. By \eqref{eq:chain} some $B$ contains $I$ and at least $|J|$ elements of $I\cup J$. This gives the augmentation axiom.
+
+\begin{theorem}[Price of a family of checks]\label{thm:checks}
+Under \eqref{eq:chain} the largest possible $r$ at $t=0$ is
+\[
+ M\max_{\varnothing\ne U\subseteq[n]}
+       \frac{(|U|-d(U))^\rho}{|U|}.
+\]
+More generally, at tolerance $t$ replace the numerator including $M$ by
+\[
+ D_t(k,j)=\max\left\{\sum_{i=1}^{k}v_i:v\in\R_+^k,\ \norm v_q\le M,\
+ v_i\le t\ (i\le j)\right\},
+ \qquad k=|U|,\quad j=d(U).
+\]
+Both values are unchanged under the global norm bound.
+\end{theorem}
+\begin{proof}
+A uniform test on $U$ gives the lower bound in Proposition~\ref{prop:general}.
+Indeed the support value for a group depends only on how many of the $k$ entries are capped, and decreases weakly with that number. Coordinates outside $U$ may be zero.
+For an arbitrary test sort the weights and choose a single $B$ by \eqref{eq:chain}.
+By \eqref{eq:decomp} and convexity,
+\[
+ \min_{A\in\mathcal B}h_{K_A}(\pi)
+ \le h_{K_B}(\pi)
+ \le\sum_k\alpha_k\,D_t(k,d(U_k))/k.
+\]
+At $t=0$ equal heights on the free entries give $D_0(k,j)=M(k-j)^\rho$.
+The lower construction stays in the norm ball.
+\end{proof}
+
+\paragraph{Equality above the tolerance.}
+Let $R>t$ be the sharp price in Theorem~\ref{thm:checks}.
+The tests maximizing $\min_{B\in\mathcal B}h_{K_B}(\pi)$ are exactly the uniform probabilities on sets attaining the formula for $R$.
+Indeed, for a maximizing test choose $B$ as in the proof and $v\in K_B$ attaining $h_{K_B}(\pi)$.
+Every prefix with $\alpha_k>0$ in \eqref{eq:decomp} has mean $R$ in $v$.
+It contains an uncapped entry above $t$ and uses the whole budget, since otherwise we could increase that entry after setting the tail to zero.
+Thus every longer prefix has smaller mean, so only one $\alpha_k$ is positive.
+
+\paragraph{Omitting checks.}
+Let $s<n$ and remove a nonempty collection of $s$-sets, no two of which share $s-1$ elements.
+If $U_s$ is missing, use $U_{s-1}\cup\{i_{s+1}\}$, where $i_{s+1}$ is the next index and $U_0=\varnothing$.
+This group is available and attains every prefix maximum, including $s-1$ at $k=s$. Otherwise use $U_s$.
+The sharp zero-tolerance price divided by $M$ is therefore
+\[
+ \max\{C_{n,s},1/s\}.
+\]
+The term $1/s$ is necessary as soon as any group is missing, by the uniform test on that group.
+For $q=2$ and $n\ge2s$ every check is indispensable when $s<4$.
+When $s\ge4$, at least $\lceil\binom ns/n\rceil$ checks can be omitted without increasing the price. Use the Graham--Sloane construction \cite{GS}, grouping sets by the sum of their indices modulo $n$ and removing a largest class.
+A single exchange changes that residue.
+
+\paragraph{Two lists of the same size.}
+Take $q=2$, $n=8$, $s=4$, $t=0$. Write $1234$ for $\{1,2,3,4\}$. First remove
+\[
+ 1234,\quad 1256,\quad 1278,\quad 1357,\quad 1368 .
+\]
+Any two of these groups share exactly two indices, so the price remains $M/4$.
+Instead remove the five groups containing a fixed triple $T$.
+Now the allowed groups have at most two indices in $T$. Scanning in order, keep up to four entries subject to this limit.
+This attains $d(U)=\min\{4,|U|,|U\setminus T|+2\}$ on every prefix.
+The triple costs $M/3$. Every other set gives at most $M/4$, since its deficiency is at most $\max\{1,|U|-4\}$ for $|U|\ge4$ and is zero for smaller sets other than $T$.
+Thus the same number of checks gives two different sharp guarantees.
+
+\subsection*{When a global budget changes the answer}
+
+For a fixed problem a supporting test records which coordinates must be tight.
+This fact also answers a realization question from the beginning of this section.
+
+\begin{proposition}[A prescribed test and a prescribed price]\label{prop:prescribed}
+Let $C\subseteq\R_+^n$ be convex, and suppose the nonempty compact sets $K_j$ are contained in $C$. Require $\ell(X)\subseteq C$.
+Fix $\pi\in\Delta_n$, $S_\pi=\operatorname{supp}\pi$, $z\ge0$, and choose $v^j\in K_j$.
+These vectors can occur together as designated witnesses in a problem with $G(\pi)=r=z$ if and only if
+\[
+  \pi\cdot v^j\ge z\quad\text{for every }j,\qquad
+  \{y\in C:\ y_i=z\ (i\in S_\pi),\ y_i\le z\ (i\notin S_\pi)\}\ne\varnothing.
+\]
+For $C=\{v\ge0:\norm v_q\le M\}$ the greatest compatible price at this prescribed test, with the witnesses free to vary, is
+\begin{equation}\label{eq:fixed-test}
+ \min\left\{\min_j h_{K_j}(\pi),\ M |S_\pi|^{-1/q}\right\}.
+\end{equation}
+Every price between zero and this bound is realized for the same test.
+\end{proposition}
+\begin{proof}
+Take a decision attaining $r$ and let $y$ be its loss vector. Every entry is at most $z$ and the weighted mean is at least $G(\pi)=z$. Hence the mean is $z$ and every positive weight is on an entry equal to $z$.
+Conversely take the convex hull of $y$ and the $v^j$ with coordinate losses. It lies in $C$, and the same test and point give matching lower and upper bounds.
+In the norm ball the least norm of an eligible $y$ is $z|S_\pi|^{1/q}$, attained by $z\ind_{S_\pi}$. For each $j$ choose a maximizer of the support function to obtain the full interval.
+\end{proof}
+
+For example, take $n=10$, $s=1$, $q=2$, $t=0$, $M=1$.
+Give two coordinates weight $9/20$ each and the remaining eight weight $1/80$ each.
+With a norm bound on the witnesses alone the largest price at this test is
+$\sqrt{(9/20)^2+8(1/80)^2}$.
+Under a global norm bound the largest price at this same test is $1/\sqrt{10}$.
+Yet the largest price over all tests is $1/2$ under either assumption.
+This explains why a statement about the value alone can miss a genuine constraint on the extremizers.
+
+\section{What does near equality force?}\label{sec:tests}
+
+We return to the full family in \eqref{eq:local}. An optimal weighted test singles out a group of $s$ requirements. Even if this group has many possible witnesses, near equality at fixed $a,q$ controls every witness of this group as the deficit tends to zero.
+
+Choose any optimal test and order the indices so that $\pi_1\ge\cdots\ge\pi_n$, breaking ties arbitrarily. For any witness of $[s]$, write
+\begin{equation}\label{eq:W}
+ W(v)=\frac{s^{1/q}}{M}\ell_i(x_{[s]})
+ \quad\text{for }\frac{i-1}{s}\le v<\frac{i}{s},
+ \qquad W(v)=0\quad(v\ge n/s).
+\end{equation}
+The order here is determined by the test. The values of $W$ need not decrease.
+We have $0\le W\le a$ on $[0,1)$ and $\int_0^\infty W^q\le1$.
+
+For $0<\eps\le1$, let
+\begin{equation}\label{eq:E}
+ \E_q(a,\eps)=\sup \norm{W-Y}_{L^q(0,\infty)}
+ \quad\text{subject to}\quad r s^{1/q}/M\ge (1-\eps)F .
+\end{equation}
+The supremum ranges over all finite $n,s$, all problems as above, all optimal tests, all orders of tied coordinates, and all witnesses in \eqref{eq:W}. The scale $M$ cancels.
+When $Ls$ is nonintegral, the interval boundary cuts a cell and its two pieces contribute according to their lengths.
+At $\eps=0$ we use the right limit in $\eps$ if the exact maximum is unavailable on any grid.
+
+\begin{theorem}[Sharp recovery]\label{thm:main}
+For fixed $q$ and $a$, as $\eps\downarrow0$,
+\begin{equation}\label{eq:as}
+ \E_q(a,\eps)=
+ b\left(\frac{2q(1+L)}{L}\right)^{1/(2q)}
+ \eps^{1/(2q)}(1+o(1)).
+\end{equation}
+For $q=2$ and $a=0$ one has on the whole interval $0\le\eps\le1$
+\begin{equation}\label{eq:zero}
+ \E_2(0,\eps)^2=2\min\{1,\eps+\sqrt{2\eps-\eps^2}\}.
+\end{equation}
+Both conclusions hold under the global norm bound as well.
+\end{theorem}
+
+For example, at zero tolerance with $q=2$ and $n\ge2s$, the distance whose supremum is $\E_2(0,\eps)$ in \eqref{eq:zero} is
+\[
+ \left\|\frac{\ell(x_{[s]})}{M}
+         -\frac{\ind_{\{s+1,\ldots,2s\}}}{\sqrt{s}}\right\|_2 .
+\]
+The sharp asymptotic constant multiplying $\eps^{1/4}$ is $2^{3/4}$.
+For a concrete sequence take $n=2s+1$ and the convex hull of all permutations of the vector with $s$ zeros and $s+1$ equal entries $M/\sqrt{s+1}$. The uniform test is optimal by averaging. A witness with its zeros first gives
+\[
+ \eps_s=1-\frac{2\sqrt{s(s+1)}}{2s+1}\sim\frac{1}{8s^2},
+ \qquad
+ \norm{W-Y}_2^2=2-2\sqrt{\frac{s}{s+1}}\sim\frac1s .
+\]
+A displacement of an interval endpoint explains this exponent. The mean decreases quadratically with that displacement, whereas the squared error increases linearly.
+
+\begin{lemma}[Prefix realization]\label{lem:prefix}
+If $r s^{1/q}/M\ge u>a$, every $W$ in \eqref{eq:W} has a prefix $[0,1+x)$, $x=(k-s)/s>0$, with
+\begin{equation}\label{eq:mean}
+ \int_0^{1+x}W\ge u(1+x).
+\end{equation}
+Conversely, let $W$ be any finite grid function as in \eqref{eq:W}, nonnegative, capped by $a$ on $[0,1)$ and of energy $\int W^q\le1$.
+If a prefix with $s<k\le n$ satisfies \eqref{eq:mean}, then $W$ occurs in a problem with the global norm bound and optimal test $u_k$. Its scaled value is the mean of $W$ on that prefix.
+\end{lemma}
+\begin{proof}
+The test average of this witness is at least $r$ in original units.
+By \eqref{eq:decomp} some prefix average is at least as large. A prefix of length at most one in rescaled units cannot suffice.
+
+Conversely, in rescaled coordinates take the convex hull of the vector of heights and all permutations of its first $k$ entries extended by zeros.
+The latter family meets every local check, since at least $s$ of those $k$ entries are capped and all outside entries vanish.
+Every generator has the same mean on $[k]$. Averaging the $k$ cyclic shifts of the prefix with zero tail gives this mean on $[k]$ and zero elsewhere.
+Thus the uniform test on $[k]$ is optimal. The norm bound follows by convexity after multiplying the heights by $M s^{-1/q}$.
+\end{proof}
+
+\subsection*{Where the deficit goes}
+
+For $q=2$ put $c=1+a$. Keep the two heights of the extremal profile and move only its right endpoint. For $x>0$ write
+\[
+ Y_x=a\ind_{[0,1)}+c\ind_{[1,1+x)},\qquad
+ m_x=\frac1{1+x}\int_0^{1+x}W,\qquad A=\int_0^1W .
+\]
+Expanding a square gives
+\[
+ 2c(1+x)(c/2-m_x)
+ =\bigl(1-\norm W_2^2\bigr)+\norm{W-Y_x}_2^2+2(a-A).
+\]
+Thus a high mean leaves little unused energy, forces the heights close to the two prescribed values, and nearly saturates the first cap. It may still leave room for the endpoint to move.
+
+The same calculation works for every $q>1$. Use $c,F$ from \eqref{eq:Y}, the same definition of $Y_x$, and put $D_q(w,v)=w^q-v^q-qv^{q-1}(w-v)$ for $w,v\ge0$. Then
+\begin{equation}\label{eq:split}
+\begin{aligned}
+ q c^{q-1}(1+x)(F-m_x)
+ &=1-\int W^q+\int D_q(W,Y_x)\\
+ &\quad+q(c^{q-1}-a^{q-1})(a-A).
+\end{aligned}
+\end{equation}
+In this identity unmarked integrals run over $[0,\infty)$. To verify the identity, expand the right side and use $1-a^q=Lc^q$ and $qa=(q-1-L)c$. Every term on the right is nonnegative. The mean equals $F$ only if $W=Y_x$ almost everywhere and $a^q+xc^q=1$, hence $x=L$.
+
+\subsection*{Equality and the optimal test}
+
+\begin{corollary}[Rigidity at the continuous maximum]\label{cor:eq}
+If $r s^{1/q}/M=F$, then $k=(1+L)s$ is an integer at most $n$.
+There is a set $K$ of size $k$ on which the unique optimal test is uniform, with zero weights elsewhere.
+For every $S\subset K$ of size $s$, every witness satisfying \eqref{eq:local} has loss vector
+\[
+ M s^{-1/q}(a\ind_S+c\ind_{K\setminus S}) .
+\]
+Conversely, for every such $k\le n$ the maximum is attained in a problem with the global norm bound.
+\end{corollary}
+\begin{proof}
+Equality in the prefix bound forces every positive coefficient of \eqref{eq:decomp} to occur at the unique maximizing length. This proves the assertion about $k$ and gives an optimal uniform test on some $K$.
+For any $S\subset K$ of size $s$, the average of its witness on $K$ is at least the optimum. Order $S$ first and then $K\setminus S$. Apply \eqref{eq:split} at $x=L$. All three terms vanish, forcing exactly the displayed profile.
+For any other optimal test $\nu$, the average of its scalar products with these witnesses is $r\nu(K)$ and all the products are at least $r>0$.
+Hence $\nu(K)=1$ and every product equals $r$.
+Replacing $i\in S$ by $j\in K\setminus S$ gives $\nu_i=\nu_j$ since $c>a$. Such comparisons are possible for every pair in $K$ since $0<s<k$.
+The convex hull of the displayed vectors proves the converse, by Lemma~\ref{lem:prefix}.
+\end{proof}
+
+At zero tolerance the deviation of each test from the maximizing length admits a direct estimate. Put $h=qs$ and let $p_\pi$ equal $\pi_i$ on $[i-1,i)$ after decreasing rearrangement, with zero extension. Define
+\[
+ d(\pi)=\tfrac12\int_0^\infty
+ |p_\pi-h^{-1}\ind_{[0,h)}|,\qquad
+ \Phi_q(d)=(1-d)^{1/q}\bigl(1+d/(q-1)\bigr)^\rho .
+\]
+For integral $h\le n$, $d(\pi)$ is the least total variation distance from $\pi$ to a probability uniform on $h$ coordinates. Selecting the largest weights maximizes the overlap.
+
+\begin{theorem}[Test stability at zero tolerance]\label{thm:tv}
+If $a=0$, then every probability satisfies
+\[
+ G(\pi)\le \frac{M}{s^{1/q}}F\Phi_q(d(\pi)),
+ \qquad F=\frac{(q-1)^\rho}{q}.
+\]
+Equality requires a uniform test on $k\ge h$ coordinates. For every integer $k$ with $h\le k\le n$, such equality is realized by a problem with that test optimal.
+\end{theorem}
+\begin{proof}
+Use a single witness for $[s]$ in the ordered coordinates. By \eqref{eq:decomp} and H\"older's inequality,
+\[
+ G(\pi)\le M\sum_k\alpha_k(k-s)_+^\rho/k .
+\]
+Let $d_k=1-\min(k,h)/\max(k,h)$. For $k\ge h$, the ratio $s^{1/q}(k-s)_+^\rho/(kF)$ equals $\Phi_q(d_k)$.
+For $k\le s$ it is zero.
+For $s<k<h$, writing $d=1-k/h$, the ratio is $\Phi_q(-d/(1-d))$, using the same expression for arguments in $(1-q,0)$.
+The logarithmic derivatives with respect to $d$ satisfy
+\[
+ \frac{-d}{(1-d)(q-1-qd)}
+ <
+ \frac{-d}{(1-d)(q-1+d)}
+ \qquad(0<d<(q-1)/q).
+\]
+The two functions agree at zero. Thus comparison is strict for all $k<h$.
+
+The function $\Phi_q$ decreases strictly and is strictly concave on $[0,1]$.
+For concavity apply H\"older's inequality to the weighted geometric mean of the two affine factors. At distinct arguments the factors are not proportional.
+Convexity of the norm yields $d(\pi)\le\sum_k\alpha_k d_k$, proving the estimate by Jensen's inequality.
+Equality allows only $k\ge h$, where the $d_k$ are distinct. Hence a single coefficient is positive.
+For attainment use all permutations on $[k]$ of a vector with $s$ zeros and $k-s$ entries $M(k-s)^{-1/q}$, extended by zeros, and take their convex hull.
+\end{proof}
+
+\section{The sharp small-deficit law}\label{sec:as}
+
+We prove \eqref{eq:as}. Throughout this section $a,q$ are fixed.
+Set $u=(1-\eps)F$, so $u>a$ for sufficiently small $\eps$.
+For the prefix in Lemma~\ref{lem:prefix}, $P(1+x)\ge u$.
+The unique maximum, continuity and decay at infinity force $x\to L$ uniformly over all witnesses.
+In a fixed neighborhood of $L$, the cap is active. Differentiating $f$ there gives
+\[
+ \frac{f''(L)}{F}=-\frac{1}{qL(1+L)},\qquad
+ |x-L|\le \sqrt{2qL(1+L)\eps}+O_{a,q}(\eps).
+\]
+Apply \eqref{eq:split} to this prefix. Its left side is $O_{a,q}(\eps)$ by \eqref{eq:mean}, so
+\[
+ a-A=O_{a,q}(\eps),\qquad \int_0^\infty D_q(W,Y_x)=O_{a,q}(\eps).
+\]
+
+For $w,v\ge0$, $D_q(w,v)$ is bounded below by a positive constant depending on $q$ times
+\[
+ \begin{cases}
+ |w-v|^q,&q\ge2,\\
+ |w-v|^2(w+v)^{q-2},&1<q<2 .
+ \end{cases}
+\]
+Use zero at $w=v=0$. By homogeneity it suffices to set $w+v=1$. Strict convexity away from equality and Taylor expansion at $w=v=1/2$ give the bounds.
+For $1<q<2$, H\"older's inequality bounds the integral of $|W-Y_x|^q$ by
+\[
+ \left(\int |W-Y_x|^2(W+Y_x)^{q-2}\right)^{q/2}
+ \left(\int(W+Y_x)^q\right)^{1-q/2}.
+\]
+The second factor is bounded since $x\to L$. Consequently
+\[
+ \norm{W-Y_x}_q=O_{a,q}\bigl(\eps^{1/\max(2,q)}\bigr)
+ =o_{a,q}\bigl(\eps^{1/(2q)}\bigr),\qquad
+ \norm{Y_x-Y}_q^q=c^q|x-L|.
+\]
+Only the displacement of the endpoint contributes at leading order. The triangle inequality and $c^qL=b^q$ give the upper estimate in \eqref{eq:as}.
+
+For the converse take the root $x_\eps>L$ of $f(x_\eps)=u$ near $L$.
+Its displacement equals $\sqrt{2qL(1+L)\eps}+O_{a,q}(\eps)$.
+For fixed small $\eps$ choose $s$ arbitrarily large and take $x=\lfloor sx_\eps\rfloor/s>L$.
+Replace $c$ in $Y_x$ by $b x^{-1/q}$ to obtain the unit-energy grid profile $U_x$. Its mean is $f(x)\ge u$. Apply Lemma~\ref{lem:prefix} with $n=s(1+x)$. Since $\norm{U_x-Y_x}_q=x^{1/q}|b x^{-1/q}-c|=O_{a,q}(|x-L|)$, this adjustment does not affect the leading term.
+Passing first to the limit in $s$ and then in $\eps$ proves \eqref{eq:as}, even with the global norm bound.
+
+\section{The full Euclidean curve}\label{sec:euclidean}
+
+We first dispose of low thresholds for every $q$.
+If $0\le u=(1-\eps)F\le a$, then
+\begin{equation}\label{eq:low}
+ \E_q(a,\eps)^q=2 .
+\end{equation}
+The upper bound follows from $|w-y|^q\le w^q+y^q$ for $w,y\ge0$.
+For the converse put height $u$ on the first cell and zero elsewhere.
+Add a second vector with the same first coordinate and one additional nonzero cell strictly beyond $1+L$, using the remaining energy.
+The first vector meets every local check and the second meets the check on $[s]$.
+On their segment the first coordinate alone is an optimal test. The overlap in the distance calculation is confined to a cell of length $1/s$. Let $s\to\infty$.
+
+For $q=2$, equation~\eqref{eq:L} gives
+\[
+ c=1+a,\qquad L=\frac{1-a}{1+a},\qquad F=\frac{c}{2}.
+\]
+
+\begin{theorem}[Euclidean recovery at positive tolerance]\label{thm:euclid}
+Let $q=2$, $0\le a<1$, $0\le\eps\le1$, $u=(1-\eps)F>a$, and $z=2u$.
+With $D(A)=\sqrt{1-(z-A)^2}$ set
+\[
+ A_*=\min\{a,\max\{0,z-\sqrt{(1-Lz^2)_+}\}\},
+ \qquad B_*=(Lz-\sqrt L\,D(A_*))_+ .
+\]
+Then, with either norm hypothesis,
+\begin{equation}\label{eq:euclid}
+ \E_2(a,\eps)^2=2-2(aA_*+cB_*).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $A=\int_0^1W$, $B=\int_1^{1+L}W$ and $R=(1-A^2)^{1/2}$.
+Then $0\le A\le a$. By \eqref{eq:mean}, $u(1+x)-A\le R\sqrt x$ for some $x>0$.
+Maximizing $R\sqrt x-ux$ gives $(z-A)^2\le1$, so $A\in[\max(0,z-1),a]$.
+
+We claim that $B\ge(Lz-\sqrt L\,D(A))_+$.
+If $x\ge L$, Cauchy--Schwarz gives
+\[
+ u(1+L)-A-B
+ \le \sqrt{x-L}\sqrt{R^2-B^2/L}-u(x-L)
+ \le \frac{R^2-B^2/L}{4u}.
+\]
+Completing the square yields $(B-Lz)^2\le L D(A)^2$.
+If $x<L$, let $y=u(1+x)-A>0$. Then $B\ge y$ and $y^2\le R^2 x$.
+Substitute $x=(y+A-u)/u$ and use the smaller root to obtain
+\[
+ y\ge \frac{R(R-D(A))}{z}\ge Lz-\sqrt L\,D(A).
+\]
+The difference in the second inequality equals
+$(R-z\sqrt L)(R+z\sqrt L-D(A))/z\ge0$,
+because $R\ge\sqrt{1-a^2}=c\sqrt L\ge z\sqrt L$ and $z>2a\ge2A$ implies $D(A)\le R$.
+
+It remains to minimize $aA+c(Lz-\sqrt L\,D(A))_+$.
+Where the positive part is active and $D(A)>0$ the derivative is
+$a-c\sqrt L(z-A)/D(A)<0$, by $z-A>a$ and $c\sqrt L=\sqrt{1-a^2}$.
+Where it vanishes the objective is $aA$. Solving the transition equation and restricting to the admissible interval gives $A_*$.
+If $Lz^2>1$, the positive part is active everywhere and the minimum occurs at $a$.
+Since $\norm{W-Y}_2^2\le2-2(aA+cB)$, this proves the upper bound.
+
+For sharpness take $A=A_*$, $B=B_*$ and $R^2=1-A^2$.
+Use three successive constant blocks with respective heights and lengths
+\[
+ (A,1),\qquad(B/L,L),\qquad(z,T),\qquad
+ T=(R^2-B^2/L)/z^2 .
+\]
+Here $B\le Lz\le\sqrt L R$, so $T\ge0$, and the energy is one.
+The condition on the mean with $x=L+T$ reduces to $(B-Lz)^2\le L D(A)^2$, valid also when $B=0$.
+For $z<c$ first carry out the construction at a slightly larger $z'<c$.
+The mean then has strict slack at the required threshold.
+Approximate the last two lengths by multiples of $1/s$, keeping the first length one.
+If necessary scale all heights down to restore unit energy.
+The scaling tends to one, so the strict slack persists for large $s$.
+Lemma~\ref{lem:prefix} applies. Let $s\to\infty$ and then $z'\downarrow z$.
+The case $z=c$ follows from Corollary~\ref{cor:eq} and the right limit in \eqref{eq:as}.
+\end{proof}
+
+At $a=0$, one has $A_*=0$, $B_*=(z-\sqrt{1-z^2})_+$ and $z=1-\eps$.
+Together with \eqref{eq:low} this proves \eqref{eq:zero}.
+The optimal constant in $\E_2(0,\eps)\le C\eps^{1/4}$ for the entire interval equals
+$\sqrt2/(1-1/\sqrt2)^{1/4}$.
+Indeed the square of the ratio is $2(\sqrt\eps+\sqrt{2-\eps})$ on the first branch and $2/\sqrt\eps$ on the second.
+
+For $a>0$, view the squared error as a function of $u$.
+At $u=a$ it equals two by \eqref{eq:low}.
+Its value there minus its right limit is
+\[
+ 2a\bigl(2a-\sqrt{1-4La^2}\bigr)_+ .
+\]
+Indeed $4La^2\le1-a^2$ and hence $B_*\to0$ as $u\downarrow a$.
+The difference is positive precisely for $a>(1+\sqrt{33})/16$.
+At the threshold a test supported on a single coordinate becomes possible.
+
+\section{A finite variational formula for general exponents}\label{sec:atoms}
+
+For $u=(1-\eps)F>a$, a prefix certifying \eqref{eq:mean} may end either inside the support of $Y$ or beyond it. These cases give two linear constraints on appropriate distributions of heights.
+Write
+\[
+ K_u=\frac{\rho^{q-1}}{q u^{q-1}},\qquad
+ \phi_y(w)=w^q+y^q-|w-y|^q\quad(w,y\ge0).
+\]
+In particular $\phi_0(w)=0$.
+
+\begin{theorem}[Four atoms suffice]\label{thm:atoms}
+Suppose $0<\eps<1$ and $u>a$.
+Let $\alpha$ and $\beta$ be finite positive atomic measures with supports in $[0,a]$ and $[0,\infty)$ and total masses $1$ and $L$, respectively. Count the atoms of the two measures separately and allow at most four in total.
+Set
+\[
+ A=\int w\dd\alpha,\qquad B=\int w\dd\beta,\qquad
+ J=\int w^q\dd(\alpha+\beta),\qquad
+ I=\int\phi_a(w)\dd\alpha+\int\phi_c(w)\dd\beta .
+\]
+Let $I_1,I_2$ denote the minima of $I$ subject to $J\le1$ and, respectively,
+\begin{align}
+ A+\int(w-u)_+\dd\beta&\ge u, \label{eq:short}\\
+ A+B+K_u(1-J)&\ge u(1+L). \label{eq:long}
+\end{align}
+Then
+\[
+ \E_q(a,\eps)^q=2-\min\{I_1,I_2\}.
+\]
+Both minima are attained. The same formula holds with the global norm bound.
+\end{theorem}
+
+\begin{proof}
+For a grid witness let $\alpha,\beta$ be the distributions of $W$ under Lebesgue measure on $[0,1)$ and $[1,1+L)$.
+They have finite support, including contributions from any split cell.
+The identity for $\phi$ gives $\norm{W-Y}_q^q=1+\int W^q-I\le2-I$.
+Take a prefix from Lemma~\ref{lem:prefix}.
+If $x\le L$, the excess over $u$ on its second part is at most $\int(w-u)_+\dd\beta$.
+If $x>L$, use
+\[
+ w-u\le K_u w^q,\qquad
+ \max_{w>0}\frac{w-u}{w^q}=K_u
+ \quad\text{at }w=u/\rho
+\]
+on the part beyond $1+L$.
+These give \eqref{eq:short} and \eqref{eq:long} in their respective cases.
+
+Keep the resulting finite lists of atom locations fixed and vary their masses.
+For the applicable constraint we have two equalities fixing masses, two linear inequalities, and nonnegativity.
+A linear minimum is achieved at a vertex of this compact polytope.
+More than four positive coordinates would give a nonzero perturbation supported there annihilating the at most four active linear rows. Small perturbations of both signs would preserve feasibility.
+Thus a vertex uses at most four atoms. This proves the upper bound without any compactness assumption on possible atom locations.
+
+Both minima exist. The pair $(\delta_a,L\delta_c)$ of point masses with the stated weights is feasible in both problems.
+In a minimizing sequence with at most four atoms, pass to a subsequence with the same number in each measure, convergent masses and heights converging in $[0,\infty]$.
+If a height $w$ tends to infinity its mass $m$ satisfies $mw^q\le1$. Thus $m$, $mw$, $m(w-u)_+$ and $m\phi_c(w)$ tend to zero, the last by
+$0\le\phi_c(w)\le c^q+qc w^{q-1}$ for $w\ge c$.
+Discarding these atoms preserves both masses and the limiting overlap.
+The energy can only drop relative to its lower limit, which preserves \eqref{eq:short} and can only help in \eqref{eq:long}.
+The remaining atoms therefore realize the minimum. Attainment here concerns the measures. The finite grid construction below only needs approximation.
+
+Conversely, fix a feasible pair in either problem.
+We describe an approximation with unit energy and a prefix of mean strictly above $u$.
+First mix the pair with $(\delta_a,L\delta_c)$ in a small positive proportion, where $\delta_w$ denotes a unit mass at $w$.
+Both prefix inequalities are strict for this latter pair because $c>u$ and $(a+cL)/(1+L)=F>u$.
+The applicable inequality becomes strict. Reduce the heights by a common factor sufficiently close to one to get $J<1$ while preserving strictness.
+These intermediate measures may have more than four atoms. Their only purpose is realization.
+
+Arrange the first distribution on the first unit interval and the second on the next interval of length $L$.
+For \eqref{eq:short}, put the values above $u$ first on that second interval and end the prefix immediately after them. They have positive total length since $A\le a<u$.
+For \eqref{eq:long}, append a block of height $u/\rho$ and length $(1-J)(\rho/u)^q$ to the two intervals.
+This spends the remaining energy and obtains an excess of $K_u(1-J)$.
+Shorten this last block slightly, leaving strict slack in both mean and energy.
+
+Approximate all lengths on a common grid of width $1/s$, keeping the first unit interval exact and the first heights capped.
+There are finitely many blocks, so both strict inequalities persist and the overlap integral tends to the one for the perturbed measures.
+Put all unused energy in a single cell beyond both the prefix and $1+L$. Its contribution to the overlap integral is zero.
+Lemma~\ref{lem:prefix} now realizes the grid function with the global norm bound.
+Let the grid width, the height reduction and the mixing proportion tend successively to zero.
+This yields distances with $q$-th powers tending to $2-I$, proving the result.
+\end{proof}
+
+\section{A transition as the tolerance increases}\label{sec:limit}
+
+The low-threshold construction \eqref{eq:low} also explains a change of scale for every $q$.
+
+\begin{corollary}\label{cor:transition}
+Fix $q$ and let $a\uparrow1$. Set $\eps_*=1-a/F=L/(q-1)$.
+Uniformly for $0\le\eps<\eps_*$ one has $\E_q(a,\eps)^q=O_q(L)$.
+At $\eps=\eps_*$ the value of $\E_q(a,\eps)^q$ is two.
+\end{corollary}
+\begin{proof}
+The formula for $\eps_*$ follows from \eqref{eq:L} and \eqref{eq:Y}.
+As $a\uparrow1$, we have $L\to0$, $c\to1/\rho$ and $F\to1$.
+For $u>a$, apply $w-u\le K_u w^q$ to the entire part of the prefix after the first unit.
+With $A=\int_0^1W$, Jensen's inequality gives
+\[
+ u\le A+K_u(1-A^q),\qquad (1-qK_u)(1-A)\le1-u.
+\]
+Here $qK_u\to\rho^{q-1}<1$ uniformly, and $1-u\le1-a\le1-a^q=c^qL$.
+Hence $1-A=O_q(L)$. The energy of $W$ beyond the first unit is at most $1-A^q=O_q(L)$, and the corresponding energy of $Y$ is $c^qL$.
+The first unit contributes at most $a^{q-1}(a-A)$ to the $q$-th power of the distance.
+This proves the bound. At $\eps_*$ use \eqref{eq:low}.
+\end{proof}
+
+\section{Arbitrary families of exact checks}\label{sec:cover}
+
+We now drop both symmetry and the ordering assumption \eqref{eq:chain}.
+A check specifies a set $E$ of coordinates where losses may be nonzero.
+They must vanish on its complement. Write $\mathcal H$ for the finite nonempty family of allowed sets, let $1<q<\infty$, $p=q/(q-1)$ and $\rho=1/p$.
+For each $E$ a possibly different witness must satisfy
+\[
+  \ell_i(x_E)=0\quad(i\notin E),\qquad \norm{\ell(x_E)}_q\le M_E .
+\]
+An empty $E$ or a zero budget forces a common zero. Hence assume $E\ne\varnothing$ and $0<M_E<\infty$ throughout.
+Write $R$ for the largest possible price of agreement with these data.
+
+\subsection*{A covering problem for the price}
+
+Think of the elements of $\mathcal H$ as the edges of a hypergraph.
+Give coordinate $i$ a nonnegative weight $w_i$. Every edge must receive a prescribed total weight.
+Define
+\[
+ \mathcal P=\left\{w\ge0:\sum_{i\in E}w_i\ge M_E^{-p}\ (E\in\mathcal H)\right\},
+ \qquad J(w)=\sum_i w_i^\rho,\qquad L_*=\min_{w\in\mathcal P}J(w).
+\]
+The constraints are linear. The cost is strictly concave.
+For equal unit budgets this is a fractional cover with a power cost.
+
+\begin{theorem}[Covering formula]\label{thm:cover}
+The largest common price satisfies
+\[
+ \boxed{\quad R=\max_{\pi\in\Delta_n} g(\pi)=L_*^{-1},
+ \qquad g(\pi)=\min_{E\in\mathcal H}M_E\norm{\pi_E}_p.\quad}
+\]
+Here $\pi_E$ denotes restriction to $E$.
+Every maximizer of $g$ is of the form
+$\pi(v)_i=v_i^\rho/J(v)$ for a minimizing vertex $v$ of $\mathcal P$, and conversely.
+If $A$ is the incidence matrix with rows indexed by edges, every such test has support size at most $\operatorname{rank}A\le|\mathcal H|$.
+Every one of these tests is optimal in some extremal convex problem.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:general} and H\"older's inequality give the formula for $g$ and its maximum. The uniform probability shows $R>0$.
+For $g(\pi)>0$ set $w_i=(\pi_i/g(\pi))^p$. Then $w\in\mathcal P$ and $J(w)=1/g(\pi)$.
+Conversely for every feasible $v$, the test $\pi(v)$ gives $g(\pi(v))\ge 1/J(v)$.
+The minimum exists since $J$ has compact sublevel sets. Both substitutions are exact at optimality.
+A minimizer cannot be a strict convex combination of two distinct feasible points by strict concavity.
+At a vertex the tight edge rows restricted to its positive coordinates must span that coordinate space. Otherwise a sufficiently small perturbation in both signs of a null direction would preserve feasibility.
+Finally use the maximizing vectors for this very test in Proposition~\ref{prop:general}.
+\end{proof}
+
+The support bound refers to a worst case over the information supplied. A particular problem can have smaller price and different optimal tests.
+The extremal construction stays in the ball of radius $\max_E M_E$.
+
+\paragraph{Relation to approximation and blocking.}
+For a common unit budget the inner minimum at $q=2$ is the Euclidean residual of the best approximation to $\pi$ on the permitted supports $E^c$. See the model projection formulation in \cite[Definition~5]{HIS}.
+The feasible polyhedron is a classical blocking polyhedron, as in \cite[Theorem~3.5]{ACFP}. The power in the objective here is strictly less than one, outside the convex modulus duality of \cite[Theorem~3.7]{ACFP}.
+For checks on all bases of a matroid $N$, the edges are the bases of its dual.
+In the loopless positive-rank dual case, the blocker description in \cite[Theorem~6.2]{TP} gives the zero-tolerance rank formula of Theorem~\ref{thm:checks} as well.
+Indeed the dual rank difference for $U$ is $|U|-r_N(U)$, and the listed vertices are indicators divided by this difference. Conversely each such normalized indicator with positive denominator is feasible, whether or not it is a vertex.
+The direct prefix proof also covers positive tolerances.
+
+\subsection*{A quantitative converse}
+
+For probabilities write $A_0(\pi,\nu)=\sum_i\sqrt{\pi_i\nu_i}$ and
+$d_{\rm TV}(\pi,\nu)=\tfrac12\sum_i|\pi_i-\nu_i|$.
+
+\begin{theorem}[Recovery of a sparse test]\label{thm:sparse}
+Let $g(\pi)>0$. There is a vertex $v$ of $\mathcal P$ supported inside $\operatorname{supp}\pi$ such that
+\begin{equation}\label{eq:sparse}
+ \boxed{\quad g(\pi)J(v)\le A_0(\pi,\pi(v))^{2/q}.\quad}
+\end{equation}
+In particular $\pi(v)$ uses at most $\operatorname{rank} A$ coordinates and has value at least $g(\pi)$.
+If $g(\pi)\ge(1-\eps)R$ with $0\le\eps<1$, then
+\[
+ d_{\rm TV}(\pi,\pi(v))\le
+ \min\left\{\sqrt{1-(1-\eps)^q},\
+ \sqrt{-\tfrac q2\log(1-\eps)}\right\}.
+\]
+Let $\Delta$ be the least positive value of $J(v)/L_*-1$ over vertices, or $\infty$ if none exists.
+If, in addition to the deficit bound, $\eps/(1-\eps)<\Delta$, the selected test maximizes $g$.
+For any admissible problem with $r\ge(1-\eps)R$, these conclusions hold with each maximizer of $G$ as the input $\pi$. The selected test need not maximize $G$ for that problem.
+\end{theorem}
+
+\begin{proof}
+Put $g=g(\pi)$, $w_i=(\pi_i/g)^p$ and restrict $\mathcal P$ to the face where all zero coordinates of $w$ stay zero. On that face minimize the linear form
+$\sum_{w_i>0} w_i^{\rho-1}v_i$.
+Its coefficients are positive on the remaining coordinates, so a compact minimizing face exists and we may choose a vertex $v$ of it. This is a vertex of $\mathcal P$.
+This is one step of successive linearization \cite{Mang}, restricted to the support to avoid differentiation at zero.
+
+Set $\nu=\pi(v)$ and $b_0=gJ(v)$. On the support of $\pi$ we have
+$\nu_i/\pi_i=(v_i/w_i)^\rho/b_0$. Testing the linear form against $w$ gives
+\[
+ b_0^p\sum_{\pi_i>0}\pi_i(\nu_i/\pi_i)^p
+ =g\sum_{w_i>0}w_i^{\rho-1}v_i
+ \le g\sum_iw_i^\rho=1 .
+\]
+Thus, with natural logarithms, monotonicity of R\'enyi divergence \cite[Theorem~3]{EH} gives
+\[
+ -2\log A_0(\pi,\nu)=D_{1/2}(\nu\Vert\pi)
+ \le D_1(\nu\Vert\pi)\le D_p(\nu\Vert\pi)\le -q\log b_0,
+\]
+since $p/(p-1)=q$. This proves \eqref{eq:sparse} and $g(\nu)\ge1/J(v)\ge g$.
+Under the deficit assumption $1-\eps\le gL_*\le b_0\le1$.
+Cauchy--Schwarz applied to the difference and sum of square roots gives
+$d_{\rm TV}^2\le 1-A_0^2$, and Pinsker's inequality \cite[Theorem~31]{EH} gives
+$2d_{\rm TV}^2\le D_1(\nu\Vert\pi)$. These yield the two bounds.
+Since $J(v)/L_*\le1/(1-\eps)$, the gap criterion follows.
+Finally $G(\pi)=r\le g(\pi)$ at an optimal test of the given problem.
+\end{proof}
+
+The exponent $2/q$ in \eqref{eq:sparse} cannot be increased. Take a single unit-budget edge $\{1,2\}$ and $\pi=(1/2,1/2)$. Either vertex gives $gJ(v)=2^{-1/q}$ and $A_0=2^{-1/2}$.
+
+\paragraph{Why a gap matters.}
+Uniform recovery of an exact maximizer of $g$ over all choices of budgets fails even for two coordinates.
+Take edges $\{1,2\}$ and $\{1\}$ with budgets $1$ and $\eta^{-\rho}$, $0<\eta<1$.
+The two vertices are $(1,0)$ and $(\eta,1-\eta)$.
+The first uniquely minimizes $J$, while the test from the second has value
+$1/(\eta^\rho+(1-\eta)^\rho)\to1$ as $\eta\downarrow0$.
+Its distance from the unique optimal test tends to one.
+Thus a nearby sparse test always exists, but an exact maximizer of $g$ may be far away.
+
+\paragraph{Which optimum?}
+Take one unit-budget edge $\{1,2\}$ and $q=2$.
+On the segment between $(1,0)$ and $(1/2,3/4)$ use coordinate losses.
+The test $(3/5,2/5)$ gives a constant weighted value $3/5$, and the segment contains $(3/5,3/5)$.
+Thus $r=3/5$. Both vertex tests maximize $g$ at one, but their values of $G$ on this segment are $1/2$ and zero.
+
+\subsection*{Graphs and the limits of uniform tests}
+
+Suppose now that the allowed sets are the edges of a finite simple graph on $n$ vertices with at least one edge, and that every budget is one.
+For an independent set $I$ write $N(I)$ for its open neighbourhood.
+
+\begin{corollary}[Graph formula]\label{cor:graph}
+The exact price is given by
+\[
+ R^{-1}=\min_{I\ {\rm independent}}\left\{
+ |N(I)|+2^{-\rho}\bigl(n-|I|-|N(I)|\bigr)\right\}.
+\]
+\end{corollary}
+\begin{proof}
+We recall the classical half-integrality argument for vertex covers \cite{NT}.
+A vertex of $\mathcal P$ has no coordinate larger than one, since such a coordinate admits perturbations in both directions. Consider the tight edges among coordinates strictly between zero and one. An edge from a fractional to an integral coordinate cannot be tight.
+A bipartite connected component, including an isolated fractional coordinate, admits a small alternating perturbation in both directions. Every component therefore has an odd cycle, forcing all its values to be $1/2$.
+The zero set $I$ is independent and its neighbours have value one.
+At a minimum no other ones are needed, since all remaining vertices may be assigned $1/2$.
+Conversely this assignment is feasible for every independent $I$. Apply Theorem~\ref{thm:cover}.
+\end{proof}
+
+For $q=2$ take disjoint complete graphs on two and four vertices.
+The least costs on these components are $1$ and $2\sqrt2$. Thus
+$R=1/(1+2\sqrt2)>1/4$.
+A uniform test with positive value must meet every edge, so it has at least four coordinates. Unless it uses all six, some edge has just one tested endpoint, giving at most $1/4$. The uniform test on all six gives $\sqrt2/6<1/4$.
+A minimum vertex cover of size four attains $1/4$.
+This shows exactly where testing only uniform subsets loses information once \eqref{eq:chain} is dropped.
+
+\section{Combining families of local checks}\label{sec:composition}
+
+Suppose the requirements split into blocks. A check may certify a loss vector on one block with zeros everywhere else. Another possibility is that one witness must satisfy prescribed checks on several blocks at once. The distinction changes both the price and the information carried by an optimal test.
+
+Partition $[n]$ into nonempty blocks $I_1,\ldots,I_m$. For block $j$ let
+$(K_{j,b})_{b\in B_j}$ be a finite nonempty family of nonempty compact subsets of $\R_+^{I_j}$. Define
+\[
+ P_j(\sigma)=\min_{b\in B_j}h_{K_{j,b}}(\sigma),\qquad
+ R_j=\max_{\sigma\in\Delta(I_j)}P_j(\sigma),\qquad
+ O_j=\{\sigma\in\Delta(I_j):P_j(\sigma)=R_j\},
+\]
+where $\Delta(I_j)$ is the probability simplex on $I_j$.
+Thus $R_j$ is the largest possible price for the observations in block $j$, by Proposition~\ref{prop:general}.
+Write $\pi|_{I_j}=p_j\sigma_j$, where $p_j=\pi(I_j)$ and $\sigma_j$ is arbitrary if $p_j=0$.
+
+\begin{theorem}[Composition of checks]\label{thm:composition}
+Let $\mathcal H$ be a nonempty family of nonempty subsets of $[m]$.
+For each $H\in\mathcal H$ and every choice $(b_j)_{j\in H}$, require a witness whose loss vector belongs to $\prod_{j\in H}K_{j,b_j}$ on the indicated blocks and vanishes elsewhere.
+Different choices may use different witnesses.
+The largest possible price is
+\begin{equation}\label{eq:compose}
+ R_{\mathcal H}=\max_{p\in\Delta_m}\min_{H\in\mathcal H}
+                   \sum_{j\in H}p_jR_j .
+\end{equation}
+Two special cases give the following laws.
+\begin{enumerate}
+\item When $\mathcal H=\{\{1\},\ldots,\{m\}\}$, write $R=R_{\mathcal H}$. If every $R_j>0$, then
+\[
+ \frac1R=\sum_{j=1}^m\frac1{R_j},\qquad \mu_j=\frac{R}{R_j}.
+\]
+A test attains the extremal bound exactly when $p=\mu$ and $\sigma_j\in O_j$ for every $j$.
+If any $R_j=0$, then $R=0$ and every test attains the bound.
+\item When $\mathcal H=\{[m]\}$, the price is $R_*=\max_j R_j$.
+A test attains it exactly when every positive-mass block has $R_j=R_*$ and $\sigma_j\in O_j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The support function of each product is the sum of the block support functions with weights $p_j$. All choices of the block indices are available independently. Thus the upper bound on $G(\pi)$ from the checks is
+\[
+ P_{\mathcal H}(\pi)=\min_{H\in\mathcal H}\sum_{j\in H}p_j P_j(\sigma_j).
+\]
+For fixed $p$, taking each $\sigma_j\in O_j$ maximizes every sum simultaneously. Proposition~\ref{prop:general} gives \eqref{eq:compose}.
+A test attains the extremal bound here if $P_{\mathcal H}(\pi)=R_{\mathcal H}$. Equivalently, it is optimal in some problem of that price, by the construction in that proposition.
+
+For singleton checks the reduced problem is the classical diagonal game \cite[Part II, Section~3.3]{Ferg}. A positive guaranteed price $z$ requires $p_jR_j\ge z$ for every $j$. Summing $p_j\ge z/R_j$ gives the bound, and equality forces all these inequalities to be equalities along with $P_j(\sigma_j)=R_j$. The proposed masses and tests realize equality.
+If $R_j=0$, testing the uniform probability in that block shows that some $K_{j,b}$ consists only of zero, by nonnegativity. The corresponding singleton check forces a zero loss vector.
+For the full product the claim follows from the exact identity
+\[
+ R_*-P_{\{[m]\}}(\pi)
+ =\sum_j p_j(R_*-R_j)+\sum_j p_j(R_j-P_j(\sigma_j)).
+\]
+\end{proof}
+
+\subsection*{What near equality recovers}
+
+For singleton checks with positive prices the block masses are stable even if the maximizing tests within a block are highly nonunique. Write
+$d_{\rm TV}(p,\mu)=\tfrac12\sum_j|p_j-\mu_j|$.
+
+\begin{theorem}[Sharp stability of block masses]\label{thm:mass-stability}
+Assume all $R_j>0$ and take $0\le\eps<1$. A test can be optimal in a problem satisfying the singleton checks with price at least $z=(1-\eps)R$ exactly when
+\begin{equation}\label{eq:block-level}
+ p_j\ge (1-\eps)\mu_j,\qquad
+ \frac{P_j(\sigma_j)}{R_j}\ge\frac{(1-\eps)\mu_j}{p_j}
+ \qquad(1\le j\le m).
+\end{equation}
+The possible mass vectors form $(1-\eps)\mu+\eps\Delta_m$. In particular,
+\[
+ \boxed{\quad d_{\rm TV}(p,\mu)\le\eps(1-\min_j\mu_j).\quad}
+\]
+The bound is attained for every family with positive prices and every $\eps$.
+The normalized tests satisfy the blockwise and aggregate bounds
+\[
+ 1-\frac{P_j(\sigma_j)}{R_j}\le
+ \frac{\eps}{(1-\eps)\mu_j+\eps},
+ \qquad
+ \sum_j p_j\left(1-\frac{P_j(\sigma_j)}{R_j}\right)\le\eps .
+\]
+\end{theorem}
+\begin{proof}
+The necessary conditions are exactly $p_jP_j(\sigma_j)\ge z$.
+For sufficiency choose a maximizing vector for $\sigma_j$ in every $K_{j,b}$ and extend each by zeros. Take the convex hull of these vectors together with $z\ind_{[n]}$. For coordinate losses, every generator has test value at least $z$, while the constant vector attains $z$ on every coordinate. Thus $G(\pi)=r=z$.
+This uses only the listed checks.
+
+The first inequalities in \eqref{eq:block-level} suffice for feasibility of $p$ by choosing $\sigma_j\in O_j$. Write $p=(1-\eps)\mu+\eps v$. The maximum of $d_{\rm TV}(v,\mu)$ occurs at a vertex of the simplex by convexity, and equals $1-\min_j\mu_j$. Concentrating $v$ on a block of least mass proves sharpness.
+The individual bound follows from $p_j\le(1-\eps)\mu_j+\eps$. Summing $p_jP_j(\sigma_j)/R_j\ge(1-\eps)\mu_j$ gives the weighted bound.
+\end{proof}
+
+At $\eps=1$ all tests are possible by adjoining the zero vector. The mass bound remains sharp and no normalized test is prescribed on a zero-mass block.
+For each fixed family, $\inf_{\tau\in O_j}d_{\rm TV}(\sigma_j,\tau)\to0$ as $\eps\to0$, by compactness and continuity.
+There is no uniform rate in total variation over arbitrary families. A single observation $\{(1,1-\eta)\}$, $0<\eta<1$, gives a unique maximizing test at the first coordinate, yet the second coordinate alone has deficit $\eta$ and distance one.
+For any actual problem with $G(\pi)\ge z>0$, each designated singleton witness on block $j$ must satisfy $\sigma_j\cdot v\ge z/p_j$. Further recovery of $v$ depends on the geometry of its observation set.
+
+\paragraph{Example with three blocks.}
+Give block $j$ two coordinates and the two singleton observations
+$\{2j e_1\}$ and $\{2j e_2\}$ in its own coordinates, for $j=1,2,3$.
+Then $R_j=j$ and the uniform test is the unique maximizer in each block.
+Separate checks give $R=6/11$ and $\mu=(6,3,2)/11$.
+The full product gives price $3$.
+If every pair of blocks is checked simultaneously, the price is $6/5$.
+Indeed, the minimum of the three pair sums is bounded by
+\[
+ \tfrac35(p_1+2p_2)+\tfrac25(p_1+3p_3)
+ =p_1+\tfrac65(p_2+p_3)\le\tfrac65 .
+\]
+The masses $(0,3/5,2/5)$ attain this upper bound. Since the last inequality is strict for $p_1>0$, the first block moves from a majority share at the extremal price for separate checks to zero mass under every test attaining the extremal price for the pair checks.
+
+\section{How many observations are needed?}\label{sec:complexity}
+
+Consider two requirements and eleven checks. We will exhibit a list for which all eleven are indispensable in advance, yet two of the supplied decisions suffice once we see them.
+A witness already in hand and a promise that a witness exists carry different information.
+The same phenomenon persists for arbitrarily long lists.
+
+Let $\mathcal J$ index the observations in Proposition~\ref{prop:general}.
+For every nonempty $D\subseteq\mathcal J$ put
+\[
+ R(D)=\max_{\pi\in\Delta_n}\min_{j\in D}h_{K_j}(\pi),
+ \qquad R=R(\mathcal J).
+\]
+Removing observations can only increase the worst price.
+
+\begin{proposition}[After the witnesses are known]\label{prop:after}
+Choose any one admissible decision $x_j$ for each observation.
+There is a convex combination of at most $n$ of these decisions whose largest loss is at most $R$.
+The number $n$ is best possible.
+\end{proposition}
+\begin{proof}
+Use the matrix argument in Theorem~\ref{thm:agreement} with rows $\ell(x_j)$. For any $\pi$ the cheapest row costs at most $\min_j h_{K_j}(\pi)\le R$. The same minimax and face argument gives the asserted combination.
+
+For sharpness take $K_j=\{e_j\}$ for $1\le j\le n$ and use coordinate losses on their convex hull.
+The common price $1/n$ requires the barycentre, hence all $n$ witnesses.
+\end{proof}
+
+This is a guarantee at the price implied by the observations. The minimum in a particular nonlinear problem could be lower.
+
+\subsection*{Before the witnesses are known}
+
+For $\delta\ge0$ define
+\[
+ N_\delta=\min\{|D|:\varnothing\ne D\subseteq\mathcal J,\ R(D)\le R+\delta\}.
+\]
+The problem is to choose $D$ from the sets $K_j$ alone, with a guarantee for every problem satisfying those retained observations.
+Write $U_j(z)=\{\pi\in\Delta_n:h_{K_j}(\pi)\le z\}$.
+These are closed convex subsets of the simplex. Directly from the formula for $R(D)$,
+\begin{equation}\label{eq:cover-delta}
+ R(D)\le z\quad\Longleftrightarrow\quad
+ \bigcup_{j\in D}U_j(z)=\Delta_n .
+\end{equation}
+At $z\ge R$, a check is indispensable exactly when its set $U_j(z)$ contains a test belonging to no other such set.
+Choosing a list of policies in advance and using the best one after the scenario is observed is known as $K$-adaptability. Here the scenario is $\pi$ and policy $j$ has cost $h_{K_j}(\pi)$.
+For singleton $K_j$ these costs are affine, and the dimension bound of \cite[Theorem~2]{Kurtz} applies on the affine hull of the simplex. General support functions need not satisfy its concavity hypothesis.
+
+The simplex has dimension $n-1$. A covering argument of the kind used in Lipschitz optimization \cite{MV} gives the upper estimate below. The lower estimate requires a family of actual observation sets whose support functions realize this rate.
+
+\begin{theorem}[Size of a sufficient list]\label{thm:complexity}
+Fix $n\ge2$ and let $K_j$ be arbitrary nonempty compact subsets of $[0,2]^n$.
+There is no bound on $N_0$ in terms of $n$ alone.
+For $0<\delta\le 1/(2n)$ we have
+\[
+ \binom{\lfloor1/(2n\delta)\rfloor+n-1}{n-1}
+ \ \le\ \sup N_\delta\ \le\
+ \binom{\lceil n/(2\delta)\rceil+n-1}{n-1},
+\]
+where the supremum is over all finite nonempty lists.
+Thus the worst required number of observations has order $\delta^{-(n-1)}$ for fixed $n$.
+The lower bound holds with at most $2n$ loss vectors per observation.
+\end{theorem}
+
+\begin{proof}
+Consider $\mathcal G_m=\{\pi\in\Delta_n:m\pi\in\mathbb Z^n\}$ for an integer $m\ge1$.
+Its cardinality is $\binom{m+n-1}{n-1}$.
+We recall the type lattice bounds of \cite[Proposition~2]{Rez}. The covering radius in the maximum norm is exactly
+\[
+ d_m=\frac{n-1}{nm}.
+\]
+Indeed, let the fractional parts of the $m\pi_i$ be $a_1\ge\cdots\ge a_n$ after reordering.
+Their sum is an integer $k$ from $0$ to $n-1$.
+If $k>0$, round the first $k$ entries up and the others down.
+Then $a_{k+1}\le k/(k+1)$ and $a_k\ge1/(n-k+1)$, since
+$(k+1)a_{k+1}\le k\le k-1+(n-k+1)a_k$.
+The error per coordinate before dividing by $m$ is at most $(n-1)/n$.
+When $k=0$ no rounding is needed.
+Equality is forced if all fractional parts are $1/n$, for instance when
+$m\pi=(m-1,0,\ldots,0)+\mathbf 1/n$, since one entry must round up.
+
+For the upper bound keep one minimizing observation at each grid point.
+For $v\in[0,2]^n$ we have $|(\pi-\sigma)\cdot v|\le\norm{\pi-\sigma}_1$ by subtracting $\mathbf 1$ from $v$.
+The same bound holds for every support function.
+Since $\sum_{i\le k}a_i\ge k^2/n$, the rounded point $\sigma$ satisfies
+\[
+ \norm{\pi-\sigma}_1=\frac{2}{m}\left(k-\sum_{i\le k}a_i\right)
+ \le\frac{2k(n-k)}{nm}\le\frac n{2m}.
+\]
+Apply \eqref{eq:cover-delta} with $m=\lceil n/(2\delta)\rceil$.
+
+For the lower bound assign to each $v\in\mathcal G_m$ the set
+\[
+ K_v=\{\mathbf 1\pm(e_i-v_i\mathbf 1):1\le i\le n\}
+ \subseteq[0,2]^n .
+\]
+On the probability simplex its support function is $1+\norm{\pi-v}_\infty$.
+Consequently the full price is $1+d_m$. If the check at $v$ is removed, evaluating at $v$ gives price at least $1+1/m$ since different grid points are at least $1/m$ apart.
+For a single deletion equality holds. At a grid point use the point itself or a neighbour. Away from the grid one has $1\le k<n$ and any $k$ distinct coordinates can be increased by one after taking floors. At least two choices are available, each with error at most $1/m$.
+
+Every deletion therefore costs at least $1/(nm)$. Taking $m$ arbitrarily large proves the assertion at zero error. With $m=\lfloor1/(2n\delta)\rfloor$, the increase is at least $2\delta$, so every check must be retained. This proves the claimed lower bound.
+\end{proof}
+
+\paragraph{The distinction in two coordinates.}
+For $n=2$ and $m=10$ all eleven checks are needed to guarantee $1.05$. Dropping any one raises the price to $1.10$. Yet once we have the eleven witnesses, a mixture of two suffices for $1.05$. Which two we use may depend on the witnesses.
+
+\subsection*{Back to the seventy checks}
+
+Return to the eight requirements of Section~1. Each check supplies a decision with zero loss on the chosen group of four and total squared loss at most $M^2$, where $M>0$.
+
+\begin{theorem}[Twenty-eight of seventy]\label{thm:28}
+The minimum number of checks needed to guarantee $r\le M/4$ is $28$.
+A choice of $28$ distinct groups works if and only if every triple lies in exactly two of the chosen groups.
+\end{theorem}
+
+Appendix~\ref{app:28} gives a construction and proof. For any shortest list, $g$ has exactly $43$ maximizers, uniform on all eight points or on one of the $42$ omitted groups. A particular problem can have different optimal tests.
+
+\paragraph{The cost of the prefix condition.}
+For four-element checks on any $n\ge8$, the prefix condition \eqref{eq:chain} and the guarantee $M/4$ hold together exactly when no two omitted groups share a triple.
+Sufficiency follows from the omission argument after Theorem~\ref{thm:checks}. For necessity, that theorem forces $d(T)=3$ on triples and $d(U)=4$ on five-sets, since $1/3$ and $\sqrt2/5$ exceed $1/4$. If two omitted groups shared $T$, order $T$ first, then the two remaining points of their union $U$. A single check would have to contain $T$ and lie in $U$, leaving only the two omitted groups.
+
+For $n=8$ this permits at most $\binom83/\binom43=14$ omissions. Omitting one Steiner quadruple system from Appendix~\ref{app:28} attains this bound. The minimum under \eqref{eq:chain} is therefore $56$. Without it, $28$ suffice in advance and at most eight witnesses suffice in the final mixture by Proposition~\ref{prop:after}.
+
+\subsection*{Further questions}
+
+For general $n,s,q$, how few checks of size $s$ preserve the full price $M C_{n,s}$ at zero tolerance? By Theorem~\ref{thm:cover} one must choose edges so that every feasible cover costs enough. Can we find the minimum without enumerating the families?
+
+The recovery law concerns all witnesses of the first $s$ coordinates selected by an optimal test.
+For an arbitrary group of $s$ indices, the relevant information could include its mass under that test.
+A quantitative recovery theorem with this additional parameter would extend the equality description in Corollary~\ref{cor:eq}.
+
+For $q\ne2$, Theorem~\ref{thm:atoms} reduces the entire curve to optimizing masses and heights. Explicit optimizers and the limit of $\E_q(a,\eps)^q/L$ at fixed $0<\eps/L<1/(q-1)$ as $a\uparrow1$ remain of interest.
+A separate finite-dimensional question is how the cell constraint changes the curve when $n$ and $s$ are prescribed.
+
+\clearpage
+\appendix
+\section{The shortest list for eight requirements}\label{app:28}
+\begingroup\small
+
+\noindent\textit{Proof of Theorem~\ref{thm:28}.} Scale to $M=1$ and discard repetitions. Each $E$ is the complement of a checked group.
+By Theorem~\ref{thm:cover} the guarantee $1/4$ is equivalent to
+\[
+ \sum_{i=1}^8\sqrt{w_i}\ge4
+ \quad\text{whenever}\quad w\ge0,\quad\sum_{i\in E}w_i\ge1\quad\text{for all } E .
+\]
+The constant cover $w_i=1/4$ costs four. If a triple occurs at most once, put zeros on it, one on its extension point (any outside point if absent) and $1/2$ elsewhere. Every $E$ contains the extension point or at least two half-weights. This cover costs $1+2\sqrt2<4$. Hence every triple occurs at least twice, requiring $2\binom83/\binom43=28$ or more sets. At $28$ each triple occurs twice.
+
+In any family $\mathcal B$ of $28$ four-sets with this property, each point occurs $14$ times and each pair $6$ times by counting triples. For every four-set $Q$, inclusion--exclusion gives
+\[
+ \ind_{\{Q^c\in\mathcal B\}}=28-4\cdot14+6\cdot6-4\cdot2+\ind_{\{Q\in\mathcal B\}}=\ind_{\{Q\in\mathcal B\}} .
+\]
+Thus the condition is the same for the checks and their complements.
+
+\paragraph{Why the incidence condition suffices.}
+Suppose each triple occurs twice.
+For constraints on sets of size $d$ and $m=\min_i w_i<1/d$, write
+\[
+ w=dm\,(\mathbf 1/d)+(1-dm)w',\qquad
+ w'=(w-m\mathbf 1)/(1-dm).
+\]
+The cover $w'$ has a zero. By concavity we need only treat constant covers and covers with a zero, as $m\ge1/d$ gives the constant bound directly.
+
+Use this first with $d=4$. At a zero $o$, retain only the constraints through $o$ and delete $o$ from them. The resulting $14$ triples on seven points contain each pair twice. Apply the same reduction with $d=3$, since $7/\sqrt3>4$. At a second zero $j$, the six triples containing $j$ give a simple graph of degree two on six vertices. Keep also the eight triples avoiding $j$.
+
+The graph is a six-cycle. The only alternative, two disjoint triangles, would require the eight remaining triples to cover nine cross pairs twice. Each triple supplies at most two such pairs, and $16<18$. Between the two parts of the cycle there are again nine pairs. The cycle supplies six incidences, leaving twelve for the eight triples. Exactly six triples are mixed, so the two others are the parts themselves.
+
+If the least weight $a$ is at least $1/2$, the cost exceeds four. Otherwise cap the weights at $1-a$. Each constraint still holds since it uses at least two points. Write $a\le b\le c$ for the weights on the part containing this minimum. The two neighbours of the minimum have weights at least $1-a$. The remaining vertex in the other part is adjacent to both $b$ and $c$, so has weight at least $1-b$. The first part gives $c\ge1-a-b$. Hence the cost is at least
+\[
+ \sqrt a+\sqrt b+\sqrt{\max\{b,1-a-b\}}+2\sqrt{1-a}+\sqrt{1-b}.
+\]
+On $0\le a\le b\le1-a$ this function is strictly concave on either side of $2b=1-a$. The minimum is therefore attained at a vertex. At the five vertices $(0,0),(0,1/2),(0,1),(1/3,1/3),(1/2,1/2)$ its values are
+\[
+ 4,\qquad 2+3/\sqrt2,\qquad 4,\qquad \sqrt3+\sqrt6,\qquad 3\sqrt2 .
+\]
+This proves sufficiency.
+
+\paragraph{An explicit list and all optimal tests.}
+On $\mathbb Z/7\mathbb Z$ translate $\{0,1,3\}$ and $\{0,2,3\}$ in all seven ways. Adjoin an eighth point $\infty$ to each triple and take these $14$ groups and their complements. The cyclic gaps $(1,2,4)$ and $(2,1,4)$ distinguish the orbits. Each covers every pair once since the six directed differences of its initial triple exhaust the nonzero residues. Thus triples through $\infty$ occur twice. Among the $14$ finite triples each point occurs six times. A finite triple $T$ occurs in $h$ of them, $h\in\{0,1\}$, and is disjoint from $14-3\cdot6+3\cdot2-h=2-h$. Hence $T$ also occurs twice. The same count for one orbit gives $7-3\cdot3+3-h=1-h$, so either orbit with its complements gives a Steiner quadruple system. For earlier $3$-$(8,4,2)$ designs see \cite[Appendix~A]{MT}.
+
+For any shortest list, strict concavity forces a nonconstant cover of cost four to have a zero. Since $7/\sqrt3>4$, the second reduction forces another zero. In the six-variable bound only $(0,0)$ and $(0,1)$ give equality, and equality in the individual bounds then leaves four ones and four zeros in the original cover. An indicator of a four-set is feasible precisely when that four-set was omitted from the checks. Normalizing as in Theorem~\ref{thm:cover} gives precisely the $43$ stated tests.\hfill$\square$
+
+\endgroup
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{ABMT}
+K.~Adiprasito, I.~B\'ar\'any, N.~H.~Mustafa and T.~Terpai,
+\emph{Theorems of Carath\'eodory, Helly, and Tverberg without dimension},
+\href{https://arxiv.org/abs/1806.08725}{arXiv:1806.08725}, Theorem~1.2.
+\bibitem{GS}
+R.~L.~Graham and N.~J.~A.~Sloane,
+\emph{Lower bounds for constant weight codes},
+IEEE Transactions on Information Theory \textbf{26} (1980), 37--43.
+\href{https://doi.org/10.1109/TIT.1980.1056141}{doi:10.1109/TIT.1980.1056141}.
+\bibitem{ACFP}
+N.~Albin, J.~Clemens, N.~Fernando and P.~Poggi-Corradini,
+\emph{Blocking duality for $p$-modulus on networks and applications},
+\href{https://arxiv.org/abs/1612.00435}{arXiv:1612.00435}.
+\bibitem{HIS}
+C.~Hegde, P.~Indyk and L.~Schmidt,
+\emph{Approximation algorithms for model-based compressive sensing},
+\href{https://people.csail.mit.edu/ludwigs/papers/it15_approxmodels.pdf}{author manuscript}, Definition~5.
+\bibitem{MV}
+C.~Malherbe and N.~Vayatis,
+\emph{Global optimization of Lipschitz functions},
+\href{https://proceedings.mlr.press/v70/malherbe17a.html}{PMLR 70} (2017), 2314--2323.
+\bibitem{NT}
+G.~L.~Nemhauser and L.~E.~Trotter, Jr.,
+\emph{Vertex packings: structural properties and algorithms},
+Mathematical Programming (1975),
+\href{https://doi.org/10.1007/BF01580444}{doi:10.1007/BF01580444}.
+\bibitem{TP}
+H.~Truong and P.~Poggi-Corradini,
+\emph{Modulus for bases of matroids},
+\href{https://arxiv.org/abs/2404.05650}{arXiv:2404.05650}, Theorem~6.2.
+\bibitem{Mang}
+O.~L.~Mangasarian, \emph{Machine learning via polyhedral concave minimization},
+University of Wisconsin--Madison, Technical Report 95-20.
+\bibitem{EH}
+T.~van Erven and P.~Harremo\"es,
+\emph{R\'enyi divergence and Kullback--Leibler divergence},
+\href{https://arxiv.org/abs/1206.2459}{arXiv:1206.2459}.
+\bibitem{Ferg}
+T.~S.~Ferguson, \emph{Game Theory},
+\href{https://fanchung.ucsd.edu/152/fergusonII.pdf}{Part II}, Section~3.3.
+\bibitem{Rez}
+Y.~A.~Reznik, \emph{Quantization of discrete probability distributions},
+\href{https://arxiv.org/abs/1008.3597}{arXiv:1008.3597}.
+\bibitem{Kurtz}
+J.~Kurtz, \emph{Bounding the optimal number of policies for robust $K$-adaptability},
+\href{https://arxiv.org/abs/2409.12630}{arXiv:2409.12630}.
+\bibitem{Edmonds}
+J.~Edmonds, \emph{Matroids and the greedy algorithm},
+Mathematical Programming \textbf{1} (1971), 127--136.
+\href{https://doi.org/10.1007/BF01584082}{doi:10.1007/BF01584082}.
+\bibitem{MT}
+R.~Mathon and Tran van Trung, \emph{Unitals and unitary polarities in symmetric designs},
+Designs, Codes and Cryptography \textbf{10} (1997), 237--250.
+\href{https://doi.org/10.1023/A:1008252622458}{doi:10.1023/A:1008252622458}.
+\bibitem{Arithmetic}
+A.~Martinevski, \emph{The cost of a common choice in arithmetic averages and Dirichlet series}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25723086}{doi:10.5281/zenodo.25723086}.
+\bibitem{Gao}
+F.~Gao,
+\emph{Exact value of the $n$-term approximation of a diagonal operator},
+Journal of Approximation Theory \textbf{162} (2010), 646--652.
+\href{https://doi.org/10.1016/j.jat.2009.07.004}{doi:10.1016/j.jat.2009.07.004}.
+
+\bibitem{NN}
+V.~K.~Nguyen and V.~D.~Nguyen,
+\emph{Best $n$-term approximation of diagonal operators and application to function spaces with mixed smoothness},
+\emph{Analysis Mathematica} \textbf{48} (2022), \href{https://doi.org/10.1007/s10476-022-0169-z}{doi:10.1007/s10476-022-0169-z}.
+See also \href{https://arxiv.org/abs/2108.12974}{arXiv:2108.12974}, Theorem~2.1(i).
+\end{thebibliography}
+\endgroup
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize
+\textbf{AI assistance disclosure.} OpenAI ChatGPT was used for mathematical exploration, proof development and checking, literature searches, drafting, editing and Lean formalization. Selected statements were formally checked, not the entire manuscript. AI systems are not authors.
+\end{minipage}\par
+\end{document}

@@ -34,7 +34,10 @@ class PublicSiteTests(unittest.TestCase):
         self.assertGreaterEqual(len(papers),18)
         codes={p["code"] for p in papers}
         self.assertNotIn("P05",codes)
-        self.assertNotIn("P10",codes)
+        released={p["code"]:p["version_doi"] for p in papers}
+        self.assertEqual(released["P10"],"10.5281/zenodo.23355648")
+        self.assertEqual(released["P54"],"10.5281/zenodo.25723086")
+        self.assertEqual(released["P60"],"10.5281/zenodo.25723150")
         for p in papers:
             if p.get("source_path"):
                 source=p["source_path"]
@@ -47,6 +50,19 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertEqual(record_url,"https://zenodo.org/records/"+doi.split(".")[-1])
                 self.assertRegex(p["pdf_filename"],r"^P\d{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
                 self.assertEqual(p["pdf_filename"][:3],p["code"])
+
+    def test_key_works_curated_links_and_localization(self):
+        page=(ROOT/"index.html").read_text(encoding="utf-8")
+        script=(ROOT/"assets/site.js").read_text(encoding="utf-8")
+        block=page.split('id="key-works"',1)[1].split('</section>',1)[0]
+        codes=re.findall(r'data-key-work-code="(P[0-9]{2})"',block)
+        self.assertEqual(codes,["P10","P01","P04","P54","P60","P33"])
+        published={p["code"] for p in self.site["papers"]}
+        self.assertTrue(set(codes)<=published)
+        for code in codes:
+            self.assertIn(f'href="publications/{code}/"',block)
+            for key in (f"keyWork{code}Title",f"keyWork{code}Text"):
+                self.assertEqual(script.count(f'"{key}":'),2)
 
     def test_change_log_entries_refer_to_doi(self):
         for p in self.site["papers"]:
@@ -252,7 +268,7 @@ class PublicSiteTests(unittest.TestCase):
         papers={p["code"]:p for p in self.site["papers"]}
         self.assertGreaterEqual(len(papers),21)
         self.assertTrue(verified.keys()<=papers.keys())
-        self.assertFalse({"P05","P10"} & set(papers))
+        self.assertNotIn("P05",papers)
         for code,(concept_id,release_id,first_or_new_date,pdf_name) in verified.items():
             p=papers[code]
             self.assertEqual(p["concept_doi"],f"10.5281/zenodo.{concept_id}")

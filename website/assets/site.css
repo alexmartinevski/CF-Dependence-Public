@@ -448,3 +448,15 @@
 .historical-publication-note a,.scholar-earlier-work a{color:#315a96}
 .scholar-earlier-work{border-top:1px solid var(--line);padding-top:23px}
 .scholar-earlier-citation{line-height:1.7}
+
+/* Selected papers are distinct from the detailed achievement cards. */
+.key-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.key-work-item{min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px}
+.key-work-item[data-key-work-featured="true"]{border-color:#9bb2df;background:#f4f7ff}
+.key-work-code{font-size:12px;font-weight:650;letter-spacing:.06em;color:#435f91}
+.key-work-item h3{margin:8px 0 9px;font-size:19px;line-height:1.35;letter-spacing:-.3px}
+.key-work-item h3 a{color:#213b65;text-decoration:none}
+.key-work-item h3 a:hover,.key-work-item h3 a:focus-visible{color:#2b52ba;text-decoration:underline}
+.key-work-item p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+@media(max-width:900px){.key-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.key-work-grid{grid-template-columns:1fr;gap:12px}.key-work-item{padding:18px}}

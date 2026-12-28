@@ -93,6 +93,17 @@
         "P18"
       ]
     },
+    "P10": {
+      "description": "Sharp local-to-global guarantees for convex losses, optimal families of checks and stability of common decisions.",
+      "plain": {
+        "en": "Suppose every small subset of requirements can be met separately. How much loss is unavoidable if a single decision must satisfy them all? The agreement principle determines a sharp universal guarantee and, in an eight-requirement example, tells us exactly which 28 checks are necessary and sufficient in advance.",
+        "ru": "Пусть любые несколько требований можно выполнить отдельно. Какую потерю приходится терпеть при едином решении? Принцип согласования даёт точную универсальную гарантию, а в случае восьми требований определяет, какие 28 предварительных проверок необходимы и достаточны."
+      },
+      "related": [
+        "P54",
+        "P60"
+      ]
+    },
     "P11": {
       "description": "When does contaminated data make independence impossible to test? The exact Huber threshold 1−1/√2 and minimax rates for characteristic-function tests.",
       "plain": {
@@ -256,6 +267,28 @@
       },
       "related": [
         "P04"
+      ]
+    },
+    "P54": {
+      "description": "A sharp formula for the cost of using a single arithmetic sequence across scales, with common minimizers for packing inequalities under uniform row-tail control.",
+      "plain": {
+        "en": "A choice that is optimal at one arithmetic scale need not remain optimal at another. The paper compares the cost of separately optimized scales with that of a single sequence, using logarithmic averages and Dirichlet series. An explicit example gives an arbitrarily large prime ratio of the two costs.",
+        "ru": "Выбор, оптимальный на одном арифметическом масштабе, не обязан быть оптимальным на другом. Работа сравнивает цену раздельной оптимизации и одной последовательности через логарифмические средние и ряды Дирихле. В явном примере отношение цен может равняться сколь угодно большому простому числу."
+      },
+      "related": [
+        "P10",
+        "P60"
+      ]
+    },
+    "P60": {
+      "description": "Exact endpoint selection for translated Erdős sums, five adjacent-level crossings, and sharp asymptotics for the gain from varying the rank.",
+      "plain": {
+        "en": "Group integers by their number of prime factors, including multiplicity. Before integrating a Dirichlet sum, every rank can be best at some exponent. After integration with the stated exponential weight, one only needs to compare the two extreme ranks, even when some intermediate ranks are absent.",
+        "ru": "Сгруппируем числа по количеству простых множителей с учётом кратности. До интегрирования ряда Дирихле каждый ранг может быть лучшим при некотором показателе. После интегрирования с указанным экспоненциальным весом достаточно сравнивать два крайних ранга, даже если промежуточные пропущены."
+      },
+      "related": [
+        "P10",
+        "P54"
       ]
     }
   },
