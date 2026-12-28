@@ -51,18 +51,28 @@ class PublicSiteTests(unittest.TestCase):
                 self.assertRegex(p["pdf_filename"],r"^P\d{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
                 self.assertEqual(p["pdf_filename"][:3],p["code"])
 
-    def test_key_works_curated_links_and_localization(self):
+    def test_selected_results_single_section_and_json_localization(self):
+        import sys
+        sys.path.insert(0,str(ROOT/"tools"))
+        import build_news_fallbacks as builder
         page=(ROOT/"index.html").read_text(encoding="utf-8")
-        script=(ROOT/"assets/site.js").read_text(encoding="utf-8")
-        block=page.split('id="key-works"',1)[1].split('</section>',1)[0]
-        codes=re.findall(r'data-key-work-code="(P[0-9]{2})"',block)
-        self.assertEqual(codes,["P10","P01","P04","P54","P60","P33"])
-        published={p["code"] for p in self.site["papers"]}
-        self.assertTrue(set(codes)<=published)
-        for code in codes:
-            self.assertIn(f'href="publications/{code}/"',block)
-            for key in (f"keyWork{code}Title",f"keyWork{code}Text"):
-                self.assertEqual(script.count(f'"{key}":'),2)
+        self.assertNotIn('<section class="section key-works"',page)
+        self.assertEqual(page.count('id="achievements"'),1)
+        self.assertEqual(page.count("<!-- SELECTED_RESULTS_BEGIN -->"),1)
+        cards=builder.selected_results(ROOT)
+        codes=re.findall(r'data-key-work-code="(P[0-9]{2})"',cards)
+        self.assertEqual(set(codes),{"P10","P54","P60","P33"})
+        self.assertEqual(len(codes),4)
+        for paper in self.site["papers"]:
+            self.assertTrue(paper["title_ru"])
+            if paper["code"] not in codes:
+                continue
+            self.assertIn(f'href="publications/{paper["code"]}/"',cards)
+            for key in ("title","text"):
+                for lang in ("en","ru"):
+                    self.assertIn(builder.e(paper["selected_result"][key][lang]),cards)
+        self.assertEqual(cards.count('class="achievement-preview-item"'),4)
+        self.assertEqual(cards.count('class="achievement-preview-formula"'),4)
 
     def test_change_log_entries_refer_to_doi(self):
         for p in self.site["papers"]:

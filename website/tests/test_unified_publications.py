@@ -40,6 +40,21 @@ class CanonicalCatalogueTests(unittest.TestCase):
         self.assertNotEqual(self.doc["papers"]["P01"]["identity"]["title"],
                             self.doc["papers"]["P01"]["identity"]["catalogue_title"])
 
+    def test_all_published_papers_have_complete_russian_copy(self):
+        for code, paper in self.doc["papers"].items():
+            identity, science = paper["identity"], paper["science"]
+            self.assertRegex(identity["title_ru"],r"[А-Яа-яЁё]")
+            self.assertEqual(len(identity["keywords"]),len(identity["keywords_ru"]))
+            self.assertEqual(len(identity["topics"]),len(identity["topics_ru"]))
+            self.assertRegex(science["abstract_html_ru"],r"[А-Яа-яЁё]")
+            self.assertNotEqual(science["abstract_html"],science["abstract_html_ru"])
+        for owner,field in (("identity","title_ru"),("identity","keywords_ru"),
+                            ("identity","topics_ru"),("science","abstract_html_ru")):
+            bad=copy.deepcopy(self.doc)
+            del bad["papers"]["P10"][owner][field]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                publications.project(bad)
+
     def test_stored_dates_are_not_synthesized(self):
         for code, p in self.doc["papers"].items():
             pub = p["publication"]

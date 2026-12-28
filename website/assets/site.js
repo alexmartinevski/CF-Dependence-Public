@@ -56,23 +56,10 @@ const COPY = {
   "achievementStabilityOrigin":"Exact inequalities identify the ceiling, but say nothing about almost-maximizing cases. Stability theory and optimal transport supply ways to measure distance to the equality cases.",
   "achievementStabilityWhy":"Real-world distributions rarely achieve a theoretical maximum exactly. Stability answers how confidently a nearly optimal numerical value reveals the underlying extremal structure.",
   "achievementStabilityAnswer":"For d≥3 and any finite p≥1, P13 bounds the Wasserstein distance to the full family of maximizers by a constant times Δ^(1/(2p)) for sufficiently small deficit Δ. The exponent cannot be improved.",
-  "keyWorksHeading":"Key papers",
-  "keyWorkP10Title":"The price of agreement",
-  "keyWorkP10Text":"A sharp local-to-global theorem for convex losses; 28 of 70 checks suffice in the eight-requirement case.",
-  "keyWorkP01Title":"Universal dependence profile",
-  "keyWorkP01Text":"Exact characteristic-function dependence bounds and the complete family of complex extremizers.",
-  "keyWorkP04Title":"Sharp Fourier and GHZ bounds",
-  "keyWorkP04Text":"Exact planar GHZ thresholds for n ≥ 4, with improved bounds for the still-open three-party case.",
-  "keyWorkP54Title":"One arithmetic choice across scales",
-  "keyWorkP54Text":"The limiting excess of using one sequence is mₖD − J(k) under the stated arithmetic hypotheses.",
-  "keyWorkP60Title":"Almost primes and Erdős sums",
-  "keyWorkP60Text":"Only the extreme ranks maximize translated Erdős sums; exactly five adjacent crossings occur.",
-  "keyWorkP33Title":"Gaussian mixtures and algebraic degree",
-  "keyWorkP33Text":"Fourier dependence maxima can have any prescribed odd algebraic degree from five onwards.",
   "achievementNav":"Achievements",
   "achievementHighlightLabel":"SELECTED RESULTS",
   "achievementHighlightHeading":"Major research achievements",
-  "achievementHighlightIntro":"Featured: P04 reports an exact planar GHZ threshold for every n ≥ 4. Three further results appear below; methods and references are linked.",
+  "achievementHighlightIntro":"Exact results and open problems, presented through their mathematical questions, formulas and sources.",
   "achievementHighlight1Name":"Exact planar GHZ locality threshold for every n ≥ 4",
   "achievementHighlight1Text":"The P04 preprint derives a closed formula for all n ≥ 4 in the XY-plane, full-correlation GHZ scenario, allowing arbitrary finite settings—not just four particles. Earlier research gave bounds; v₄ = 34/105.",
   "achievementGhzExactReadPaper":"Read current P04 and its GHZ supplement ↗",
@@ -262,23 +249,10 @@ const COPY = {
   "achievementStabilityOrigin":"Обычное точное неравенство сообщает предел, но не описывает почти максимальные случаи. Теория устойчивости и расстояния Васерштейна позволяют измерить такую близость.",
   "achievementStabilityWhy":"Реальные данные редко дают идеальный максимум. Теорема показывает, что можно сказать о структуре распределения, если результат лишь немного не дотягивает до предельного.",
   "achievementStabilityAnswer":"При d≥3, конечном p≥1 и достаточно малом дефиците Δ работа P13 ограничивает расстояние Васерштейна до множества экстремалей величиной порядка Δ^(1/(2p)). Этот показатель оптимален.",
-  "keyWorksHeading":"Ключевые работы",
-  "keyWorkP10Title":"Цена согласования",
-  "keyWorkP10Text":"Точный принцип согласования выпуклых потерь; для восьми требований достаточно 28 из 70 проверок.",
-  "keyWorkP01Title":"Универсальный профиль зависимости",
-  "keyWorkP01Text":"Точные границы зависимости через характеристические функции и полное описание комплексных экстремалей.",
-  "keyWorkP04Title":"Точные границы Фурье и GHZ",
-  "keyWorkP04Text":"Точные планарные пороги GHZ для n ≥ 4 и улучшенные границы для открытого случая трёх частиц.",
-  "keyWorkP54Title":"Один арифметический выбор на всех масштабах",
-  "keyWorkP54Text":"При указанных арифметических предположениях предельная цена общей последовательности равна mₖD − J(k).",
-  "keyWorkP60Title":"Почти простые и суммы Эрдёша",
-  "keyWorkP60Text":"Максимум сдвинутых сумм Эрдёша достигается на крайних рангах; ровно пять переходов между соседними рангами.",
-  "keyWorkP33Title":"Гауссовские смеси и алгебраическая степень",
-  "keyWorkP33Text":"Максимум фурье-меры зависимости может иметь любую заданную нечётную алгебраическую степень от пяти.",
   "achievementNav":"Достижения",
   "achievementHighlightLabel":"ГЛАВНЫЕ РЕЗУЛЬТАТЫ",
   "achievementHighlightHeading":"Важные научные достижения",
-  "achievementHighlightIntro":"Главный результат: в P04 получена формула точного порога планарной GHZ-нелокальности для всех n ≥ 4. Ниже ещё три результата; доказательства и источники представлены отдельно.",
+  "achievementHighlightIntro":"Точные результаты и открытые задачи: математический вопрос, формула и ссылки на доказательства.",
   "achievementHighlight1Name":"GHZ: точный порог локальности для всех n ≥ 4",
   "achievementHighlight1Text":"В P04 выведена общая точная формула для всех n ≥ 4 в планарной XY-задаче о полных GHZ-корреляциях при произвольном конечном числе настроек, а не только для четырёх частиц. Ранее были известны оценки; v₄ = 34/105.",
   "achievementGhzExactReadPaper":"Читать актуальную P04 и приложение с GHZ-доказательствами ↗",
@@ -526,6 +500,7 @@ function verifiedPapers(input) {
   if(!Array.isArray(input))throw new Error("Invalid catalogue");
   return input.filter(p=>p.status==="published" && DOI.test(p.version_doi) && DOI.test(p.concept_doi));
 }
+function paperTitle(p) { return language==="ru" && p.title_ru ? p.title_ru : p.title; }
 function renderAreas(visiblePapers=papers) {
   const container=$("area-groups");
   if(!container)return;
@@ -546,7 +521,7 @@ function renderAreas(visiblePapers=papers) {
       const item=node("article","area-row");
       const main=node("div","area-row-main");
       const headline=node("div","area-headline");
-      const link=node("a","area-paper-link",p.title);
+      const link=node("a","area-paper-link",paperTitle(p));
       link.href=pageLink("publications/"+encodeURIComponent(p.code)+"/");
       headline.append(node("span","code",p.code),link);
       main.append(headline,node("p","area-paper-summary",p.summary[language]||p.summary.en));
@@ -592,7 +567,7 @@ function renderIndex() {
   const query=($("search")?.value||"").trim().toLocaleLowerCase();
   const matching=papers.filter(p=>{
     const subject=RESEARCH_AREAS.find(a=>a.id===p.area);
-    const searchable=[p.code,p.title,p.summary.en,p.summary.ru,...(p.topics||[]),
+    const searchable=[p.code,p.title,p.title_ru,p.summary.en,p.summary.ru,...(p.topics||[]),...(p.topics_ru||[]),
       ...(p.highlights||[]).flatMap(x=>[x.en,x.ru]),
       subject?.name.en,subject?.name.ru].filter(Boolean).join(" ").toLocaleLowerCase();
     return searchable.includes(query);
@@ -651,7 +626,7 @@ function allUpdates() {
     const source="https://doi.org/"+c.doi;
     if (listed.has(source)) continue;
     listed.add(source);
-    items.push({date:c.date,title:p.code+" · "+p.title,summary:c.summary[language]||c.summary.en,source});
+    items.push({date:c.date,title:p.code+" · "+paperTitle(p),summary:c.summary[language]||c.summary.en,source});
   }
   return items.sort((a,b)=>b.date.localeCompare(a.date));
 }
@@ -682,9 +657,9 @@ function renderDetail() {
   const code=new URLSearchParams(location.search).get("code");
   const p=papers.find(x=>x.code===code);
   if(!p){$("paper-title").textContent=COPY[language].error;return;}
-  document.title=p.title+" — CF Dependence";
+  document.title=paperTitle(p)+" — CF Dependence";
   $("paper-code").textContent=p.code+" · "+COPY[language].published;
-  $("paper-title").textContent=p.title;
+  $("paper-title").textContent=paperTitle(p);
   $("paper-summary").textContent=p.summary[language]||p.summary.en;
   $("paper-description").textContent=p.summary[language]||p.summary.en;
   const contextBox=$("research-context");
@@ -712,7 +687,7 @@ function renderDetail() {
   if(DOI.test(p.highlights_source_doi)){
     source.append(node("span",null,COPY[language].resultsFromVersion+": "),doiLink(p.highlights_source_doi));
   }
-  const tags=$("paper-topics");tags.replaceChildren(...(p.topics||[]).map(x=>node("span","tag",x)));
+  const tags=$("paper-topics");tags.replaceChildren(...((language==="ru"?p.topics_ru:p.topics)||p.topics||[]).map(x=>node("span","tag",x)));
   $("paper-latest").replaceChildren(doiLink(p.concept_doi,COPY[language].openLatest));
   $("paper-version").replaceChildren(doiLink(p.version_doi,p.version_doi));
   $("paper-first-published").textContent=p.first_published_on||COPY[language].missingDate;
@@ -735,7 +710,7 @@ function renderDetail() {
   const history=$("paper-history");history.replaceChildren();
   const changes=(p.changes||[]).filter(x=>DOI.test(x.doi)).sort((a,b)=>b.date.localeCompare(a.date));
   if(!changes.length)history.appendChild(node("p","muted",COPY[language].emptyHistory));
-  else for(const c of changes)history.appendChild(story(c.date,c.version||p.title,c.summary[language]||c.summary.en,"https://doi.org/"+c.doi));
+  else for(const c of changes)history.appendChild(story(c.date,c.version||paperTitle(p),c.summary[language]||c.summary.en,"https://doi.org/"+c.doi));
 }
 async function init() {
   const buttons=document.querySelectorAll("[data-lang-switch]");

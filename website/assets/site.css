@@ -460,3 +460,6 @@
 .key-work-item p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
 @media(max-width:900px){.key-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.key-work-grid{grid-template-columns:1fr;gap:12px}.key-work-item{padding:18px}}
+
+/* Honor language-specific static content even when other display rules apply. */
+[data-show-lang][hidden] { display: none !important; }
