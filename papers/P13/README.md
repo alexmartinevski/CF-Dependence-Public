@@ -2,20 +2,32 @@
 
 # Sharp Wasserstein stability of a multivariate characteristic-function defect
 
-Alexandr Martinevski · Research preprint · 2026-10-14 · Version 1
+Alexandr Martinevski · Research preprint · 2027-01-02 · Version 2
 
-[Article PDF](https://zenodo.org/records/23355678/files/P13_CF_V6_S8.pdf?download=1) · [10.5281/zenodo.23355678](https://doi.org/10.5281/zenodo.23355678) · [English and Russian summaries](https://math.a-martinevski.com/publications/P13/)
+[Article PDF](https://zenodo.org/records/25673762/files/P13v2.pdf?download=1) · [10.5281/zenodo.25673762](https://doi.org/10.5281/zenodo.25673762) · [English and Russian summaries](https://math.a-martinevski.com/publications/P13/)
 
-The first paper of the series identifies the distributions with the largest possible dependence for this measure. This one asks what happens near the maximum. It proves that a distribution whose dependence is almost maximal must be close to one of those extreme distributions, where closeness is measured by the cost of moving probability mass. The rate is the best possible, and examples show that it cannot be improved.
+At the largest possible gap between the mean of a product and the product of means, a vector in the closed unit polydisk takes two values with equal probabilities in dimension three or higher. How far can its law move if we allow a small loss? Moving the points and changing their probabilities have different costs. For the average distance travelled by probability mass, even the number of available points matters. In dimension three, four points give the correct leading term of the worst possible distance. Matching the next term takes six.
 
 ## Selected results
 
-- For d≥3, the deficit Δ from the universal extremum controls distance to the full equality orbit: dist_{Wₚ}≤K·Δ¹ᐟ⁽²ᵖ⁾ for every finite p≥1. (`thm:main`)
-- This Wasserstein exponent is optimal, even after all coordinate rotations are optimized; biased two-point laws give matching sharpness examples. (`thm:main`)
-- Separating positional and mass errors produces an optimal square-root stability rate for a structured discrepancy. (`abstract`)
+- For fixed d ≥ 3 and 1 ≤ p < ∞, a small deficit δ from the maximal defect bounds the Wₚ distance to the full extremal orbit by K(d,p) δ^(1/(2p)). The exponent is optimal. (`thm:main`)
+- For fixed d ≥ 3, restrict the deficit to δ ≤ h. A support of at most N points recovers the unrestricted maximum W₁ distance to the extremal orbit up to o(h) as h ↓ 0 exactly when N ≥ 2d. (`thm:local-sharp`)
+- A bound on the Wₚ distance to the extremal orbit that tends to zero with the deficit uniformly over d ≥ 3 exists exactly for 1 ≤ p ≤ 2. (`cor:uni-orders`)
+
+## About this release
+
+Version 1 established the optimal exponent and computed the coefficient for biased pairs. Version 2 optimizes over all laws, resolves the second term for W₁ and gives joint asymptotics as dimension grows and the deficit bound vanishes.
+
+## Materials
+
+- [Published PDF (local copy)](P13v2.pdf)
+- [TeX source](P13v2.tex)
+- [Build instructions and scope](REPRODUCE.md)
+- [Lean 4 · 4 auxiliary lemmas for v2](../../formal/ProductMoments/)
 
 ## Related papers
 
 - [A sharp universal profile for multivariate characteristic-function factorization](../P01/)
+- [Boundary geometry and inverse recovery for product moments with prescribed means](../P53/)
 
 [All versions](https://doi.org/10.5281/zenodo.23355677) · [Paper catalogue](../README.md)

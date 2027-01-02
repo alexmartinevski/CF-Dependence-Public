@@ -29,7 +29,7 @@ AUTHOR = "Alexandr Martinevski"
 EMAIL = "math@a-martinevski.com"
 DOI = re.compile(r"^10\.5281/zenodo\.(\d+)$")
 CODE = re.compile(r"^P\d{2}$")
-PDF = re.compile(r"^P\d{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
+PDF = re.compile(r"^P\d{2}(?:v[1-9][0-9]*|_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
 MD5 = re.compile(r"^[a-f0-9]{32}$")
 MAX_PDF = 64 * 1024 * 1024
 ALLOWED_TAGS = {"p", "strong", "em", "span", "sup", "sub", "br", "code"}
@@ -243,6 +243,14 @@ def mirror_pdf(paper,source,repo_root,destination,allow_fetch,cache_dir=None):
         if cache is not None:
             cache.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(target,cache)
+    # Current versioned files in the public repo use the same checks as Zenodo.
+    code=paper["code"]
+    if CODE.fullmatch(code) and re.fullmatch(code+r"v[1-9][0-9]*\.pdf",filename):
+        local=repo_root/"papers"/code/filename
+        if file_signature(local,source):
+            shutil.copyfile(local,target)
+            cache_verified_file()
+            return True
     # Old local PDFs may be used ONLY if byte-identical with the DOI release.
     path=paper.get("source_path")
     if isinstance(path,str) and re.fullmatch(r"papers/[a-z0-9-]+",path):
@@ -398,12 +406,15 @@ def paper_page(p,rec,assets,has_pdf,reader=None,titles=None):
                        "Дата версии выше — библиографическая дата, указанная в метаданных Zenodo.")
             +'</p>')
     version_history=[]
+    changes={item["doi"]:item["summary"] for item in p.get("changes",[])}
     for number,release in enumerate(rec.get("releases",[]),start=1):
         released=release["published_on"]
         released_doi=release["version_doi"]
+        change=changes.get(released_doi)
+        note=("<p>"+localized(change["en"],change["ru"])+"</p>") if change else ""
         version_history.append(f'<li>{localized("Version", "Версия")} {number} · '
             +f'<time datetime="{esc(released)}">{esc(released)}</time> · '
-            +f'<a href="https://doi.org/{esc(released_doi)}">{esc(released_doi)}</a></li>')
+            +f'<a href="https://doi.org/{esc(released_doi)}">{esc(released_doi)}</a>{note}</li>')
     history_markup=""
     if version_history:
         history_markup=('<section class="scholar-history"><h2>'

@@ -38,6 +38,13 @@ class PublicSiteTests(unittest.TestCase):
         self.assertEqual(released["P10"],"10.5281/zenodo.23355648")
         self.assertEqual(released["P54"],"10.5281/zenodo.25723086")
         self.assertEqual(released["P60"],"10.5281/zenodo.25723150")
+        for code,record in {"P01":25673753,"P53":25673778,"P13":25673762}.items():
+            paper=next(p for p in papers if p["code"]==code)
+            doi=f"10.5281/zenodo.{record}"
+            self.assertIn(doi,paper["published_version_dois"])
+            self.assertTrue(any(event["source"]=="https://doi.org/"+doi
+                                and event["kind"]=="publication_release"
+                                for event in self.news["entries"]))
         for p in papers:
             if p.get("source_path"):
                 source=p["source_path"]
@@ -48,7 +55,7 @@ class PublicSiteTests(unittest.TestCase):
                 record_url=p.get("record_url")
                 doi=p.get("version_doi")
                 self.assertEqual(record_url,"https://zenodo.org/records/"+doi.split(".")[-1])
-                self.assertRegex(p["pdf_filename"],r"^P\d{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
+                self.assertRegex(p["pdf_filename"],r"^P\d{2}(?:v[1-9][0-9]*|_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
                 self.assertEqual(p["pdf_filename"][:3],p["code"])
 
     def test_selected_results_single_section_and_json_localization(self):

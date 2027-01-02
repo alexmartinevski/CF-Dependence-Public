@@ -2,24 +2,34 @@
 
 # A sharp universal profile for multivariate characteristic-function factorization
 
-Alexandr Martinevski · Research preprint · 2026-11-17 · Version 3
+Alexandr Martinevski · Research preprint · 2027-01-02 · Version 4
 
-[Article PDF](https://zenodo.org/records/24300033/files/P01.pdf?download=1) · [10.5281/zenodo.24300033](https://doi.org/10.5281/zenodo.24300033) · [English and Russian summaries](https://math.a-martinevski.com/publications/P01/)
+[Article PDF](https://zenodo.org/records/25673753/files/P01v4.pdf?download=1) · [10.5281/zenodo.25673753](https://doi.org/10.5281/zenodo.25673753) · [English and Russian summaries](https://math.a-martinevski.com/publications/P01/)
 
-For independent quantities, the average of a product equals the product of the averages. This paper finds exactly how badly that rule can fail when the quantities are complex numbers of size at most one. The answer depends only on the sizes of the individual averages. The largest possible gap for d quantities is a constant C_d that grows towards 2 as d increases, and the paper describes every case in which the maximum is reached.
+Toss two fair coins independently. Assign +1 to heads and −1 to tails, then multiply the two signs to get a third. Every pair is independent, yet the first two signs determine the third. The paper measures this kind of dependence by comparing the joint characteristic function with the product of the individual ones over all frequencies. Pairwise data alone can miss dependence. Even so, for three or more blocks they tell us whether the supremum of the discrepancy equals its sharp upper bound. A separate test tells us whether some frequency actually realizes it.
 
 ## Selected results
 
-- The exact factorization-defect profile is R − cos(min{∑ arccos rⱼ, π}) for prescribed mean moduli rⱼ, with R=∏rⱼ. (`thm:profile`)
-- The universal sharp constant is C_d=max₀≤θ≤π/d(cosᵈθ−cos(dθ)); in particular C₃=2/√3 and C₄=9/7, attained by a common fair sign. (`thm:main`)
-- The constants C_d rise strictly and concavely to 2; their maximizing angles are unique. (`cor:discrete`)
+- For |Zⱼ| ≤ 1 and prescribed rⱼ = |E Zⱼ|, the largest value of |E∏Zⱼ − ∏E Zⱼ| is ∏rⱼ − cos(min{∑ arccos rⱼ, π}). (`thm:profile`)
+- For d ≥ 3, pairwise laws along any spanning tree determine whether the supremum over frequencies equals the sharp bound C_d and which frequencies attain C_d. (`thm:pairtest`)
+- A positive supremum is attained exactly when its initial rate of decrease under independent Gaussian smoothing is finite, with variance as the time parameter. (`prop:attain`)
 
-The result references above follow [10.5281/zenodo.23021780](https://doi.org/10.5281/zenodo.23021780).
+## About this release
+
+The sharp profile is unchanged. For a fixed law, v4 adds tests for equality with the universal bound and for attainment. It also describes limits under weak convergence with fixed marginals and characterizes consistent choices of frequency balls.
 
 ## Materials
 
-- [Lean 4 proofs and build instructions](../../formal/P01/)
-- [P01_Source_and_Reproducibility.zip](https://zenodo.org/records/24300033/files/P01_Source_and_Reproducibility.zip?download=1)
+- [Published PDF (local copy)](P01v4.pdf)
+- [TeX source](P01v4.tex)
+- [Build instructions and scope](REPRODUCE.md)
+- [Lean 4 · 2 auxiliary lemmas for v4](../../formal/ProductMoments/)
+- [Lean 4 companion for version 3](../../formal/P01/)
 - [Historical TeX and PDF snapshot](https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/papers/01-sharp-universal-profile) (28 September 2026). Use the PDF above for the current edition.
+
+## Related papers
+
+- [Boundary geometry and inverse recovery for product moments with prescribed means](../P53/)
+- [Sharp Wasserstein stability of a multivariate characteristic-function defect](../P13/)
 
 [All versions](https://doi.org/10.5281/zenodo.23021779) · [Paper catalogue](../README.md)

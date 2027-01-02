@@ -96,11 +96,19 @@ def card(code, paper, reader, papers, has_formal, materials):
         "## Selected results",
         "\n".join(f"- {item['en']} (`{item['evidence']}`)" for item in science["results"]),
     ]
+    changes = [c["summary"]["en"] for c in pub.get("changes", []) if c.get("doi") == latest["version_doi"]]
+    if changes and materials:
+        blocks.extend(["## About this release", *changes])
     if result_record != latest:
         blocks.append("The result references above follow " + doi_link(result_record["version_doi"]) + ".")
     links = list(materials)
+    scope = {"P01": ("v4", 2), "P53": ("v1", 2), "P13": ("v2", 4)}
+    if code in scope and materials and pub["version_index"] == int(scope[code][0][1:]):
+        edition, count = scope[code]
+        links.append(f"[Lean 4 · {count} auxiliary lemmas for {edition}](../../formal/ProductMoments/)")
     if has_formal:
-        links.append(f"[Lean 4 proofs and build instructions](../../formal/{code}/)")
+        label = "Lean 4 companion for version 3" if code == "P01" else "Lean 4 proofs and build instructions"
+        links.append(f"[{label}](../../formal/{code}/)")
     for file in latest.get("files", []):
         if file["role"] != "main":
             links.append(f"[{file['filename']}]({record}/files/{quote(file['filename'], safe='')}?download=1)")
@@ -109,7 +117,9 @@ def card(code, paper, reader, papers, has_formal, materials):
                      "(28 September 2026). Use the PDF above for the current edition.")
     if links:
         blocks.extend(["## Materials", "\n".join("- " + item for item in links)])
-    related = reader.get("related", [])
+    related = list(reader.get("related", []))
+    if code in scope and materials:
+        related += [k for k in scope if k in papers and k != code and k not in related]
     if related:
         blocks.extend(["## Related papers", "\n".join(
             f"- [{papers[other]['identity']['title']}](../{other}/)" for other in related)])
@@ -163,6 +173,11 @@ def formal_index(papers, companions, preview):
                           f"[Lean 1.0.0 ZIP]({SITE}/software/P01-Lean-1.0.0.zip)")
         else:
             blocks.append(f"[Scope, source and build instructions]({code}/)")
+    if all(k in papers for k in ("P01", "P53", "P13")):
+        blocks.extend(["## [Product moments and stability](ProductMoments/)",
+                       "Eight auxiliary lemmas for [P01 v4](../papers/P01/), [P53 v1](../papers/P53/) "
+                       "and [P13 v2](../papers/P13/) cover intermediate steps in the analytic proofs. "
+                       "The [statement map](ProductMoments/README.md) gives the hypotheses and limitations."])
     if preview and preview.get("formal_scope"):
         blocks += ["## Private preview · unpublished",
                    f"**[{preview['title']}]({preview['code']}/)**\n\n{preview['formal_scope']}"]

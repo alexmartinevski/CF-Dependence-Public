@@ -15,3 +15,7 @@ The Lean companion covers 17 statements in the third edition with 32 declaration
 ## [Fourier dependence maxima of prescribed odd degree in Gaussian scale mixtures](../papers/P33/)
 
 [Scope, source and build instructions](P33/)
+
+## [Product moments and stability](ProductMoments/)
+
+Eight auxiliary lemmas for [P01 v4](../papers/P01/), [P53 v1](../papers/P53/) and [P13 v2](../papers/P13/) cover intermediate steps in the analytic proofs. The [statement map](ProductMoments/README.md) gives the hypotheses and limitations.

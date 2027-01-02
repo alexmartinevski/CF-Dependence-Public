@@ -6,13 +6,20 @@ How far can the mean of a product deviate from the product of the means? Which j
 
 [Alexandr Martinevski](https://math.a-martinevski.com/author/) · Independent researcher, Lithuania · [ORCID](https://orcid.org/0009-0000-4230-4414) · math@a-martinevski.com
 
+## Product moments and dependence · 2 January 2027
+
+- [Sharp universal profile, v4](papers/P01/) gives tests for equality with the sharp bound and attainment at a finite frequency. [Version DOI](https://doi.org/10.5281/zenodo.25673753)
+- [Boundary geometry and inverse recovery, v1](papers/P53/) describes the product moments possible for prescribed means. Below saturation, derivatives of the support function recover the positive mean moduli in the interior. [Version DOI](https://doi.org/10.5281/zenodo.25673778)
+- [Wasserstein stability, v2](papers/P13/) identifies when stability is uniform in the dimension and how many support points recover the first two terms of the worst-case W₁ distance. [Version DOI](https://doi.org/10.5281/zenodo.25673762)
+
+Each page links to the PDF, TeX source and build instructions. The [Lean project for this release](formal/ProductMoments/) proves eight auxiliary lemmas and lists the precise scope for each article.
+
 ## Explore the research
 
 The [paper catalogue](papers/README.md) groups preprints by subject and gives a short summary of each result. The [bilingual website](https://math.a-martinevski.com/publications/) adds English and Russian introductions, full abstracts and publication history.
 
 - [The price of agreement](papers/P10/) gives sharp local-to-global bounds for convex losses, optimal checks and a covering description of the common price.
 - [A common arithmetic choice across scales](papers/P54/) and [almost primes](papers/P60/) develop the same type of question for arithmetic averages and Dirichlet series, with exact cost and endpoint-selection laws.
-- [Sharp dependence profiles](papers/P01/) give the largest possible gap for complex variables of modulus at most one with prescribed mean moduli. The paper describes all extremizers.
 - [Prescribed marginals](papers/P02/) link sharp bounds to complete mixability, with exact results for uniform and spline laws and a strict gap for Gaussian laws.
 - [Fourier factorization and planar GHZ correlations](papers/P04/) determine the constants for four or more parties. The three-party lower bound includes computer verification. The exact three-party constant remains open.
 - The paper on [three qubits and zeta zeros](papers/P52/) derives conditional arithmetic restrictions on admissible Bell functionals. This paper proves neither the Riemann hypothesis nor the exact three-party constant.

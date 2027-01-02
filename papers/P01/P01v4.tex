@@ -1,0 +1,2439 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Alexandr Martinevski},pdftitle={A sharp universal profile for multivariate characteristic-function factorization},pdfsubject={Extremal dependence and prescribed mean moduli},pdfkeywords={characteristic functions, extremal dependence, sharp inequalities, prescribed means, Chebyshev polynomials}}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\overline{\mathbb D}}
+\DeclareMathOperator{\sgn}{sgn}
+\title{A sharp universal profile for multivariate\\ characteristic-function factorization}
+\author{Alexandr Martinevski\\
+\small Independent Researcher, Lithuania\\
+\small \href{mailto:math@a-martinevski.com}{\texttt{math@a-martinevski.com}}\\
+\small ORCID: \href{https://orcid.org/0009-0000-4230-4414}{0009-0000-4230-4414}}
+\date{26 December 2026}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\hypersetup{bookmarksopen=false,pdfdisplaydoctitle=true}
+\AddToHook{env/thebibliography/begin}{\small}
+\AddToHook{env/thebibliography/after}{\normalsize}
+\AddToHook{cmd/thebibliography/after}{\setlength{\itemsep}{3.5pt}\addcontentsline{toc}{section}{References}}
+\begin{document}
+\maketitle
+\noindent\small\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.25673753}{10.5281/zenodo.25673753}\normalsize\par\smallskip
+
+
+
+\begin{abstract}
+How far can a joint characteristic function be from the product of its
+marginals, uniformly over frequencies? For a given law this supremum
+$D_d(P)$ detects failure of mutual independence without moment assumptions. We study
+its behaviour under changes of blocks, weak convergence and independent
+noise. We determine its sharp upper bound by solving the pointwise
+problem with prescribed marginal moduli. For $d\ge3$ we show that the
+pairwise laws along any spanning tree determine whether $D_d$ equals
+the bound and which frequencies attain that bound. The test can use
+only moduli, with three harmonics at the root for $d=3$ and two for
+$d\ge4$. The pairwise laws can leave the
+value of $D_d$ itself undetermined. Even with the same finite marginals
+and the same positive supremum, attainment can differ between laws.
+The initial loss under Gaussian smoothing characterizes attainment
+at every positive level. We determine all limits of the discrepancy
+under weak convergence with fixed marginals and compute the interval
+explicitly for a binary block paired with a law whose characteristic
+function vanishes at infinity. We also characterize the deterministic
+frequency balls that give consistency at every law. Even for these balls
+the convergence fails to be uniform over laws.
+The sharp constants increase strictly and strictly concavely to $2$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} characteristic functions, mutual independence,
+uniform distance, extremal dependence, prescribed means.\\
+\textbf{MSC2020:} 60E10, 60E15, 26D15.
+
+\section{What the supremum measures}\label{sec:intro}
+Let $X=(X_1,\ldots,X_d)$ have law $P$ with marginals $P_j$ on
+$\mathbb R^{m_j}$, where $m_j\ge1$ and $d\ge2$.
+Compare one draw from $P$ with a draw made by taking the blocks
+independently from the same marginals. At a frequency vector
+$t=(t_1,\ldots,t_d)$ the discrepancy and its uniform size are
+\[
+ \Delta_P(t)=\varphi_P(t)-\prod_{j=1}^d\varphi_{P_j}(t_j),
+ \quad g_P(t)=|\Delta_P(t)|,\quad D_d(P)=D_d(X)=\sup_t g_P(t).
+\]
+Here $\varphi_P(t)=\E e^{i\sum_j\langle t_j,X_j\rangle}$.
+Each block chooses its own frequency. The law stays fixed throughout
+this supremum. Uniqueness of characteristic functions gives $D_d(P)=0$
+exactly for mutual independence. No moment assumptions enter.
+
+\paragraph{Three laws with the same marginals.}
+Let $U,V,W$ be independent fair signs. Then
+\[
+ D_3(U,V,W)=0,\qquad D_3(U,V,UV)=1,\qquad D_3(U,U,U)=2/\sqrt3 .
+\]
+In the middle example expansion of the three exponentials cancels every
+term except $-i\sin t_1\sin t_2\sin t_3$. Even the three pairwise laws
+agree with the first example. In the last example the common frequency
+$\arccos(1/\sqrt3)$ gives the stated value by the triple-angle identity.
+Why can no law do better? And how can we recognize a law with the
+largest possible supremum if there is no maximizing frequency?
+
+\paragraph{How to vary the strength without changing the marginals.}
+Write $P^\otimes=\bigotimes_j P_j$. With probability $u$ keep a joint
+draw and otherwise draw the blocks independently. All marginal laws
+remain unchanged, so for $0\le u\le1$,
+\[
+ g_{(1-u)P^\otimes+uP}(t)=u g_P(t),\qquad
+ D_d((1-u)P^\otimes+uP)=uD_d(P).
+\]
+Thus every level between zero and a given value occurs with the same
+marginals. For $u>0$ the maximizing frequencies are unchanged.
+
+\paragraph{Changes of coordinates and blocks.}
+Affine maps within blocks cannot increase $D_d$. Translations give a
+common unimodular factor and the transposed linear maps restrict the
+available frequencies. Injective affine maps preserve the value.
+In particular $D_d$ is the supremum of the scalar versions over all
+choices of one unit projection in each block. Setting frequencies to
+zero proves monotonicity under deletion. Appending a block independent
+of the entire list preserves the value since its characteristic
+function factors out and equals one at the origin.
+
+Merging several blocks into one changes the independence comparison.
+For a sublist $B$ with $2\le |B|<d$, let $D'$ be the value
+after merging its blocks. Then
+\[
+ |D'-D_d|\le D_{|B|}(X_B),\qquad D'\le 2D_d.
+\]
+Indeed, the two complex differences differ by the defect within $B$
+times the product of the remaining marginal characteristic functions.
+The factor two is sharp. Let $J$ be Bernoulli with parameter $q$.
+Conditionally on $J=0$ take independent fair signs $A,B$, and
+conditionally on $J=1$ take two copies of the same fair sign.
+For the triple $(A,B,J)$ merge $A$ and $B$, leaving $J$ separate.
+The difference of the two conditional characteristic functions is
+$-\sin s\sin t$. The corresponding multipliers before and after
+merging are $qe^{iu}$ and $q(1-q)(e^{iu}-1)$, giving $q$ and
+$2q(1-q)$ for the two suprema. Let $q$ decrease to zero.
+
+\paragraph{What was known.}
+Martinevskii and Kharin \cite[p.~228, (1)]{MartinevskiiKharin2002}
+defined this supremum for scalar coordinates with normalization
+$\rho=D_d/2$. Their Theorem~1 includes the independence criterion,
+invariance under shifts and rescaling, and monotonicity under deletion of coordinates.
+The sharp range in that normalization will be $[0,C_d/2]$.
+For two vector blocks the same uniform discrepancy
+appears in KacIM and UFDM \cite{KacIM,Daniusis2025}. The latter
+paper derives the pointwise Cauchy--Schwarz bound in the proof of
+Theorem~1, Property~1 (Appendix~A.1, (A1)). For a single characteristic function $\varphi$ with real part
+$u$, the bound $u(3t)\ge4u(t)^3-3u(t)$ for $u(t)\ge1/2$
+\cite[(18)]{HeathcotePitman1972} gives the one-sided diagonal constant
+$2/\sqrt3$ for $(\Re\varphi(t))^3-\Re\varphi(3t)$ on this range
+by maximizing $3u(1-u^2)$.
+Acu, Gonska and Ra\c{s}a \cite[Theorem~7]{Acu} study the product
+defect for real functions. Cs\"org\H{o} \cite{Csorgo1985} studies the
+empirical independence process and selects a frequency using its
+estimated variance. Weighted integral and kernel approaches to testing
+appear in \cite{BKRS2019,Pfister2018}.
+The statistical use of a supremum involves a choice of frequency
+range, as we explain in Section~\ref{sec:scope}.
+
+\paragraph{From a law to a sharp bound and back.}
+Set $Z_j=e^{i\langle t_j,X_j\rangle}$ and write
+\[
+ \Delta(Z)=\E\prod_j Z_j-\prod_j\E Z_j,\qquad r_j=|\E Z_j|.
+\]
+Thus $\Delta_P(t)=\Delta(Z)$ at this frequency. For $Z\sim\nu$ write
+$g(\nu)=|\Delta(Z)|$, so $g_P(t)=g(\nu)$ for the induced phase law.
+For an upper bound we temporarily vary the joint law, allowing
+$|Z_j|\le1$ and keeping only $r_j$ fixed. Theorem~\ref{thm:profile}
+gives the exact price of this relaxation. With $r_j=\cos\alpha_j$
+the largest modulus is $\prod_jr_j-\cos(\min\{\sum_j\alpha_j,\pi\})$.
+For three equal moduli the switch occurs at $r=1/2$.
+The resulting bound on $g_P(t)$ can be strict even at every frequency
+where the bound is positive, as independence shows.
+Given one frequency vector with all $t_j\ne0$, every law on $\T^d$
+is realizable there by choosing $P$ to be the law of
+$X_j=t_j\arg Z_j/\|t_j\|^2$ for unimodular $Z_j$.
+Thus optimizing the bound over the moduli gives the sharp constant
+\[
+ C_d=\sup_P D_d(P)
+ =\max_{0\le\theta\le\pi/d}\{\cos^d\theta-\cos(d\theta)\}.
+\]
+Sections~\ref{sec:branch} and~\ref{sec:constants} explain why the
+angles agree and when the phases must share a fair sign.
+Returning to a fixed $P$ in Section~\ref{sec:law}, we
+characterize the top level, test for attainment and describe all
+possible limits under weak convergence. With fixed marginals the upper
+endpoint is determined by the weak limits of the individual phase
+graphs (Proposition~\ref{prop:fixed-graphs}). The sampling criterion
+in Theorem~\ref{thm:windows} can be read independently of the
+intervening sections.
+Sections~\ref{sec:curvature}--\ref{sec:real} give the detailed
+analysis of how $C_d$ changes with dimension and related comparisons.
+
+\section{The exact prescribed-mean profile}\label{sec:profile}
+For $r=(r_1,\ldots,r_d)\in[0,1]^d$, define
+\[
+ \mathcal C_d(r)=
+ \sup_{\substack{|Z_j|\le1\\|\E Z_j|=r_j}}
+ \left|\Delta(Z_1,\ldots,Z_d)\right|,
+ \qquad
+ R=\prod_jr_j,\quad \alpha_j=\arccos r_j,\quad S=\sum_j\alpha_j.
+\]
+Multiplying coordinates by deterministic unit complex numbers rotates
+$\Delta$ without changing its modulus. We may therefore normalize
+$\E Z_j=r_j$. A zero mean needs no choice of phase. Write
+\[
+ M_d(r)=\left\{\E\prod_j Z_j: |Z_j|\le1,\ \E Z_j=r_j\right\},
+ \qquad \mathcal C_d(r)=\max_{w\in M_d(r)}|w-R|.
+\]
+The moment set is compact by weak compactness on the closed polydisk
+$\D^d$, where $\D=\{z\in\mathbb C:|z|\le1\}$ and $\T=\partial\D$.
+For a law $\nu$ on that polydisk the two deficits
+\[
+ \delta_{\mathrm{univ}}(\nu)=C_d-g(\nu),\qquad
+ \delta_{\mathrm{fix}}(\nu)=\mathcal C_d(r)-g(\nu)
+\]
+differ by $C_d-\mathcal C_d(r)$ for $d\ge2$.
+
+
+The obstacle is that the product mean is not determined by the individual
+moduli. Passing to angles turns the bound into an addition problem, while an
+explicit phase law shows whether the angular bound is attainable.
+
+\begin{theorem}[Prescribed mean moduli]\label{thm:profile}
+For every $d\ge1$,
+\[
+ \boxed{\mathcal C_d(r)=R-\cos(\min\{S,\pi\}).}
+\]
+For $S\le\pi$ the value is attained by
+$Z_j=e^{i\varepsilon\alpha_j}$, where $\varepsilon$ is one fair sign.
+For $S\ge\pi$ there is a coupling with these normalized means and
+$\prod_jZ_j=-1$ almost surely.
+\end{theorem}
+
+The upper bound is an angle-addition argument. Saturation requires a
+separate existence argument: a bound of $1+R$ alone does not supply
+a coupling with the specified means.
+
+\begin{proof}
+We prove the unsaturated upper bound by induction on $d$; for $d=1$
+it is zero. Suppose $S=S'+\theta\le\pi$, where $\theta=\alpha_d$,
+$R'=\prod_{j<d}r_j$, $W=\prod_{j<d}Z_j$, and $u=\E W$.
+Put $t=|u-R'|$. Splitting off the last variable gives
+\begin{align}
+ |\Delta|
+ &\le \sqrt{\E|W-u|^2\,\E|Z_d-\cos\theta|^2}
+        +\cos\theta\,t \notag\\
+ &\le \sin\theta\sqrt{1-|u|^2}+\cos\theta\,t. \label{eq:step}
+\end{align}
+Induction gives $0\le t\le R'-\cos S'$.
+The triangle inequalities give $|u|\ge|R'-t|$: if $t\le R'$,
+use $|u|\ge R'-t$; if $t>R'$, use
+$t=|u-R'|\le|u|+R'$ and hence $|u|\ge t-R'$.
+In particular $R'-t\in[-1,1]$, and we may set
+$\phi=\arccos(R'-t)$, so $\phi\le S'$.
+Consequently
+\[
+ |\Delta|\le \sin\theta\sin\phi+
+ \cos\theta(R'-\cos\phi)
+ =R-\cos(\theta+\phi)\le R-\cos S.
+\]
+The last step uses $0\le\theta+\phi\le S\le\pi$.
+For $S\ge\pi$, the triangle inequality gives $|\Delta|\le1+R$.
+
+For $S\le\pi$, the stated common-sign coupling has the required means
+and product mean $\cos S$, so it attains the bound.
+
+It remains to realize saturation. Let
+\[
+ Q_d=\{r\in[0,1]^d:\textstyle\sum_j\arccos r_j\ge\pi\}.
+\]
+This is a compact convex set because $\arccos$ is concave on $[0,1]$.
+Every point with angle sum exactly $\pi$ has the required coupling
+by the common-sign construction.
+A cube vertex in $Q_d$ has at least two zero coordinates.
+For $k\ge2$ such coordinates, choose independent fair signs
+$U_1,\ldots,U_{k-1}$ and set $U_k=-\prod_{j<k}U_j$;
+put $1$ in the other coordinates. All required means are correct,
+and the product is $-1$.
+
+For completeness, these two types of points generate all of $Q_d$.
+If $r\in Q_d$ has angle sum $>\pi$ and a fractional coordinate,
+intersect $Q_d$ with the line obtained by varying only that coordinate.
+The two endpoints either have that coordinate equal to $0$ or $1$,
+or have angle sum $\pi$. Express $r$ as their convex combination and
+repeat on endpoints not already of the stated types.
+At each continuing step the number of fractional coordinates decreases,
+so the construction terminates. Mixing the corresponding couplings
+preserves the means and the almost-sure identity for their product.
+\end{proof}
+
+This separates the optimization over prescribed moduli from the remaining
+choice of the marginal means.
+
+
+For $d=2$ the formula is simply
+$\sqrt{1-r_1^2}\sqrt{1-r_2^2}$, the sharp covariance bound.
+The angle formulation is what permits the induction to continue
+past two coordinates without losing the dependence on the means.
+
+
+\paragraph{The classical geometry behind the real-part estimate.}
+The scalar real-part inequality is an angle-triangle inequality in a
+Hilbert space, not an additional claim of priority. For unimodular
+$Z_j$ whose means have been rotated to $\E Z_j=r_j\ge0$, let
+$U_0=1$ and $U_k=\prod_{j\le k}Z_j$ in complex $L^2$.
+All $U_k$ are unit vectors and
+$\Re\langle U_{k-1},U_k\rangle=r_k$.
+The spherical angle
+$\operatorname{ang}(u,v)=\arccos\Re\langle u,v\rangle$
+obeys the triangle inequality (see, e.g., \cite{Castano2016});
+thus, when $S=\sum_j\arccos r_j\le\pi$,
+\begin{equation}\label{eq:spherical-real}
+ \Re\E\prod_{j=1}^d Z_j\ge\cos S.
+\end{equation}
+Theorem~\ref{thm:profile} controls the \emph{modulus} of the complex
+defect. For $S\le\pi$ it places the product moment in the disk
+$|w-R|\le R-\cos S$. The common-sign law reaches its left endpoint.
+
+For one random variable the same argument yields a multivariate-
+frequency consequence. If $\varphi(t_j)=r_j e^{i\gamma_j}$ and
+$\sum_j\arccos r_j\le\pi$, then
+\begin{equation}\label{eq:multi-frequency-sphere}
+ \Re\left(e^{-i\sum_j\gamma_j}
+             \varphi\left(\sum_j t_j\right)\right)
+ \ge\cos\left(\sum_j\arccos r_j\right).
+\end{equation}
+The equal-frequency consequence below is its special case.
+This is an implication of classical spherical geometry; arbitrary
+frequencies are not claimed to permit simultaneous sharpness.
+
+\paragraph{A one-frequency consequence.}
+Let $\varphi$ be the characteristic function of a real variable $X$.
+For an integer $n\ge2$ suppose $\varphi(t)=r e^{i\gamma}$ with
+$\cos(\pi/n)\le r\le1$. Then $n\arccos r\le\pi$. Applying
+Theorem~\ref{thm:profile} with $Z_1=\cdots=Z_n=e^{i(tX-\gamma)}$
+gives
+\[
+ \operatorname{Re}\bigl(e^{-in\gamma}\varphi(nt)\bigr)
+ \ge \cos(n\arccos r)=T_n(r).
+\]
+This includes $n=2$, $r=0$ with arbitrary $\gamma$. For $t\ne0$,
+take $X=(\gamma\pm\arccos r)/t$ with equal probabilities to
+attain equality. The two values coincide when $r=1$. At $t=0$,
+$r=1$ and $e^{i\gamma}=1$, so equality holds for every law.
+
+For $n=2$ this is the elementary Jensen bound. For $n=3$ and
+$\varphi(t)\in[1/2,1]$ it agrees with inequality (18) of
+Heathcote--Pitman~\cite{HeathcotePitman1972} at this frequency.
+For general $n$ put $c=\cos(\pi/n)$ and $L(x)=T_n(\max\{c,x\})$.
+On $0<u\le\pi/n$, the derivative $T_n'(\cos u)=n\sin(nu)/\sin u$
+is nonnegative and nonincreasing in $u$. Its derivative in $u$
+is $nq(u)/\sin^2u$, where
+$q(u)=n\sin u\cos(nu)-\cos u\sin(nu)$ satisfies
+$q(0)=0$ and $q'(u)=(1-n^2)\sin u\sin(nu)\le0$.
+Thus $T_n$ is nondecreasing and convex on $[c,1]$.
+Its constant continuation $L$ to the left is a convex minorant on
+$[-1,1]$ since $T_n(c)=-1$ and $T_n'(c)=0$.
+For $Y=\cos(tX-\gamma)$ we have $\E Y=r$, so Jensen's inequality gives
+\[
+ \operatorname{Re}\bigl(e^{-in\gamma}\varphi(nt)\bigr)
+ =\E T_n(Y)\ge \E L(Y)\ge L(r)=T_n(r).
+\]
+We make no priority claim.
+
+
+\paragraph{How much of the disk is attainable?}
+Consider unimodular variables with normalized means and angles
+$(\pi/3,\pi/8,\pi/8)$. The right endpoint of the containing disk is
+$2R-\cos S=(2+\sqrt6)/4>1$. Thus even after intersecting the disk
+with $|w|\le1$, we still have the candidate $w=1$.
+Yet the angle between $1$ and $Z_2Z_3$ is at most $\pi/4$,
+whereas the angle between $1$ and $\overline{Z_1}$ is $\pi/3$.
+The reverse triangle inequality gives
+\[
+ \Re\E(Z_1Z_2Z_3)\le\cos(\pi/12)<1 .
+\]
+This upper endpoint is attained by taking the sign of the first
+angle opposite to the common fair sign of the other two.
+The same bound holds on the closed disk. Indeed, conditionally on
+the vector, replace each coordinate independently by a unit phase
+with that conditional mean, using a mixture of two antipodal points.
+This preserves the means and the product moment.
+
+The full range problem keeps track of more information.
+For normalized unimodular variables, set
+$s_k=(1-r_k^2)^{1/2}$ and recursively define
+\[
+ \mathcal A_1=\{r_1\},\qquad
+ \mathcal A_k=\bigcup_{z\in\mathcal A_{k-1}}
+  \overline D\bigl(r_k z,\,s_k\sqrt{1-|z|^2}\bigr),
+\]
+where $\overline D(c,\rho)=\{w\in\mathbb C:|w-c|\le\rho\}$.
+Writing $W=\prod_{j<k}Z_j$, complex Cauchy--Schwarz gives
+\[
+ |\E(WZ_k)-r_k\E W|\le
+ \sqrt{(1-|\E W|^2)(1-r_k^2)}.
+\]
+Induction and the preceding conditional replacement give
+$M_d(r)\subseteq\mathcal A_d$.
+Only this inclusion is used here. Determining the whole attainable
+set requires a construction in the opposite direction. A further
+question is which features of the list of means can be recovered
+from the boundary of that set. We treat both questions separately.
+
+\section{A unique scalar optimizer}\label{sec:branch}
+We reserve $\alpha_j=\arccos r_j$ for the individual input angles and
+$\theta_p$ for the optimizer of the scalar problem below.
+Version~3 (17 November 2026) used $\theta_j$ for the input angles
+in Theorem~\ref{thm:profile}.
+The equal-angle reduction leads naturally to
+\[
+ F(p,\theta)=\cos^p\theta-\cos(p\theta),\qquad
+ C(p)=\max_{0\le\theta\le\pi/p}F(p,\theta),\quad p>2.
+\]
+We also set $C(2)=1$ and $\theta_2=\pi/2$. The parameter $p$ is real in this section;
+a probabilistic interpretation of its noninteger values is given
+in Section~\ref{sec:gamma}.
+
+The profile leaves an optimization over a single common angle. Before
+varying the dimension continuously, we need to rule out competing stationary
+branches and verify that the maximizing point does not become degenerate.
+
+\begin{theorem}[The continuous branch]\label{thm:continuous}
+For every $p>2$, the maximizer $\theta_p$ is unique and nondegenerate.
+It satisfies
+\begin{equation}\label{eq:stationary}
+ \sin(p\theta_p)=\sin\theta_p\cos^{p-1}\theta_p,\qquad
+ \frac{\pi}{p+1}<\theta_p<\frac{\pi}{p}.
+\end{equation}
+Both $\theta_p$ and $C(p)$ are real-analytic. The angle decreases
+strictly, while the value increases strictly, with
+\begin{equation}\label{eq:Cprime}
+ C'(p)=\cos^p\theta_p
+ \bigl(\theta_p\tan\theta_p+\log\cos\theta_p\bigr)>0.
+\end{equation}
+If $\delta_p=\pi-p\theta_p$, then
+\[
+ 0<\delta_p<\min\{\theta_p,\pi/6,\pi/2-\theta_p\}.
+\]
+\end{theorem}
+
+\begin{proof}
+On $(0,\pi/p)$ put
+\[
+ q_p(\theta)=\frac{\sin(p\theta)}
+                  {\sin\theta\cos^{p-1}\theta}.
+\]
+The derivative $F_\theta$ has the sign of $q_p-1$.
+The ratio decreases from $p$ to $0$: indeed its logarithmic derivative
+has the sign of
+\[
+ (p-1)\sin\theta\cos((p-1)\theta)
+ -\cos\theta\sin((p-1)\theta).
+\]
+There is no need to distinguish the signs of the cosines. For
+$0<b<a$, the sine-comparison numerator
+\[
+ W_{a,b}(t)=a\sin(bt)\cos(at)-b\cos(bt)\sin(at)
+\]
+satisfies $W_{a,b}(0)=0$ and
+\[
+ W'_{a,b}(t)=-(a^2-b^2)\sin(at)\sin(bt)<0,
+ \qquad 0<t<\pi/a.
+\]
+Apply this with $a=p-1$, $b=1$ and $t=\theta<\pi/p$.
+Thus $q_p=1$ has exactly one root and
+$F_{\theta\theta}(p,\theta_p)<0$.
+We also record the classical comparison used below:
+$\tan t/t$ is strictly increasing on $(0,\pi/2)$, since its derivative
+has numerator $t-\sin t\cos t>0$.
+
+Set $\delta=\pi-p\theta_p$.
+Stationarity gives $\sin\delta<\sin\theta_p$, while
+$0<\delta<\pi-\theta_p$. Hence $\delta<\theta_p$, proving the lower
+bound on $\theta_p$. In particular $\delta<\pi/2$.
+Since
+\[
+ \sin\delta=\sin\theta_p\cos^{p-1}\theta_p
+ <\sin\theta_p\cos\theta_p\le\tfrac12
+ \quad\hbox{and}\quad
+ \sin\delta<\cos\theta_p,
+\]
+the remaining bounds follow.
+
+The analytic implicit-function theorem applies to
+$H(p,\theta)=\sin(p\theta)-\sin\theta\cos^{p-1}\theta$.
+At its root $H_\theta=F_{\theta\theta}/p<0$.
+Writing $L=-\log\cos\theta$, we have
+\[
+ H_p=-\theta\cos\delta+L\sin\delta<0,
+\]
+because $L\sin\delta\le L\sin\theta\cos\theta
+\le\sin\theta/e<\theta/e<\theta\cos\delta$.
+Here the sharp inequality $-c\log c\le1/e$ holds for every $c>0$,
+with equality only at $c=e^{-1}$, as follows by differentiation; and
+$\delta<\pi/6$ implies $\cos\delta>\sqrt3/2>1/e$.
+Thus $\theta_p'=-H_p/H_\theta<0$.
+Differentiating the value at the stationary point gives
+\eqref{eq:Cprime}; its bracket is positive since its derivative
+with respect to $\theta$ is $\theta\sec^2\theta$ and it vanishes at zero.
+\end{proof}
+
+Nondegeneracy allows differentiation of the optimal value and will be used
+in the curvature calculation.
+
+
+\section{Sharp constants and all extremizers}\label{sec:constants}
+The scalar analysis now gives the universal answer. The classification
+of equality is stated separately: coordinatewise two-point support
+does not by itself imply that the signs of different coordinates agree.
+
+The angular problem must now be optimized over all possible mean moduli.
+Concavity of the logarithm of the cosine reduces the choice to equal angles;
+the common-sign law then tests sharpness, and multiple angles yield the
+Chebyshev representation.
+
+\begin{theorem}[Universal constant]\label{thm:Cd}
+For every integer $d\ge2$,
+\[
+ \boxed{
+ \sup_{|Z_j|\le1}|\Delta(Z_1,\ldots,Z_d)|
+ =C_d:=C(d)
+ =\|T_d-x^d\|_{L^\infty[-1,1]}.
+ }
+\]
+In particular $D_d(X)\le C_d$ for arbitrary random blocks, and this
+bound is attained already by identical real fair signs at a suitable
+common frequency. Moreover $C_d$ increases strictly to $2$.
+\end{theorem}
+\begin{proof}
+On $S\le\pi$, concavity of $\log\cos$ gives
+$\prod_j\cos\alpha_j\le\cos^d(S/d)$, by continuity also at zero
+factors. On $S\ge\pi$, the same inequality bounds the profile by
+$1+\cos^d(\pi/d)$, the endpoint of the scalar problem.
+Theorem~\ref{thm:profile} therefore gives the first equality.
+The construction $Z_j=e^{i\varepsilon\theta}$ attains every scalar
+value and is obtained from $X_j=\varepsilon$ at frequency $\theta$.
+In particular, when $d\ge3$ the unique interior maximizer
+$\theta_d<\pi/d$ gives the strict scalar separation
+$C_d>1+\cos^d(\pi/d)$ used below and in companion stability results.
+
+To justify the norm on the whole interval, use
+$T_d(\cos\theta)=\cos(d\theta)$ \cite[18.5.1--18.5.2]{DLMF}
+and parity to reduce to $\theta\in[0,\pi/2]$.
+For $\theta\ge\pi/d$,
+$F(d,\theta)\le1+\cos^d(\pi/d)<C_d$ if $d\ge3$.
+Whenever $F(d,\theta)<0$, its absolute value is at most $1<C_d$.
+Thus no later oscillation contributes a maximizer.
+The case $d=2$ follows from $T_2(x)-x^2=x^2-1$.
+By continuity, for every $\varepsilon>0$ the absolute value exceeds
+its maximum minus $\varepsilon$ on a relative neighbourhood of a
+maximizer in $[-1,1]$. This neighbourhood has positive Lebesgue
+measure, so the maximum equals the essential supremum.
+Strict growth has the following direct quantitative proof. For $d\ge3$,
+let $\alpha$ be any maximizer of $F(d,\cdot)$ on $[0,\pi/d]$.
+Replace one of its $d$ angles by two angles $\alpha/2$.
+The total angle is unchanged; Theorem~\ref{thm:profile} in dimension
+$d+1$ therefore gives
+\[
+ C_{d+1}-C_d\ge
+ \cos^{d-1}\alpha\bigl(\cos^2(\alpha/2)-\cos\alpha\bigr)
+ =\cos^{d-1}\alpha\sin^2(\alpha/2)>0.
+\]
+Indeed $\alpha>0$ and $\alpha\le\pi/d<\pi/2$.
+For $d=2$, the value at $\cos\theta=1/\sqrt3$ in dimension three is
+$2/\sqrt3>1=C_2$. This proof does not need uniqueness of $\alpha$
+or differentiability in dimension.
+Finally $1+\cos^d(\pi/d)\le C_d\le2$, and the lower bound tends to $2$.
+\end{proof}
+
+This determines the top value but does not yet identify all laws that attain
+it.
+
+
+The maximizing angle is implicit. The multiple-angle formulas convert its
+stationarity equation into a polynomial equation, keeping the normalization
+inherited from the extremal problem.
+
+\begin{corollary}[Critical polynomial]\label{cor:critical}
+For $d\ge3$, write $c_d=\cos\theta_d$. Then
+\[
+ U_{d-1}(c_d)=c_d^{d-1},\qquad C_d=U_{d-2}(c_d).
+\]
+The maximizers of $|T_d(x)-x^d|$ are exactly $\pm c_d$.
+Equivalently, $\tan^2\theta_d$ is the root selected by
+$\pi/(d+1)<\theta_d<\pi/d$ of
+\[
+ A_d(x)=\sum_{j=0}^{\lfloor(d-1)/2\rfloor}
+                 (-1)^j\binom d{2j+1}x^j-1.
+\]
+In particular
+\[
+ C_2=1,\qquad C_3=\frac2{\sqrt3},\qquad C_4=\frac97.
+\]
+\end{corollary}
+\begin{proof}
+Use $U_{d-1}(\cos\theta)=\sin(d\theta)/\sin\theta$
+in \eqref{eq:stationary}, followed by
+$T_d(x)=xU_{d-1}(x)-U_{d-2}(x)$.
+Dividing the imaginary part of $(\cos\theta+i\sin\theta)^d$
+by $\sin\theta\cos^{d-1}\theta$ gives $A_d(\tan^2\theta)=0$.
+The norm argument in the previous proof and uniqueness of $\theta_d$
+give the asserted maximizers.
+For $d=3,4$ the stationary equations give respectively
+$c_d^2=1/3,4/7$, and substitution yields the displayed values.
+\end{proof}
+
+The critical polynomial supplies an exact algebraic form of the same
+extremum.
+
+
+\paragraph{A three-moment rigidity calculation.}
+The equality argument below can be checked without separately tracking
+all equality cases of complex Cauchy--Schwarz. Suppose $|W|,|Z|\le1$,
+$0<\vartheta<\pi/2$, $0<\sigma$, $\sigma+\vartheta<\pi$, and
+\[
+ \E W=\cos\sigma,
+ \qquad \E Z=\cos\vartheta,
+ \qquad \E(WZ)=\cos(\sigma+\vartheta).
+\]
+Write $a=\sin\vartheta$, $b=\sin\sigma$ and
+$c=\sin(\sigma+\vartheta)=a\cos\sigma+b\cos\vartheta$.
+The nonnegative random variable
+\[
+ \mathcal R=|aW+b\overline Z-c|^2
+              +a^2(1-|W|^2)+b^2(1-|Z|^2)
+\]
+has expectation
+\[
+ a^2+b^2+c^2+2ab\cos(\sigma+\vartheta)
+ -2ac\cos\sigma-2bc\cos\vartheta=0.
+\]
+Thus $|W|=|Z|=1$ and $aW+b\overline Z=c$ almost surely.
+Since $a,b,c>0$, taking the squared modulus yields
+$\Re Z=\cos\vartheta$. Consequently
+$Z=e^{i\varepsilon\vartheta}$ and $W=e^{i\varepsilon\sigma}$
+for one sign; the real mean of $Z$ makes it fair.
+The crucial input is the three \emph{exact} moments, including the phase
+of $\E(WZ)$; they must first be obtained from saturation.
+
+Before we normalize the means, equality leaves the coordinate rotations
+undetermined. We now trace the equality conditions through the phase
+estimates to see when all coordinates must share a sign.
+
+\begin{theorem}[Equality and a common sign]\label{thm:equality}
+Let $d\ge3$. Equality $|\Delta|=C_d$ holds exactly when
+\[
+ Z_j=a_j e^{i\varepsilon\theta_d}\quad\hbox{almost surely},\qquad
+ a_j\in\T,
+\]
+for one common fair sign $\varepsilon$ and deterministic phases $a_j$.
+For $d=2$, equality holds exactly when both variables are unimodular,
+have mean zero, and $Z_1Z_2$ is a constant of modulus one.
+\end{theorem}
+\begin{proof}
+For $d\ge3$, the scalar maximum is strictly larger than the saturated
+endpoint and than $1$. Equality therefore forces $S<\pi$, no zero
+means, and equality in strict concavity of $\log\cos$:
+all mean angles equal $\theta=\theta_d$.
+Normalize all means to $c=\cos\theta$.
+
+Fix $Z=Z_k$ and write $W=\prod_{j\ne k}Z_j$,
+$u=\E W$, $S'=(d-1)\theta$, $R'=c^{d-1}$ and $t=|u-R'|$.
+All bounds in the proof of \eqref{eq:step} are saturated.
+The strict angular comparison gives $t=R'-\cos S'$, and the preceding
+square-root comparison gives $|u|=|\cos S'|$.
+Writing $q=\cos S'$, the two squared-distance identities
+\[
+ |u|^2=q^2,\qquad |u-R'|^2=(R'-q)^2
+\]
+give $\Re u=q$ because $R'>0$, and hence $u=q$.
+This calculation is valid even when $q<0$.
+Moreover $t>0$: there are at least two strictly positive angles
+in $S'$, and their cosine product exceeds $\cos S'$.
+
+Put $A=\E[(W-u)(Z-c)]$ and $B=c(u-R')=-ct<0$.
+Equality in the total triangle inequality forces $A$ to point in the
+same negative real direction as $B$; its modulus is
+$\sin\theta\sin S'$. Thus
+$\E(WZ)=c\cos S'-\sin\theta\sin S'=\cos(d\theta)$.
+The three-moment calculation now applies and gives $|W|=|Z|=1$ and
+\begin{equation}\label{eq:equalityaffine}
+ W=\frac{\sin(d\theta)}{\sin\theta}
+       -\frac{\sin S'}{\sin\theta}\overline Z.
+\end{equation}
+Consequently $Z_k=e^{i\varepsilon_k\theta}$,
+$W=e^{i\varepsilon_kS'}$ and
+$\prod_jZ_j=e^{i\varepsilon_k d\theta}$.
+Since $0<d\theta<\pi$, the two product values are distinct.
+The signs therefore coincide almost surely for every coordinate;
+the real means make this common sign fair. The converse is immediate.
+
+For $d=2$, the bound
+$|\Delta|^2\le(1-|\E Z_1|^2)(1-|\E Z_2|^2)\le1$
+forces both means to vanish and both moduli to equal one almost surely.
+Equality in complex Cauchy--Schwarz then means
+$Z_2=a\overline Z_1$, $|a|=1$, exactly as stated.
+\end{proof}
+
+The equality family is the target orbit for the quantitative stability
+problem.
+
+
+
+When the mean moduli are prescribed and unequal, averaging their angles is
+no longer available. Equality must instead be traced in the angular bound
+itself, including its endpoint at total angle $\pi$.
+
+\begin{proposition}[Equality at prescribed unequal means]
+\label{prop:unequal-equality}
+Let $d\ge3$, let $0<r_j<1$, set $\alpha_j=\arccos r_j$,
+and assume $S=\sum_j\alpha_j\le\pi$. For complex variables
+$|Z_j|\le1$ normalized by $\E Z_j=r_j$, equality in
+Theorem~\ref{thm:profile}, i.e.
+\[
+ \left|\E\prod_j Z_j-\prod_jr_j\right|
+       =\prod_jr_j-\cos S,
+\]
+holds if and only if
+\[
+ Z_j=e^{i\varepsilon\alpha_j}\quad(1\le j\le d)
+\]
+for one common fair sign $\varepsilon\in\{-1,+1\}$.
+For complex means with the same prescribed moduli, deterministic
+coordinate rotations give the corresponding equality family.
+\end{proposition}
+\begin{proof}
+A common fair sign gives equality by direct substitution.
+To see why the signs must agree even at $S=\pi$, where the two
+values of the full product coincide, we recover the sign from pairs.
+
+First, equality passes to each subproduct. In the proof of
+\eqref{eq:step}, equality in the last angular comparison forces
+$\phi=S'$ by strict decrease of cosine on $[0,\pi]$.
+Thus $t=R'-\cos S'$, which is equality for the preceding product.
+Since we may order the coordinates arbitrarily, iteration proves
+the assertion for every subset.
+
+Next fix $i\ne j$ and take $k$ distinct from both. Apply that step
+to the triple $i,j,k$, with $k$ last. Write $u=\E(Z_iZ_j)$,
+$R'=r_ir_j$, $A=\alpha_i+\alpha_j$ and $t=|u-R'|$.
+Since $\sin\alpha_k>0$, equality also forces
+$|u|=|R'-t|$. Together with $t=R'-\cos A$ and $R'>0$, the two
+squared distances give $\Re u=\cos A$, hence $u=\cos A$.
+
+Finally put $Y_j=(Z_j-r_j)/\sin\alpha_j$ for every $j$.
+The pair identity gives $\E(Y_iY_j)=-1$.
+As $\E|Y_i|^2,\E|Y_j|^2\le1$, expanding
+$\E|Y_i+\overline{Y_j}|^2$ shows that
+$Y_j=-\overline{Y_i}$ almost surely and both second moments are one.
+Thus $|Z_j|=1$ almost surely for each $j$. For any three distinct
+indices, the pair relations give $Y_i=Y_k=-\overline{Y_i}$.
+All $Y_j$ therefore coincide and are purely imaginary. Substituting
+into $|r_j+\sin\alpha_j\,Y_j|=1$ gives $|Y_j|=1$.
+Their zero means make the common sign fair.
+\end{proof}
+
+This identifies the fair two-point law in the stated prescribed-mean regime.
+
+
+For context, a related real rigidity statement for a tight signed
+cycle appears in Tanigawa \cite[Lemma~4.3]{Tanigawa}. At $S=\pi$ the
+successive partial products, with real inner product
+$\Re\E(V\overline W)$, travel from $1$ to $-1$ with angular steps
+$\alpha_j$. The proof above also recovers the pointwise common sign
+and covers $S<\pi$ directly.
+
+\paragraph{Why the third coordinate matters.}
+For two coordinates, taking opposite signs of the two angles gives
+the same absolute defect as taking equal signs. The third coordinate
+fixes the direction of the pair defect in the proof above.
+A coordinate with $r_j=1$ is deterministic after rotation and
+should be removed before counting the active coordinates.
+
+\paragraph{Zero means at or below the threshold.}
+Suppose $S\le\pi$ and discard coordinates with $r_j=1$.
+Rotate each remaining variable with nonzero mean so that its mean is positive real.
+With at most one remaining coordinate the defect vanishes identically.
+Two zero means exhaust the angle budget, leaving the two-variable
+case of Theorem~\ref{thm:equality}. Now suppose $r_1=0$ and all
+the other active means are in $(0,1)$. Assume at least two active
+coordinates in total. Put $B=S-\pi/2\in(0,\pi/2]$ and
+$W=\prod_{j\ge2}Z_j$.
+Since $\Re\E W\ge\cos B$ by Theorem~\ref{thm:profile},
+\[
+ |\E(Z_1 W)|\le \sqrt{1-|\E W|^2}\le\sin B .
+\]
+Equality forces $\E W=\cos B$. With at least three factors in $W$,
+Proposition~\ref{prop:unequal-equality} gives the common fair sign
+for those factors. With two, the three-moment calculation before
+Theorem~\ref{thm:equality} gives the same conclusion. With just one factor, $\cos B>0$ since its mean is positive.
+In this last case, equality in Cauchy--Schwarz and both variance bounds gives
+$|W|=|Z_1|=1$ and $W-\cos B=b\overline{Z_1}$ with $|b|=\sin B$.
+Thus $\Re W=\cos B$ and the real mean makes the sign fair.
+In every case $W=e^{i\varepsilon B}$, so equality requires
+$|\E(\varepsilon Z_1)|=1$. Hence $Z_1$ is a fixed rotation of
+$e^{i\varepsilon\pi/2}$. Conversely any such rotation gives equality
+and preserves the zero mean.
+
+\subsection{Returning to a fixed distribution}\label{sec:law}
+Two questions are distinct. Is $D_d(P)=C_d$? Is there a finite
+frequency with $g_P(t)=D_d(P)$? We first characterize the top level,
+then give a test for attainment at any positive level.
+
+\subsubsection*{Which laws have the largest supremum?}
+For $d=2$, $D_2=1$ precisely when there are frequencies along which
+both marginal moduli tend to zero and the joint modulus tends to one.
+Indeed, Cauchy--Schwarz gives $g_P^2\le(1-r_1^2)(1-r_2^2)$ and
+$\big|g_P-|\varphi_P|\big|\le r_1r_2$.
+For $d\ge3$ only the moduli of the mixed characteristic-function
+values on the edges are needed. We first use the relative phase of the first two root harmonics.
+We then give a test using only moduli.
+Take a spanning tree $T$ on the blocks
+and root it at block 1. Put $c=c_d=\cos\theta_d$ and take
+$a=\overline{\E Z_1}/|\E Z_1|$ if $\E Z_1\ne0$ and $a=1$ otherwise.
+The cost at the root and on an edge is
+\begin{align*}
+ A&=\E(\Re(aZ_1)-c)^2
+    =\tfrac12(1+\Re(a^2\varphi_1(2t_1)))-2c|\varphi_1(t_1)|+c^2,\\
+ E_{jk}&=\min_{|b|=1}\E|Z_j-bZ_k|^2
+       =2(1-|\varphi_{jk}(t_j,-t_k)|).
+\end{align*}
+Here $\varphi_1=\varphi_{P_1}$ and $\varphi_{jk}=\varphi_{P_{jk}}$
+abbreviate the marginal and pairwise characteristic functions. Write $B_T=A+\sum_{jk\in T}E_{jk}$.
+Thus two evaluations at the root and one modulus on each edge suffice.
+When $\E Z_1=0$, Jensen's inequality gives $A\ge c^2>0$.
+Hence the mean stays nonzero for all sufficiently large indices
+along a sequence with $B_T\to0$.
+
+For a fixed distribution a sequence of frequencies may approach the extremal
+value without attaining it. A spanning tree provides a minimal connected set
+of pairwise comparisons; compactness of the phase laws transfers the
+equality characterization to such sequences.
+
+\begin{theorem}[Pairwise detection of the top level]\label{thm:pairtest}
+For $d\ge3$ and every sequence $t_n$,
+\[
+ g_P(t_n)\longrightarrow C_d
+       \quad\Longleftrightarrow\quad B_T(t_n)\longrightarrow0.
+\]
+Thus $D_d(P)=C_d$ exactly when $\inf_t B_T(t)=0$. A frequency gives
+$C_d$ exactly when $B_T(t)=0$.
+\end{theorem}
+\begin{proof}
+Suppose the defect tends to $C_d$. From any subsequence of phase laws
+on the compact torus we can extract a weakly convergent subsequence.
+The limit has defect $C_d$. By Theorem~\ref{thm:equality} its first
+mean has modulus $c>0$, so the root rotation is continuous there.
+The common sign gives zero root cost and constant phase ratios on the
+edges. This proves necessity along the full sequence.
+
+Conversely, rotate the root to $aZ_1$. Working away from it, rotate
+each child by a constant phase minimizing its mean square distance
+from its rotated parent. These rotations preserve the defect modulus.
+The $L^2$ distance to the root is bounded by the sum of $\sqrt{E_{jk}}$
+along the path. If $B_T\to0$, every limiting law of the rotated phases
+therefore has identical coordinates with real part $c$. The root has
+real mean, so the two possible imaginary parts are equally likely.
+This gives defect $C_d$ by Theorem~\ref{thm:equality}. Constant
+sequences give the assertion at a single frequency.
+\end{proof}
+
+\paragraph{A test using only moduli.}
+The conclusions of Theorem~\ref{thm:pairtest} remain valid if $A$
+in $B_T$ is replaced by
+\[
+ A_{\rm mod}=(h_1-c)^2+\E[(1-Y)(Y-b)^2],\qquad
+ b=2c^2-1,\quad h_j=|\varphi_1(jt_1)|\quad(j=1,2,3),
+\]
+where $Y=\Re(Z_1\overline{Z'_1})$ for an independent copy $Z'_1$.
+Indeed, $\E T_j(Y)=h_j^2$ for the Chebyshev polynomial $T_j$, so
+\[
+ \E[(1-Y)(Y-b)^2]
+ =-\frac{3h_1^2+h_3^2}{4}
+  +(1+2b)\frac{1+h_2^2}{2}-(2b+b^2)h_1^2+b^2 .
+\]
+To see why this works, suppose $A_{\rm mod}=0$. By independence
+and continuity every pair of support points differs in argument by
+$0$ or $\pm2\theta_d$ modulo $2\pi$. Three distinct points would
+rotate to $1,e^{2i\theta_d},e^{-2i\theta_d}$, impossible since
+$0<\theta_d<\pi/3$. A singleton is excluded by $h_1=c<1$.
+For masses $u,1-u$ on the two points,
+$c^2=1-4u(1-u)\sin^2\theta_d$ forces $u=1/2$.
+Each zero edge cost fixes a phase ratio almost surely. Connectivity
+and Theorem~\ref{thm:equality} now identify exactly the laws of
+maximal defect. Conversely those laws give zero cost. The continuous nonnegative
+functions $C_d-g$ and $A_{\rm mod}+\sum_{jk\in T}E_{jk}$ on the compact
+space of phase laws have the same zero set. Thus one tends to zero
+along a sequence if and only if the other does.
+
+For $d\ge4$ even $(h_1-c)^2+(h_2-b)^2$ suffices. Here $b>0$.
+At zero cost rotate $Z_1$ to $V$ with $\E V=c$. Then
+\[
+ b\le 2\E[(\Re V)^2]-1=\Re\E V^2\le|\E V^2|=b.
+\]
+Thus $\Re V=c$ almost surely and the two masses are equal.
+The converse and the compactness argument are unchanged.
+In dimension three let all coordinates equal a phase with values
+$1,-1,i,-i$ and respective probabilities
+$1/3+1/(2\sqrt3),1/3-1/(2\sqrt3),1/6,1/6$.
+Here $h_1=1/\sqrt3$, $h_2=1/3$ and every edge cost vanishes.
+These moduli agree with the extremal ones, yet the defect is
+$2/(3\sqrt3)<C_3$. Thus the first two root moduli together with
+the edge moduli do not decide whether a given frequency attains $C_3$.
+The test is qualitative.
+
+
+Connectivity is necessary if we only observe pairwise laws on a graph.
+For a disconnected graph, partition the vertices into two nonempty
+sets with no edge between them. Compare one shared fair sign with
+two independent fair signs, one shared within each set. All observed
+laws agree. The second law has a maximum by periodicity, but the
+independent sets cannot share the nonconstant phase required for
+equality.
+
+For $d\ge3$, even all pairs can fail to determine lower values.
+Independent fair signs and uniform signs with product $+1$ have
+identical proper marginals. The latter law has density $1+\prod_j X_j$ relative to
+the former, hence defect $|\prod_j\sin t_j|$. Mixing them realizes
+every value in $[0,1]$ with the same proper marginals.
+
+\paragraph{Finite support does not guarantee attainment.}
+Let every block equal the same variable with values
+$0,1,\sqrt2,\sqrt3$ and probabilities $1/2,1/6,1/6,1/6$, respectively.
+By rational independence of $1,\sqrt2,\sqrt3$ and Kronecker's
+approximation theorem, a common real frequency can bring the last
+three phases simultaneously as close to $e^{2i\theta_d}$ as desired.
+This gives $D_d=C_d$ for $d\ge3$, and also for $d=2$ with
+$\theta_2=\pi/2$. For equality the last three phases in each block
+would have to agree, by Theorem~\ref{thm:equality} (for $d=2$ use
+the zero mean and equality in the triangle inequality).
+Both $t_j(\sqrt2-1)$ and $t_j(\sqrt3-1)$ would be multiples of
+$2\pi$. Their irrational ratio forces $t_j=0$, a contradiction.
+
+In fact, hold the marginals fixed. Let each block have the law of
+$(U,V)$, with $U$ a fair sign independent of the four-point variable
+$V$ just constructed. Compare $(U,V_j)$ with $(U_j,V)$, using
+independent copies for the indexed variables, independent also of
+the shared one. In either case the complex defect $\Delta$ of the shared variable
+is multiplied by the product of the characteristic functions of the independent coordinates.
+For $g=|\Delta|$ the factor is the product of their moduli. This factor is at most one and equals
+one at zero frequencies in those coordinates. Both laws have supremum
+$C_d$, attained only in the first case. Mixing each law with the same
+product law as in Section~\ref{sec:intro} gives the same distinction
+at every prescribed level in $(0,C_d]$.
+
+\paragraph{A dual formula when one marginal is a fair sign.}
+Fix both marginal laws. Let $S$ be a fair sign, let $Y$ have any
+law $\nu$ on $\mathbb R^m$, and write $\Pi$ for the set of their
+couplings. Put $U_t(y)=e^{i\langle t,y\rangle}$ and
+$f_{t,w}(y)=\Re(wU_t(y))$. Then
+\[
+ \sup_{P\in\Pi}D_2(P)
+ =\sup_{t\in\mathbb R^m,\,|w|=1}
+      \min_{a\in\mathbb R}\int|f_{t,w}(y)-a|\,d\nu(y).
+\]
+Indeed $\Delta_P(s,t)=i\sin s\,\E_P[S U_t(Y)]$. Optimize first
+over $s$, then take real projections to recover the modulus.
+For fixed $t,w$ write $f=f_{t,w}$. Since $\E_P S=0$,
+\[
+ \E_P[S f(Y)]=\E_P[S(f(Y)-a)]\le\int|f-a|\,d\nu .
+\]
+Choose a median $a$ of $f(Y)$. Set $S=1$ above the median and
+$S=-1$ below it. On the median level split the mass to make
+$\Pr(S=1)=1/2$. Both strict sides have mass at most $1/2$, so
+this is possible and gives equality. Conversely, equality forces
+these signs off the median level. Thus the inner problem has an
+optimizer for each projection. The coupling may depend on $t,w$.
+
+An atom at $y_0$ of mass $p\ge1/2$ gives the median $f(y_0)$
+for every projection, so $D_2(P)\le2(1-p)$. In fact, with
+$q_\pm=P(Y\ne y_0,S=\pm1)$,
+\[
+ D_2(P)\le 2(1-p)-2\min(q_+,q_-).
+\]
+To see this, subtract $U_t(y_0)$ inside the correlation. The
+contribution off the atom has modulus at most
+$q_++q_-+|q_+-q_-|$. Thus a law with $D_2(P)=2(1-p)$ must
+assign a constant sign off the atom, even if the supremum is
+not attained at any finite frequency.
+This condition is not sufficient. Take $Y=0,1,2$ with probabilities
+$1/2,1/4,1/4$ and let $S=-1$ at zero and $S=1$ elsewhere.
+With $z=e^{it}$ and $x=\cos t$, factoring $z+z^2-2=(z-1)(z+2)$ gives
+\[
+ |\E_P[S e^{itY}]|^2=\frac{|z+z^2-2|^2}{16}
+ =\frac{(2-2x)(5+4x)}{16}
+ =\left(\frac{9\sqrt2}{16}\right)^2-\frac12\left(x+\frac18\right)^2 .
+\]
+Thus $D_2(P)=9\sqrt2/16<1$, attained at
+$(s,t)=(\pi/2,\arccos(-1/8))$.
+
+\subsubsection*{Attainment and the initial cost of smoothing}
+Independent additive noises, independent also of $X$, multiply
+the complex discrepancy by the product of their characteristic
+functions. Thus they cannot increase $D_d$. Even if a multiplier
+has modulus below one away from the origin, the supremum requires
+care at infinity. Gaussian noise gives a particularly direct test.
+
+When a positive supremum is not attained, every maximizing sequence
+escapes to infinity. Gaussian smoothing penalizes the squared frequency
+norm, so the initial loss detects whether a bounded maximizing sequence
+exists.
+
+\begin{proposition}[An attainment test]\label{prop:attain}
+Let $G$ be a standard Gaussian vector independent of $X$, and set
+$L(s)=D_d(X+\sqrt{s}\,G)$ for $s\ge0$. If $D=L(0)>0$, then
+\[
+ \lim_{s\downarrow0}\frac{D-L(s)}s
+ =\frac D2\min\{\|t\|^2:g_P(t)=D\},
+ \qquad \min\varnothing=+\infty .
+\]
+\end{proposition}
+\begin{proof}
+Let $b_jt$ retain block $j$ of $t$ and set all other blocks to zero.
+Then $\varphi_{P_j}(t_j)=\varphi_P(b_jt)$ and
+$\sum_j\|b_jt\|^2=\|t\|^2$. Thus the joint characteristic function
+and the product of the marginal ones acquire the same Gaussian factor.
+For $s>0$ the maximum of $e^{-s\|t\|^2/2}g_P(t)$ is positive and
+attained, since the product tends to zero at infinity. Let $t_s$
+be a maximizer. Testing fixed frequencies gives $L(s)\to D$ and
+$g_P(t_s)\to D$. For any original maximizer $t_*$,
+\[
+ D(1-e^{-s\|t_s\|^2/2})\le D-L(s)
+        \le D(1-e^{-s\|t_*\|^2/2}).
+\]
+In this case $\|t_s\|\le\|t_*\|$ and every cluster point maximizes
+$g_P$. The least maximizing radius exists by closedness and the
+two bounds give the formula. If no maximizer exists then
+$\|t_s\|\to\infty$. In the lower bound first replace $\|t_s\|$ by
+any fixed radius for all sufficiently small $s$, then let that
+radius increase.
+\end{proof}
+
+The test identifies attainment through the initial smoothing loss, rather
+than from the value of the unsmoothed supremum alone.
+
+
+\subsubsection*{What weak convergence can hide}
+Weak convergence controls each fixed frequency but not the moving
+frequencies in a supremum. The upper endpoint can therefore be tested with
+increasingly fine perturbations of the original law.
+
+\begin{proposition}\label{prop:weak}
+For fixed positive block dimensions and any $P$, the possible
+limits of $D_d(P_n)$ along $P_n\Rightarrow P$ form $[D_d(P),C_d]$.
+\end{proposition}
+\begin{proof}
+Each fixed frequency gives the lower bound in the limit. To realize
+the upper endpoint, take a fair sign $\varepsilon$ independent of
+$X$. Round the first scalar coordinate of every block to the nearest
+point of $(2\pi\mathbb Z+\varepsilon\theta_d)/n$. Each displacement
+is at most $\pi/n$. At frequency $n$ in each of these directions
+the phases realize the common sign, giving $C_d$. Write $R_n$ for
+the resulting law. Along $(1-u)P+uR_n$ the joint and marginal
+characteristic functions are uniformly Lipschitz in $u$ with
+constant two. Telescoping the product makes the supremum
+$2(d+1)$-Lipschitz in $u$. For each $n$ we can therefore choose
+$u_n$ giving any prescribed level in $[D_d(P),C_d]$ exactly.
+All such mixtures converge weakly to $P$.
+\end{proof}
+
+The interval describes the full loss of continuity when the marginals are
+free.
+
+Consequently, on the space of all laws the points of weak continuity
+of $D_d$ are exactly those with $D_d(P)=C_d$. In particular, for
+$d\ge3$ the tree test also decides continuity at $P$.
+
+\subsubsection*{Weak limits with fixed marginals}
+The rounding construction can change the marginals. Fix their laws
+and write $\Pi$ for the resulting set of couplings. For $P,Q\in\Pi$,
+\[
+ |D_d(P)-D_d(Q)|\le 2d_{\rm TV}(P,Q),\qquad
+ d_{\rm TV}(P,Q)=\sup_{A\ {\rm Borel}}|P(A)-Q(A)|.
+\]
+Indeed the marginal product cancels and the joint character has
+modulus one. The constant is sharp already for two fair signs.
+The common sign and the independent pair have defects $1$ and $0$
+and distance $1/2$. If every marginal is purely atomic, weak
+convergence in $\Pi$ implies convergence in total variation.
+Choose a finite set of atoms in each block so that their product
+has mass at least $1-\eta$ under every coupling. Extend the indicator
+of each subset of this finite grid to a continuous $[0,1]$-valued
+test. There are finitely many tests, and replacing any event by the
+test for its intersection with the grid costs at most $\eta$ per law.
+
+More generally, let $M_\Pi(P)$ be the supremum of the limits of
+$D_d(P_n)$ along $P_n\in\Pi$ converging weakly to $P$. These limits
+form exactly $[D_d(P),M_\Pi(P)]$. The lower bound follows by testing
+fixed frequencies. The set of limits is closed by diagonal selection
+in a metric for weak convergence, so its upper endpoint belongs to it.
+Along each segment from $P$ to $P_n$ the bound above gives continuity.
+Selecting intermediate values on these segments preserves both the
+marginals and the weak limit.
+
+The upper endpoint can be computed without optimizing over sequences
+of couplings. For each block, retain the original coordinate together
+with its phase. Let
+\[
+ G_j(u)=\mathcal L_{P_j}\big(X_j,e^{i\langle u,X_j\rangle}\big),
+ \qquad \mathcal G_j=\overline{\{G_j(u):u\in\mathbb R^{m_j}\}}^{\,w},
+\]
+where the closure is for weak convergence of probability laws on
+$\mathbb R^{m_j}\times\T$. Let $\Gamma(P)$ be the set of laws
+$\gamma$ of $(X,Z)$ with $X\sim P$, $Z\in\T^d$ and
+$\mathcal L_\gamma(X_j,Z_j)\in\mathcal G_j$ for every $j$.
+
+Keeping the marginals fixed removes the freedom to perturb their atoms
+independently. The limiting phase graphs retain both the original
+coordinates and the available phase motion, so their couplings are the
+natural feasible objects.
+
+\begin{proposition}[Phase graphs at fixed marginals]\label{prop:fixed-graphs}
+For every $P\in\Pi$,
+\[
+ M_\Pi(P)=\max_{\gamma\in\Gamma(P)}
+ \left|\E_\gamma\prod_{j=1}^d Z_j-\prod_{j=1}^d\E_\gamma Z_j\right|.
+\]
+In particular, $D_d$ is weakly continuous at $P$ within $\Pi$ if
+and only if this maximum is $D_d(P)$.
+\end{proposition}
+\begin{proof}
+The zero frequencies give a feasible law. The set $\Gamma(P)$ is
+weakly closed and tight since $P$ is fixed and $\T^d$ is compact.
+The maximum thus exists by continuity of the phase integrals.
+
+Let $P_n\in\Pi$ converge weakly to $P$. Pass to a subsequence
+realizing $\limsup_n D_d(P_n)$ and choose frequencies within $1/n$
+of the supremum in value. The joint laws of the observations and
+their phases are tight. Any subsequential limit belongs to $\Gamma(P)$
+and its phase discrepancy equals this upper limit.
+
+For the converse take a maximizer $\gamma$ and, for each $j$, choose
+$G_j(u_{j,n})$ converging weakly to the $(X_j,Z_j)$-marginal of
+$\gamma$. The spaces are Polish, so the Skorokhod representation
+theorem gives couplings of the limiting pair and the approximating
+pair in which their distance tends to zero in probability. Disintegrate
+each coupling given the limiting pair. Starting from $(X,Z)\sim\gamma$,
+apply the resulting kernels independently conditional on $(X,Z)$,
+each using only $(X_j,Z_j)$. This gives
+$(X^{(n)},Z^{(n)})\to(X,Z)$ in probability. The law of $X^{(n)}$
+lies in $\Pi$ and, simultaneously for all $j$,
+\[
+ Z_j^{(n)}=e^{i\langle u_{j,n},X_j^{(n)}\rangle}\quad
+ \text{almost surely}.
+\]
+At these frequencies the discrepancy tends to the maximum. The upper
+bound just proved gives convergence of the suprema. The continuity
+criterion follows from the interval of limits and boundedness of $D_d$.
+\end{proof}
+
+The phase-graph formula provides the starting point for an explicit fixed-
+marginal example.
+
+
+The freedom to move $X^{(n)}$ while keeping its marginals is essential.
+With the joint law fixed throughout, one would have to approximate all
+the phase graphs simultaneously on that law.
+
+A binary coordinate has only one conditional weight to allocate. Decay of
+the other marginal characteristic function supplies asymptotically uniform
+phase, reducing the maximal defect to a conditional allocation on a circle.
+
+\begin{proposition}[A binary block]\label{prop:binary-limit}
+Let $P$ be the law of $(S,Y)$, where $S\in\{-1,1\}$,
+$p=\Pr(S=1)$, $Y\sim\nu$ on $\mathbb R^m$ and
+$q(y)=\Pr(S=1\mid Y=y)$. Assume that $\nu$ is a Rajchman law,
+meaning that $\varphi_\nu(t)\to0$ as $\|t\|\to\infty$.
+For the class $\Pi$ with these two marginals,
+\[
+ M_\Pi(P)=\max\left\{D_2(P),\,
+       \frac2\pi\int\sin(\pi q(y))\,d\nu(y)\right\}.
+\]
+For any prescribed sequence $\|t_n\|\to\infty$, the second term is
+the limit of $g_{P_n}(\pi/2,t_n)$ for a sequence $P_n\in\Pi$
+converging weakly to $P$.
+\end{proposition}
+\begin{proof}
+For $p=0,1$ the sign is constant and both terms vanish. Assume
+$0<p<1$ and choose a Borel version of $q$ with values in $[0,1]$.
+With $U_t(y)=e^{i\langle t,y\rangle}$, expansion of $e^{isS}$ gives
+\[
+ \Delta_P(s,t)=2i\sin s\int (q(y)-p)U_t(y)\,d\nu(y).
+\]
+
+We first describe the limiting phase of $Y$. For any $f\in L^1(\nu)$
+and nonzero integer $k$,
+\[
+ \int f(y)U_{t_n}(y)^k\,d\nu(y)\longrightarrow 0.
+\]
+For $f=U_a$ this is the Rajchman assumption at $a+kt_n$. The
+linear span of the characters is dense in $L^1(\nu)$, since any
+annihilator in $L^\infty(\nu)$ would give a finite measure with
+identically zero Fourier transform. Approximation proves the claim.
+It follows that
+\[
+ (Y,q(Y),U_{t_n}(Y))\ \Rightarrow\ (Y,q(Y),U),
+\]
+where $U$ is uniform on $\T$ and independent of $Y$. Indeed the laws
+are tight, and testing the first two coordinates by bounded continuous
+functions and the last by all integer powers determines every
+subsequential limit.
+For fixed $u\ne0$ and $t_n=nu$, this joint limit also follows from
+the arbitrary functions principle \cite[Proposition~1]{Bouleau2007}
+applied to $\langle u,Y\rangle/(2\pi)$ with auxiliary vector
+$(Y,q(Y))$. The argument above allows the direction to vary.
+
+Thus the only extra law in the graph closure for $Y$ is the product
+of $\nu$ and uniform measure on $\T$. Bounded frequency sequences
+have convergent subsequences, and the graph family for $S$ is already
+compact by periodicity. Ordinary graphs in
+Proposition~\ref{prop:fixed-graphs} give at most $D_2(P)$. For the
+extra law, the phase $U$ is uniform given $Y$, but can depend on $S$.
+Maximizing over the sign frequency gives
+$2|\E[\mathbf1_{\{S=1\}}U]|$. Rotate $U$ by a constant so this
+expectation is real and nonnegative. At $Y=y$ the conditional chance
+of $S=1$ given $U$ is a function in $[0,1]$ of mean $q(y)$. Its
+integral against $\Re U$ is maximized by the indicator of the arc
+$\Re U>\cos(\pi q(y))$. To see this, subtract the threshold from
+the integrand. The indicator then gives the largest product pointwise.
+The integral on that arc is $\sin(\pi q(y))/\pi$, giving the upper
+bound.
+
+To realize this contribution at the prescribed frequencies, set
+\[
+ b_n(y)=\mathbf1_{\{\Re U_{t_n}(y)>\cos(\pi q(y))\}},
+ \qquad p_n=\int b_n\,d\nu .
+\]
+The boundary of the arc has zero conditional uniform mass even
+when $q(y)$ is zero or one. The joint convergence above therefore gives
+\[
+ b_n\nu\Rightarrow q\nu,\qquad p_n\to p,\qquad
+ \int b_n U_{t_n}\,d\nu\longrightarrow
+ \frac1\pi\int\sin(\pi q)\,d\nu.
+\]
+Here the first convergence is tested against bounded continuous
+functions of $y$. To preserve the sign marginal exactly, put
+\[
+ q_n=\begin{cases}
+       p b_n/p_n,&p_n\ge p,\\[2pt]
+       b_n+(p-p_n)(1-b_n)/(1-p_n),&p_n<p.
+     \end{cases}
+\]
+The active denominator is positive, including at $p_n=0,1$.
+Both formulas give $0\le q_n\le1$ and $\int q_n\,d\nu=p$.
+Since $q_n-b_n$ has constant sign, for any real integrable $f$
+with $\int f\,d\nu=p$,
+\[
+ \int|q_n-b_n|\,d\nu=|p-p_n|
+ =\left|\int(f-b_n)\,d\nu\right|\le\int|f-b_n|\,d\nu.
+\]
+This correction tends to zero, so both limiting integrals are
+unchanged. The law with $Y\sim\nu$ and conditional sign probability
+$q_n$ belongs to $\Pi$ and converges weakly to $P$. Its discrepancy
+at $(\pi/2,t_n)$ has the claimed limiting modulus because
+$\varphi_\nu(t_n)\to0$. Testing fixed frequencies also gives the
+lower bound $D_2(P)$ for the lower limit of its suprema. This proves
+the formula.
+\end{proof}
+
+This computes the limiting range in a model where the fixed-marginal
+restriction is explicit.
+
+
+For example, let $P$ be the law of an independent fair sign and
+a uniform variable on $[0,1]$. Then $D_2(P)=0$ and $q=1/2$ almost
+everywhere. The uniform law is Rajchman since
+$|\int_0^1 e^{ity}\,dy|\le2/|t|$ for $t\ne0$.
+With both marginals fixed, Proposition~\ref{prop:binary-limit}
+gives $M_\Pi(P)=2/\pi$, so the limits of $D_2(P_n)$ as
+$P_n\Rightarrow P$ fill $[0,2/\pi]$. Allowing arbitrary approximating
+laws on $\mathbb R^2$ with the same weak limit $P$ gives $[0,1]$
+by Proposition~\ref{prop:weak}.
+
+\section{The shape of the continuous profile}\label{sec:curvature}
+The envelope formula determines curvature, but its two terms have
+opposite signs. A change of variables isolates the sign in one scalar
+quantity. The only range split will be at $p=3$, where the optimizer
+is explicit:
+\[
+ \theta_3=\arctan\sqrt2,\qquad
+ \sin\theta_3=\sqrt{2/3},\qquad \cos\theta_3=1/\sqrt3.
+\]
+
+For this section write, at $\theta=\theta_p$,
+\[
+ s=\sin\theta,\quad c=\cos\theta,\quad T=\tan\theta,\quad
+ L=-\log c,\quad b=L/\theta,\quad y=s-bc,\quad
+ \delta=\pi-p\theta.
+\]
+The functions
+\[
+ h(\theta)=y/\theta,\qquad U(\theta)=\theta h(\theta)^2,
+ \qquad V(\theta)=\frac{L^2}{\theta^2\tan\theta}
+\]
+will be used before restricting to the stationary branch.
+
+Differentiating the optimized scalar profile produces several competing
+trigonometric terms. The following inequalities control those terms
+separately before they are combined into one curvature test.
+
+\begin{lemma}[Two angular estimates]\label{lem:angular}
+For $0<\theta<\pi/2$,
+\[
+ h>\tfrac12,\quad h'>0,\quad U'>\tfrac14,\qquad
+ V<\tfrac{\theta}{4},\quad b\le T/2.
+\]
+\end{lemma}
+\begin{proof}
+Let $a(\theta)=\theta\sin\theta-\cos\theta\,L=\theta^2h(\theta)$.
+It satisfies $a(0)=a'(0)=0$, $a''(0)=1$, and
+\[
+ a'''=\sin\theta(T^2-L)+\cos\theta(T-\theta)>0.
+\]
+Indeed, $T>\theta$, and $(T^2-L)'=T(1+2T^2)>0$.
+Thus
+\[
+ h(\theta)=\int_0^1(1-t)a''(t\theta)\,dt>\tfrac12,\qquad h'>0,
+\]
+and $U'=h^2+2\theta hh'>1/4$.
+Convexity of $\tan$ gives
+$L=\int_0^\theta\tan t\,dt\le\theta T/2$.
+
+To control $V$, set $Q=\theta T-4b^2$ and define
+\[
+ \rho(\theta)=\sin\theta-\theta\cos\theta,\qquad
+ J(\theta)=\theta^2+\theta\sin\theta\cos\theta-2\sin^2\theta.
+\]
+Since $\rho(0)=0$ and $\rho'=\theta\sin\theta>0$, one has $\rho>0$.
+Moreover $J(0)=J'(0)=0$ and
+$J''=4\sin\theta\,\rho>0$, so $J>0$.
+Using $b'=(T-b)/\theta$ and $(2b-T)^2\ge0$ gives
+\[
+ Q'=T+\theta\sec^2\theta-\frac{8b(T-b)}\theta
+ \ge T+\theta\sec^2\theta-\frac{2T^2}\theta
+ =\frac{J}{\theta\cos^2\theta}>0.
+\]
+Finally $L(0)=L'(0)=0$ implies $b\to0$ and $Q\to0$ as
+$\theta\downarrow0$. Thus $Q>0$, or
+$V=b^2/T<\theta/4$, on the full asserted interval.
+\end{proof}
+
+They supply the estimates on the angular factors needed to determine the
+sign of the curvature.
+
+
+The angle changes with the continuous parameter, so a derivative at a fixed
+angle is not the curvature of the optimum. Eliminating the angle derivative
+by stationarity gives a scalar test for the sign of the second derivative.
+
+\begin{proposition}[A scalar curvature test]\label{prop:curvature}
+Define
+\[
+ \Psi(p)=(\pi-\delta)U(\theta)+\tan\delta\,V(\theta)
+        =py^2+\frac{c^p}{\cos\delta}\,b^2.
+\]
+Then
+\begin{equation}\label{eq:curvature}
+ C''(p)=\frac{c^p\cos\delta\,\theta^2}{c^2 D}\,[\Psi(p)-1],
+ \qquad
+ D=p\cos\delta+c^p-(p-1)c^pT^2>0.
+\end{equation}
+In particular, $C''(p)$ and $\Psi(p)-1$ have the same sign.
+\end{proposition}
+\begin{proof}
+Differentiating the stationary value gives
+\[
+ C''=F_{pp}+\frac{F_{p\theta}^2}{-F_{\theta\theta}}.
+\]
+At the stationary point,
+\[
+ F_{pp}=c^pL^2-\theta^2\cos\delta,\qquad
+ F_{p\theta}=p(c^pTL-\theta\cos\delta),\qquad
+ -F_{\theta\theta}=pD.
+\]
+The last quantity is positive by Theorem~\ref{thm:continuous}.
+Substitution and $\sin\delta=sc^{p-1}$ give
+\eqref{eq:curvature}. The alternative expression for $\Psi$
+uses $\tan\delta\,\cot\theta=c^p/\cos\delta$.
+\end{proof}
+
+The inflection problem now reduces to controlling this one scalar along the
+stationary branch.
+
+
+The scalar curvature test still allows a change of sign near the left
+endpoint. The aim is to isolate that transition and exclude a second
+crossing using the angular estimates and the stationary relation.
+
+\begin{theorem}[Exactly one inflection for $p>2$]\label{thm:inflection}
+On the interval $(2,\infty)$ there is exactly one $p_0\in(2,3)$
+such that $C''(p_0)=0$.
+Moreover,
+\[
+ C''(p)>0\quad(2<p<p_0),\qquad
+ C''(p)<0\quad(p>p_0).
+\]
+\end{theorem}
+\begin{proof}
+We first exclude the whole range $p\ge3$.
+By monotonicity, $\theta\le\theta_3<1$ and $\theta_3<\pi/3$.
+For $\theta_3<1$, the elementary Taylor bound
+$\cos1<1-\frac12+\frac1{24}=13/24<1/\sqrt3$ suffices.
+Lemma~\ref{lem:angular} therefore gives
+\[
+ py^2=p\theta^2h(\theta)^2<\pi h(\pi/3)^2.
+\]
+Now
+\[
+ h(\pi/3)=\frac{3\sqrt3}{2\pi}-\frac{9\log2}{2\pi^2}
+ <\frac{3\sqrt3}{2\pi}-\frac3{\pi^2}.
+\]
+Here $\log2>2/3$ follows by integrating the strictly convex function
+$1/t$ on $[1,2]$ and comparing it with its midpoint value.
+With $x=2/(\sqrt3\pi)\in(0,1)$, the last square satisfies
+\[
+ \pi h(\pi/3)^2
+ <\frac{27\sqrt3}{8}x(1-x)^2
+ \le\frac{\sqrt3}{2},
+\]
+using the elementary maximum $x(1-x)^2\le4/27$ on $[0,1]$.
+The other part of $\Psi$ obeys
+\[
+ \frac{c^p}{\cos\delta}b^2
+ \le \frac{c^{p-2}s^2}{2\sqrt3}
+ \le \frac{c(1-c^2)}{2\sqrt3}\le\frac19.
+\]
+The last maximum is attained at $c=1/\sqrt3$.
+Thus
+\begin{equation}\label{eq:uppercurvature}
+ \Psi(p)<\frac{\sqrt3}{2}+\frac19<1,\qquad p\ge3.
+\end{equation}
+
+It remains to show a single crossing on $(2,3)$.
+Here $\theta>\theta_3>\pi/4$, so $sc\le\sqrt2/3$.
+Since $\sin\delta<sc$, we obtain
+\begin{equation}\label{eq:deltabounds}
+ \frac{\tan\delta}{sc}\le\frac3{\sqrt7},
+ \qquad \tan^2\delta\le\frac27.
+\end{equation}
+Regard $\delta$ as a function of $\theta$ along the stationary branch,
+and let a dot denote this derivative. Logarithmic differentiation of
+$\sin\delta=sc^{p-1}$, with $p=(\pi-\delta)/\theta$, gives
+\[
+ \dot\delta=\frac{1-psy}{sc(\cot\delta-b)}.
+\]
+The denominator is positive because
+$H_p=-\theta\cos\delta+L\sin\delta<0$ in the proof of
+Theorem~\ref{thm:continuous}, equivalently $b\tan\delta<1$.
+The numerator is negative because
+\[
+ psy=(\pi-\delta)s h
+ >\frac{5\pi}{6}\frac45\frac12=\frac\pi3>1.
+\]
+Finally $p'(\theta)=-(p+\dot\delta)/\theta<0$, so
+\[
+ -p<\dot\delta<0.
+\]
+
+Differentiating $V=b^2c/s$ gives
+\[
+ sc\,V'=\frac{2b(T-b)c^2}{\theta}-V\ge -V.
+\]
+Consequently, by Lemma~\ref{lem:angular} and \eqref{eq:deltabounds},
+\[
+ \tan\delta\,V'>-\frac{3\theta}{4\sqrt7},\qquad
+ \sec^2\delta\,V-U<\frac{\theta}{4}\tan^2\delta
+ \le\frac{\theta}{14}.
+\]
+Combining these inequalities, without splitting at another angle,
+yields
+\begin{align*}
+ \frac{d\Psi}{d\theta}
+ &=(\pi-\delta)U'+\tan\delta\,V'
+       +\dot\delta(\sec^2\delta\,V-U)\\
+ &>\frac{\pi-\delta}{4}-\frac{3\theta}{4\sqrt7}
+       -\frac{p\theta}{14}\\
+ &=\frac5{28}(\pi-\delta)-\frac{3\theta}{4\sqrt7}\\
+ &>\pi\left(\frac{25}{168}-\frac3{8\sqrt7}\right)>0.
+\end{align*}
+The final sign is the elementary inequality $25\sqrt7>63$.
+Since $\theta_p$ decreases, $\Psi(p)$ decreases strictly on $(2,3)$.
+
+For the lower-end limit put $x=\pi/2-\theta_p$ and
+$\varepsilon=p-2$. The already proved inequalities $0<\delta_p<x$
+and the identity $\delta_p=px-\pi\varepsilon/2$ give directly
+\[
+ \frac{\pi\varepsilon}{2p}<x<
+ \frac{\pi\varepsilon}{2(p-1)}.
+\]
+Hence $\theta_p\to\pi/2$ as $p\downarrow2$.
+Now $c\log c\to0$, $y\to1$, and
+$0\le c^pL^2\le c^2L^2\to0$, so $\Psi(p)\to2$.
+Together with \eqref{eq:uppercurvature}, this proves exactly one
+crossing. Formula~\eqref{eq:curvature} supplies the asserted signs.
+\end{proof}
+
+This controls continuous curvature without assuming it is negative all the
+way down to the endpoint.
+
+
+The cutoff $3$ is dictated by the explicit optimizer $\theta_3$,
+not by a decimal estimate of the inflection point.
+The intermediate constants in the proof are only bounds for
+angular quantities; they are not additional sharp constants of the theory.
+
+The integer problem requires strict discrete concavity, not concavity at
+every real parameter. The continuous sign result handles the later
+differences; the first difference must be checked separately.
+
+\begin{corollary}[Strict discrete concavity]\label{cor:discrete}
+For all integers $d\ge2$,
+\[
+ C_{d+2}-2C_{d+1}+C_d<0.
+\]
+\end{corollary}
+\begin{proof}
+For $d\ge3$, the mean value theorem gives points
+$\xi_0\in(d,d+1)$ and $\xi_1\in(d+1,d+2)$ with
+\[
+ C_{d+1}-C_d=C'(\xi_0),\qquad
+ C_{d+2}-C_{d+1}=C'(\xi_1).
+\]
+Since $C''<0$ on $[3,\infty)$, $C'$ is strictly decreasing
+there, and $\xi_0<\xi_1$ proves the result.
+The remaining case is exact:
+\[
+ C_4-2C_3+C_2=\frac{16}{7}-\frac4{\sqrt3}<0,
+\]
+since $48<49$.
+\end{proof}
+
+The discrete statement follows even though the continuous extension has an
+initial convex region.
+
+
+\section{A finite-dimensional approximation and the two endpoints}
+\label{sec:asymptotics}
+The lower endpoint $\pi/(d+1)$ of the optimizer interval is a
+particularly useful trial point. We write $\beta_d$ for that
+trial angle and $\beta$ for its continuous counterpart. Version~3
+(17 November 2026) denoted these angles by $\alpha_d$ and $\alpha$
+in Propositions~\ref{prop:uniform} and~\ref{prop:asymptotics},
+respectively. At that point the two angles
+$d\theta$ and $\pi-\theta$ coincide. The next proposition measures
+the price of using it instead of the true optimizer.
+
+The simple angle $\pi/(d+1)$ is close to, but not exactly, stationary. Its
+stationarity residual and the curvature of the scalar maximum quantify the
+price of using this explicit trial angle.
+
+\begin{proposition}[A uniform approximation]\label{prop:uniform}
+For every integer $d\ge4$, put
+\[
+ \beta_d=\frac{\pi}{d+1},\qquad
+ \widetilde C_d=\cos\beta_d+\cos^d\beta_d,\qquad
+ \delta_d=\pi-d\theta_d.
+\]
+Then
+\[
+ 0<C_d-\widetilde C_d<\frac{\pi^6}{8d^4},
+ \qquad
+ 0<\beta_d-\delta_d<\frac{\pi^3}{2d^2}.
+\]
+Both uniform coefficients are best possible.
+\end{proposition}
+\begin{proof}
+Write $\beta=\beta_d$ and $g(t)=F(d,t)$. A single curvature estimate
+controls both the displacement and the increase in value.
+For $a=(d-2)/2\ge1$, maximization over $0\le x\le1$ followed by
+Bernoulli's inequality gives
+\[
+ x(1-x)^a\le\frac{2}{d}(1+1/a)^{-a}\le\frac1d.
+\]
+Also $\cos\beta>1-1/d$ since $\pi^2<10$ and $5d<(d+1)^2$.
+For $\beta\le t\le\pi/d$ we have $0\le\pi-dt\le\beta$. Applying
+the preceding estimate with $x=\sin^2 t$ yields
+\[
+ \begin{aligned}
+ -g''(t)&=d^2\cos(\pi-dt)+d\cos^d t
+          -d(d-1)\sin^2t\cos^{d-2}t\\
+        &>d^2-d-(d-1)=(d-1)^2 .
+ \end{aligned}
+\]
+At the trial point,
+\[
+ 0<R:=g'(\beta)=d\sin\beta(1-\cos^{d-1}\beta)
+ <\frac{d(d-1)\beta^3}{2}.
+\]
+Put $h=\theta_d-\beta>0$. Integrating to $g'(\theta_d)=0$ gives
+$h<R/(d-1)^2$. Thus
+\[
+ 0<\beta-\delta_d=dh<\frac{d^2\beta^3}{2(d-1)}
+ <\frac{\pi^3}{2d^2},
+\]
+where $(d-1)(d+1)^3-d^4=2d^3-2d-1>0$. Integrating once more gives
+\[
+ 0<C_d-\widetilde C_d<Rh-\frac{(d-1)^2h^2}{2}
+ \le\frac{R^2}{2(d-1)^2}<\frac{d^2\beta^6}{8}<\frac{\pi^6}{8d^4}.
+\]
+Finally, the independent expansions in Proposition~\ref{prop:asymptotics}
+give $d^4(C_d-\widetilde C_d)\to\pi^6/8$ and
+$d^2(\beta_d-\delta_d)=d^3(\theta_d-\beta_d)\to\pi^3/2$.
+\end{proof}
+
+This gives an approximation with a controlled optimization error rather than
+just a trial lower bound.
+
+
+The two ends of the continuous branch have different scales: the angle is
+small at large parameter and approaches a degenerate endpoint as the
+parameter decreases to two. The stationary relation selects the expansion in
+each scale.
+
+\begin{proposition}[Endpoint expansions]\label{prop:asymptotics}
+As $p\to\infty$, with $\beta=\pi/(p+1)$,
+\begin{align*}
+ \theta_p&=\beta+\frac{\pi^3}{2p^3}+O(p^{-4}),\\
+ C(p)&=\cos\beta+\cos^p\beta+\frac{\pi^6}{8p^4}+O(p^{-5})
+       =2-\frac{\pi^2}{2p}+O(p^{-2}).
+\end{align*}
+As $\varepsilon\downarrow0$,
+\begin{align}
+ C(2+\varepsilon)
+ &=1+\frac{\pi^2}{8}\varepsilon^2
+   +\frac{\pi^2}{4}\varepsilon^3
+       \bigl(\log\varepsilon+\log(\pi/2)-1\bigr)
+   +O(\varepsilon^4\log^2\varepsilon),\label{eq:smallp}\\
+ C'(2+\varepsilon)
+ &=\frac{\pi^2}{4}\varepsilon+
+   O(\varepsilon^2|\log\varepsilon|).\label{eq:smallpprime}
+\end{align}
+Thus the extension $C(p)=1$ for $1<p\le2$ is $C^1$, but not $C^2$,
+at $p=2$.
+\end{proposition}
+\begin{proof}
+For large $p$, the optimizer interval
+$[\beta,\pi/p]$ has length $O(p^{-2})$.
+Uniformly on it,
+\[
+ F_{\theta\theta}=-p^2+O(p),\qquad
+ F_\theta(p,\beta)=\frac{\pi^3}{2p}+O(p^{-2}).
+\]
+The mean value theorem first gives
+$\theta_p-\beta=O(p^{-3})$ and then the displayed angle expansion.
+Taylor's formula between $\beta$ and $\theta_p$ gives
+\[
+ F(p,\theta_p)-F(p,\beta)
+ =\frac{\pi^6}{8p^4}+O(p^{-5}).
+\]
+The asserted uniform bounds follow directly from
+$\theta=O(p^{-1})$, $\pi-p\theta=O(p^{-1})$,
+$\sin t=t+O(t^3)$, and $\log\cos t=-t^2/2+O(t^4)$.
+Expanding the trial value gives the remaining leading term.
+
+At the lower endpoint we localize the optimizer before expanding.
+Put $p=2+\varepsilon$ and $x=\pi/2-\theta_p$.
+The bounds $0<\delta_p<x$ and
+$\delta_p=px-\pi\varepsilon/2$ imply
+\begin{equation}\label{eq:localization}
+ \frac{\pi}{2p}<\frac{x}{\varepsilon}
+             <\frac{\pi}{2(p-1)}.
+\end{equation}
+Hence $u=x/\varepsilon$ stays in a fixed compact subset of $(0,\infty)$.
+Uniform expansion of
+$\sin\delta_p=\cos x\,\sin^{1+\varepsilon}x$ now gives
+\[
+ \frac{\delta_p}{x}
+ =1+\varepsilon\log x+O(\varepsilon^2\log^2\varepsilon+x^2).
+\]
+Since $\delta_p/x=p-\pi/(2u)$, it follows that
+\[
+ u=\frac{\pi}{2}+O(\varepsilon|\log\varepsilon|).
+\]
+This is the needed optimizer scale, obtained from stationarity.
+
+For $\theta=\pi/2-\varepsilon u$, uniformly in that compact interval,
+\begin{align*}
+ F(2+\varepsilon,\theta)
+ ={}&1+\varepsilon^2
+       \left[u^2-\tfrac12(2u-\pi/2)^2\right]\\
+ &+\varepsilon^3
+       \left[u^2\log(\varepsilon u)-u(2u-\pi/2)\right]
+       +O(\varepsilon^4\log^2\varepsilon).
+\end{align*}
+The quadratic bracket is maximized at $u=\pi/2$.
+Inserting the proved localization changes the value only by
+$O(\varepsilon^4\log^2\varepsilon)$ and gives \eqref{eq:smallp}.
+Finally insert the same localization into the exact formula
+\eqref{eq:Cprime} to get \eqref{eq:smallpprime};
+no asymptotic remainder has been differentiated.
+The latter formula proves both the $C^1$ extension and its failure
+to be $C^2$ across the constant branch.
+\end{proof}
+
+The large-parameter expansion can now be substituted into the integer
+extremum.
+
+
+To obtain the next coefficients of the discrete sequence, expansion at the
+trial angle alone is insufficient. The improvement from optimizing the angle
+must be retained at its first nonzero order.
+
+\begin{corollary}[Four-term expansion]\label{cor:asymp}
+As $d\to\infty$, the sharp constants have the expansion
+\begin{equation}\label{eq:four-term}
+\begin{aligned}
+C_d={}&2-\frac{\pi^2}{2d}
++\frac{\pi^2(\pi^2+4)}{8d^2}\\
+&-\frac{\pi^2(\pi^4+28\pi^2+24)}{48d^3}\\
+&+\frac{\pi^2(\pi^6+112\pi^4+624\pi^2+192)}{384d^4}
++O(d^{-5}).
+\end{aligned}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:increment-asymptotic}
+C_{d+1}-C_d
+=\frac{\pi^2}{2d^2}
+ -\frac{\pi^2(\pi^2+6)}{4d^3}+O(d^{-4}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The first-order asymptotic in Proposition~\ref{prop:asymptotics}
+conceals the higher-order terms needed for the increment formula.
+They follow from the same approximating point, with no new
+optimization argument. Put $u=d^{-1}$ and
+$\beta_d=\pi u/(1+u)$. Taylor's formula at zero gives
+\begin{align*}
+\cos\beta_d
+={}&1-\frac{\pi^2}{2}u^2+\pi^2u^3
+ +\left(\frac{\pi^4}{24}-\frac{3\pi^2}{2}\right)u^4+O(u^5),\\
+d\log\cos\beta_d
+={}&-\frac{\pi^2}{2}u+\pi^2u^2
+ -\left(\frac{3\pi^2}{2}+\frac{\pi^4}{12}\right)u^3
+ +\left(2\pi^2+\frac{\pi^4}{3}\right)u^4+O(u^5).
+\end{align*}
+Exponentiate the second expansion, add the first, and use
+\[
+ C_d=\cos\beta_d+\cos^d\beta_d
+      +\frac{\pi^6}{8}u^4+O(u^5),
+\]
+proved in Proposition~\ref{prop:asymptotics}.
+Collecting powers of $u$ gives~\eqref{eq:four-term}.
+Replacing $d$ by $d+1$ and subtracting the two expansions
+proves~\eqref{eq:increment-asymptotic}; the separate remainders
+are $O(d^{-5})$ and do not affect the terms displayed.
+The stronger strict concavity statement for every integer $d\ge2$
+was already proved in Corollary~\ref{cor:discrete}.
+\end{proof}
+
+The coefficients come from the stationary angular problem, not from fitting
+computed values.
+
+
+\section{A Gamma-law interpretation}\label{sec:gamma}
+The real parameter $p$ is not merely an interpolation of dimensions.
+It also measures the uniform distance between a Gamma characteristic
+function and the characteristic function of a point mass at zero.
+The scale can be fixed at one, since the frequency is unrestricted.
+In this section $\nu$ denotes the positive Gamma shape parameter.
+We use the continuous logarithm of $1-it$ that vanishes at $t=0$.
+
+The Gamma characteristic function has a modulus and argument linked by a
+single real angle. The tangent substitution exposes this relation, making
+the comparison with the scalar extremal branch natural.
+
+\begin{proposition}[Gamma distance]\label{prop:gamma}
+For $\nu>0$, let
+\[
+ G(\nu)=\sup_{t\in\mathbb R}
+             |1-(1-it)^{-\nu}|.
+\]
+The complex power is the branch continuous from $t=0$.
+Then
+\[
+ G(\nu)=
+ \begin{cases}
+ 1,&0<\nu\le1,\\
+ C(\nu+1),&\nu>1.
+ \end{cases}
+\]
+For $\nu\le1$ the supremum is approached only as $|t|\to\infty$.
+For $\nu>1$, the maximizers are
+$t=\pm\tan\theta_{\nu+1}$.
+\end{proposition}
+\begin{proof}
+The Gamma integral \cite[\S5.9(i)]{DLMF} gives the characteristic
+function $(1-it)^{-\nu}$. Set $\theta=\arctan|t|$ and $c=\cos\theta$.
+The squared distance is
+\[
+ J_\nu(\theta)=1+c^{2\nu}-2c^\nu\cos(\nu\theta).
+\]
+For $0<\nu\le1$, concavity of $\log\cos$ gives
+$\cos(\nu\theta)\ge c^\nu$.
+Thus $J_\nu(\theta)\le1-c^{2\nu}<1$ at finite $t$,
+and its limit as $|t|\to\infty$ is $1$.
+
+Let $\nu>1$ and $p=\nu+1>2$. Direct differentiation gives
+\[
+ J_\nu'(\theta)
+ =2\nu c^{p-2}
+       [\sin(p\theta)-\sin\theta\,c^{p-1}].
+\]
+To evaluate the distance, expand the exact identity
+\[
+ J_\nu(\theta)=[c^p-\cos(p\theta)]^2+
+       [\sin(p\theta)-\sin\theta\,c^{p-1}]^2 .
+\]
+At an interior stationary point the second square vanishes.
+At $\theta_p$ this value is $C(p)^2>1$, whereas the endpoint values
+are $0$ and $1$. Every global maximum is therefore interior.
+On the first lobe the square can reach $C(p)^2$ only at $\theta_p$.
+On any later lobe, a negative value of $c^p-\cos(p\theta)$ has
+modulus at most $1$, and a positive one is at most
+$1+\cos^p(\pi/p)<C(p)$.
+No other stationary point can be a global maximum.
+\end{proof}
+
+This gives a probabilistic interpretation of the continuous profile with its
+stated parameter regimes.
+
+
+The identity is a one-dimensional Fourier-distance statement;
+it does not assert that a noninteger number of random variables
+has been introduced. It explains both the constant extension below
+$p=2$ and the special role of the continuous profile.
+
+\paragraph{An integer interpretation.}
+For an integer $n=\nu\ge2$, the $n$th Minkowski power of the
+closed disk of diameter $[0,1]$ consists exactly of the points
+\[
+ \rho e^{i\phi},\qquad |\phi|\le\pi,\qquad
+ 0\le\rho\le\cos^n(\phi/n).
+\]
+For the general disk construction see Farouki and Pottmann
+\cite[Section~5]{FaroukiPottmann2002}. The same outer arc occurs
+in Chaffey, Forni and Sepulchre \cite[Theorem~5, (12)]{Chaffey} for
+normalized cascades.
+
+Indeed, the disk is given by $|z|^2\le\Re z$. For a nonzero product
+of $n$ points in it, each factor has argument $\gamma_j$ with
+$|\gamma_j|<\pi/2$ and modulus at most $\cos\gamma_j$. The principal
+argument $\phi$ of the product satisfies $|\phi|\le|\sum_j\gamma_j|$. The
+arithmetic--geometric mean inequality and concavity of cosine give
+\[
+ \rho\le\prod_j\cos\gamma_j\le
+ \cos^n\!\left(\frac{\sum_j\gamma_j}{n}\right)
+ \le\cos^n(\phi/n).
+\]
+Conversely, take $n$ copies of $\rho^{1/n}e^{i\phi/n}$. Each lies
+in the disk since $\rho^{1/n}\le\cos(\phi/n)$. This includes zero,
+the only point on the ray $|\phi|=\pi$ when $n=2$.
+
+For $\cos(\phi/n)>0$ the outer endpoint is
+$e^{i\phi}\cos^n(\phi/n)=(1-i\tan(\phi/n))^{-n}$.
+Distance from $1$ is convex along each radial segment and equals
+$1$ at the origin. Proposition~\ref{prop:gamma} thus gives the
+maximum distance $C(n+1)>1$ on the whole power, attained at
+$\phi=n\theta_{n+1}$ and $\phi=-n\theta_{n+1}$ on the outer arc
+since $n\theta_{n+1}<\pi$.
+
+\section{The real-valued comparison}\label{sec:real}
+Complex phases yield constants approaching $2$. Restricting the
+variables to real intervals produces a different, smaller limit.
+
+Real bounded variables can be rounded to signs while preserving the moments
+in the defect. The remaining constraint is parity of the sign vector, rather
+than the angular geometry of complex phases.
+
+\begin{proposition}[Real unit intervals]\label{prop:real}
+For real random variables $|X_j|\le1$ and integers $d\ge2$,
+\[
+ \sup\left|\E\prod_jX_j-\prod_j\E X_j\right|
+ =1+\left(1-\frac2d\right)^d.
+\]
+An extremizer is the sign vector with exactly one negative coordinate,
+whose position is uniform on $\{1,\ldots,d\}$.
+The constants tend to $1+e^{-2}$.
+\end{proposition}
+\begin{proof}
+Conditionally on $(X_j)$, choose independent signs $S_j$ with
+$\E(S_j\mid X_1,\ldots,X_d)=X_j$.
+This preserves both the separate means and the joint product mean.
+It suffices to consider signs.
+
+Write $A=\E\prod_jS_j$, $B=\prod_j\E S_j$.
+If $AB\ge0$, then $|A-B|\le1$. If $AB<0$, deterministic sign
+changes make all means positive, hence $B>0>A$.
+Let $N$ count the negative coordinates and put
+$\pi_0=\Pr(N\text{ is even})<1/2$. Then
+$A=2\pi_0-1$ and $\E N\ge1-\pi_0$.
+The arithmetic--geometric mean inequality gives
+\[
+ B\le\left(1-\frac{2\E N}{d}\right)^d
+ \le\left(1-\frac{2(1-\pi_0)}d\right)^d.
+\]
+The upper bound for $B-A$ is decreasing in $\pi_0$:
+its derivative is
+$2(1-2(1-\pi_0)/d)^{d-1}-2\le0$.
+It is therefore at most $1+(1-2/d)^d$.
+The stated one-negative-coordinate law attains this value.
+The limit follows from $d\log(1-2/d)\to-2$.
+\end{proof}
+
+The real extremum therefore has a different sharp formula.
+
+
+
+For $d\ge3$ this real constant is strictly below $C_d$.
+Indeed, a real law attaining $C_d$ would satisfy
+Theorem~\ref{thm:equality}, whose two phases have ratio
+$e^{2i\theta_d}\notin\mathbb R$.
+This contrasts a parity constraint for signs with the angle addition
+available to complex phases.
+
+We now prescribe every mean, still taking the variables $X_i$ to be real.
+Prescribed real means fix the coordinate probabilities of a sign law. To
+determine the possible product signs, one must account for the least cost of
+changing their parity, and then exhibit laws realizing the extremal
+probabilities.
+
+\begin{theorem}[Exact real defect at prescribed coordinate means]
+\label{thm:real-prescribed}
+For $d\ge2$ and prescribed $\mu_i\in[-1,1]$, set
+$q_i=(1-\mu_i)/2$ and $M=\prod_i \mu_i$. Choose
+$b_i=\mathbf 1_{\{q_i>1/2\}}$ and put
+\[
+ a=\sum_i\min\{q_i,1-q_i\},\qquad
+ \tau=\min_i|1-2q_i|,\qquad
+ h_e=a+\tau\,\mathbf 1_{\{\sum_i b_i\not\equiv e\pmod2\}}
+ \quad(e=0,1).
+\]
+Then the full attainable range of $\E\prod_i X_i$ over
+real random variables $|X_i|\le1$ with $\E X_i=\mu_i$ is the interval
+\begin{equation}\label{eq:real-prescribed-range}
+ \boxed{\quad -1+2(1-h_0)_+
+ \ \le\ \E\prod_iX_i\ \le\ 1-2(1-h_1)_+.\quad}
+\end{equation}
+Consequently the sharp absolute factorization defect at these means is
+\begin{equation}\label{eq:real-prescribed-defect}
+ \max\bigl\{|1-2(1-h_1)_+-M|,
+             |-1+2(1-h_0)_+-M|\bigr\}.
+\end{equation}
+This is an exact reduction to the classical even/odd parity
+polytope, not a priority claim concerning the polytope itself.
+\end{theorem}
+\begin{proof}
+Round to signs independently conditional on the vector, as in
+Proposition~\ref{prop:real}. Each sign has conditional mean $X_i$,
+so this one rounding preserves the expected product on every
+subset of coordinates. It suffices to use signs $X_i=(-1)^{B_i}$ with
+$\Pr(B_i=1)=q_i$.
+We find the full interval $[L,U]$ of odd-parity probabilities by
+adding one bit at a time.
+
+Suppose the old parity bit has probability $r$ of being one and the
+new bit has probability $q$. If their joint probability of two ones
+is $z$, their table, in the order $(0,0),(0,1),(1,0),(1,1)$, is
+\[
+ (1-r-q+z,\ q-z,\ r-z,\ z).
+\]
+It is nonnegative exactly when
+$\max(0,r+q-1)\le z\le\min(r,q)$.
+The new odd-parity probability is $t=r+q-2z$, so for fixed $r$ its
+range is $[|r-q|,\,1-|r+q-1|]$.
+If $r$ ranges over $[L,U]$, the resulting interval has endpoints
+\[
+ L'=\max(0,L-q,q-U),\qquad
+ U'=\min(1,U+q,2-L-q).
+\]
+Indeed the lower endpoint is the distance of $q$ from $[L,U]$,
+and the upper endpoint is one minus the distance of $1-q$ from it.
+For a desired $t\in[L',U']$, the allowable old probabilities satisfy
+\[
+ \max\{L,|q-t|\}\le r\le\min\{U,q+t,2-q-t\}.
+\]
+The formulas for $L',U'$ ensure that this interval is nonempty.
+Choose its left endpoint and set $z=(r+q-t)/2$. This gives a
+table for each target, including both endpoints.
+
+These tables lift to actual laws of the full vector.
+Choose an old law realizing $r$ and, conditional on its parity,
+choose the new bit using the corresponding row of the table.
+If a parity group has probability zero, its row is necessarily zero
+and its conditional choice is immaterial.
+Thus every old coordinate marginal is preserved, the new marginal
+is $q$, and every feasible $t$ is realized. This also treats $r=0,1$.
+
+For $e=0,1$, define the distance to the nearest binary vertex of parity $e$:
+\[
+ H_e(q_1,\ldots,q_d)=
+ \min_{\substack{v\in\{0,1\}^d\\ \operatorname{parity}(v)=e}}
+       \sum_i|q_i-v_i|.
+\]
+Appending a coordinate $q$ gives
+\[
+ H'_0=\min(H_0+q,H_1+1-q),\qquad
+ H'_1=\min(H_1+q,H_0+1-q).
+\]
+For one bit, $H_0=q_1$, $H_1=1-q_1$ and $L=U=q_1$.
+Substitution in the endpoint recursion proves inductively
+\[
+ L=(1-H_1)_+,\qquad U=\min(1,H_0).
+\]
+To evaluate $H_e$, round every $q_i$ to a nearest bit $b_i$.
+The total cost is $a=\sum_i\min(q_i,1-q_i)$.
+If the parity is wrong, changing one bit of smallest penalty
+$|1-2q_i|$ costs an additional $\tau$; changing any odd number of bits
+cannot have a smaller additional cost. Thus $H_e=h_e$ as defined in the theorem.
+Ties at $q_i=1/2$ cause no ambiguity because then $\tau=0$.
+Finally $\E\prod_iX_i=1-2t$ gives
+\eqref{eq:real-prescribed-range}. Subtracting the fixed $M$ and
+taking the more distant endpoint proves
+\eqref{eq:real-prescribed-defect}.
+\end{proof}
+
+This resolves the fixed-mean real problem rather than only its universal
+maximum.
+
+
+\paragraph{The full parity-polytope interpretation is retained.}
+Let $\mathcal P_e$ be the convex hull of binary vertices of parity $e$.
+The interval just proved shows, without an additional vertex theorem,
+\[
+ \mathcal P_e=\{q\in[0,1]^d:H_{1-e}(q)\ge1\}.
+\]
+Equivalently, $\|q-v\|_1\ge1$ for every vertex $v$ of the opposite
+parity, the classical parity-polytope inequalities
+\cite{Jeroslow1975}. The stronger metric statement is also preserved:
+\[
+ d_1(q,\mathcal P_0)=(1-H_1(q))_+,\qquad
+ d_1(q,\mathcal P_1)=(1-H_0(q))_+.
+\]
+For example, replacing each odd outcome by the even vector obtained
+by flipping its first bit moves the mean by at most its odd mass,
+so $d_1(q,\mathcal P_0)\le L$.
+Conversely, from an even law with mean $q'\in\mathcal P_0$, change
+bit $i$ only in the required direction, with total probability
+$|q_i-q'_i|$. The old marginal supplies this change because both
+probabilities lie in $[0,1]$. A union bound makes the resulting odd
+mass at most $\|q-q'\|_1$. Taking a nearest $q'$ gives the reverse
+inequality. Interchanging parity gives the second formula.
+Thus the elementary recursion does not discard either the global
+polytope description or the distance-to-parity conclusion.
+
+\paragraph{Interpretation.}
+Unlike the complex prescribed-mean profile, the real problem is
+controlled by a binary parity constraint. The interval is determined by the sum $a$ of distances of the
+$q_i$ to their nearest bits, the parity of that rounding and the
+smallest cost $\tau$ of changing parity.
+The parity-polytope geometry and its inequalities are classical
+\cite{Jeroslow1975}; the related Fr\'echet-class geometry of Bernoulli
+laws with prescribed margins has been studied by Fontana and Semeraro
+\cite{FontanaSemeraro2018}. What is recorded here is the direct
+probabilistic application to this particular factorization defect.
+
+For example, take $\mu_i=1-2/d$ ($d\ge3$), so $q_i=1/d$.
+The interval in \eqref{eq:real-prescribed-range} contains the endpoint
+$-1$, attained by a uniformly placed single minus sign, and hence the
+absolute factorization defect reaches $1+(1-2/d)^d$. Thus the fixed-mean parity geometry also recovers the universal
+real extremizer.
+
+
+\section{Consequences and scope}\label{sec:scope}
+The sharp constants begin with $1$ and $2/\sqrt3$. Splitting an
+angle explains why additional blocks increase the possible defect.
+The gain strictly decreases with dimension
+(Corollary~\ref{cor:discrete}) and
+$2-C_d\sim\pi^2/(2d)$ (Corollary~\ref{cor:asymp}).
+The continuous profile has one inflection between two and three
+(Theorem~\ref{thm:inflection}). Sections~\ref{sec:gamma} and~\ref{sec:real}
+identify a Gamma distance and give a real comparison.
+Appendix~\ref{app:rational} describes rational parameters.
+Prescribing complete marginal laws or estimating a rate of approach
+to the common sign calls for additional information.
+
+\paragraph{Why a sample needs a frequency range.}
+The unrestricted empirical counterpart behaves differently from its
+population target. In particular, Theorem~3 as printed on p.~230 of
+\cite{MartinevskiiKharin2002} needs additional restrictions.
+Equation (7) there omits the factor $1/2$ of (1) on p.~228. Even with the
+factor restored, pointwise convergence does not control the supremum.
+
+Draw i.i.d.\ rows from two independent coordinates, each uniform
+on $[0,1)$. Write $\widehat P_N$ for the empirical law of the first
+$N$ rows. On one event of probability one, for every $N\ge2$,
+\[
+ \sup_{k\in\mathbb Z}g_{\widehat P_N}(2\pi k,2\pi k)
+   =D_2(\widehat P_N)=1,\qquad D_2(P)=0.
+\]
+Indeed, for any fixed $N$, the $2N$ entries together with $1$ are
+rationally independent almost surely, by exclusion of countably many
+hyperplanes. Kronecker's theorem makes the integer multiples of the
+array dense modulo one. A single integer $k$ therefore suffices to
+approximate the $N$th roots of unity in order in the first column
+and their conjugates in the second. Both marginal averages then
+approach zero and the joint average approaches one. The upper bound
+is $C_2=1$. Intersect the events over $N$. Multiplication by any
+nonzero constant preserves this failure of consistency.
+
+For a countably supported law the empirical law converges almost
+surely in total variation. On a finite subset of the support use
+the strong law for each atom and for the complement. The error
+against any measurable function of modulus at most one is bounded by
+the sum of the absolute errors at these atoms plus the two masses
+of the complement. Take an increasing exhaustion of the support.
+Telescoping the product of marginal characteristics now gives
+$D_d(\widehat P_N)\to D_d(P)$ almost surely without a frequency bound.
+
+\paragraph{Exactly which deterministic balls work for every law?}
+For a Euclidean ball of radius $T$ put
+\[
+ D_{d,T}(P)=\sup_{\|t\|\le T}g_P(t),\qquad
+ \widehat D_{d,N,T}=D_{d,T}(\widehat P_N).
+\]
+The statistic is measurable since it is a supremum of continuous
+functions of the sample and is therefore lower semicontinuous.
+
+Pointwise empirical convergence does not control a supremum over a growing
+ball. A covering bound controls moderate growth, whereas simultaneous phase
+approximation produces exceptional laws for the converse.
+
+\begin{theorem}[Deterministic frequency balls]\label{thm:windows}
+Fix $d\ge2$, positive block dimensions $m_1,\ldots,m_d$ and
+deterministic radii $0<T_N<\infty$. For an i.i.d.\ sample of rows
+with law $P$, the following are equivalent.
+\begin{enumerate}
+\item $T_N\to\infty$ and $\log T_N=o(N)$.
+\item For every law $P$, $\widehat D_{d,N,T_N}\to D_d(P)$ almost surely.
+\item For every law $P$, $\widehat D_{d,N,T_N}\to D_d(P)$ in probability.
+\end{enumerate}
+No moment conditions are imposed.
+\end{theorem}
+The quantifier over laws is part of each convergence assertion.
+For a single point mass, for instance, the error is zero for every
+sequence of radii.
+
+\begin{proof}
+\emph{Sufficiency.}
+The marginal characteristic functions are sections of the joint one.
+Telescoping gives
+\[
+ |\widehat D_{d,N,T}-D_{d,T}(P)|
+ \le (d+1)\sup_{\|w\|\le T}|\widehat\varphi_N(w)-\varphi_P(w)|.
+\]
+Together with $D_{d,T}(P)\to D_d(P)$ this reduces the claim to
+uniform convergence of empirical characteristic functions on expanding
+balls. See \cite[Theorem~1]{CsTotik} and, for two blocks,
+\cite[Section~3.2, Proposition~2]{Daniusis2025}. We give the
+finite-dimensional argument to make the absence of a moment condition
+explicit.
+
+Fix $\eta>0$. Choose $K>0$ with $P(\|X\|_\infty>K)<\eta$.
+The corresponding empirical mass is eventually below $2\eta$
+almost surely. Put $m=\sum_jm_j$. Cover the frequency box
+$[-T_N,T_N]^m$ by a grid of mesh $\eta/((m+1)K)$, allowing centres
+just outside the box. Its cardinality is $\exp(o(N))$. For observations
+in the cube $\|X\|_\infty\le K$, moving to a nearest grid point
+changes a phase by at most $\eta$. Outside the cube the bound is two.
+
+For a centred real test $Y$ with $|Y|\le2$ and $0<u\le1/2$,
+$e^v\le1+v+v^2$ for $|v|\le1$ gives $\E e^{uY}\le e^{4u^2}$.
+Thus the probability that its sample mean exceeds $8u$ is at most
+$e^{-4Nu^2}$. Take $u=\min(1/2,\eta/16)$ and apply this to both
+signs of the centred real and imaginary parts at each grid point.
+A union bound and Borel--Cantelli
+make the maximal grid error eventually below $\eta$ almost surely.
+Including the two approximation errors bounds the supremum by $9\eta$.
+Take a countable sequence $\eta\downarrow0$.
+
+Almost sure convergence implies convergence in probability. We show
+that if either condition on the radii fails, some law violates even
+the latter assertion.
+
+\emph{A bounded subsequence.}
+Suppose $T_N\le M$ on a subsequence and fix $0<b<\pi/(2M)$. Put
+the same scaled fair sign $bS$ in one coordinate of each of the first two blocks and
+set every unused coordinate to zero. At frequencies $s,t$ in the
+two active coordinates, suppressing the inactive frequencies,
+expansion of $e^{ibsS}$ and $e^{ibtS}$ gives
+\[
+ g_{\widehat P_N}(s,t)=
+ (1-\overline S_N^2)|\sin(bs)\sin(bt)|,
+ \qquad \overline S_N=N^{-1}\sum_{j=1}^N S_j .
+\]
+The population expression has $\E S=0$ in place of $\overline S_N$,
+so $D_d(P)=1$ by taking $s=t=\pi/(2b)$. Since $bM<\pi/2$,
+we have $\widehat D_{d,N,T}\le\sin^2(bM)<1$ whenever $0<T\le M$,
+for every realization of the signs and every $N$.
+
+\emph{An exponentially growing subsequence.}
+It remains to consider $T_N\to\infty$ with $\log T_N/N$ failing
+to tend to zero. Then $T_N\ge e^{cN}$ along a subsequence for some
+$c>0$. Take $P$ to be the law of two independent uniform variables
+on $[0,1]$, with row $\ell$ denoted by $(X^{(\ell)},Y^{(\ell)})$. Set
+$U_\ell=(X^{(\ell)}+Y^{(\ell)})\bmod 1$, $N_0=\lfloor aN\rfloor$,
+$0<a<\min(1,c/\log 6)$. Place the first $6^{N_0}+1$ multiples, starting
+at zero, of $(U_1,\ldots,U_{N_0})$ modulo one into $6^{N_0}$ equal cubes.
+Thus there is a least integer $1\le k\le6^{N_0}$ with each $kU_j$,
+$j\le N_0$, within $1/6$ of an integer. This finite choice is measurable
+in $(U_1,\ldots,U_{N_0})$. The frequency $(2\pi k,2\pi k)$ eventually
+lies in the ball on this subsequence. The first $N_0$ joint phases
+have real parts at least $1/2$.
+
+Let $H$ be the sum of the remaining joint phases, and $L,R$ the
+two full marginal sums, all evaluated at the selected frequency.
+Then
+\[
+ \widehat D_{2,N,T_N}\ge
+ \frac{N_0}{2N}-\frac{|H|}{N}-\frac{|L|\,|R|}{N^2}.
+\]
+We show directly why selecting $k$ from the sample is harmless here.
+For $L$, translate any one row modulo one by
+$(1/(4k),-1/(4k))$. For $R$, reverse the two shifts.
+For $H$, translate a chosen tail row by $(1/(4k),0)$.
+In each case the selecting sums $U_1,\ldots,U_{N_0}$ are unchanged.
+On each event where the selected integer has a given value, the
+translation is fixed, preserves that event in both directions and
+preserves the uniform product measure. Combining these finitely many
+translations therefore preserves the sample law. In the sum under
+consideration, exactly the chosen term is multiplied by $i$.
+
+For any of the three sums $W=\sum_{j=1}^{q}Z_j$ this symmetry gives
+\[
+ \E |W|^4=2q^2-q.
+\]
+Indeed, in $\E(Z_p\overline{Z_s}Z_r\overline{Z_l})$ a mismatch
+between the multisets of positive and negative indices gives a
+nontrivial fourth root of unity as a multiplier, forcing zero.
+Matching multisets contribute one. The two pairings overlap in
+the $q$ diagonal terms. Hence $\E|W/N|^4\le2/N^2$.
+Markov's inequality and Borel--Cantelli give $H,L,R=o(N)$ almost
+surely. The lower limit along the subsequence is at least $a/2$,
+whereas $D_2(P)=0$.
+
+As in the first example, insert the two scalar coordinates into the
+first two blocks and set the unused coordinates to zero. Projection
+does not increase the frequency norm, and zero padding preserves it.
+If convergence in probability held, each subsequence would have a
+further subsequence converging almost surely to the target. The two
+strict gaps exclude this.
+\end{proof}
+
+The radius condition concerns consistency at each law and does not imply
+uniform consistency over all laws.
+
+
+\paragraph{Failure of uniformity over laws.}
+For every finite $M>0$ and $\varepsilon>0$, the sign construction
+in the proof of Theorem~\ref{thm:windows} gives a single law $P$
+with $D_d(P)=1$ such that, on one event of probability one,
+\[
+  \widehat D_{d,N,T}<\varepsilon
+  \qquad\text{for all } N\ge1\text{ and }0<T\le M .
+\]
+Indeed, choose $bM<\pi/2$ with $\sin^2(bM)<\varepsilon$.
+For any $N$, take $M=T_N$ and $\varepsilon=1/2$. Then
+\begin{equation}\label{eq:uniform-failure}
+ \sup_P P^{\otimes N}\!
+ \left\{\left|\widehat D_{d,N,T_N}-D_d(P)\right|>1/2\right\}=1.
+\end{equation}
+The law realizing the supremum may now depend on $N$. Under the
+growth condition in Theorem~\ref{thm:windows}, taking the limit for
+each fixed law first and then the supremum gives zero.
+
+\section*{Conclusion and scope}\addcontentsline{toc}{section}{Conclusion and scope}
+The prescribed-mean angle profile is the common source of the universal
+extremum and its equality law. The scalar stationary branch accounts for the
+dependence on dimension; the phase-law tests explain what the universal
+bound does and does not reveal about a fixed distribution. The weak-
+convergence and empirical results distinguish fixed-frequency information
+from control of an unbounded supremum. The real-sign comparison uses a
+different feasible family and should not be read as a complex equality case.
+
+\appendix
+\section{Rational parameters}\label{app:rational}
+For a rational continuous parameter the angle can be divided into integral
+multiples of a common angle. The stationary relation then yields an
+algebraic equation by the same multiple-angle identities as in the integer
+problem.
+
+\begin{proposition}\label{prop:rational}
+Let $p=r/s>2$ be rational in lowest terms. Put
+$\phi=\theta_p/s$ and $x=\cos\phi$. Then
+\[
+ U_{r-1}(x)^s-U_{s-1}(x)^sT_s(x)^{r-s}=0
+\]
+and
+\[
+ C(p)=T_s(x)\frac{U_{r-1}(x)}{U_{s-1}(x)}-T_r(x).
+\]
+In particular, $C(p)$ is algebraic.
+Moreover, $\theta_p$ and $C'(p)$ are transcendental.
+\end{proposition}
+\begin{proof}
+Using the trigonometric formulas for $T_n,U_n$, stationarity becomes
+\[
+ U_{r-1}(x)=U_{s-1}(x)T_s(x)^{(r-s)/s}.
+\]
+Here $T_s(x)=\cos\theta_p>0$ and
+$U_{s-1}(x)=\sin\theta_p/\sin\phi\ne0$.
+Raising to the $s$th power gives the polynomial.
+It is not identically zero: at $x=1$ its value is $r^s-s^s\ne0$.
+Thus $x$, $\cos\theta_p$ and $C(p)$ are algebraic,
+and the displayed formula follows by substituting stationarity.
+
+Since $e^{i\theta_p}$ is algebraic and $\theta_p\ne0$,
+the Hermite--Lindemann theorem makes $\theta_p$ transcendental.
+For the derivative, let $c=\cos\theta_p$ and $T=\tan\theta_p$.
+Then $c,T,c^p$ are nonzero algebraic numbers, and
+\[
+ \frac{C'(p)}{c^p}
+ =\frac{T}{2i}\operatorname{Log}(e^{2i\theta_p})+\log c.
+\]
+The principal logarithm equals $2i\theta_p$, since $0<2\theta_p<\pi$.
+This is a nonzero algebraic linear combination of logarithms of
+nonzero algebraic numbers, its nonvanishing following from $C'(p)>0$.
+Baker's theorem says that such a nonzero combination is transcendental
+\cite[Chapters~1--2]{Baker1975}.
+Multiplication by the nonzero algebraic $c^p$ proves the claim.
+\end{proof}
+
+This is an algebraic consequence of the continuous branch; it does not
+change the probability model.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{MartinevskiiKharin2002}
+A.~V.~Martinevskii and Yu.~S.~Kharin,
+Estimation of stochastic dependence and testing for the $N$-dimensional
+uniformity by sample characteristic functions,
+in V.~F.~Kolchin, V.~Ya.~Kozlov, V.~V.~Mazalov, Yu.~L.~Pavlov and
+Yu.~V.~Prokhorov, eds.,
+\emph{Probabilistic Methods in Discrete Mathematics:
+Proceedings of the Fifth International Petrozavodsk Conference},
+VSP, 2002, pp.~227--235.
+\href{https://doi.org/10.1515/9783112314104-024}{doi:10.1515/9783112314104-024}.
+
+\bibitem{FontanaSemeraro2018}
+R.~Fontana and P.~Semeraro,
+\emph{Representation of multivariate Bernoulli distributions with a given set of specified moments},
+J. Multivariate Anal. \textbf{168} (2018), 290--303,
+doi:10.1016/j.jmva.2018.08.003.
+
+\bibitem{Jeroslow1975}
+R.~G.~Jeroslow, \emph{On defining sets of vertices of the hypercube by linear inequalities},
+Discrete Math. \textbf{11} (1975), 119--124.
+\href{https://doi.org/10.1016/0012-365X(75)90003-5}{doi:10.1016/0012-365X(75)90003-5}.
+
+\bibitem{Castano2016}
+D.~Castano, V.~E.~Paksoy and F.~Zhang,
+\emph{Angles, triangle inequalities, correlation matrices and metric-preserving and subadditive functions},
+Linear Algebra Appl. \textbf{491} (2016), 15--29.
+\href{https://doi.org/10.1016/j.laa.2014.10.011}{doi:10.1016/j.laa.2014.10.011}.
+
+\bibitem{HeathcotePitman1972}
+C.~R.~Heathcote and J.~W.~Pitman,
+An inequality for characteristic functions,
+\emph{Bull. Austral. Math. Soc.} \textbf{6} (1972), 1--9.
+\href{https://doi.org/10.1017/S0004972700044191}{doi:10.1017/S0004972700044191}.
+
+\bibitem{Csorgo1985}
+S.~Cs\"org\H{o},
+Testing for independence by the empirical characteristic function,
+\emph{Journal of Multivariate Analysis} \textbf{16} (1985), 290--299.
+\href{https://doi.org/10.1016/0047-259X(85)90022-3}{doi:10.1016/0047-259X(85)90022-3}.
+
+\bibitem{Daniusis2025}
+P.~Daniu\v{s}is, S.~Juneja, L.~Kuzma and V.~Marcinkevi\v{c}ius,
+Measuring Statistical Dependence via Characteristic Function IPM,
+\emph{Entropy} \textbf{27} (2025), 1254.
+\href{https://doi.org/10.3390/e27121254}{doi:10.3390/e27121254}.
+
+\bibitem{BKRS2019}
+B.~B\"ottcher, M.~Keller-Ressel and R.~L.~Schilling,
+Distance multivariance: New dependence measures for random vectors,
+\emph{Annals of Statistics} \textbf{47} (2019), 2757--2789.
+\href{https://doi.org/10.1214/18-AOS1764}{doi:10.1214/18-AOS1764}.
+
+\bibitem{Pfister2018}
+N.~Pfister, P.~B\"uhlmann, B.~Sch\"olkopf and J.~Peters,
+Kernel-based tests for joint independence,
+\emph{Journal of the Royal Statistical Society: Series B}
+\textbf{80} (2018), 5--31.
+\href{https://doi.org/10.1111/rssb.12235}{doi:10.1111/rssb.12235}.
+
+\bibitem{DLMF}
+F.~W.~J.~Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+\url{https://dlmf.nist.gov/}.
+Sections 4.22, 5.9 and 18.5; consulted 12 October 2026.
+
+\bibitem{Baker1975}
+A.~Baker, \emph{Transcendental Number Theory},
+Cambridge University Press, 1975.
+\href{https://doi.org/10.1017/CBO9780511565977}{doi:10.1017/\allowbreak CBO9780511565977}.
+
+\bibitem{CsTotik}
+S.~Cs\"org\H{o} and V.~Totik,
+On how long interval is the empirical characteristic function uniformly consistent?
+\emph{Acta Sci. Math. (Szeged)} \textbf{45} (1983), 141--149.
+\href{https://acta.bibl.u-szeged.hu/14878/1/math_045_141-149.pdf}{Journal archive}.
+
+\bibitem{KacIM}
+P.~Daniu\v{s}is, S.~Juneja, L.~Kuzma and V.~Marcinkevi\v{c}ius,
+Measuring Statistical Dependencies via Maximum Norm and Characteristic Functions,
+\href{https://arxiv.org/abs/2208.07934}{arXiv:2208.07934} (2022).
+
+\bibitem{Acu}
+A.~M.~Acu, H.~Gonska and I.~Ra\c{s}a,
+Gr\"uss-type and Ostrowski-type inequalities in approximation theory,
+\emph{Ukrainian Math. J.} \textbf{63} (2011), 843--864.
+\href{https://doi.org/10.1007/s11253-011-0548-2}{doi:10.1007/s11253-011-0548-2}.
+
+\bibitem{Tanigawa}
+S.~Tanigawa,
+The Signed Positive Semidefinite Matrix Completion Problem for Odd-$K_4$ Minor Free Signed Graphs,
+\href{https://arxiv.org/abs/1603.08370}{arXiv:1603.08370} (2016).
+
+\bibitem{Chaffey}
+T.~Chaffey, F.~Forni and R.~Sepulchre,
+Graphical Nonlinear System Analysis,
+\emph{IEEE Trans. Automat. Control} \textbf{68} (2023), no.~10, 6067--6081.
+\href{https://doi.org/10.1109/TAC.2023.3234016}{doi:10.1109/TAC.2023.3234016}.
+
+\bibitem{FaroukiPottmann2002}
+R.~T.~Farouki and H.~Pottmann,
+Exact Minkowski Products of $N$ Complex Disks,
+\emph{Reliable Computing} \textbf{8} (2002), 43--66.
+\href{https://doi.org/10.1023/A:1014737602641}{doi:10.1023/A:1014737602641}.
+\bibitem{Bouleau2007}
+N.~Bouleau,
+On error operators related to the arbitrary functions principle,
+\emph{J. Funct. Anal.} \textbf{251} (2007), 325--345.
+\href{https://doi.org/10.1016/j.jfa.2007.01.012}{doi:10.1016/j.jfa.2007.01.012}.
+\end{thebibliography}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize
+\textbf{AI assistance disclosure.} AI tools assisted with mathematical exploration, the development and
+checking of proofs, literature searches, and the drafting and editing
+of this revision. The author is responsible for all mathematical
+statements, proofs, attributions, and conclusions. The proofs in the
+text are analytic.
+\end{minipage}\par
+
+\end{document}

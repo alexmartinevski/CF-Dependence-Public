@@ -223,7 +223,7 @@
       "properties": {
         "filename": {
           "type": "string",
-          "pattern": "^P[0-9]{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]*)?\\.pdf$"
+          "pattern": "^P[0-9]{2}(?:v[1-9][0-9]*|_[A-Za-z0-9][A-Za-z0-9._-]*)?\\.pdf$"
         },
         "md5": {
           "type": "string",
@@ -369,7 +369,7 @@
         },
         "filename": {
           "type": "string",
-          "pattern": "^P[0-9]{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]*)?\\.(?:pdf|zip)$"
+          "pattern": "^P[0-9]{2}(?:v[1-9][0-9]*\\.pdf|(?:_[A-Za-z0-9][A-Za-z0-9._-]*)?\\.(?:pdf|zip))$"
         },
         "md5": {
           "type": "string",

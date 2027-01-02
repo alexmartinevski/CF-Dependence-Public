@@ -2,7 +2,7 @@
 
 # Research papers
 
-**26 published preprints** · [Lean 4 proofs](../formal/README.md) · [Bilingual catalogue](https://math.a-martinevski.com/publications/) · [Citations](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/CITATION.md)
+**27 published preprints** · [Lean 4 proofs](../formal/README.md) · [Bilingual catalogue](https://math.a-martinevski.com/publications/) · [Citations](https://github.com/alexmartinevski/CF-Dependence-Public/blob/main/CITATION.md)
 
 Choose a paper for its results, files and publication history. Cite its published title and version DOI.
 
@@ -10,7 +10,7 @@ Choose a paper for its results, files and publication history. Cite its publishe
 
 **[A sharp universal profile for multivariate characteristic-function factorization](P01/)**
 
-Exact dependence profiles for prescribed mean moduli, all complex extremizers and sharp constants C_d increasing to 2. [DOI](https://doi.org/10.5281/zenodo.24300033)
+A sharp bound on characteristic-function factorization error and a spanning-tree test for equality in three or more blocks. [DOI](https://doi.org/10.5281/zenodo.25673753)
 
 **[Sharp constants for Fourier factorization defects: universal ceilings, strong mixing and interaction measures](P04/)**
 
@@ -22,7 +22,7 @@ Sharp local-to-global guarantees for convex losses, optimal families of checks a
 
 **[Sharp Wasserstein stability of a multivariate characteristic-function defect](P13/)**
 
-Optimal Wasserstein stability near maximal dependence: distance O(Δ^(1/(2p))) to the complete orbit of extremizers. [DOI](https://doi.org/10.5281/zenodo.23355678)
+Sharp local Wasserstein bounds near the largest factorization defect. Stability is uniform in dimension exactly for 1 ≤ p ≤ 2. [DOI](https://doi.org/10.5281/zenodo.25673762)
 
 **[Partition interactions and sharp binary rigidity](P15/)**
 
@@ -31,6 +31,10 @@ Sharp fourth-cumulant bound |κ₄|≤2 for balanced signs, all equality laws an
 **[The planar GHZ constant for three qubits and the zeros of the Riemann zeta function](P52/)**
 
 Conditional links between admissibility of extremal three-party GHZ Bell functionals and zero-free regions for the Riemann zeta function. P52 does not establish the required admissibility or the exact value of κ₃. [DOI](https://doi.org/10.5281/zenodo.24293937)
+
+**[Boundary geometry and inverse recovery for product moments with prescribed means](P53/)**
+
+For means in (0, 1), the left boundary recovers them up to permutation unless the product means fill the unit disk. [DOI](https://doi.org/10.5281/zenodo.25673778)
 
 **[The cost of a common choice in arithmetic averages and Dirichlet series](P54/)**
 
