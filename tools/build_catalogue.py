@@ -102,6 +102,10 @@ def card(code, paper, reader, papers, has_formal, materials):
     if result_record != latest:
         blocks.append("The result references above follow " + doi_link(result_record["version_doi"]) + ".")
     links = list(materials)
+    for source in paper.get("editorial_context", {}).get("sources", []):
+        match = re.fullmatch(r"https://hexagonmath[.]org/([0-9]{4}[.][0-9]{5,}v[1-9][0-9]*)", source["url"])
+        if match:
+            links.append(f"[Hexagon · {match.group(1)}]({source['url']})")
     scope = {"P01": ("v4", 2), "P53": ("v1", 2), "P13": ("v2", 4)}
     if code in scope and materials and pub["version_index"] == int(scope[code][0][1:]):
         edition, count = scope[code]

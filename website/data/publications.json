@@ -2596,6 +2596,23 @@
             ]
           }
         ]
+      },
+      "editorial_context": {
+        "as_of": "2027-01-02",
+        "text": {
+          "en": "The Hexagon and Zenodo editions share the same TeX source. For two means, the accompanying Lean proofs derive the symmetric invariants from the centre and radius of the disk and show that the two nonnegative moduli are unique up to permutation.",
+          "ru": "На Hexagon и Zenodo опубликована одна редакция статьи с общим исходным текстом TeX. Для двух средних в Lean доказано, что по центру и радиусу круга восстанавливаются симметрические инварианты, а по ним однозначно определяются оба неотрицательных модуля с точностью до перестановки."
+        },
+        "sources": [
+          {
+            "label": "Hexagon · 2701.01307v1",
+            "url": "https://hexagonmath.org/2701.01307v1"
+          },
+          {
+            "label": "Lean 4 · P53 v1",
+            "url": "https://github.com/alexmartinevski/CF-Dependence-Public/tree/P53v1/formal/ProductMoments"
+          }
+        ]
       }
     },
     "P54": {
