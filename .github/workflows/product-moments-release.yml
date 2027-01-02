@@ -49,11 +49,10 @@ jobs:
                       assert get(page + name) == data
                   print(paper, version, doi, name, len(data), hashlib.sha256(data).hexdigest())
           PY
-      - name: Confirm the public Hexagon version and compare the TeX source
+      - name: Verify the public Hexagon editions and compare their TeX sources
         run: |
           python3 - <<'PY'
           import hashlib, io, json, pathlib, tarfile, zipfile, urllib.request
-          code, version, name = "P53", "2701.01307v1", "P53v1.tex"
           base = 'https://hexagonmath.org/'
           def get(path):
               req = urllib.request.Request(base + path, headers={"User-Agent": "CF-Dependence-Publisher/1"})
@@ -61,28 +60,48 @@ jobs:
                   raw = reply.read(4_000_001)
                   assert reply.status == 200 and len(raw) <= 4_000_000
                   return raw
-          paper = json.loads(pathlib.Path("website/data/publications.json").read_text())["papers"][code]
-          assert base + version in [r['url'] for r in paper['editorial_context']['sources']]
-          record = json.loads(get("api/v1/works/" + version))
-          public = json.dumps(record, ensure_ascii=False)
-          for field in [version, paper['identity']['title'], 'Alexandr Martinevski',
-                        '0009-0000-4230-4414', paper['publication']['releases'][-1]['version_doi'],
-                        '8f923aa2136b3b1ed2541957c3203b26e5572bd2/papers/P53', 'CC BY 4.0']:
-              print("Verifying", field, flush=True)
-              assert field in public
-          assert get(version)
-          raw = get('src/' + version)
-          source = pathlib.Path('papers', code, name).read_bytes()
-          if zipfile.is_zipfile(io.BytesIO(raw)):
-              with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                  member, = [f for f in z.infolist() if pathlib.Path(f.filename).name == name]
-                  assert member.file_size == len(source)
-                  raw = z.read(member)
-          elif raw != source:
-              with tarfile.open(fileobj=io.BytesIO(raw), mode='r:*') as archive:
-                  member, = [f for f in archive if f.isfile() and pathlib.Path(f.name).name == name]
-                  assert member.size == len(source)
-                  raw = archive.extractfile(member).read()
-          assert source == raw
-          print("Hexagon verified", version, name, len(raw), hashlib.sha256(raw).hexdigest())
+          editions = [
+              ("P01", "2612.03797v2", "P01v4.tex"),
+              ("P53", "2701.01307v1", "P53v1.tex"),
+          ]
+          for code, version, name in editions:
+              paper = json.loads(pathlib.Path("website/data/publications.json").read_text())["papers"][code]
+              assert base + version in [r['url'] for r in paper['editorial_context']['sources']]
+              record = json.loads(get("api/v1/works/" + version))
+              public = json.dumps(record, ensure_ascii=False)
+              for field in [version, paper['identity']['title'], 'Alexandr Martinevski',
+                            '0009-0000-4230-4414', paper['publication']['releases'][-1]['version_doi'],
+                            '8f923aa2136b3b1ed2541957c3203b26e5572bd2/papers/' + code, 'CC BY 4.0']:
+                  print("Verifying", field, flush=True)
+                  assert field in public
+              assert get(version)
+              raw = get('src/' + version)
+              source = pathlib.Path('papers', code, name).read_bytes()
+              if zipfile.is_zipfile(io.BytesIO(raw)):
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      member, = [f for f in z.infolist() if pathlib.Path(f.filename).name == name]
+                      assert member.file_size == len(source)
+                      raw = z.read(member)
+              elif raw != source:
+                  with tarfile.open(fileobj=io.BytesIO(raw), mode='r:*') as archive:
+                      member, = [f for f in archive if f.isfile() and pathlib.Path(f.name).name == name]
+                      assert member.size == len(source)
+                      raw = archive.extractfile(member).read()
+              assert source == raw
+              print("Hexagon verified", version, name, len(raw), hashlib.sha256(raw).hexdigest())
+
+          # The site deploy runs in parallel after the merge.
+          import os, time
+          if os.environ.get("GITHUB_EVENT_NAME") == "push":
+              catalogue = 'https://math.a-martinevski.com/data/papers.json'
+              for attempt in range(12):
+                  with urllib.request.urlopen(catalogue + '?release=' + os.environ['GITHUB_SHA'] + '-' + str(attempt), timeout=20) as response:
+                      rows = {item["code"]: item for item in json.load(response)["papers"]}
+                  if all(base + version in [r['url'] for r in rows[code].get('editorial_context', {}).get('sources', [])]
+                         for code, version, _ in editions):
+                      print('Live catalogue links verified', [version for _, version, _ in editions])
+                      break
+                  time.sleep(10)
+              else:
+                  raise RuntimeError("The live catalogue does not yet link all expected Hexagon editions")
           PY

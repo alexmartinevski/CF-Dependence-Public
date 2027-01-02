@@ -172,8 +172,8 @@
       "editorial_context": {
         "as_of": "2027-01-02",
         "text": {
-          "en": "The Lean 4 companion maps 17 statements in P01 v3 to their formal counterparts. All 17 statements match verbatim in the TeX sources of v2 and v3. The first edition, v1 (28 September 2026), is linked for historical reference. No separate correspondence is claimed for v1. This companion covers the earlier statements only. It does not cover the new results in v4.",
-          "ru": "В приложении на Lean 4 для 17 утверждений P01 v3 указаны соответствующие формальные доказательства. Все 17 формулировок дословно совпадают в исходниках TeX версий v2 и v3. Первая редакция v1 от 28 сентября 2026 года приведена для истории. Для неё отдельное соответствие с кодом Lean не заявлено. Это приложение охватывает только прежние утверждения. Новые результаты v4 в него не входят."
+          "en": "Hexagon v2 corresponds to Zenodo v4. Two Lean 4 lemmas for v4 verify a distance identity on the unit circle and a factorization for the finite-support example. A separate Lean 4 companion maps 17 statements in P01 v3 to their formal counterparts. All 17 statements match verbatim in the TeX sources of v2 and v3. The first edition, v1 (28 September 2026), is linked for historical reference. No separate correspondence is claimed for v1. Its scope is limited to the earlier statements.",
+          "ru": "Вторая версия на Hexagon соответствует четвёртой редакции на Zenodo. Для v4 в Lean 4 проверены две леммы о расстояниях на единичной окружности и о выделении общего множителя в примере с конечным носителем. В отдельном приложении на Lean 4 для 17 утверждений P01 v3 указаны соответствующие формальные доказательства. Все 17 формулировок дословно совпадают в исходниках TeX версий v2 и v3. Первая редакция v1 от 28 сентября 2026 года приведена для истории. Для неё отдельное соответствие с кодом Lean не заявлено. Это приложение охватывает только прежние утверждения."
         },
         "sources": [
           {
@@ -195,6 +195,14 @@
           {
             "label": "P01 v1 · Zenodo",
             "url": "https://doi.org/10.5281/zenodo.23021780"
+          },
+          {
+            "label": "Hexagon · 2612.03797v2",
+            "url": "https://hexagonmath.org/2612.03797v2"
+          },
+          {
+            "label": "Lean 4 · P01 v4",
+            "url": "https://github.com/alexmartinevski/CF-Dependence-Public/tree/P01v4/formal/ProductMoments"
           }
         ]
       }

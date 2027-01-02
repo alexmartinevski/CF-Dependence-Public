@@ -23,6 +23,7 @@ The sharp profile is unchanged. For a fixed law, v4 adds tests for equality with
 - [Published PDF (local copy)](P01v4.pdf)
 - [TeX source](P01v4.tex)
 - [Build instructions and scope](REPRODUCE.md)
+- [Hexagon · 2612.03797v2](https://hexagonmath.org/2612.03797v2)
 - [Lean 4 · 2 auxiliary lemmas for v4](../../formal/ProductMoments/)
 - [Lean 4 companion for version 3](../../formal/P01/)
 - [Historical TeX and PDF snapshot](https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/papers/01-sharp-universal-profile) (28 September 2026). Use the PDF above for the current edition.
