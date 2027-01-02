@@ -177,14 +177,6 @@
         },
         "sources": [
           {
-            "label": "Hexagon · 2612.03797v2",
-            "url": "https://hexagonmath.org/2612.03797v2"
-          },
-          {
-            "label": "Lean 4 · P01 v4",
-            "url": "https://github.com/alexmartinevski/CF-Dependence-Public/tree/P01v4/formal/ProductMoments"
-          },
-          {
             "label": "P01 v3 · Lean 4 · GitHub",
             "url": "https://github.com/alexmartinevski/CF-Dependence-Public/tree/6572242aa6112d685a3693a7f09752dd2c8db609/formal/P01"
           },
@@ -203,6 +195,14 @@
           {
             "label": "P01 v1 · Zenodo",
             "url": "https://doi.org/10.5281/zenodo.23021780"
+          },
+          {
+            "label": "Hexagon · 2612.03797v2",
+            "url": "https://hexagonmath.org/2612.03797v2"
+          },
+          {
+            "label": "Lean 4 · P01 v4",
+            "url": "https://github.com/alexmartinevski/CF-Dependence-Public/tree/P01v4/formal/ProductMoments"
           }
         ]
       }

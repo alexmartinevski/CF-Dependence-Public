@@ -160,8 +160,11 @@ assert.ok(companion.textContent.includes("дословно совпадают в
 assert.ok(companion.textContent.includes("v1 от 28 сентября 2026 года"));
 const leanURL=papers.find(p=>p.code==="P01").editorial_context.sources[0].url;
 assert.equal(companion.children[2].children[1].children[0].href,"https://math.a-martinevski.com/software/P01-Lean-1.0.0.zip");
-assert.deepEqual(companion.children[2].children.slice(2).map(item=>item.children[0].href),
-  ["24300033","23355587","23021780"].map(id=>"https://doi.org/10.5281/zenodo."+id));
+assert.deepEqual(companion.children[2].children.slice(2).map(item=>item.children[0].href), [
+  ...["24300033","23355587","23021780"].map(id=>"https://doi.org/10.5281/zenodo."+id),
+  "https://hexagonmath.org/2612.03797v2",
+  "https://github.com/alexmartinevski/CF-Dependence-Public/tree/P01v4/formal/ProductMoments"
+]);
 assert.equal(companion.children[2].children[0].children[0].href,leanURL);
 vm.runInContext('language="en"; renderDetail();',context);
 assert.ok(companion.textContent.includes("17 statements in P01 v3"));
