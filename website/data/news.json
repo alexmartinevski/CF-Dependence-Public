@@ -2,6 +2,45 @@
   "schema": "cf-publication-updates/v1",
   "entries": [
     {
+      "date": "2027-01-02",
+      "kind": "publication_release",
+      "source": "https://doi.org/10.5281/zenodo.25673753",
+      "title": {
+        "en": "P01 v4 · When do pairs detect maximal dependence?",
+        "ru": "P01 v4 · Когда по парам можно распознать максимальную зависимость?"
+      },
+      "summary": {
+        "en": "For three or more blocks, pairwise laws on a spanning tree detect equality with the sharp bound. Gaussian smoothing tests whether any positive supremum is attained.",
+        "ru": "Для трёх и более блоков парные законы на остовном дереве позволяют проверить равенство точной границе. Гауссовское сглаживание показывает, достигается ли положительный супремум."
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "publication_release",
+      "source": "https://doi.org/10.5281/zenodo.25673778",
+      "title": {
+        "en": "P53 · Recovering the means from a boundary",
+        "ru": "P53 · Как восстановить средние по границе"
+      },
+      "summary": {
+        "en": "With individual means in (0, 1), a small part of the left boundary reveals all the means up to permutation unless the attainable product means fill the unit disk.",
+        "ru": "Если средние лежат в (0, 1) и средние произведения не заполняют единичный круг, по малому участку левой границы можно восстановить весь набор средних с точностью до перестановки."
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "publication_release",
+      "source": "https://doi.org/10.5281/zenodo.25673762",
+      "title": {
+        "en": "P13 v2 · How many points capture near equality?",
+        "ru": "P13 v2 · Сколько точек нужно вблизи равенства?"
+      },
+      "summary": {
+        "en": "For fixed d ≥ 3, matching the first two terms of the maximal W₁ distance to extremizers requires exactly 2d support points. When d grows and the deficit bound h satisfies dh → 0, four suffice for the correction.",
+        "ru": "При фиксированном d ≥ 3 для двух членов асимптотики максимального расстояния W₁ до экстремалей нужно ровно 2d точек. При d → ∞ и dh → 0, где h ограничивает дефицит сверху, для поправки хватает четырёх."
+      }
+    },
+    {
       "date": "2026-12-28",
       "kind": "publication_release",
       "source": "https://doi.org/10.5281/zenodo.23355648",

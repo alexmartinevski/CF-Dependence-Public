@@ -1,0 +1,2550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Alexandr Martinevski},pdftitle={Boundary geometry and inverse recovery for product moments with prescribed means},pdfsubject={Product moments of disk-valued random variables},pdfkeywords={Product moments, support functions, inverse problems, convex geometry}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\title{Boundary geometry and inverse recovery for\\ product moments with prescribed means}
+\author{Alexandr Martinevski\\
+\small Independent Researcher, Lithuania\\
+\small \href{mailto:math@a-martinevski.com}{\texttt{math@a-martinevski.com}}\\
+\small ORCID: \href{https://orcid.org/0009-0000-4230-4414}{0009-0000-4230-4414}}
+\date{26 December 2026}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\hypersetup{bookmarksopen=false,pdfdisplaydoctitle=true}
+\AddToHook{env/thebibliography/begin}{\small}
+\AddToHook{env/thebibliography/after}{\normalsize}
+\AddToHook{cmd/thebibliography/after}{\raggedright\setlength{\itemsep}{0.5pt}\addcontentsline{toc}{section}{References}}
+\begin{document}
+\maketitle
+\noindent\small\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.25673778}{10.5281/zenodo.25673778}\normalsize\par\smallskip
+
+
+\begin{abstract}
+For $d\ge2$ complex disk-valued random variables with prescribed means
+$r_j\in[0,1]$ after rotation, we study their attainable product means.
+For the geometric and inverse statements below assume $0<r_j<1$.
+We characterize membership by a scalar angle test and identify the unique
+joint law at every nonunit boundary point. If $\sum_j\arccos r_j\ge\pi$, the body is the closed unit disk. Otherwise the support function in a neighborhood of its leftmost contact determines the unordered profile of means. For known $d$, its value and even derivatives through order $2d-2$ suffice, and this order is optimal. At the critical equality between the largest angle and the sum of the others, the positive contact is quartic in dimensions $d\ge3$. The proof relates physical phase laws to complex Gram paths, gives an angular bound by a spherical triangle inequality, and recovers the parameters from a rational function determined by the boundary. Each final product mean can be realized by scalar phases even though a prescribed path of intermediate means can fail to admit a joint law. On compact subsets of the indicated regimes, finitely many support values
+at known directions give recovery with explicit powers of the window width,
+including the transition to quartic contact. For an unknown axis in this
+transition, we derive sharp asymptotic minimax constants for observations
+on an entire shrinking window with deterministic error bounded in the
+uniform norm. The imbalance is nonnegative and either known or confined
+to a shrinking interval. In both cases the worst leading error
+for the ordered angles occurs at the centred window, although the cost
+of estimating the axis itself increases with small displacements.
+\end{abstract}
+\noindent\textbf{Keywords:} prescribed means, product moments, phase laws,
+convex support functions, inverse problems, minimax risk, real-rooted polynomials.\\
+\textbf{MSC2020:} 60E10, 52A10, 26D15.
+\section{Introduction}
+Knowing the separate means of bounded complex random variables leaves freedom in their joint law. If their means have first been rotated to be nonnegative, all values of the mean of their product form a compact planar body $M_d(r)$. For $Z_j=\exp(i\langle t_j,X_j\rangle)$ this is the range of rotated joint characteristic-function values when the marginal values at these frequencies are prescribed and the law is allowed to vary over feasible phase laws. A zero frequency forces the corresponding phase to equal one. Write $\alpha_j=\arccos r_j$, $S=\sum_j\alpha_j$ and $R=\prod_j r_j$.
+For a fixed joint law $P$ of $X=(X_1,\ldots,X_d)$, with $r_j=|\varphi_{P_j}(t_j)|$, the pointwise defect
+$\Delta_P(t)=\varphi_P(t)-\prod_j\varphi_{P_j}(t_j)$ has modulus $g_P(t)=|\Delta_P(t)|$, which equals $|w-R|$ for the resulting rotated moment $w$.
+Thus $D_d(P)=\sup_t g_P(t)$ keeps $P$ fixed, whereas
+$C_d=\sup_P D_d(P)$ is the global constant for $d\ge2$.
+Here the law $\nu$ of $(Z_1,\ldots,Z_d)$ varies at prescribed means.
+For $Z\sim\nu$, let $\Delta(Z)=\mathbb E\prod_j Z_j-\prod_j\mathbb E Z_j$.
+Then $g(\nu)=|\Delta(Z)|=|w-R|$, and \cite[Theorem~2.1]{P01} gives
+\[
+ \mathcal C_d(r)=\max_{w\in M_d(r)}|w-R|=R-\cos(\min\{S,\pi\}).
+\]
+The two deficits $\delta_{\mathrm{univ}}(\nu)=C_d-g(\nu)$ and
+$\delta_{\mathrm{fix}}(\nu)=\mathcal C_d(r)-g(\nu)$ concern distances
+from the origin after translation by $-R$. The outer inclusion in the disk recursion and rigidity
+at the profile maximum for $d\ge3$, $0<r_j<1$, $S\le\pi$ are proved in
+\cite[Section~2 and Proposition~4.4]{P01}. We ask for the entire body,
+its extremizing joint laws, and what the shape retains about the individual means.
+
+The answer singles out the leftmost support. For known $d$ and $0<r_j<1$, its value and finitely many derivatives there recover the unordered list of means, including multiplicities, whenever $S<\pi$. For $d\ge3$, at and beyond the threshold an entire family of profiles gives the same body. In the forward direction the same angular construction decides which phase is possible at any specified modulus. Its equality law accounts for attainability, and the triangle inequality for an antipodal path proves optimality even among laws supported on arbitrarily many points.
+
+The disk kernel is classical. Write $t(z)=\sqrt{1-|z|^2}$ locally for its radius factor.
+For $\lambda>0$, the point-mass convolution sends $x,y$ to the law of
+$xy+t(x)t(y)U$ with density $\lambda(1-|u|^2)^{\lambda-1}/\pi$ for $U$
+on the unit disk with respect to area. In Kanjin \cite[(1), pp.~105--106]{Kanjin}
+the translation has centre $\bar x y$ and the convolution uses the translation
+by $\bar x$. The rank-one parameter of R\"osler and Voit
+\cite[Example 3.6 and Theorem 4.4]{RV} is $p=\lambda+1>1$.
+Associativity and commutativity already imply order independence of the
+iterated supports. As $\lambda\downarrow0$, $|U|^2$ with law
+$\operatorname{Beta}(1,\lambda)$ tends to one in probability and the angular
+law stays uniform. At this limit the support of an individual kernel is the
+boundary circle, possibly degenerated to a point. We work with the filled disk for $\lambda>0$.
+We identify its iterated support with attainable final moments and describe
+the joint phase laws over the boundary.
+
+For the difference between scalar phase liftings and general Hermitian correlation matrices see Jarre et al.\ \cite{Jarre} and Sinjorgo et al.\ \cite{SSA}. The equality in Theorem~\ref{thm:cycle} concerns the projection onto the edges of a cycle. Related exactness results of Sojoudi and Lavaei
+\cite[Theorems 2--4]{SL} impose conditions on edge weights or cycles.
+The real signed analogue of rigidity at a tight odd cycle appears in
+Tanigawa \cite[Lemma 4.3]{Tanigawa}. For a $3\times3$ correlation matrix of rank two with all off-diagonal moduli below one, uniqueness of its toroidal decomposition follows from Girard et al.\ \cite[Thm.~9, Props.~12--13 and Lemma~15]{Girard}. This gives the complete-matrix base case for two random phases. For longer cycles the data specify only the edges. At nonunit boundary points
+the proof below forces the intermediate products and the joint phase law. The three-edge unit-phase inequality is also the three-state Gram determinant inequality of Bong et al.\ \cite[(4)]{Bong}. Brehm \cite{Brehm} gives the invariant ranges for triangles in complex projective spaces. The circumcircle construction in Theorem~\ref{thm:aperture} uses classical cyclic-polygon geometry \cite{KSS}. In the spherical model, area maximization for fixed sides likewise leads to cyclic polygons. See Schlenker \cite[\S4]{Schlenker}. For a closed projective polygon of perimeter below $\pi$ in the Fubini--Study normalization of curvature at most four, the angular bound also has a classical interpretation. Spherical majorization \cite{Reshetnyak} supplies a nonexpanding filling. The geometric phase is twice the signed symplectic area in this normalization \cite{Rabei}. Bounding that integral by the area of the comparison polygon and maximizing over spherical polygons with the given sides leads to the cyclic extremum in the balanced regime. The comparison sphere is a projective line, where equality is attained. The proof below uses an antipodal path to obtain the bound directly in every dimension and to exhibit the attaining probability law. It does not require the area comparison.
+
+Mel\'anov\'a, Sturmfels and Winter \cite[Prop.~24]{MSW} prove injectivity for nonnegative profiles from $d$ distinct positive-integer power sums, up to permutation. Here the observations are derivatives of a planar support function. They yield $d-1$ odd power sums and the sum of the angles. The finite identification result below treats those data and determines the least order of the observed derivatives.
+
+There is also a conditional quantum interpretation. Given a chain of pure-state vectors, fix the moduli $r_j$ of the consecutive overlaps and choose phases to make the overlaps real. Closing the chain gives a Bargmann invariant in $(\prod_j r_j)\overline{M_d(r)}$, in the convention of Section~\ref{sec:forward}. Three complex dimensions suffice: to add a unit vector with overlap $r$ with the last vector $v$, write it as $rv+\sqrt{1-r^2}\,e$ with $e$ a unit vector perpendicular to $v$. In complex dimension three the overlap of $e$ with the component of the initial vector perpendicular to $v$ ranges over its full disk, including when this component is zero. The unrestricted ranges studied by Pratapsi et al.\ \cite{PGNG} and Xu \cite{Xu} allow the prescribed overlaps themselves to vary. In the probabilistic problem the equality law refers to the joint distribution of phases.
+
+Section~\ref{sec:forward} proves the cycle representation and uniqueness of the nonunit source. Theorems~\ref{thm:regimes} and~\ref{thm:aperture} describe the angular sections, and Section~\ref{sec:four} gives a four-coordinate construction indexed directly by the normal. Section~\ref{sec:inverse} proves sharp inverse recovery. Section~\ref{sec:critical} treats the degenerate contact at unit modulus. Section~\ref{sec:finite} treats finite measurements and loss of precision.
+Section~\ref{sec:axis} gives the sharp asymptotic cost of recovering
+both the axis and the profile. A repeated angle leads to a comparison
+of two real levels of a monic polynomial. Appendix~\ref{app:bands}
+relates this comparison to a spectral band inequality.
+Section~\ref{sec:window} shows how the displacement of the observation
+window affects each cost.
+
+\section{From a joint law to a chain of disks}
+\label{sec:forward}
+
+Write $\mathbb T=\{z\in\mathbb C:|z|=1\}$ and $\overline{\mathbb D}=\{z\in\mathbb C:|z|\leq1\}$. For $0\le r_j\le1$ let
+\[
+ M_d(r_1,\ldots,r_d)
+ =\left\{\mathbb E\prod_{j=1}^dZ_j:
+          |Z_j|\le1\ \text{a.s.},\ \mathbb E Z_j=r_j\quad (1\le j\le d)\right\}.
+\]
+All joint laws are allowed. Weak compactness of probability measures on the compact polydisk, and linearity in the law, make this a compact convex subset of the plane. A prescribed complex mean can be made nonnegative by rotating its coordinate, with the corresponding rotation of the product. A coordinate of mean one is identically one and can be removed. We use $u\cdot v=\Re(\bar u v)$ on the plane and $\langle u,v\rangle=\sum_j u_j\bar v_j$ for complex Gram matrices. A unit normal $n=e^{i\psi}$ defines $h(\psi)=h_r(n)=\max_{w\in M_d(r)}n\cdot w$.
+
+A chain of pair correlations is easy to describe through Gram matrices, but
+a positive semidefinite completion need not itself be a law of scalar
+phases. Projecting onto the cycle edges is the key restriction: the proof
+must show that no additional observable values are introduced.
+
+\begin{theorem}[Complex cycle projection]\label{thm:cycle}
+For a simple cycle on $N\ge3$ vertices, orient its edges cyclically and read subscripts modulo $N$. Then
+\[
+ \big\{(X_{j,j+1})_j:X=X^*\succeq0,\ X_{jj}=1\big\}
+ =
+ \operatorname{conv}\big\{(q_j\bar q_{j+1})_j:q\in\mathbb T^N\big\}.
+\]
+In particular, for $d\ge2$,
+\begin{equation}\label{eq:path-completion}
+ M_d(r)=\big\{X_{0d}:X=X^*\succeq0,\ X_{jj}=1,\
+                 X_{j-1,j}=r_j\ (1\le j\le d)\big\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For the first assertion the right side is contained in the left. Each real linear functional of the displayed edge entries can be written as $\operatorname{tr}(AX)$ for a Hermitian matrix $A$ supported on those edges. If any edge coefficient vanishes, the remaining edges form paths. Scalar phases chosen successively along each path maximize all its edge terms separately.
+
+Suppose that every edge coefficient is nonzero and factor a maximizing $X$ as $VV^*$, with $V\in\mathbb C^{N\times N}$ and unit rows $v_j$. Maximizing over such rows is an optimization on a product of spheres in a real Euclidean space. The derivative in a variation $W$ of $V$ is $2\Re\operatorname{tr}(W^*AV)$, so rowwise stationarity gives
+\[
+                  AV=\operatorname{Diag}(\lambda_j)V,\qquad \lambda_j\in\mathbb R .
+\]
+A diagonal unitary change of coordinates makes the path entries $A_{01},\ldots,A_{N-2,N-1}$ real and nonzero. This transformation preserves the unit-row condition and carries scalar phase configurations into scalar phase configurations.
+
+If the closing entry is real as well, the inner path rows of the last display express every $v_j$ as a \emph{real} linear combination of $v_0$ and $v_1$. Their real span, with the inner product $\Re\langle\cdot,\cdot\rangle$, embeds isometrically into $\mathbb R^2\simeq\mathbb C$. Under this embedding unit rows become scalar phases and all real parts of their Gram entries are preserved. Since $A$ is now real, the value of the objective is preserved.
+
+If the closing entry is nonreal, let $\mathcal H=\operatorname{Diag}(\lambda_j)-A$. A vector in $\ker\mathcal H$ is determined by its first two entries by the same path recurrence. If the kernel had complex dimension two, there would be a kernel vector with entries $u_0=0$, $u_1=1$. The inner path rows would give real $u_2,\ldots,u_{N-1}$. The imaginary part of row zero would then give $u_{N-1}=0$, and its real part would give $\mathcal H_{01}=0$, a contradiction. Thus $\mathcal H V=0$ implies $\operatorname{rank}V=1$. A positive matrix of rank one and unit diagonal is $qq^*$ for scalar phases $q_j$. Equality of support functions in every real linear direction proves the equality of the two compact convex sets.
+
+To prove \eqref{eq:path-completion}, one may first replace each disk variable, conditionally independently given the input vector, by a circle variable of the same conditional mean. For $z=\rho e^{i\chi}$ use the values $\pm e^{i\chi}$ with weights $(1\pm\rho)/2$ and fix $\chi=0$ at the origin. Every first mean and the product mean are preserved. For a circle law set $q_0=1$ and $q_j=\overline{Z_1\cdots Z_j}$. The matrix $\mathbb E(qq^*)$ has the required entries. Conversely the cyclic edge projection of every matrix in \eqref{eq:path-completion} is a mixture of scalar phase configurations by the first assertion. On each configuration put $Z_j=q_{j-1}\bar q_j$. Then $\prod_jZ_j=q_0\bar q_d$. The closing oriented edge in the cyclic projection is its conjugate.
+\end{proof}
+
+This permits us to compute the attainable moments using Gram paths while
+keeping the scalar-law interpretation.
+
+
+At one step of a Gram path, the projection perpendicular to the current
+vector controls exactly the possible next overlaps. The resulting disk is
+the natural recursion, and its invariances must be checked before using it
+as a membership test.
+
+\begin{theorem}[Disk recursion and regularity]\label{thm:disk}
+Put $s_r=\sqrt{1-r^2}$ and $t(z)=\sqrt{1-|z|^2}$. For a subset $K\subseteq\overline{\mathbb D}$ define
+\[
+ \Phi_r(K)=\bigcup_{z\in K}\{w:|w-rz|\le s_r t(z)\}.
+\]
+Then $M_d(r)=\Phi_{r_d}\cdots\Phi_{r_1}(\{1\})$. The maps $\Phi_a$ and $\Phi_b$ commute on arbitrary subsets of the disk. When at least two coordinates remain after removing means equal to one, $M_d(r)$ has interior, is strictly convex and has a $C^1$ boundary.
+\end{theorem}
+\begin{proof}
+For a Gram path with current endpoint correlation $z$, last edge $r$, and new endpoint correlation $w$, positivity of the final three-vertex Gram matrix is equivalent to
+\begin{equation}\label{eq:last-disk}
+                  |w-rz|^2\le(1-r^2)(1-|z|^2).
+\end{equation}
+Indeed these are the determinant condition and the given two-point bounds. The inequality itself implies $|w|\le1$ by Cauchy--Schwarz. To extend a Gram path, identify the spans of the common pair of vectors in the old path and the new triangle by their Gram isometry, and place the two remaining orthogonal complements in a direct sum. This argument also covers a linearly dependent common pair. Apply \eqref{eq:path-completion} and start at $z=1$. The extension concerns attainable moments. Choosing a specific old law imposes additional constraints.
+
+For commutation it suffices to work with a singleton $\{z\}$, since these maps distribute over unions. The relation \eqref{eq:last-disk} is symmetric in $z,w$ after expansion. Hence a two-step path from $z$ to $w$, first using $b$ and then $a$, exists exactly when the two disks of centers $bz,aw$ and radii $s_b t(z),s_a t(w)$ intersect. For $|z|,|w|\le1$ this says
+\[
+ |w|^2+|z|^2+a^2+b^2-2-2ab\Re(\bar zw)\le 2s_a s_b t(z)t(w),
+\]
+by squaring the comparison of the center distance to the sum of the radii. The displayed criterion is symmetric in $a,b$.
+
+For a last mean $r<1$, maximization in direction $n$ reduces to
+\begin{equation}\label{eq:disk-support}
+ \max_{z\in K}\big[r(n\cdot z)+s_r t(z)\big],
+ \qquad w=rz+s_r t(z)n,\qquad K=M_{d-1}.
+\end{equation}
+The function $t$ is strictly concave on the closed disk, as follows by taking a strict convex combination of two distinct points of the upper unit hemisphere in $\mathbb R^3$. Thus the maximizing $z$ and the support point $w$ are unique. If at least one earlier mean is also less than one, independent phase variables give a point of $K$ strictly inside the disk. The maximizing $z$ then satisfies $|z|<1$: a step of length $O(\varepsilon)$ from a point of modulus one towards the interior-disk point increases the square-root term by an amount of order $\sqrt\varepsilon$. Thus the disk in \eqref{eq:disk-support} has positive radius. It lies in $M_d$ and is tangent at $w$, forcing any supporting line of $M_d$ at $w$ to have its same normal. A compact planar convex body with a unique support point in each direction is strictly convex. A unique normal at every boundary point gives a $C^1$ boundary (in local convex-graph coordinates, the derivative exists everywhere and is continuous by monotonicity). A positive-radius disk supplies interior.
+\end{proof}
+
+The recursion supplies the forward model from which both boundary and
+inverse questions start.
+
+
+\paragraph{Direct construction of a phase law.}
+Here is an independent proof of the reverse inclusion in the disk recursion.
+Delete means equal to one. We induct on the number of means, realizing each
+support point in direction $n$ by phases whose product lies almost surely on
+the supporting line. For one mean use the chord of the unit circle through
+that mean perpendicular to $n$ and choose its barycentric weights.
+
+In \eqref{eq:disk-support} let $z$ maximize the expression on the preceding
+body. As above, $|z|<1$. Put $s=s_r$ and
+\[
+ v=rn-\frac{s}{t(z)}z,\qquad
+ Z_d=r+\frac{sn}{t(z)}(\overline Y-\bar z),
+ \qquad Y=\prod_{j<d} Z_j .
+\]
+When the gradient $v$ is nonzero it supports the preceding body at $z$.
+Use the inductive law with product $Y$ of mean $z$ satisfying
+$v\cdot(Y-z)=0$ almost surely. When $v=0$, take any preceding phase law
+with this mean, available by convexity and the induction hypothesis.
+In either case $\mathbb E Z_d=r$ and $\mathbb E(YZ_d)=w=rz+s t(z)n$.
+Expansion using $|Y|=1$ gives
+\[
+ |Z_d|^2-1=\frac{2s}{t(z)}v\cdot(Y-z)=0,\qquad
+ n\cdot(YZ_d-w)=v\cdot(Y-z)=0.
+\]
+At $v=0$ this simply appends $n\bar Y$. The phase moments form a compact
+convex set. Cauchy--Schwarz gives the disk inclusion for arbitrary laws,
+and the construction attains every support value of the union. Hence
+that union equals the phase moment set. In particular every final mean is
+attainable without prescribing a predecessor.
+
+\paragraph{A forbidden path.}
+Take three means $r=\sqrt3/2$. The path
+$z_1=r$, $z_2=1/2$, $z_3=\sqrt3(1+i)/4$ saturates both disk inequalities.
+The first equality forces $Z_2=2r-\bar Z_1$ and both moduli equal to one,
+so $Z_1=Z_2=e^{\pm i\pi/6}$ with equal weights. Thus
+$Y=Z_1Z_2=1/2\pm i\sqrt3/2$. The second equality would require
+\[
+ Z_3=r+\frac{i}{\sqrt3}(\bar Y-1/2)=r\pm1/2,
+\]
+which leaves the disk with probability $1/2$. The endpoint is attainable
+with another predecessor. In fact compactness excludes a relative
+neighbourhood of this pair of prescribed moments.
+
+The disk recursion describes observable values, but not the law realizing
+them. At a nonunit boundary the support condition forces equality in the
+intermediate disk steps, which is the mechanism for recovering the source
+law.
+
+\begin{theorem}[Rigidity of the observable law]\label{thm:source}
+Let $d\ge2$ and $0\le r_j<1$. Every $w\in\partial M_d(r)$ with $|w|<1$ has a unique realizing law on the closed polydisk. It has two atoms on $\mathbb T^d$ with positive weights. The atoms differ in every coordinate. The Gram completion in \eqref{eq:path-completion} is also unique and has rank two.
+\end{theorem}
+\begin{proof}
+Choose a supporting normal $n$ at $w$, and take a torus realization, available by Theorem~\ref{thm:cycle}. Set $Y=Z_1\cdots Z_{d-1}$, $z=\mathbb E Y$, and $r=r_d$. Cauchy--Schwarz for the centered variables gives \eqref{eq:last-disk} for $w=\mathbb E(YZ_d)$. Attainment in \eqref{eq:disk-support} forces the unique predecessor $z$, $|z|<1$, and equality in that inequality. Hence
+\begin{equation}\label{eq:affine-source}
+ Z_d=r+\beta(\bar Y-\bar z)\quad\text{a.s.},\qquad
+ \beta=\frac{w-rz}{1-|z|^2},\qquad |\beta|=\frac{s_r}{t(z)}>0 .
+\end{equation}
+
+For $d=2$, write $a=r_1$ and $C=r-\beta a$, so that $Z_2=C+\beta\bar Z_1$. If $C=0$, unit modulus forces $|\beta|=1$ and $Z_1Z_2=\beta$, contrary to $|w|<1$. Thus $C\beta\ne0$. From $|Z_2|=1$ and $|Z_1|=1$, $Z_1$ lies on the line
+\[
+ 2\Re(\bar C\beta\,\bar Z_1)=1-|C|^2-|\beta|^2 .
+\]
+Its mean $a$ is strictly inside the unit disk and lies on the line. There are exactly two circle intersections. There is exactly one probability measure on them with mean $a$. Equation~\eqref{eq:affine-source} gives distinct values of $Z_2$ at these intersections.
+
+For $d\ge3$, the preceding $M_{d-1}$ has interior. The unique free maximizer of the objective in \eqref{eq:disk-support} on the whole disk is $rn$, as is seen by taking the real scalar product of unit vectors $(rn,s_r)$ and $(z,t(z))$ in $\mathbb R^3$. It gives $w=n$. Since $|w|<1$, the maximizing $z$ must be on $\partial M_{d-1}$: otherwise stationarity at $z$ and strict concavity would make it the free maximizer. The induction hypothesis fixes the law of $(Z_1,\ldots,Z_{d-1})$. Its two products $Y$ differ since $|z|<1$. Equation~\eqref{eq:affine-source} fixes $Z_d$ and makes its two values distinct. This proves the assertion for torus laws.
+
+To return to disk laws apply the conditional phase replacement in Theorem~\ref{thm:cycle}. Almost every conditional output law is a product measure supported on the same two atoms. Such a product measure must be a point mass: the events of choosing the first atom in two different coordinates coincide and are independent, forcing their probability $p$ to satisfy $p=p^2$. Its coordinate means are the original disk values. Thus the original law is the same torus law.
+
+Finally, in any Gram completion the preceding correlation equals the unique $z$ in \eqref{eq:disk-support}. The final triangle saturates \eqref{eq:last-disk}, so its last vector lies in the span of the initial and penultimate vectors, which are independent because $|z|<1$. Its two prescribed inner products uniquely fix its coefficients in that span. For $d=2$ the entire matrix is the triangle itself. The same induction at the predecessor now fixes the whole completion in every dimension and shows it has rank two.
+\end{proof}
+
+This distinguishes rigidity of the observable joint law from a general claim
+about all Gram completions.
+
+
+Uniqueness here concerns the joint law of the observed coordinates. If $Z_j=e^{it_jX_j}$, distinct lifts of the phases through the periodic maps may give the same law of $Z$. Nor does Theorem~\ref{thm:source} require uniqueness at all points of modulus one. For example, for $M_2(a,a)$, $0<a<1$, every law $(V,\bar V)$ with $V\in\mathbb T$ and $\mathbb E V=a$ gives the point $1$.
+
+Three means permit elimination of the intermediate overlap without iterating
+a long chain. The resulting disk inequality is a useful exact test and a
+building block for four means.
+
+\begin{proposition}[Three means]\label{prop:three}
+For $a,b,c\in[0,1]$ let $R=abc$, $Q=a^2+b^2+c^2$, $K=s_a s_b s_c$. Then
+\begin{equation}\label{eq:three-body}
+ M_3(a,b,c)=
+ \{z:|z|\le1,\quad |z|^2-2R\Re z+Q-2-2Kt(z)\le0\}.
+\end{equation}
+For $a,b,c\in(0,1)$, the unit phases $e^{i\psi}$ in this body satisfy $2R\cos\psi\ge Q-1$.
+\end{proposition}
+\begin{proof}
+The intermediate correlation $y$ must belong to both
+$|y-ab|\le s_as_b$ and $|y-cz|\le s_c t(z)$, by \eqref{eq:last-disk} and its symmetry. These disks intersect if and only if $|ab-cz|\le s_as_b+s_ct(z)$. Squaring gives \eqref{eq:three-body}. On the unit circle $t(z)=0$.
+\end{proof}
+
+It gives a concrete algebraic realization of the general disk geometry.
+
+
+\section{Circular sections and the disk threshold}
+Membership at a specified radius depends on how much angular motion is
+available along the path. The sum of the angles and the largest angle
+measure the two possible obstructions, closure and dominance.
+
+\begin{theorem}[Four geometric regimes]\label{thm:regimes}
+Suppose $d\ge2$ and $0<\alpha_j=\arccos r_j<\pi/2$. Put $S=\sum_j\alpha_j$ and $m=\max_j\alpha_j$. At each positive radius the admissible arguments form an empty set, a centered closed arc, or the entire circle. At radius one the alternatives are
+\[
+\begin{array}{c|c}
+ S\ge\pi & M_d(r)=\overline{\mathbb D}\\
+ 2m<S<\pi & \{e^{i\psi}:|\psi|\le\Psi\},\quad 0<\Psi<\pi\\
+ 2m=S & \{1\}\\
+ 2m>S & \varnothing .
+\end{array}
+\]
+Here and below angles on a centered arc are taken in $[-\pi,\pi]$.
+\end{theorem}
+\begin{proof}
+Start at the positive point $1$ and apply the disk recursion. With the radius of the old endpoint and that of the new endpoint both fixed and positive, the disk inequality allows an empty set, a centered interval of angular differences, or every difference. Adding two centered intervals modulo $2\pi$ gives another centered arc or a full circle. Taking unions over the old radius preserves this property, and compactness includes the endpoints. An old radius zero contributes either all angles or none.
+
+For a real spherical path with successive lengths $\alpha_1,\ldots,\alpha_j$, its possible endpoint distances from the initial vector form exactly
+\[
+ I_j=[\max(0,2m_j-S_j),\ \min(\pi,S_j)],
+ \qquad S_j=\sum_{\ell\le j}\alpha_\ell,\quad m_j=\max_{\ell\le j}\alpha_\ell .
+\]
+Indeed from distance $t$ a step of length $\alpha$ gives all distances between $|t-\alpha|$ and $\pi-|\pi-\alpha-t|$ by varying its azimuth on the ordinary two-sphere. The union over $t\in I_j$ is connected by continuity. Its endpoints are the distance of $\alpha$ to $I_j$ and $\pi$ minus the distance of $\pi-\alpha$ to $I_j$. These give the claimed formula by induction, since the lower endpoint of $I_j$ is less than $\pi/2$. Real paths give attainable real Gram correlations $\cos t$. Conversely a complex path has the same real spherical step lengths on replacing its inner product by its real part, so these are also the extreme values of $\Re w$. The real interval of $M_j$ has exactly these endpoints. For $j\ge2$, each point strictly between them lies in the planar interior. A supporting line there would have to contain the real interval. Symmetry in that line would force the body to have empty interior, contradicting Theorem~\ref{thm:disk}.
+
+For a unit $n$, torus realization gives the equivalence
+\begin{equation}\label{eq:unit-remove}
+ n\in M_d(r)\quad\Longleftrightarrow\quad
+ r_dn\in M_{d-1}(r_1,\ldots,r_{d-1}).
+\end{equation}
+Indeed if a product of disk variables has mean $n$ it equals $n$ almost surely and all its factors are unit phases. Its last factor equals $n\overline{\prod_{j<d}Z_j}$. Conversely append this factor to any torus realization of $r_dn$.
+
+If $S\ge\pi$ the real endpoint $-1$ is attainable. The centered unit section and convexity then give the whole disk. If $S<\pi$ the real spherical bound excludes $-1$. To settle the positive end, place a largest angle last. If $2m>S$ the other angles sum to less than $m$. Their real endpoint correlations all exceed $\cos m$, ruling out $r_dn$ for every $n$. For $2m=S$ the corresponding lower real bound is $\cos m$ and equality is attained, so only $n=1$ qualifies. Under strict balance the preceding real distance interval has $m$ in its interior: its upper endpoint exceeds $m$, and its lower endpoint is strictly less than $m$. Strict balance requires $d\ge3$. Hence $r_d$ is in the planar interior of the preceding body, which admits $r_dn$ for an open neighborhood of $n=1$.
+\end{proof}
+
+The regimes identify when an angular boundary has to be computed and when a
+whole circle is feasible.
+
+
+At unit product modulus the product phase is deterministic, so the final
+coordinate can be recovered from the preceding product. The remaining
+question is whether the preceding value lies on its boundary or in its
+interior.
+
+\begin{corollary}[Sources at a unit value]\label{cor:unit-sources}
+For $d\ge3$ and interior means, if $r_dn$ is on the preceding boundary its unique two-point law determines the entire source. If $r_dn$ is in the preceding interior, the set of sources contains affine families of every finite dimension.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:unit-remove} and Theorem~\ref{thm:source} at the boundary.
+For $z=r_dn$ in the interior, fix a torus law for coordinates
+$2,\ldots,d-1$ with the required means and let $q$ be its product mean.
+For any integer $L\ge0$, choose $L+1$ distinct points $e_i$ on the
+open upper semicircle.
+For each $i$, take the chord through $e_i$ and $r_1$ and give its two
+endpoints the unique positive weights with mean $r_1$. Its other
+endpoint lies in the lower half-plane. Taking this first coordinate
+independently of the fixed law gives a law $\rho_i$ with product mean $r_1q$.
+For sufficiently small $0<\epsilon<1$ the point
+$(z-\epsilon r_1q)/(1-\epsilon)$ still lies in the preceding body.
+Let $\sigma$ be a torus law realizing that point.
+The mixtures $(1-\epsilon)\sigma+\epsilon\sum_i c_i\rho_i$ realize $z$
+for all nonnegative $c_i$ summing to one. The mass of $Z_1=e_i$,
+after subtraction of the common contribution from $\sigma$, is
+$\epsilon c_i\rho_i(Z_1=e_i)$. Thus the weights are recovered uniquely.
+Appending the forced last factor preserves this affine injection,
+since projection onto the first $d-1$ coordinates recovers each mixture.
+\end{proof}
+
+This reduces the unit-source problem to the lower-dimensional body.
+
+
+In particular, at $S=\pi$ the source over $-1$ is unique for interior
+means. After deletion of the last coordinate, the target $-r_d$ is the
+leftmost contact since $\cos(\pi-\alpha_d)=-r_d$. For $S>\pi$ it lies
+strictly between the two real endpoints, so the same point $-1$ admits
+affine families of sources of every finite dimension.
+
+\subsection{Exact angular aperture in arbitrary dimension}
+\label{sec:aperture}
+For $d\ge2$ and $0<\alpha_j=\arccos r_j<\pi/2$, set
+$S=\sum_j\alpha_j$, choose an index $j_*$ of a largest angle, and put
+$b_j=\sin\alpha_j$, $b_*=b_{j_*}$. The regime tests of
+Theorem~\ref{thm:regimes} leave one aperture to compute. Use angles
+$-\pi\le\psi\le\pi$ throughout.
+
+In the balanced regime the endpoint angle is governed by a closed cyclic
+configuration with the prescribed sides. A common circumradius and the
+appropriate minor or major arcs yield a scalar closure equation, avoiding an
+optimization over complete paths.
+
+\begin{theorem}[Aperture of the unit locus]\label{thm:aperture}
+Suppose $2\alpha_{j_*}<S<\pi$. For $b_*\le y\le1$ put
+$u_j(y)=\arcsin(b_j/y)\in(0,\pi/2]$. Define $y$ and $\omega_j$ by the
+following alternatives.
+\begin{enumerate}
+\item If $\sum_j u_j(b_*)\ge\pi$, use the unique $y\in[b_*,1)$ solving
+$\sum_j u_j(y)=\pi$ and set $\omega_j=u_j(y)$ for every $j$.
+\item If $\sum_j u_j(b_*)<\pi$, use the unique $y\in(b_*,1)$ solving
+$u_{j_*}(y)=\sum_{j\ne j_*}u_j(y)$. Set
+$\omega_{j_*}=\pi-u_{j_*}(y)$ and $\omega_j=u_j(y)$ for $j\ne j_*$.
+\end{enumerate}
+In both cases put
+\begin{equation}\label{eq:aperture}
+ \eta=\sqrt{1-y^2},\qquad
+ \phi_j=\arg(\cos\omega_j+i\eta\sin\omega_j)\in(0,\pi),
+ \qquad \Psi=\pi-\sum_j\phi_j .
+\end{equation}
+Then $0<\Psi<\pi$ and the unit locus of $M_d(r)$ is exactly
+$\{e^{i\psi}:|\psi|\le\Psi\}$.
+\end{theorem}
+
+The two equations for $y$ are the classical circumcircle construction
+for a Euclidean cyclic polygon with side lengths $b_j$. The number $y$ is the diameter and $2\omega_j$ are the consecutive central angles. In the
+second case the longest side intercepts the major arc. For the classical
+construction see \cite{KSS}. The role of these equations here is to
+produce a physical law saturating an angular bound for \emph{all}
+joint laws with prescribed means.
+
+\begin{proof}
+At $y=1$ the sum of the $u_j$ equals $S<\pi$. In the first case,
+continuity and strict decrease give the stated root, including
+$y=b_*$ in the equality case. In the second case $j_*$ is unique
+and the ratios $u_j/u_{j_*}$ decrease strictly as $x=b_*/y$ increases.
+Indeed $u_j/u_{j_*}=\arcsin(kx)/\arcsin x$ for $k=b_j/b_*<1$, and
+the logarithmic derivative with respect to $\log x$ of $\arcsin x$ is
+$\tan v/v$ with $v=\arcsin x$, strictly increasing for $0<v<\pi/2$.
+The sum of these ratios over $j\ne j_*$ exceeds one at $y=1$ by strict
+balance and is below one at $y=b_*$ by the second-case hypothesis.
+Thus there is exactly one root. In each case $0<\eta<1$,
+$\sum_j\omega_j=\pi$ and
+\[
+ |\cos\omega_j+i\eta\sin\omega_j|=r_j,\qquad
+ r_j\cos\phi_j=\cos\omega_j .
+\]
+
+For acute $u$, write $F(u)=\arctan(\eta\tan u)$ and set $F(\pi/2)=\pi/2$.
+In the first case $\phi_j=F(\omega_j)\le\omega_j$ with strict
+inequality for each acute angle. There is at least one such angle.
+In the second case
+$\Psi=F(u_{j_*})-\sum_{j\ne j_*}F(u_j)>0$. Indeed $F(0)=0$ and
+$F'(u)=\eta/(\cos^2u+\eta^2\sin^2u)$ increases strictly on
+$(0,\pi/2)$, so $F$ is strictly superadditive for positive arguments
+of sum below $\pi/2$. This proves $0<\Psi<\pi$ in both cases.
+
+Take the two configurations
+$Z^{\pm}_j=e^{-i\phi_j}e^{\pm i\omega_j}$ with probabilities
+$(1\pm\eta)/2$. They have means $r_j$ and both products equal
+$-e^{-i\sum\phi_j}=e^{i\Psi}$. To bound every possible unit phase,
+suppose a Gram path of unit vectors $v_0,\ldots,v_d$ attains
+$e^{i\psi}$ with $\Psi<\psi\le\pi$. Under our convention
+$v_d=e^{-i\psi}v_0$. Set $\phi'_j=(\pi-\psi)\phi_j/(\pi-\Psi)$
+and rotate each $v_j$ by $e^{-i\sum_{l\le j}\phi'_l}$, starting
+with $v_0$ unchanged. The resulting path has antipodal endpoints.
+Its consecutive spherical distances in the underlying real Hilbert
+space satisfy
+\[
+ \arccos(r_j\cos\phi'_j)<\arccos(r_j\cos\phi_j)=\omega_j.
+\]
+Their sum is strictly below $\pi$, contradicting the spherical
+triangle inequality. Conjugation gives the other endpoint. The
+centered circular-section property in Theorem~\ref{thm:regimes} fills
+the arc between them.
+\end{proof}
+
+The aperture determines the angular constraint at unit modulus and can also
+be used for smaller radii.
+
+
+A point inside the unit disk may be converted into a unit-locus question by
+appending an overlap with that modulus. This extra angle closes the path and
+makes the aperture criterion applicable.
+
+\begin{corollary}[Membership of every interior-disk point]\label{cor:all-membership}
+For $0<\rho<1$ and $n\in\mathbb T$, membership of $\rho n$ in $M_d(r)$
+is decided by the unit-locus test for the $d+1$ means $(r_1,\ldots,r_d,\rho)$.
+More explicitly, append $\arccos\rho$ to the angle list and denote
+its sum and maximum by $S'$ and $m'$. For $S'\ge\pi$ every $n$ is
+allowed. For $S'<\pi$, $2m'>S'$ gives the empty set of directions
+and $2m'=S'$ gives only $n=1$. For $2m'<S'<\pi$ use
+\eqref{eq:aperture} for the appended list. Finally $0\in M_d(r)$ if
+and only if $S\ge\pi/2$.
+\end{corollary}
+\begin{proof}
+The assertion for $\rho>0$ is \eqref{eq:unit-remove} applied to
+$M_{d+1}$, followed by Theorems~\ref{thm:regimes} and~\ref{thm:aperture}.
+For $S\ge\pi$ the full disk occurs. For $S<\pi$, the spherical triangle
+inequality gives $\Re w\ge\cos S$ throughout $M_d(r)$, and the real
+point $\cos S$ is attained by equal weights on
+$(e^{i\alpha_j})_j$ and its conjugate. Independent coordinates give
+the positive real point $\prod_j r_j$. Convexity proves the last claim.
+\end{proof}
+
+Thus the same scalar geometry decides interior-disk membership, not only
+membership on the unit circle.
+
+
+\subsection{From a circular section to its supporting normal}
+Fix an interior profile $r=(r_1,\ldots,r_d)$ and append
+$r_{d+1}=\rho\in(0,1)$. Suppose that the augmented angles are strictly
+balanced and have sum less than $\pi$. Use
+$y,\eta,\omega_j,\phi_j$ from Theorem~\ref{thm:aperture} for this list,
+write $\Psi=\Psi(\rho)$, and put $\ell=d+1$.
+
+The aperture gives the argument of a boundary point at a chosen radius,
+whereas inverse recovery uses a chosen support normal. Differentiating the
+radial parametrization connects these two descriptions.
+
+\begin{proposition}\label{prop:all-normal}
+The upper boundary at this radius is $w(\rho)=\rho e^{i\Psi(\rho)}$.
+Throughout this open regime $\Psi$ and $w$ are real analytic, including
+a change between the two cases in Theorem~\ref{thm:aperture}. We have
+\begin{equation}\label{eq:all-normal}
+ \Psi'(\rho)=-\frac{\cot\omega_\ell}{\rho\eta},\qquad
+ n=e^{i(\Psi+\phi_\ell)},\qquad
+ h(\arg n)=\rho\cos\phi_\ell .
+\end{equation}
+Here $n$ is the outward unit normal. The two atoms and weights from
+the aperture formula, restricted to the first $d$ coordinates,
+give the unique observable law at $w$. Conjugation gives the lower arc.
+\end{proposition}
+\begin{proof}
+Choose an index $j_*$ of a largest $b_j=\sqrt{1-r_j^2}$ at the profile
+under consideration. Use $v=\omega_{j_*}$ as unknown and set, for $j\ne j_*$,
+\[
+ \omega_j=\arcsin\big((b_j/b_{j_*})\sin v\big),\qquad
+ F(v)=v+\sum_{j\ne j_*}\omega_j-\pi .
+\]
+Every other angle is strictly acute. In fact two right angles would
+already exhaust $\pi$ in a list of at least three positive angles.
+Thus this chart is real analytic even when $v=\pi/2$, and also in
+a neighborhood of tied largest sides with $v<\pi/2$. At the root
+$F'(v)=1+\cot v\sum_{j\ne j_*}\tan\omega_j$. It is positive for
+$v\le\pi/2$. For $v>\pi/2$, the sum of the other angles is
+$\gamma=\pi-v<\pi/2$ and $\sum_{j\ne j_*}\tan\omega_j<\tan\gamma$,
+which again gives $F'(v)>0$. The implicit function theorem and
+$y=b_{j_*}/\sin v$ give analytic dependence. The arguments defining
+the $\phi_j$ are taken on continuous local branches.
+
+Differentiate $\cos\omega_j=r_j\cos\phi_j$ and use
+$r_j\sin\phi_j=\eta\sin\omega_j$ to obtain
+$d\omega_j=\eta\,d\phi_j-(\cot\omega_j/r_j)\,dr_j$.
+Summing and using $\sum\omega_j=\pi$ gives the first identity in
+\eqref{eq:all-normal}. Corollary~\ref{cor:all-membership} shows that
+$w$ is on the boundary. Its tangent is
+$e^{i\Psi}(1+i\rho\Psi')$, whose scalar product with the proposed
+$n$ is $\cos\phi_\ell+\rho\Psi'\sin\phi_\ell=0$. An angular displacement
+towards smaller arguments stays in the body and has initial direction
+$-iw$, with $n\cdot(-iw)=-\rho\sin\phi_\ell<0$. This selects the
+outward sign. Convexity gives global support at that normal. The
+augmented law has constant product $e^{i\Psi}$, so its first $d$
+variables have product mean $e^{i\Psi}\overline{\mathbb E Z_\ell}
+=\rho e^{i\Psi}$. Apply Theorem~\ref{thm:source} for uniqueness.
+\end{proof}
+
+The normal formula makes the angular membership model usable for support-
+function observations.
+
+
+A smooth meeting of the nonunit boundary and the unit circle must be
+distinguished from a higher-order contact. The aperture parameters give the
+expansion at an ordinary junction and fix its curvature normalization.
+
+\begin{corollary}[Curvature at an ordinary unit junction]\label{cor:ordinary-all}
+Suppose the original profile is strictly balanced with angle sum below
+$\pi$. Let $y_0,\eta_0$ be its aperture parameters and $\Psi_0$ its
+upper unit endpoint. As the supporting angle $\psi$ approaches $\Psi_0$
+from the nonunit side,
+\[
+ h(\psi)=1-\frac{\eta_0^2}{2}(\psi-\Psi_0)^2+
+ O(|\psi-\Psi_0|^3).
+\]
+The limiting radius of curvature is $y_0^2$ on the nonunit side
+and one on the circular side. In particular the boundary is $C^1$
+and fails to be $C^2$ at each such junction.
+\end{corollary}
+\begin{proof}
+Set $\rho=\cos e$, $e\downarrow0$. The chart in the preceding proof
+extends analytically to $e=0$ by adjoining
+$\omega_\ell=\arcsin(\sin e/y)$, which vanishes there. Its
+$v$-derivative in $F$ vanishes there also. The original positive list
+has at least three angles by strict balance and sum below $\pi$,
+so the strict bound $F'(v)>0$ still holds, including for a right angle
+in the original list. Hence $y=y_0+O(e)$, $\eta=\eta_0+O(e)$,
+$\omega_\ell=e/y_0+O(e^2)$ and
+$\phi_\ell=\eta_0 e/y_0+O(e^2)$. The first formula of
+\eqref{eq:all-normal} gives
+$d\Psi/de=\sin e\,\cot\omega_\ell/(\rho\eta)
+=y_0/\eta_0+O(e)$.
+It follows that $\psi=\Psi+\phi_\ell
+=\Psi_0+e/(y_0\eta_0)+O(e^2)$ and
+$h=\cos e\cos\phi_\ell=1-e^2/(2y_0^2)+O(e^3)$.
+Analytic inversion proves the expansion, including the asserted
+one-sided derivative. The radius $h+h''$ tends to
+$1-\eta_0^2=y_0^2\in(0,1)$ there. Conjugation gives the other junction.
+\end{proof}
+
+This describes the ordinary junction before the later treatment of critical
+contact.
+
+
+For completeness every nonreal, nonunit upper boundary point occurs in this chart. Its radius is positive. In the strict partial-arc regime, continuity of the aperture at that radius makes every argument strictly between the endpoints a planar interior point. In the strict full-circle regime the same holds by the strict angle-sum test. At the interface where the augmented sum equals $\pi$, the nearby partial-arc solutions have $y\to1$, all $\omega_j\to\arccos r_j$ (including the appended mean), and $\Psi\to\pi$: at the interface all these angles are acute, so the first equation of Theorem~\ref{thm:aperture} applies in a neighborhood. Only the negative real point can therefore be a boundary point at that radius. The two other regimes at a positive radius allow at most the positive real point. Real extremal contacts are the endpoints of the real interval in Theorem~\ref{thm:regimes}. Strict convexity and the unique supporting normal make \eqref{eq:all-normal} one-to-one on the open upper nonunit arc. Thus the scalar parameter describes exactly the active contacts. At a unit point the radial normal applies.
+
+\section{The four-mean normal atlas}
+\label{sec:four}
+Write the means as $(a,b,c,r_4)\in(0,1)^4$. Here $d=4$ and $R=R_3r_4$.
+Set $s_x=\sqrt{1-x^2}$, $k=s_{r_4}$,
+$R_3=abc$, $K=s_as_bs_c$, $Q=a^2+b^2+c^2$ and
+$t(z)=\sqrt{1-|z|^2}$. For $u,v\in\mathbb C$ set
+$u\cdot v=\operatorname{Re}(\bar u v)$. The function
+\[
+ F_3(z)=|z|^2-2R_3\operatorname{Re} z+Q-2-2Kt(z)
+\]
+gives $M_3(a,b,c)=\{z:|z|\le1,\ F_3(z)\le0\}$. Indeed an intermediate
+pair moment $y$ must belong to the disks
+$|y-ab|\le s_as_b$ and $|y-cz|\le s_c t(z)$.
+The second condition is the reversed three-vertex Gram inequality.
+The disks meet exactly when $|cz-ab|\le s_as_b+s_ct(z)$, whose square
+gives $F_3(z)\le0$. This derivation also determines $y$ whenever the disks
+touch externally.
+
+The last disk step expresses support in a fixed direction as an optimization
+over the three-mean body. Its explicit membership inequality allows the
+active alternatives to be organized directly by the normal.
+
+\begin{theorem}[Four-mean atlas]\label{thm:fouratlas}
+For $n=e^{i\psi}$ let $w$ be the point where $n$ supports $M_4$ and
+write $h=n\cdot w$. Set
+\begin{equation}
+ T=\frac{a^2+b^2+c^2+r_4^2-2-2s_as_bs_cs_{r_4}}{2abcr_4}.       \label{eq:fourthreshold}
+\end{equation}
+If $\cos\psi\ge T$, then $w=n$, $h=1$. Otherwise there is a unique
+$\lambda>0$ with $F_3(z_\lambda)=0$. Its defining point is given by
+$v=r_4 n+2\lambda R_3$, $z_\lambda=0$ when $v=0$, and
+$z_\lambda=\rho v/|v|$ otherwise, where $0<\rho<1$ is the unique root of
+\begin{equation}
+ (k+2\lambda K)\frac{\rho}{\sqrt{1-\rho^2}}+2\lambda\rho=|v|.
+                                                        \label{eq:fourradial}
+\end{equation}
+Then $w=r_4 z_\lambda+kt(z_\lambda)n$, and $|w|<1$.
+Both $w$ and $h$ are real analytic on each open arc of these normals.
+\end{theorem}
+
+\begin{proof}
+The support of a union of the last-step disks is the maximum of
+$f_n(z)=r_4(n\cdot z)+kt(z)$ on $M_3$. Cauchy--Schwarz in
+$\mathbb R^3$ gives a unique free maximum $1$ at $z_0=r_4 n$.
+The identity $F_3(r_4 n)=2R_3r_4(T-\cos\psi)$ proves the first alternative.
+
+Suppose $F_3(r_4 n)>0$. For $\lambda\ge0$, the function $f_n-\lambda F_3$ differs
+from $v\cdot z+(k+2\lambda K)t(z)-\lambda|z|^2$ by a constant.
+It is strictly concave, its maximizer lies inside the disk (the inward
+increase of $t$ at the circle is of square-root order), and its radial
+equation is \eqref{eq:fourradial}. For $v\ne0$ the left side increases from zero to
+infinity. The vector equation for the maximizer has a nonsingular Jacobian
+also at $v=0$. With $H=-\nabla^2 f_n+\lambda\nabla^2F_3>0$, it gives
+\[
+ \frac{d}{d\lambda}F_3(z_\lambda)
+    =-\nabla F_3(z_\lambda)^{\mathsf T}H^{-1}\nabla F_3(z_\lambda).
+\]
+Here $F_3$ is strictly convex and is strictly negative somewhere: at $z=abc$
+the disk centered at $ab$ contains its center and the other disk contains
+that center strictly, since $ab(1-c^2)<s_c\sqrt{1-a^2b^2c^2}$ follows from $ab<1$. Thus the two disks overlap strictly.
+Comparison with this strict feasible point shows $F_3(z_\lambda)<0$ for
+large $\lambda$. Its derivative at a zero is strictly negative, since an
+interior critical point of $F_3$ minimizes $F_3$. This proves existence and
+uniqueness of the root and its analytic dependence on the normal.
+For every feasible $z'$,
+$f_n(z')\le(f_n-\lambda F_3)(z')\le(f_n-\lambda F_3)(z_\lambda)=f_n(z_\lambda)$.
+In particular $h<1$. The active disk has positive radius and lies in the
+unit disk. If $|w|=1$, its outer normal there would equal $w$, implying
+$n=w$ and $h=1$.
+\end{proof}
+
+The atlas supplies a finite-dimensional calculation of the support and
+contact laws.
+
+
+There is an angle description of all four alternatives. Write
+$\alpha_j=\arccos r_j$, $S=\sum\alpha_j$, $m=\max\alpha_j$.
+If $S\ge\pi$ the body is the full disk. If $S<\pi$ and $2m<S$ its
+unit part is the proper closed arc $|\psi|\le\arccos T$ on $[-\pi,\pi]$.
+If $2m=S$ its only unit point is $1$, and if $2m>S$ its entire boundary
+lies in the open disk. To verify the alternatives in terms of the means,
+split the closed four-edge Gram path at its opposite vertex. The diagonal
+must lie in two disks centered at $ab$ and $ncr_4$, with radii $s_as_b$
+and $s_cs_{r_4}$. Conversely, given a common diagonal, the Gram triples glue
+along their common pair of vectors. Physical realizability follows from
+the cycle projection. Algebraically, intersection is equivalent to
+\[
+ |ab-ncr_4|\le s_as_b+s_cs_{r_4},
+\]
+which squares to \eqref{eq:fourthreshold}. At $n=-1$ this reduces to
+$\cos(\alpha_1+\alpha_2)+\cos(\alpha_3+\alpha_4)\le0$, equivalent to
+$S\ge\pi$. At $n=1$ it says that
+$|\alpha_1-\alpha_2|\le\alpha_3+\alpha_4$ and
+$|\alpha_3-\alpha_4|\le\alpha_1+\alpha_2$, equivalent to $2m\le S$.
+Equality in the respective threshold tests gives $T=-1$ and $T=1$.
+
+\subsection{Contact laws}
+On the nonunit arc, and also at $F_3(r_4 n)=0$, the maximizing intermediate
+moment $z_3$ belongs to the boundary of $M_3$ and $|z_3|<1$. It equals
+$z_\lambda$ or $r_4 n$, respectively. External tangency of the disks gives
+\[
+ z_2=ab+s_as_b\frac{cz_3-ab}{|cz_3-ab|},\qquad z_4=w .
+\]
+The denominator is $s_as_b+s_c t(z_3)>0$. Moreover $|z_2|<1$:
+otherwise the forward triangle inequality forces $z_3=cz_2$, while
+external tangency places $z_2$ between $ab$ and $c^2z_2$, both interior
+to the disk. Write $z_1=a$, $r_2=b$, $r_3=c$, and
+\[
+ \beta_j=\frac{z_j-r_jz_{j-1}}{1-|z_{j-1}|^2}\quad(2\le j\le4).
+\]
+Successive triangle equalities force the following almost sure identities:
+\begin{equation}
+ Z_j=r_j+\beta_j\left(\overline{Z_1\cdots Z_{j-1}}-\bar z_{j-1}\right),
+ \qquad j=2,3,4.                                     \label{eq:foursource}
+\end{equation}
+Indeed they are the equality conditions in the covariance bound, and a
+torus-valued law attaining these moments exists. Set $C=b-a\beta_2$,
+$B=\bar C\beta_2$. Here $B\ne0$: tangency implies $\beta_2\ne0$,
+while $C=0$ and $|Z_2|=1$ would imply $|\beta_2|=1$, then $a=b$ and
+$z_2=1$. As $|C+\beta_2\bar Z_1|=1$, the first phase lies on the line
+$\operatorname{Re}(B\bar Z_1)=\operatorname{Re}(B a)$.
+Writing $v=iB/|B|$ and $L=(1-a^2+a^2(\operatorname{Re}v)^2)^{1/2}$,
+the two values are $a+v(-a\operatorname{Re}v\pm L)$, with probability
+$(1+a\operatorname{Re}v/L)/2$ on the plus sign. These probabilities are
+forced by $\mathbb E Z_1=a$. Equation \eqref{eq:foursource} then gives
+the unique joint phase law. For the original disk-valued model the
+nonunit-boundary rigidity theorem applies. For $|w|=1$ the product has
+constant modulus one and all variables are already on the torus.
+
+Label the two atoms by the $+$ and $-$ ends of the chord, keeping
+these labels even when the masses coincide. The unique maximizers
+$z_3,w$ depend continuously on the normal by compactness, so the
+formulas above give continuous masses and coordinates up to the
+junctions. On the nonunit arcs a sign change of an imaginary part
+requires a real coordinate on one atom. Its mean is real, so
+both values must then be $+1,-1$: they are distinct in each coordinate
+on a two-point torus law with $0<r_j<1$. To enumerate such laws only,
+let $p$ be the larger mass. Then
+the triangle inequality gives $2p-1\le r_j$ for every $j$, and being real
+forces $2p-1=r_j$. Thus $2p-1=r_*:=\min_j r_j$. Each minimal coordinate
+is $+1$ on the heavy atom and $-1$ on the light atom. Each other coordinate
+has just two conjugate choices, by the intersection of the two circles
+determined by its mean and the common masses. At most
+$2^{4-\#\{j:r_j=r_*\}}\le8$ candidate laws result. For each, form its
+moments $z_3,w$ and retain those with $|z_3|,|w|<1$, $F_3(z_3)=0$,
+$|n|=1$ for $n=(w-r_4 z_3)/(kt(z_3))$, and
+$r_4 n-kz_3/t(z_3)=\lambda\nabla F_3(z_3)$ for some $\lambda>0$.
+These tests are sufficient by strict concavity, and necessary by
+Theorem~\ref{thm:fouratlas}. The surviving normals thus locate exactly
+the zeros on the nonunit arcs. Cutting at them and at the junctions
+gives nonunit intervals on which each sign is constant for each
+chord label. At each interior zero, compare the signs on the two
+adjacent intervals for the same chord label.
+
+At a unit point the entire family of laws is particularly simple.
+Choose any torus-valued $(Z_1,Z_2,Z_3)$ with the specified means and
+$\mathbb E(Z_1Z_2Z_3)=r_4 n$ and set $Z_4=n\overline{Z_1Z_2Z_3}$.
+Equality in the mean-modulus bound proves the converse. At $F_3(r_4 n)=0$
+the preceding chord construction applies. When $F_3(r_4n)<0$ the point
+$r_4n$ is interior to $M_3$ by the strict inequalities in the three-mean
+test. Corollary~\ref{cor:unit-sources} then gives affine families of
+every finite dimension.
+For example $(a,b,c,r_4)=(3/5,4/5,5/13,12/13)$ has $S=\pi$, so $T=-1$:
+the full disk has a unique two-point law over $-1$ and affine
+families of every finite dimension over each other unit point.
+
+\subsection{Transition coefficients}
+For a threshold normal $n_*=e^{i\psi_*}$, set
+\[
+ G(n)=2[(1+K/k)r_4 n-R_3],\qquad
+ D(n)=|G(n)|^2-r_4^2(G(n)\cdot n)^2 .
+\]
+This is positive at $n_*$ because $G(n_*)=\nabla F_3(r_4 n_*)\ne0$ and $r_4<1$.
+As $F_3(r_4 n)\downarrow0$ from the nonunit side,
+\begin{equation}
+ 1-h(\psi)=\frac{F_3(r_4 n)^2}{2D(n)}+O(F_3(r_4 n)^3).
+                                                         \label{eq:fourdeficit}
+\end{equation}
+At the free maximizer the negative Hessian of $f_n$ is
+$H_0=I+r_4^2nn^{\mathsf T}/k^2$, in real planar coordinates. Its inverse
+is $I-r_4^2nn^{\mathsf T}$. The analytic stationarity equation yields
+$z_\lambda=r_4 n-\lambda H_0^{-1}G+O(\lambda^2)$ and
+$F_3(z_\lambda)=F_3(r_4 n)-\lambda D+O(\lambda^2)$. Substituting the zero into
+the quadratic Taylor expansion of $f_n$ proves \eqref{eq:fourdeficit},
+with a real analytic remainder up to the junction.
+
+At an ordinary endpoint $-1<T<1$, the limiting radius of curvature
+on the nonunit side is
+\[
+ (h+h'')_{\mathrm{nonunit}}=1-\frac{(2R_3r_4\sin\psi_*)^2}{D(n_*)}
+ =\frac{k^2|G(n_*)|^2}{D(n_*)}\in(0,1),
+\]
+since $G\cdot(in)=2R_3\sin\psi$. The unit side has radius one, so the joined
+curve is $C^1$ and fails to be $C^2$. At $T=1$, $F_3(r_4 n)=2R_3r_4(1-\cos\psi)$.
+Analytic continuation of the constrained multiplier through zero, together
+with conjugation symmetry, gives
+\[
+ 1-h(\psi)=\frac{R_3^2r_4^2}{2D(1)}\psi^4+O(\psi^6).
+\]
+The point $w=e^{i\psi}(h+ih')$ has argument $\psi+O(\psi^3)$, and
+$|w|^2=h^2+(h')^2$. Thus the same leading coefficient describes its
+radial gap as a function of the polar angle. Write $D_i(n)$ for the
+denominator $D(n)$ with $r_i$ appended last and put
+$F=2R(T-\cos\psi)$, independent of this choice. Expanding the squares
+and using $s_x^2=1-x^2$ gives
+\[
+ D_i(n)-D_j(n)=4(r_j^2-r_i^2)F .
+\]
+Thus the transition coefficients agree at the junction. Near it,
+both denominators stay positive, so
+\[
+ \frac{F^2}{2D_i}-\frac{F^2}{2D_j}
+ =\frac{2(r_i^2-r_j^2)F^3}{D_i D_j}=O(F^3).
+\]
+
+\subsection{One extra observation on a four-cycle}
+Suppose all four means are $r\in(0,1/\sqrt2)$ and the product equals $-1$.
+What changes if the chord $w=\mathbb E(Z_1Z_2)$ is observed too?
+For $m_0=\sqrt2\,r$, the two exact bounds are
+\[
+ \max_{\rm laws}|\Im w|=1-\frac{m_0^2}{2-m_0},
+ \qquad
+ \max_{\rm Gram}|\Im w|=\sqrt{1-m_0^2}.
+\]
+Indeed, the Gram triangles on the two sides of the chord require
+$|w\pm r^2|\le1-r^2$, and gluing along the chord suffices. For actual
+laws the phases have unit modulus. Choose pointwise $u^2=Z_1Z_2$
+and put $v=i\bar u$, so $v^2=Z_3Z_4$. Each pair midpoint lies on
+the segment between its two square roots, since $Z_1/u,Z_2/u$ are
+conjugates and likewise for the other pair. Thus
+$((Z_1+Z_2)/2,(Z_3+Z_4)/2,Z_1Z_2)$ is a convex combination of
+$(\pm u,\pm v,u^2)$ with independent signs. Taking expectations puts
+$(r,r,w)$ in the compact convex hull of all $(U,V,U^2)$ with
+$|U|=|V|=1$ and $(UV)^2=-1$. Conversely any such mixture gives a
+law of $(U,U,V,V)$. Writing $UV=i\sigma$, $\sigma=\pm1$, the
+conditions on the means are equivalent to
+$\mathbb E[U{\bf1}_{\{\sigma=\pm1\}}]=r(1\pm i)/2$.
+
+For a unit phase of mean $a$, the second moment runs through the disk of
+centre $a^2$ and radius $1-|a|^2$. The bound follows by centering,
+and chords through $a$ realize every boundary point by doubling the
+chord direction angle. Mixtures give the interior. With
+$s=2\Pr(\sigma=1)-1$, combining the two conditional disks gives
+\[
+ |s|\le1-m_0,\qquad
+ \left|w+\frac{i m_0^2s}{1-s^2}\right|
+ \le 1-\frac{m_0^2}{1-s^2}.
+\]
+Conversely choose the conditional laws and put $V=i\sigma\bar U$.
+The top ordinate is $1-m_0^2/(1-s)$, maximal at $s=m_0-1$. Conjugation
+gives the lower bound. The difference of the squared Gram and phase
+bounds is $2m_0^3(1-m_0)/(2-m_0)^2>0$. As $e=4\arccos r-\pi\downarrow0$
+the phase bound is $3e/4+O(e^2)$ and the Gram bound is asymptotic to
+$\sqrt{e/2}$. These formulas concern a projection with one chord.
+For the full four-label body see \cite{SSA} and the preprint
+\cite[Theorems 1--3]{McBee}. The calculation above is independent of
+the latter's proposed characterization.
+
+Three atoms are necessary and sufficient for the top ordinate.
+Indeed the plus component is deterministic there and the minus
+component uses one chord. Conversely, in any two-atom law all four
+phases have the same probabilities and the same real mean $r>0$.
+The two unit endpoints of a chord with these barycentric data are
+unique up to conjugation, by the cosine rule. Each coordinate is
+therefore either a fixed phase variable $U$ or $\bar U$. Their
+product is $U^j$ with $j\in\{0,\pm2,\pm4\}$. The case $j=0$ is
+impossible, $|j|=2$ forces a zero real mean, and $|j|=4$ restricts
+$U$ to the fourth roots of $-1$. A mixture of two such roots
+with real mean has mean $0$ or $\pm1/\sqrt2$. All cases are excluded
+by the strict range of $r$.
+
+\paragraph{Which graphs retain exactness?}
+For a finite simple graph, compare complex correlation matrices
+restricted to its edges with convex mixtures of the corresponding
+phase entries $q_j\bar q_k$. The two sets coincide exactly when
+each edge belongs to at most one simple cycle, i.e., each component is a cactus. Indeed, on such a
+graph decompose each cycle by Theorem~\ref{thm:cycle} and represent
+each remaining edge separately by a random unit phase of the given
+mean. Sample these blocks independently. All cycle products equal
+one pointwise, so integration along paths from one root per connected
+component gives vertex phases with the required edge entries.
+
+For the converse, exactness passes to subgraphs by projection
+and to edge contractions by duplicating a vertex in the Gram
+representation. A contracted edge has mean one, forcing its endpoint
+phases to agree almost surely. Two distinct cycles sharing an edge
+give three internally disjoint paths with common endpoints. To see
+this, take a segment of the second cycle containing an edge outside
+the first, with ends on the first and no internal vertex there.
+This segment and the two arcs of the first cycle are the three paths.
+At most one has length one since the graph is simple. Keep only
+these paths, put the single edge first if present, and contract
+them to lengths $1,2,2$ to obtain the four-vertex graph missing one edge.
+Label its cycle $0,1,2,3,0$ and its chord $\{0,2\}$. To apply the
+preceding calculation, put $Z_j=q_{j-1}\bar q_j$ for $1\le j\le3$
+and $Z_4=-q_3\bar q_0$. Then $\prod_j Z_j=-1$ and the cyclic edge means
+are $r,r,r,-r$ when all four $Z_j$ have mean $r$. Conversely, starting
+with $q_0=1$, the first three relations recover the vertex phases and
+the product constraint gives the fourth relation. The chord entry is
+$w=\mathbb E(q_0\bar q_2)$, with Gram counterpart $X_{02}$.
+The two bounds just proved differ strictly on that graph.
+
+There is also a linear separating inequality with a sharp constant.
+For unit complex numbers $u,v,x,y$ one has
+\[
+ \left|x-\frac{u+v}{\sqrt2}\right|^2+
+ \left|y-\frac{u+iv}{\sqrt2}\right|^2\ \ge\ 3-2\sqrt2 .
+\]
+The left side uses only the five edge entries after expansion.
+Minimizing over $x,y$ gives the sum of $(\sqrt{1+t}-1)^2$
+for $t=\Re(u\bar v),\Im(u\bar v)$. Each term is at least
+$t^2/(1+\sqrt2)^2$. Equality is possible with $u=v$.
+For unit vectors one can take $u,v$ orthogonal and both residuals
+zero. This also proves strict separation independently of the slice
+calculation.
+
+\section{Inverse recovery from one boundary contact}\label{sec:inverse}
+Let $d\ge2$ be known, $r_j=\cos\alpha_j$, $0<\alpha_j<\pi/2$,
+and $S=\sum_j\alpha_j$.
+Write $h(\psi)=\max_{w\in M_d(r)}\operatorname{Re}(e^{-i\psi}w)$.
+Two real normals give the following inverse problems. At the negative
+normal take
+\begin{equation}\label{eq:negativechamber}
+ S<\pi,\qquad \psi_0=\pi,\qquad \varepsilon=-1,\qquad q_j=\alpha_j.
+\end{equation}
+At the positive normal assume, after permutation, that
+\begin{equation}\label{eq:dominance}
+ \alpha_1>\sum_{j=2}^d\alpha_j,\qquad \psi_0=0,\qquad
+ \varepsilon=1,\qquad q_1=\alpha_1,\quad q_j=-\alpha_j\ (j>1).
+\end{equation}
+In either case put $x_j=\tan q_j$, $\vartheta=\sum_j q_j$,
+$A=\sum_jx_j$, $B=\sum_jx_j^3$, $c=\cos\vartheta$ and $s=\sin\vartheta$.
+We have $0<\vartheta<\pi$, $s>0$ and $A>0$.
+
+The forward model has a finite unordered profile, but its support function
+contains infinitely many derivatives. The active curve converts these local
+observations to power sums through a rational function; the remaining issue
+is injectivity and the least number of derivatives.
+
+\begin{theorem}\label{thm:inverse}
+In each of the regimes \eqref{eq:negativechamber} and \eqref{eq:dominance},
+$h$ is real analytic near the indicated normal $\psi_0$.
+The list $h(\psi_0),h''(\psi_0),\ldots,h^{(2d-2)}(\psi_0)$ determines
+the multiset of means. In each regime this order is optimal: even on
+profiles with distinct coordinates, distinct arbitrarily close profiles
+can have identical derivatives through order $2d-3$, including the
+function value. The upper bound also holds in the presence of ties.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse}]
+We first determine the boundary near the real contact, then recover the means.
+\subsection{The active curve}
+The distance $\arccos\operatorname{Re}\langle u,v\rangle$ on the
+unit sphere of a complex Hilbert space is the spherical metric for its
+underlying real inner product. For circle-valued coordinates let
+$U_0=1$, $U_j=Z_1\cdots Z_j$ in $L^2$. The distances of successive
+$U_j$ are $\alpha_j$. In \eqref{eq:negativechamber} the triangle
+inequality gives $\operatorname{dist}(U_0,U_d)\le S=\vartheta$,
+so $\operatorname{Re}\mathbb E U_d\ge c$. In \eqref{eq:dominance}
+it gives $\operatorname{dist}(U_0,U_d)\ge\alpha_1-\sum_{j>1}\alpha_j
+=\vartheta$, so $\operatorname{Re}\mathbb E U_d\le c$. The phase
+replacement for disk-valued coordinates preserves the product moment.
+Equal masses on $(e^{iq_j})_{j=1}^d$ and its conjugate attain the bound
+in each case. The resulting moment $c$ has modulus below one. By strict
+convexity and uniqueness of the nonunit boundary law, $c$ is the only
+contact in this direction and this is its only law.
+
+For directions tending to $\psi_0$ all contacts converge to $c$ by
+compactness. Nearby contacts have modulus below one, and each has
+a two-point law on $\mathbb T^d$. After ordering the atoms, their weights
+tend to $1/2$ and their coordinates to $(e^{iq_j})$ and $(e^{-iq_j})$,
+respectively. To see this, extract convergent subsequences of the two
+atoms and the weights. The limit realizes $c$. Its unique law fixes
+both atoms and weights up to simultaneous interchange. Ordering the
+atoms by proximity of the first coordinate to $e^{i\alpha_1}$ resolves
+this interchange for all sufficiently small directions.
+
+Write the weights as $(1+\eta)/2,(1-\eta)/2$ and each pair of phases
+as $e^{i(\gamma_j+\omega_j)}$, $e^{i(\gamma_j-\omega_j)}$, choosing
+real representatives near $\gamma_j=0$, $\omega_j=q_j$.
+The constraint $e^{i\gamma_j}(\cos\omega_j+i\eta\sin\omega_j)=r_j$
+has the unique local solution
+\[
+ \sin\omega_j=\frac{\sin q_j}{\sqrt{1-\eta^2}},
+ \qquad \gamma_j=-\arcsin(t x_j),\qquad
+ t=\frac{\eta}{\sqrt{1-\eta^2}}.
+\]
+Thus every sufficiently near contact belongs to the same analytic curve.
+Conversely, each small real $\eta$ gives an actual feasible law. Put
+$\Omega=\sum_j\omega_j$ and $\Gamma=\sum_j\gamma_j$. Its product moment is
+\[
+ W=e^{i\Gamma}(\cos \Omega+i\eta\sin \Omega).
+\]
+Differentiating with respect to $\eta$ yields
+$\gamma'_j=-\tan\omega_j/(1-\eta^2)$ and
+$\omega'_j=-\eta\gamma'_j$. Consequently
+\[
+ W'=i e^{i\Gamma}\left(\sin \Omega-\cos \Omega\sum_j\tan\omega_j\right).
+\]
+At $\eta=0$ the bracket equals $s-cA$. It is positive in
+\eqref{eq:negativechamber}: for $\vartheta<\pi/2$ the tangent addition
+formula gives $\tan\vartheta>\sum_j\tan\alpha_j$, and for
+$\vartheta\ge\pi/2$ we have $c\le0$. It is negative in \eqref{eq:dominance}:
+writing $T=\sum_{j>1}\alpha_j$ gives $\tan T\ge\sum_{j>1}\tan\alpha_j$
+and $\tan(\vartheta+T)>\tan\vartheta+\tan T$, hence $A>\tan\vartheta$.
+In particular the tangent never vanishes near $\eta=0$, and
+$\Gamma'(0)=-A\ne0$. At a contact the feasible curve is tangent to
+the supporting line. Continuity selects its outward normal
+$e^{i(\psi_0+\Gamma)}$. Since $\Gamma$ is locally invertible and every
+nearby normal has a contact, this proves activity on the local branch.
+Writing $u=\psi-\psi_0$ gives
+\begin{equation}\label{eq:normal-inverse}
+ u(t)=-\sum_j\arcsin(t x_j),\quad
+ h(\psi_0+u)=\varepsilon\cos \Omega,\quad
+ \frac{d\Omega}{du}=-\eta,\quad h'(\psi_0+u)=\varepsilon\eta\sin \Omega .
+\end{equation}
+Analyticity follows from the inverse function theorem. Conjugation
+makes $h(\psi_0+u)$ even in $u$. Expanding gives
+\begin{equation}\label{eq:quartic-inverse}
+ h(\psi_0+u)=\varepsilon\left[c-\frac{s}{2A}u^2+
+ \left(\frac{s(B+3A)}{24A^4}-\frac{c}{8A^2}\right)u^4\right]
+ +O(u^6).
+\end{equation}
+Indeed $u=-At-Bt^3/6+O(t^5)$ and $\eta=t-t^3/2+O(t^5)$.
+Integrating $d\Omega/du=-\eta$ with $\Omega(0)=\vartheta$ gives the expansion.
+For $d=2$, $s/A=r_1r_2$ in both regimes, in agreement with the
+exact disk $M_2(r)$.
+
+\subsection{Finite reconstruction and sharpness}
+Since $\sin \Omega>0$ near $u=0$, \eqref{eq:normal-inverse} expresses the
+parameter in terms of the measured support, evaluated at $\psi_0+u$:
+\begin{equation}\label{eq:t-observed}
+ t(u)=\frac{\varepsilon h'(\psi_0+u)}
+ {\sqrt{1-h(\psi_0+u)^2-h'(\psi_0+u)^2}}.
+\end{equation}
+Its derivative at zero is $-1/A$. Knowing $h$ through order $2d-2$
+gives $t$ through order $2d-3$, hence by formal inversion $u(t)$
+through the same order. For $p_m=\sum_j x_j^m$, the coefficient of
+$t^{2k+1}$ in $-u(t)$ is
+\[
+ \frac{\binom{2k}{k}}{4^k(2k+1)}p_{2k+1}.
+\]
+We thus know the $d-1$ numbers $p_1,p_3,\ldots,p_{2d-3}$.
+
+Introduce the polynomial and its quotient
+\[
+ N(z)=\prod_j(1+x_jz),\qquad H(z)=N(z)/N(-z).
+\]
+The series of $\log H$ at zero is
+\[
+  2\sum_{k\ge0}\frac{p_{2k+1}}{2k+1}z^{2k+1}.
+\]
+The known data fix
+$H$ through degree $2d-2$, since the logarithm is odd. They also fix
+$H(i)=e^{2i\vartheta}$ because $\vartheta=\arccos(\varepsilon h(\psi_0))$.
+If $N_1,N_2$ correspond to the same data, then the polynomial
+\[
+ D(z)=N_1(z)N_2(-z)-N_2(z)N_1(-z)
+\]
+is odd, has degree at most $2d-1$, and vanishes to order at least
+$2d-1$ at zero. Thus $D(z)=b z^{2d-1}$, and $D(i)=0$ forces $b=0$.
+All $x_j$ are positive in \eqref{eq:negativechamber}, while $x_1>|x_j|$ for $j>1$ in \eqref{eq:dominance}. In both cases $N(z)$ and $N(-z)$
+are relatively prime. Their degrees and $N(0)=1$ fix $N$ uniquely.
+Its zeros, with multiplicities, give $x_j$ and
+$r_j=(1+x_j^2)^{-1/2}$.
+
+This argument gives a reconstruction by real linear equations followed
+by one polynomial factorization. Form the known Taylor polynomial $H_*$
+of $H$ through degree $2d-2$. For the $d$ unknown real coefficients of
+$N$, with constant coefficient one, impose
+\[
+ N(z)-H_*(z)N(-z)=O(z^{2d-1}),\qquad
+ \operatorname{Im}\{e^{-i\vartheta}N(i)\}=0.
+\]
+The physical $N$ satisfies these equations. For any other candidate of
+degree at most $d$, the same cross-multiplication gives $D=0$, including
+when the candidate vanishes at $i$. Coprimality of the physical pair and
+normalization give uniqueness.
+
+For sharpness work in a chamber where all $x_j^2$ are distinct, and fix
+an ordering of the angles. The absolute Jacobian of
+$(x_1,\ldots,x_d)\mapsto(\vartheta,p_1,p_3,\ldots,p_{2d-3})$ is
+\begin{equation}\label{eq:inverse-jac}
+ \left(\prod_{k=1}^{d-1}(2k-1)\right)
+ \frac{\prod_{i<j}|x_j^2-x_i^2|}{\prod_j(1+x_j^2)}.
+\end{equation}
+Indeed, put $y_j=x_j^2$. The derivative of $\vartheta=\sum_j\arctan x_j$
+is $1/(1+y_j)$ in column $j$. After multiplying each column by $1+y_j$
+and removing the odd integer row factors, the rows evaluate the monic
+polynomials $1,1+y,y(1+y),\ldots,y^{d-2}(1+y)$. Their determinant
+is Vandermonde. We may therefore hold $\vartheta$ and the moments of
+orders strictly below $2d-3$ fixed while varying $p_{2d-3}$ in an open
+interval. The profiles remain distinct up to permutation. By
+\eqref{eq:normal-inverse}, series reversion, integration of
+$d\Omega/du=-t/\sqrt{1+t^2}$, and evenness about $\psi_0$, these lower data alone
+fix all derivatives through order $2d-3$. When $d=2$ this means
+$h(\psi_0)=\varepsilon\cos\vartheta$ and $h'(\psi_0)=0$. This proves the lower bound and
+completes Theorem~\ref{thm:inverse}.
+\end{proof}
+
+The reconstruction is local in the observed direction and exact in the data,
+with a separate argument for the necessary order.
+
+
+It concerns exact derivatives
+at a known normal. Stability under noisy observations of the function
+is a separate inverse problem.
+
+\subsection{Four scalar invariants in dimension five}
+Consider the scalar data $R=\prod r_j$, $S=\sum\alpha_j$,
+$m=\max\alpha_j$ and $A$ from the positive-normal convention \eqref{eq:dominance}. They determine a dominant profile for $d=4$:
+for the three positive minor tangents $u_j$, their sum is $\tan m-A$
+and
+\[
+ \prod_j(1+i u_j)=\frac{\cos m}{R}\,e^{i(S-m)}
+\]
+determines the other two elementary symmetric functions. For $d=5$
+these four data together with $B$ still suffice. If $e_l$ are the
+elementary symmetric functions of the four minor tangents, one knows
+$e_1=\tan m-A$, $e_2-e_4$ and $e_3$ by the same product identity.
+Now $\tan^3 m-B=e_1^3-3e_1 e_2+3e_3$ and $e_1>0$ give $e_2$ and
+then $e_4$.
+
+The fourth-order measurement in \eqref{eq:quartic-inverse} can be
+necessary in dimension five even if the four scalar data are given.
+Take $\tan m=1$ and let the four minor tangents be the roots divided
+by $20$ of either polynomial
+\[
+ P_0(y)=(y-1)(y-2)(y-3)(y-4),\qquad
+ P_1(y)=P_0(y)+(y^2+400)/1000.
+\]
+At the successive half-integers from $1/2$ to $9/2$ both have signs
+$+,-,+,-,+$ (the negative values of $P_0$ have magnitude $15/16$).
+Each has four positive simple roots. Their sums equal ten, hence the
+sum of the smaller angles is less than $1/2<\pi/4=m$.
+Since $P_0(20i)=P_1(20i)$, the complex products $\prod(1+i u_j)$
+agree. Their arguments fix the sum of the minor angles on the interval
+just established. Thus $R,S,m,A$ coincide. After rescaling
+the roots, $e_2$ increases by $1/400000$, while $e_1=1/2$ and $e_3$
+stay fixed. It follows that $B$ increases by $3/800000$ and the
+fourth derivatives differ. Adding the same sufficiently small positive
+angles to both profiles preserves this counterexample in every $d>5$.
+
+\section{Quartic contact at the critical polygon inequality}
+\label{sec:critical}
+At equality in the polygon inequality the quadratic description of the
+positive contact degenerates. The first nonzero coefficient must be computed
+from the next angular terms; the difference of tangent sums is its natural
+parameter.
+
+\begin{corollary}\label{cor:critical}
+Suppose $d\ge3$, $0<\alpha_j<\pi/2$ and, after permuting the means,
+$m=\alpha_1=\sum_{j=2}^d\alpha_j$. Let
+\[
+ A=\tan m-\sum_{j=2}^d\tan\alpha_j>0 .
+\]
+The body meets the unit circle only at $1$, where the law of the phases
+is unique. Its support function is real analytic near the positive normal and
+\[
+ 1-h(\phi)=\frac{\phi^4}{8A^2}+O(\phi^6).
+\]
+The boundary radius in polar angle has the same quartic coefficient.
+\end{corollary}
+
+\begin{proof}
+Append the largest angle last. The other $d-1$ angles have total
+$m<\pi/2$, so the negative-normal argument of Section~\ref{sec:inverse}
+gives $\operatorname{Re}z\ge\cos m$ for their product moment $z$, with
+equality at $z=\cos m$. If the full product moment has modulus one
+and value $n$, then all phases lie on the circle, their product is $n$
+almost surely, and $z=n\cos m$. Hence $n=1$. At $z=\cos m$ the preceding
+body has a nonunit boundary point in dimension $d-1\ge2$. Its unique
+law has equal masses on the two conjugate tuples with angles
+$\alpha_2,\ldots,\alpha_d$. The last phase is then fixed by the
+almost sure product. Thus with the original indexing the two tuples can
+be written with angles $q=(m,-\alpha_2,\ldots,-\alpha_d)$ and $-q$.
+They also verify attainment of $1$.
+
+The tangent addition formula gives $A>0$, since the sum defining $m$
+has at least two positive summands. Supports at neighboring nonzero
+normals are nonunit: the $C^1$ boundary at $1$ has the radial normal
+there, and $1$ is the only unit point. Their unique two-point laws
+converge, up to exchange, to the two tuples just found. As in
+Section~\ref{sec:inverse}, this places all contacts on the feasible
+analytic curve $W(\eta)=e^{i\Gamma}(\cos \Omega+i\eta\sin \Omega)$ associated with
+$q$. Here $\Omega(0)=0$, $W'(0)=-iA$ and $\Gamma'(0)=-A$.
+The regular tangent and local invertibility of $\Gamma$ imply
+$\phi=\Gamma$, $h=\cos \Omega$ and $d\Omega/d\phi=-\eta$ on both sides of zero.
+These identities follow from differentiation of the curve and do not
+require division by $\sin \Omega$. Since $\Gamma=-A\eta+O(\eta^3)$,
+integration gives $\Omega(\phi)=\phi^2/(2A)+O(\phi^4)$.
+The coefficient $1/(8A^2)$ is therefore the square of the quadratic coefficient $1/(2A)$, times the factor $1/2$ from the cosine expansion. This proves the support expansion. Finally
+$w=e^{i\phi}(h+ih')$ gives $|w|^2=h^2+(h')^2$ and
+$\arg w=\phi+O(\phi^3)$, which yield the same coefficient in polar angle.
+\end{proof}
+
+The quartic contact changes the scales of the inverse problem.
+
+
+The dimension restriction is sharp. For $d=2$ criticality means
+$r_1=r_2=r$, and the disk centered at $r^2$ of radius $1-r^2$ has
+$1-h(\phi)=r^2(1-\cos\phi)=r^2\phi^2/2+O(\phi^4)$.
+
+At a quartic contact the usual quadratic inverse parametrization loses its
+leading term. The active relation still encodes the profile, but its
+reparametrization shifts the orders of the useful derivatives.
+
+\begin{corollary}[Inversion at the quartic contact]\label{cor:criticalinverse}
+Within the critical class of Corollary~\ref{cor:critical} of known
+size $d\ge3$, the derivatives of $h$ at zero through order $2d$
+determine the multiset of means, including multiplicities.
+The order $2d$ is minimal, even locally on a nonempty open set in the
+critical class with distinct means.
+\end{corollary}
+
+\begin{proof}
+In the preceding proof $\Omega(\phi)=\phi^2/(2A)+O(\phi^4)$ is even and
+positive on both punctured sides of zero. Thus it is the unique local
+nonnegative branch of $\arccos h(\phi)$. Its Taylor polynomial through
+degree $2d-2$ is determined by $h$ through degree $2d$: indeed,
+\[
+ \Omega(\phi)=2\arcsin\left(
+   \phi^2\sqrt{\frac{1-h(\phi)}{2\phi^4}}\right),
+\]
+where the square root is real analytic and positive near zero after
+removing the singularity. Hence $\eta=-d\Omega/d\phi$ and
+$t=\eta/\sqrt{1-\eta^2}$ are known through degree $2d-3$.
+Since $t'(0)=-1/A$, series inversion in
+$\phi(t)=-\sum_j\arcsin(t x_j)$, $x_j=\tan q_j$, determines
+$p_1,p_3,\ldots,p_{2d-3}$. With $N(z)=\prod_j(1+x_jz)$, the last
+datum for $H(z)=N(z)/N(-z)$ is $H(i)=1$ because $\vartheta=\sum q_j=0$.
+The odd-polynomial comparison in Section~\ref{sec:inverse} now applies
+verbatim. There is no cancellation: $x_1=\tan m$ strictly exceeds
+every $|x_j|$ for $j>1$. The poles of $H$ give all $x_j$.
+
+For the lower bound, choose distinct smaller positive angles with sum
+$m<\pi/2$. Then the squared moduli $x_j^2$ are pairwise distinct.
+The nonzero Jacobian in \eqref{eq:inverse-jac} gives local coordinates
+$(\vartheta,p_1,p_3,\ldots,p_{2d-3})$ even at $\vartheta=0$: its derivation
+only differentiates $\sum_j\arctan x_j$ and the odd power sums on an
+open set of signed $x_j$. In these coordinates fix $\vartheta=0$ and
+$p_1,\ldots,p_{2d-5}$, using odd indices, and vary $p_{2d-3}$.
+The resulting curve consists of critical profiles. Shrinking it keeps
+the signs, the ordering and $m<\pi/2$. The functions $\phi(t)$ and their
+inverses agree through degree $2d-5$, so $\Omega$ agrees through degree
+$2d-4$ by $\Omega'=-\eta$ and $\Omega(0)=0$. Evenness gives
+$\Omega_1-\Omega_2=O(\phi^{2d-2})$. Since both $\Omega_j$ are $O(\phi^2)$,
+$\cos \Omega_1-\cos \Omega_2=O(\phi^{2d})$. The two support jets thus agree
+through degree $2d-1$ while the ordered profiles differ. In particular
+for $d=3$ only $p_1=A$ is fixed on the critical curve. The quartic term
+is fixed, $p_3$ varies, and the sixth-order jet distinguishes the
+profiles by the upper bound.
+\end{proof}
+
+Identification therefore survives in the critical class with the stated
+derivative data.
+
+
+\section{Two worked examples and the scope of identification}
+\paragraph{Recovering three means from the left.}
+Consider data with $h(\pi)=-3/\sqrt{34}$ and the local expansion
+\[
+ h(\pi+u)=-\frac{3}{\sqrt{34}}+
+ \frac{\sin S}{2A}u^2+
+ \left\{\frac{\cos S}{8A^2}-\frac{\sin S(B+3A)}{24A^4}\right\}u^4+O(u^6),
+ \quad A=\frac{13}{12},\quad B=\frac{307}{1728}.
+\]
+By \eqref{eq:quartic-inverse}, the constant determines $S$ and the next
+two coefficients determine $A,B$ sequentially. Here $\tan S=5/3$.
+Writing $e_j$ for the elementary symmetric functions of the three positive
+tangents $x_j$, one has $e_1=A$,
+$(1-e_2)\tan S=A-e_3$ and $B=A^3-3Ae_2+3e_3$.
+Solving gives $e_2=3/8$, $e_3=1/24$. Thus the reconstructed polynomial is
+\[
+ X^3-\frac{13}{12}X^2+\frac{3}{8}X-\frac1{24}
+ =(X-\tfrac14)(X-\tfrac13)(X-\tfrac12).
+\]
+The three means are $4/\sqrt{17},3/\sqrt{10},2/\sqrt5$.
+Their largest angle is smaller than the sum of the others:
+the tangent of that sum is $7/11>1/2$. The left contact resolves a profile
+for which the positive contact lies on a whole unit arc.
+
+\paragraph{Five distinct means and an ordinary junction.}
+Choose $\omega_j=j\pi/15$ for $1\le j\le5$, with sum $\pi$, and let
+\[
+ r_j=\sqrt{1-\tfrac{16}{25}\sin^2(j\pi/15)}.
+\]
+The angles $\alpha_j=\arcsin(\tfrac45\sin\omega_j)$ sum to less than $\pi$.
+They satisfy strict balance: the function $x\mapsto\arcsin(\tfrac45\sin x)$
+is increasing and strictly concave on $(0,\pi/2)$ and vanishes at zero,
+so the third and fourth angles alone sum to more than the fifth.
+The aperture construction gives $y=4/5$, $\eta=3/5$ and
+\[
+ \Psi=\pi-\sum_{j=1}^5
+              \arctan\left(\tfrac35\tan\frac{j\pi}{15}\right).
+\]
+At this endpoint the masses are $4/5$ and $1/5$. The two limiting radii
+of curvature are $16/25$ and $1$. In particular
+$1-h(\Psi+u)=9u^2/50+O(u^3)$ for $u\downarrow0$.
+
+\paragraph{Identical bodies.}
+For known $d$ and $0<r_j<1$, two profiles give the same body precisely
+when they are permutations of each other or both angle sums are at
+least $\pi$. Theorem~\ref{thm:regimes} and Theorem~\ref{thm:inverse}
+prove both implications. For example, both three-dimensional profiles
+$(\cos(\pi/3),\cos(\pi/3),\cos(\pi/3))$ and
+$(\cos(2\pi/5),\cos(2\pi/5),\cos(2\pi/5))$ give the full disk.
+For $0<r_j<1$ and $S<\pi$, the exact analytic germ at the left contact
+also determines an unknown finite $d$. All Taylor coefficients determine the
+rational function $H$ in Section~\ref{sec:inverse}, whose reduced
+denominator has degree $d$. This assertion supplies no fixed derivative
+order uniform over unbounded $d$. A mean equal to one can be deleted
+without changing the body.
+
+For a zero first mean, take $d=3$ and
+$(\alpha_2,\alpha_3)=(\pi/8,\pi/8)$ or $(\pi/12,\pi/6)$.
+Both profiles have $S=3\pi/4$. With $a=0$, $b=\cos\alpha_2$ and
+$c=\cos\alpha_3$, the left side of the second inequality in
+\eqref{eq:three-body} factors as
+$(\cos(\alpha_2+\alpha_3)-t(z))(\cos(\alpha_2-\alpha_3)+t(z))$.
+The second factor is positive in both cases. Thus
+Proposition~\ref{prop:three} gives the same disk $|z|\le1/\sqrt2$
+for the two distinct profiles.
+
+Observations of a translated
+factorization-defect body use a different origin. Adding back the known
+product of the means restores the normalization used here.
+
+For fixed $d\ge3$ and $0<r_j<1$, only the full disk fails to identify the
+unordered profile. For $d=2$ the centre $R$ and radius $L$ of $M_2$ give
+$r_1^2+r_2^2=1+R^2-L^2$ and $r_1^2r_2^2=R^2$, even at the boundary.
+
+\begin{corollary}[Exact distance to the unit disk]\label{cor:distance}
+With Euclidean Hausdorff distance $d_H$ between compact sets,
+\[
+ d_H(M_d(r),\overline{\mathbb D})=1+\cos\bigl(\min\{S,\pi\}\bigr).
+\]
+Uniform recovery over the whole class $S<\pi$ fails even at $d=3$ with
+distinct means.
+\end{corollary}
+\begin{proof}
+For a nonempty centered section at radius $\rho>0$ and half-angle
+$\beta$, its support in direction $0\le\psi\le\pi$ is
+$\rho\cos((\psi-\beta)_+)$, with $v_+=\max(v,0)$.
+This function is nonincreasing in $\psi$, also for a full circle.
+Taking the supremum over radii (including the origin if present)
+preserves monotonicity. The minimum support is therefore $h(\pi)$.
+For compact convex sets the Hausdorff distance is the uniform difference
+of their support functions: each inclusion $K\subseteq K'+e\overline{\mathbb D}$
+is equivalent by supporting half-planes to $h_K\le h_{K'}+e$.
+Here $M_d\subseteq\overline{\mathbb D}$, so its distance to the disk is
+$1-h(\pi)$, and the real endpoint formula gives the assertion.
+
+Take two angle lists $\pi(6,8,10)/24$ and $\pi(7,8,9)/24$, both of
+sum $\pi$, and multiply both by $1-\tau/\pi$, $0<\tau<\pi/2$.
+All means within either list are distinct. Their ordered angular
+distance in maximum norm is $(\pi-\tau)/24$. In every direction their
+supports lie in $[\cos\tau,1]$, so the distance between their two bodies
+is at most $1-\cos\tau$. Sending $\tau$ to zero proves the impossibility
+of any uniform inverse modulus on the stated class.
+\end{proof}
+
+The distance measures proximity to the unit disk for every dimension.
+
+
+\section{Recovery from finitely many support values}\label{sec:finite}
+\subsection{Which data are observed?}
+The data are projections maximized over all joint laws with the prescribed
+means. Repeated observation of the product under one fixed law need not
+identify a profile. For a common fair sign $B$, taking $Z_j=e^{iB\alpha_j}$
+makes the product law depend only on $S$. For example, $(\pi/6,\pi/4)$
+and $(\pi/5,13\pi/60)$ have the same sum and different profiles.
+
+We use either the left normal in \eqref{eq:negativechamber} or the right
+normal with $\vartheta=\alpha_1-\sum_{j>1}\alpha_j\ge0$, using the signs of
+\eqref{eq:dominance}. At $\vartheta=0$ on the right assume $d\ge3$.
+All angles are interior. Work on a compact set of profiles in one of
+these two classes. In the notation of Section~\ref{sec:inverse},
+$\vartheta=\sum q_j$, $A=\sum\tan q_j>0$, and $x_j=\tan q_j$.
+For the right class we label the largest angle first.
+
+A possible controlled observation uses calibrated local phase elements.
+For a common input $\eta$ each element constructs
+$Z_j=\exp(i(\gamma_j+B\omega_j))$ by the formulas of the active curve,
+where $\Pr(B=\pm1)=(1\pm\eta)/2$. The choice of $\omega_j$ is local
+near $q_j$, and the prescribed means are preserved. For a small uniform
+range of inputs this yields the actual support at $\psi_0+\Gamma$.
+Indeed, after rotation by $e^{-i\gamma_j}$, the spherical step lengths of
+the partial products of \emph{any} torus law with these means are
+$|\omega_j|$ since $r_j\cos\gamma_j=\cos\omega_j$. On the left their
+sum $\Omega$ is below $\pi$. On the right the first length minus the
+sum of all the others is $\Omega$. This is nonnegative, since for
+$u=\Gamma$ the identities of the feasible curve give
+\[
+ \Omega_E(u)=\vartheta+\frac{u^2}{2A}+O(u^4),\qquad
+ \frac{d\Omega_E}{du}=-\frac{t(u)}{\sqrt{1+t(u)^2}},
+ \qquad u=-\sum_j\arcsin(t x_j).
+\]
+Here $E=(e_1(x),\ldots,e_d(x))$ consists of elementary symmetric
+functions. The triangle inequality on the left and reverse triangle
+inequality on the right bound the support by
+$\varepsilon\cos\Omega_E(u)$. The common sign construction attains
+this value. All expansions are uniform by compactness, since $A$
+stays positive and the arguments of the inverse sines stay away from
+their branch points for small inputs.
+
+As $\Gamma'(0)=-A$, a fixed sufficiently small scan interval $[-b,b]$
+covers a common normal window. Maximizing each measured projection over
+this scan requires no knowledge of the individual means by the observer.
+On a grid containing both endpoints and of maximum step $\Delta$, a
+uniform complex response error $\xi$ gives support error at most
+$\xi+K_2\Delta^2/8$, with $K_2$ a uniform bound on $|W''(\eta)|$.
+At an interior maximum use the vanishing derivative and the nearest
+grid point. An endpoint maximum is sampled exactly. The estimates in this section
+concern the resulting support data alone. They assume the orientation
+is known after normalizing the means. More precisely, if the original
+complex means have product of argument $\beta$, the unnormalized support
+at $\psi$ is $h(\psi-\beta)$. The sampling bounds use directions relative
+to this known angle.
+
+\subsection{One estimate through the change of contact order}
+Write $h_E$ for the support as a function of angle at profile $E$ and $\varrho$ for the angular half-width of the observation window. Use maximum norms throughout.
+Exact derivatives are not directly observed in a finite measurement problem.
+Support values at distinct known directions give an interpolation system
+whose column scales reflect the contact order; quantifying its inversion
+yields the finite-window estimate.
+
+\begin{theorem}[Finite observations]\label{thm:samples}
+On any compact set $K$ in either class above take $s_j=j/d$ for
+$1\le j\le d$. For all sufficiently small $\varrho>0$ and all $E,E'\in K$ let
+\[
+ \mathcal D_\varrho=\max_j|h_E(\psi_0+\varrho\sqrt{s_j})-h_{E'}(\psi_0+\varrho\sqrt{s_j})|.
+\]
+There are positive constants $c_K,C_K$ such that
+\[
+ c_K\,b_\varrho\,\varrho^{2d-2}\|E-E'\|_\infty
+ \le \mathcal D_\varrho
+ \le \sup_{|u|\le \varrho}|h_E(\psi_0+u)-h_{E'}(\psi_0+u)|
+ \le C_K b_\varrho\|E-E'\|_\infty ,
+\]
+where $b_\varrho=1$ on the left and $b_\varrho=\vartheta+\vartheta'+\varrho^2$ on the right.
+On the critical right class alone $d-1$ observations suffice, with
+$s_j=j/(d-1)$ for $1\le j\le d-1$. There the total power in the lower
+estimate is $\varrho^{2d}$. These sample counts are minimal for fixed
+directions on relatively open profile patches of the respective
+dimensions $d$ and $d-1$.
+\end{theorem}
+
+\begin{proof}
+Put $P_E(z)=\prod_j(z-x_j)$. For holomorphic $f$ near the roots,
+\[
+ \sum_j f(x_j)=\frac{1}{2\pi i}\int_{\mathcal C}
+ f(z)\frac{P'_E(z)}{P_E(z)}\,dz ,
+\]
+using positively oriented contours around them. Apply this to
+$\arctan z$ and $\arcsin(tz)$ for small $t$. Analytic inversion and
+integration in $u$ show that $\Omega_E(u)$ is even and jointly analytic
+in $E,u$ locally, including at multiple roots. The coefficients extend
+to open coefficient neighbourhoods. For
+$F=(\vartheta,p_1,p_3,\ldots,p_{2d-3})$, division of \eqref{eq:inverse-jac}
+by the absolute Vandermonde in the $x_j$ gives by continuity
+\[
+ |\det D_E F|=
+ \left(\prod_{\ell=1}^{d-1}(2\ell-1)\right)
+ \frac{\prod_{i<j}|x_i+x_j|}{\prod_j(1+x_j^2)}>0.
+\]
+There are no opposite roots, also at the critical contact.
+
+Write $a_\ell=[u^{2\ell}]\Omega_E(u)$, $0\le\ell\le d-1$.
+Then $a_0=\vartheta$. For $1\le\ell\le d-1$, series inversion followed
+by integration shows that
+$a_\ell$ depends only on $\vartheta,p_1,\ldots,p_{2\ell-1}$ in odd indices
+with diagonal derivative
+\[
+ \frac{\partial a_\ell}{\partial p_{2\ell-1}}
+ =-\frac{\binom{2\ell-2}{\ell-1}}
+ {2\ell\,4^{\ell-1}(2\ell-1)A^{2\ell}}\ne0 .
+\]
+For $\ell=1$ this follows from $a_1=1/(2A)$ with $A=p_1$.
+For $\ell\ge2$ the coefficient of $t^{2\ell-1}$ in $-u(t)$ is the
+inverse-sine coefficient times $p_{2\ell-1}$. With lower moments
+fixed, the derivative of $[u^{2\ell-1}]t(u)$ with respect to that
+moment is the same inverse-sine coefficient divided by $A^{2\ell}$.
+The vector $a$ is injective by the polynomial argument of
+Section~\ref{sec:inverse}. Its inverse is Lipschitz on the compact
+image, by local invertibility for close pairs and compactness for
+separated pairs. On the critical class discard $a_0$, identically zero.
+
+At $u_j=\varrho\sqrt{s_j}$ the Taylor polynomial gives the vector of values
+$V\operatorname{diag}(\varrho^{2\ell})a$ with $V_{j\ell}=s_j^\ell$.
+Use columns $0,\ldots,d-1$ in the full problem and $1,\ldots,d-1$
+in the critical problem. Both matrices are invertible since the nodes
+are positive and distinct. The remainder is $O_K(\varrho^{2d})$ in value and
+first coefficient derivatives. Its difference at two profiles is thus
+$O_K(\varrho^{2d}\|E-E'\|_\infty)$ by a common local ball for nearby points
+and the value bound otherwise. Inverting the displayed linear map
+costs at most $\|V^{-1}\|_\infty \varrho^{-2d+2}$. Absorbing the resulting
+$O_K(\varrho^2)$ relative error proves the lower estimate for $\Omega$
+with factor $\varrho^{2d-2}$. The upper estimate for $\Omega$ follows by
+analyticity on the same finite cover.
+
+Finally use the difference of cosines. On the left $\sin\Omega$ stays
+bounded away from zero. On the right the half-sum of the two angles
+is bounded away from $\pi$ and is comparable to $\vartheta+\vartheta'+u^2$.
+Its sine is bounded above by a constant times $b_\varrho$ throughout the window
+and below by a positive multiple of $b_\varrho$ at each selected node. The
+sine of the half-difference is comparable in modulus to the difference.
+This proves both estimates. For minimality, support values in fixed
+directions depend continuously on profiles, by the disk recursion and
+uniform continuity of its centres and radii. On the open stratum of
+distinct angles with fixed order, fewer coordinates cannot be injective
+by invariance of domain, after padding with zeros. The critical stratum
+has one fewer free coordinate.
+\end{proof}
+
+The resulting powers describe conditioning on the stated compact classes
+rather than global uniform recovery.
+
+
+\subsection{Resolution near repeated angles}
+Fix an interior base profile in one regular regime or on the critical
+right class and work locally within that regime or class. Let $k$ be
+its largest multiplicity and set $q=2d-2$ at regular contacts, $q=2d$
+at critical ones. Fix a sufficiently small compact neighbourhood $K$
+in the indicated class. Throughout this comparison take
+$0<\varrho\le\varrho_K$ with $\varrho_K$ sufficiently small for
+Theorem~\ref{thm:samples} and the local support expansion on $K$.
+The largest separation of two compatible profiles in the maximum norm on ordered angles,
+with support errors at most $\epsilon$ per sample, is of order
+\[
+ \min\{1,(\epsilon/\varrho^q)^{1/k}\}.
+\]
+The same order holds with all support values on the window. Both
+profiles may move.
+
+If one profile is fixed at the base with $k\ge2$, the sharp local order
+as $\epsilon\downarrow0$ for fixed $\varrho$ in this range is instead
+$\sqrt{\epsilon}$, allowing the multiplicities to change.
+For each base cluster centred at $x_0$, the sum of $(x-x_0)^2$ over
+the perturbed roots in that cluster is analytic in the coefficients by
+the contour formula above. It vanishes at the base, so the sampling bound
+makes it $O_{\varrho}(\epsilon)$. The roots are real, giving the upper
+bound. Conversely, split two equal angles by $+t,-t$. Their signs in
+the signed sum coincide, so this preserves the class even at criticality.
+All coefficients change by $O(t^2)$ by symmetry. Thus the support error
+on the window is $O(t^2)$ and the angular displacement is $|t|$.
+This proves the lower bound. No uniformity as the window shrinks is
+claimed for the fixed-base comparison.
+
+We now prove the stated rate when both profiles may move.
+
+Indeed Theorem~\ref{thm:samples} bounds coefficient distance by
+$O(\epsilon/\varrho^q)$. For coefficient distance $\rho$ and a cluster of
+$\ell$ roots, draw disks of radius $M\rho^{1/\ell}$ around the roots of
+one profile. On their outer boundaries the cluster factors in $P_E$
+have product bounded below in modulus by $M^\ell\rho$, and the other
+clusters stay uniformly separated. For sufficiently large $M$,
+Rouch\'e's theorem on the components of the union matches the root
+counts for the second polynomial. Radii can be perturbed slightly to
+avoid tangencies. Component diameters are $O(\rho^{1/\ell})$.
+Ordering real roots and taking angles gives the upper estimate.
+
+For sharpness first split each cluster by distinct centred offsets of
+size $\tau$ in $x$. In the critical class adjust the simple largest
+$x_1$ to maintain $\vartheta=0$. This costs $O(\tau^2)$ by centering.
+Use the coordinates $F$ to vary only $p_m$, $m=2d-3$, by
+$\lambda\tau^k$ for a fixed sufficiently small nonzero $\lambda$.
+For the two polynomials $N_j(z)=\prod_i(1+x_i^{(j)}z)$ the exact identity
+\[
+ N_2(z)N_1(-z)-N_1(z)N_2(-z)
+ =\frac{2\lambda\tau^k}{m}z^m(1+z^2)
+\]
+follows from the odd logarithmic series, the degree bound and the zero
+at $i$. It also holds for the analytic coefficient perturbation before
+real-rootedness is checked, by the contour formula. Thus
+$V=\partial_{p_m}N$ at the base is nonzero at every root $z_*$ of $N$,
+since $N(-z_*)\ne0$. At a cluster of size $\ell$, rescale
+$z=z_*+\tau y$ and divide by $\tau^\ell$. The first polynomial tends
+to a degree-$\ell$ polynomial with simple real roots. The second has the
+same limit for $\ell<k$ and acquires the nonzero constant
+$\lambda V(z_*)$ for $\ell=k$. For sufficiently small $|\lambda|$ all
+limiting roots stay simple and real. Hence both profiles are physical,
+and the ordered angular distance is comparable to $\tau$.
+
+All coefficients of $\Omega$ through order $2d-4$ agree. The uniform
+analytic bound on differences then gives support separation
+$O(\tau^k \varrho^q)$ on the entire window, using the additional $\varrho^2$
+factor at criticality. Take $\tau$ to be a sufficiently small multiple
+of $\min\{1,(\epsilon/\varrho^q)^{1/k}\}$ and use the midpoint of the two
+observations as common data. This proves sharpness and also explains
+the window powers for distinct angles.
+
+\paragraph{Known imbalance near the quartic contact.}
+Starting at a critical right profile, increase its largest angle by a
+known $\vartheta_0\ge0$ sufficiently small. Work near this shifted profile
+with $\vartheta=\vartheta_0$ fixed. The same proof gives the uniform local
+pairwise rate
+\[
+ \min\left\{1,\left(\frac{\epsilon}{\varrho^{2d-2}(\vartheta_0+\varrho^2)}\right)^{1/k}\right\}
+\]
+from the $d-1$ distinct positive nodes specified in Theorem~\ref{thm:samples}. The column of degree zero drops out because
+$a_0=\vartheta_0$ is fixed. The largest root stays simple and separated,
+the remaining base clusters are unchanged and $V$ stays nonzero at
+every root, uniformly on a small closed interval of $\vartheta_0$. Thus
+the splitting and the choice of perturbation size apply uniformly.
+The two precision regimes meet at imbalance of order $\varrho^2$.
+
+\section{Sharp recovery with an unknown axis}\label{sec:axis}
+Section~\ref{sec:finite} treated finitely many directions relative to a
+known axis. We now observe the entire support function on a shrinking
+window in fixed external coordinates. We ask how the error in determining
+the axis affects the recovery of the individual angles, especially when
+several of them coincide.
+
+\subsection{Data and local parameter space}
+
+Let $d\ge3$, $n=d-1$, $q=(\alpha_1,-\alpha_2,\ldots,-\alpha_d)$,
+$x_j=\tan q_j$, $\vartheta=\sum q_j$ and $A=\sum x_j$.
+The angles lie in $(0,\pi/2)$, with the largest first and the others
+ordered. At a base profile $\alpha^*$ with $\vartheta^*=0$ we have
+$A_*>0$. Write the active right support for $\vartheta\ge0$ as
+\[
+ h_{\mathbf a}(u)=\cos\Omega_{\mathbf a}(u),\qquad
+ \Omega_{\mathbf a}(u)=\sum_{j=0}^n a_j u^{2j}+O(u^{2n+2}),\qquad
+ a_0=\vartheta,\quad a_1=1/(2A).
+\]
+By the proof of Theorem~\ref{thm:samples}, $\mathbf a=(a_0,\ldots,a_n)$
+is an analytic coordinate system for the coefficients of the monic
+polynomial with roots $x_j$, even at a repeated root. We may thus take
+derivatives on an open neighbourhood in coefficient space. Every admissible
+profile is required to give a real-rooted polynomial
+$P_{\mathbf a}(X)=\prod_j(X-x_j)$. Let $k$ be the largest multiplicity
+in $P_*=P_{\mathbf a^*}$, and set $a=1/(2A_*)$.
+
+Let $\beta$ denote the argument of the product of the means in a local
+branch. Observe $H(v)=h_{\mathbf a}(\varrho v-\beta)$ for $|v|\le1$ with
+supremum error at most $\epsilon$, where $\varrho\downarrow0$ and
+$|\beta|\le c\varrho$ for fixed $0<c<\infty$.
+Fix $\lambda\ge0$ and obtain $\alpha^*(\varrho)$ by adding
+$\lambda\varrho^2$ to the first base angle. The index $r$ specifies which
+coefficients can vary. For $r=1$ the imbalance is
+known exactly, $a_0=\lambda\varrho^2$. For $r=0$ the imbalance is locally free within the bounds
+$a_0\ge0$ and $|a_0-\lambda\varrho^2|\le w_0$. Assume
+\begin{equation}\label{eq:axis-domain}
+\begin{gathered}
+ \|\alpha-\alpha^*(\varrho)\|_\infty\le w,\quad
+ \eta=\epsilon/\varrho^{2d},\quad t=\eta^{1/k},\quad 0<t=o(w),\quad w=o(1),\\
+ \epsilon/\varrho^2=o(w_0),\qquad w_0=o(\min(w,\varrho^2))\quad(r=0\text{ only}).
+\end{gathered}
+\end{equation}
+Allow multiplicities to change. For a quantity $Q$ write $R_\epsilon(Q)$
+for the infimum, over all functions of the observed data, of the worst
+absolute error over these profiles, axes and admissible errors. For vectors
+we use the maximum norm and permit estimates outside the parameter class.
+For any observation take the midpoint of the range of each coordinate
+over compatible alternatives. The largest error is at most half the
+diameter of that set of $Q$-values. Conversely, two alternatives with
+$\|H-H'\|_\infty\le2\epsilon$ share the observation $(H+H')/2$. Hence
+\begin{equation}\label{eq:axis-radius}
+ R_\epsilon(Q)=\frac12\sup_{\|H-H'\|_\infty\le2\epsilon}
+ \|Q-Q'\|_\infty .
+\end{equation}
+Both alternatives can move. This distinction matters at a repeated
+angle, as the fixed-base comparison in Section~\ref{sec:finite} shows.
+
+\subsection{The constants in the three risks}
+For a scaled displacement $b=\beta/\varrho$ put $W(s)=\lambda+as$,
+$x=v-b$. The sensitivities in the following finite-dimensional problem
+use a single displacement for the whole window.
+\begin{equation}\label{eq:axis-price}
+\begin{gathered}
+ L_b z(v)=W(x^2)\left[-\sum_{j=r}^n z_j x^{2j}+2axz_\beta\right],\\
+ C_i(b)=\max_{\|L_bz\|_\infty\le1}|z_i|,\qquad
+ C_i[c]=\max_{|b|\le c}C_i(b),\qquad i=n,\beta .
+\end{gathered}
+\end{equation}
+The norm is taken over $|v|\le1$. The columns of $L_b$ are independent,
+since the factor $W(x^2)$ can vanish at only one point and the powers
+are distinct. Thus the two constants $C_i(b)$ are finite, positive and
+continuous in $b$, by maximizing $|z_i|/\|L_bz\|_\infty$ over the unit
+sphere. The same constants are the minimum total variations of signed
+measures $\mu$ on $[-1,1]$ satisfying $\int L_bz\,d\mu=z_i$ for all $z$.
+Indeed, extend the coordinate functional from the image of $L_b$ by
+Hahn--Banach and use the representation of the dual of $C[-1,1]$.
+This description lets us compare windows without solving every
+approximation problem separately.
+
+For a base root $\xi$ of multiplicity
+$k$ put
+\begin{equation}\label{eq:axis-root}
+ B_\xi=\frac{(\partial_{a_n}P_{\mathbf a})(\xi)|_{\mathbf a=\mathbf a^*}}
+ {\prod_{x_j^*\ne\xi}(\xi-x_j^*)},\qquad
+ D_k=\max_{\operatorname{mult}(\xi)=k}\frac{|B_\xi|^{1/k}}{1+\xi^2}.
+\end{equation}
+The derivative keeps the evaluation point and all other coordinates fixed.
+The factor $(1+\xi^2)^{-1}$ converts a tangent displacement back to an angular displacement. The final factor comes from the periodic band-width bound stated and
+proved directly by Shamis and Sodin \cite[Theorem~1.2, (1.7)]{ShamisSodin}.
+They also trace the bound to the Deift--Simon inequality
+\cite[(1.3) and the discussion following (1.7)]{ShamisSodin}. Define
+\begin{equation}\label{eq:axis-band}
+ G_k=2^{1-2/k}\max_{0\le j<k}
+ \left(\cos\frac{j\pi}{k}-\cos\frac{(j+1)\pi}{k}\right).
+\end{equation}
+For instance, $G_1=G_2=1$ and $G_3=2^{1/3}$. The comparison applies
+to the ordered roots of a monic polynomial at two real levels.
+Appendix~\ref{app:bands} proves the passage to the hypotheses of the
+band-width bound, including levels with multiple roots.
+
+If the observation axis is unknown, the profile perturbations and the common
+shift must be estimated together. The linearized observation map separates
+their columns, and comparison of two admissible alternatives reduces the
+repeated-angle obstruction to two real polynomial levels.
+
+\begin{theorem}[Two moving alternatives]\label{thm:axis-risk}
+Under \eqref{eq:axis-domain}, the quantities in
+\eqref{eq:axis-radius}--\eqref{eq:axis-band} satisfy
+\begin{equation}\label{eq:axis-risk}
+\begin{aligned}
+ R_\epsilon(a_n)&\sim C_n[c]\eta,\\
+ R_\epsilon(\beta)&\sim C_\beta[c]\,\epsilon/\varrho^3,\\
+ R_\epsilon(\alpha)&\sim 2^{1/k-1}G_k D_k C_n[c]^{1/k}\,t.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+The angle risk separates the resolution of the highest coefficient,
+the splitting of a real cluster and the conversion from tangents
+to angles. In particular, at a double root the diameter-to-radius
+conversion contributes the factor $1/\sqrt2$.
+
+\begin{proof}
+\emph{Uniform linearization.}
+For two alternatives in \eqref{eq:axis-radius}, write $\Delta$ for the
+second value minus the first and let $b'=\beta'/\varrho$. Uniformly,
+\[
+ \varrho^{-4}(1-H(v))=\tfrac12\big[\lambda+a(v-b)^2\big]^2+o(1).
+\]
+The condition $t=o(w)$ with $w=o(1)$ implies
+$\eta=t^k=o(1)$ and hence $\epsilon=o(\varrho^{2d})$, in particular
+$\epsilon=o(\varrho^4)$ for $d\ge3$. Thus the two scaled displacements
+differ by $o(1)$. Indeed the limiting values at $v=\pm1$ recover the squares
+$(1-b)^2$ and $(-1-b)^2$ by nonnegative square roots, and their
+difference determines $b$. Compactness gives the uniform conclusion.
+
+The following linearization holds for any two admissible alternatives
+with $b'-b=o(1)$, independently of the distance between their signals.
+Set $z_j=\varrho^{2j+2}\Delta a_j$ for $r\le j\le n$ and
+$z_\beta=\varrho^3\Delta\beta$. Integrate the derivatives along the
+segment in $(\mathbf a,\beta)$, using the analytic continuation even
+if the intermediate coefficients do not have all roots real. On this
+segment $u=\varrho(v-b+o(1))$ and
+\[
+ \partial_{a_j}\Omega(u)=u^{2j}+O(u^{2n+2}),\quad
+ \frac{\sin\Omega(u)}{\varrho^2}=W((v-b)^2)+o(1),\quad
+ \frac{\Omega'(u)}{\varrho}=2a(v-b)+o(1).
+\]
+Consequently,
+\begin{equation}\label{eq:axis-diff}
+ \Delta H=L_bz+o(\|z\|_\infty)
+\end{equation}
+in the uniform norm. In particular the remainder scales with the
+parameter difference, even for arbitrarily small observational error.
+For pairs in \eqref{eq:axis-radius}, uniform injectivity on $|b|\le c$
+gives $\|z\|_\infty=O(\epsilon)$.
+Applying the coordinate norms to \eqref{eq:axis-diff} yields
+\begin{align*}
+ |\Delta a_n|&\le(2 C_n[c]+o(1))\eta,&
+ |\Delta\beta|&\le(2 C_\beta[c]+o(1))\epsilon/\varrho^3,\\
+ \Delta a_j&=O(\eta\varrho^{2(n-j)})&& (j<n).
+\end{align*}
+The fixed $a_0$ has zero difference when $r=1$. These bounds prove the
+first two upper estimates after division by two. In coefficient norm,
+\begin{equation}\label{eq:axis-leading}
+ \Delta P=\left.\partial_{a_n}P_{\mathbf a}\right|_{\mathbf a^*}
+                \Delta a_n+o(\eta).
+\end{equation}
+
+\emph{A nonzero variation at every cluster.}
+For a distinct base root $\xi$ let $P_{\mathbf a,\xi}$ be the monic
+factor for the roots near $\xi$ and let $\ell$ be its degree.
+The contour formula of Section~\ref{sec:finite} for the local power
+sums and Newton's identities give analytic dependence of this
+factor. Formula~\eqref{eq:axis-leading} holds for it as well.
+At $\xi$ the derivative of the factor is $B_\xi$ by the product rule,
+using the quotient in \eqref{eq:axis-root} also for $\ell<k$.
+It is nonzero. Indeed, varying only $a_n$ fixes $\vartheta$ and the
+odd power sums through $p_{2d-5}$, while $p_{2d-3}$ has nonzero
+derivative by the triangular formula in the proof of
+Theorem~\ref{thm:samples}. The identity for the two polynomials $N_j$
+in Section~\ref{sec:finite} then gives $\partial_{a_n}N(-1/\xi)\ne0$.
+Here $N(z)=\prod_j(1+x_jz)$, and $P(X)=X^dN(-1/X)$.
+
+\emph{Upper bound for all patterns of splitting.}
+A cluster of size $\ell<k$ contributes $O(\eta^{1/\ell})=o(t)$ by
+the matching argument of Section~\ref{sec:finite}. For $\ell=k$ pass
+to a subsequence on which $\Delta a_n/\eta\to D$ and each distance
+between roots of the first factor, divided by $t$, has a limit in
+$[0,\infty]$. If all such distances are bounded, let $u$ be the
+leftmost root of that factor. In the variable $y$,
+\[
+ t^{-k}P_{\mathbf a,\xi}(u+ty)\longrightarrow Q(y),\qquad
+ t^{-k}P_{\mathbf a',\xi}(u+ty)\longrightarrow Q(y)+B_\xi D
+\]
+coefficientwise, since $t^k=\eta$ and $u\to\xi$. Both limits are monic
+and real-rooted. By Lemma~\ref{lem:bands}, the maximum ordered root
+distance in units of $t$ is at most $G_k|B_\xi D|^{1/k}+o(1)$.
+
+Otherwise group the first roots by bounded scaled distance. For each
+group, centre at its first root and divide distances by $t$. Draw
+disjoint circles of arbitrarily small fixed radius about the distinct
+limiting positions within that group. On their boundaries the modulus
+of the first factor divided by $t^k$ tends to infinity, owing to at
+least one root from another group, and the scaled difference is bounded.
+Rouch\'e's theorem matches the counts in every circle. All roots are
+accounted for, so the ordered root distance is $o(t)$.
+Conversion to angles multiplies distances by
+$(1+\xi^2)^{-1}+o(1)$ within a cluster, with order reversed for negative
+tangents. Since $|D|\le2C_n[c]$, \eqref{eq:axis-radius} proves the
+third upper estimate.
+
+\emph{Real profiles attaining the bounds.}
+Fix $|b|<c$ and $z$ with $\|L_bz\|_\infty<1$. These strict inequalities
+preserve the suprema by continuity and homogeneity. Start at
+$\beta=\varrho b$ and prescribe increments
+\[
+ \Delta a_j=2\eta\varrho^{2(n-j)}z_j\quad(r\le j\le n),
+ \qquad \Delta\beta=2\epsilon z_\beta/\varrho^3.
+\]
+Thus $\Delta\beta=o(\varrho)$. Start at $a_0=\lambda\varrho^2$ except
+when $r=0$ and $\lambda=0$, in which case start at $w_0/2$.
+Both final values of $a_0$ are admissible by \eqref{eq:axis-domain}.
+
+In each repeated cluster of the first profile use roots $\xi+t y_j$
+with distinct real offsets of sum zero, to be specified below. Leave
+the simple smaller angles fixed and set the separated largest angle
+to realize the required $a_0$. Centering gives an adjustment to the
+latter beyond $\lambda\varrho^2$ of order $O(t^2+w_0)=o(w)$, with
+$w_0=0$ for $r=1$. The prescribed increments give the second polynomial
+by analytic inversion. Its simple separated roots remain real with
+changes $O(\eta)$. In each repeated cluster with $\ell<k$ the rescaled
+factor has the same limit as the first, with simple real roots, since
+$\eta=o(t^\ell)$.
+
+For $\ell=k\ge2$ the two limiting factors centred at $\xi$ are
+$Q(y)=\prod_j(y-y_j)$ and $Q(y)+D_\xi$, where $D_\xi=2B_\xi z_n$.
+For $D_\xi=0$ use any distinct centred offsets. Otherwise for fixed
+$\sigma>0$ take
+\[
+ H_\xi=(1+\sigma)|D_\xi|/2,\qquad
+ Q(y)=H_\xi T_k\!\left(\frac{y}{(2^{k-1}H_\xi)^{1/k}}\right)-D_\xi/2 ,
+\]
+where $T_k(\cos u)=\cos(ku)$. This polynomial is monic with centred
+roots. Both levels of $T_k$ are strictly between $-1$ and $1$, so
+both limiting factors have simple real roots. The nearby polynomials
+therefore give real profiles. All displacements are $O(t)+o(w)=o(w)$.
+
+For the constructed pair, $b'-b=\Delta\beta/\varrho
+=2\epsilon z_\beta/\varrho^4=o(1)$ by the prescribed increments.
+Thus \eqref{eq:axis-diff} gives $\Delta H=2\epsilon L_bz+o(\epsilon)$,
+so $\|\Delta H\|_\infty<2\epsilon$ by the strict choice of $z$.
+For the angle risk, choose $|z_n|$ arbitrarily close to $C_n[c]$ and a
+cluster maximizing $D_k$. Let $\varrho\downarrow0$ and then
+$\sigma\downarrow0$. The limiting ordered root displacements attain
+the Chebyshev bound of Lemma~\ref{lem:bands}, giving angular separation
+arbitrarily close to $G_kD_k(2C_n[c])^{1/k}$ in units of $t$.
+For $k=1$ this follows directly from \eqref{eq:axis-leading} at simple
+roots. For each scalar risk choose $z$ near the corresponding coordinate
+maximum and use the same construction. Division by two in
+\eqref{eq:axis-radius} gives all lower bounds.
+\end{proof}
+
+The sharp constants describe the local minimax costs for the specified
+observation model.
+
+
+\section{How a displaced window affects recovery}\label{sec:window}
+For the centred interval, reflection eliminates the odd term in
+\eqref{eq:axis-price} without increasing the norm. Thus
+\begin{equation}\label{eq:central-price}
+ C_n(0)=\frac{1}{M},\qquad
+ M=\min_{R}\|W(s)s^r R(s)\|_{[0,1]},
+\end{equation}
+where $R$ runs over monic polynomials of degree $n-r$.
+This also gives the leading coefficient norm for a known axis at the
+centre, for which the odd column is absent. With the axis unknown the
+worst location depends on the quantity being estimated.
+
+A displaced window changes the relation between the even shape columns and
+the odd axis column. The constrained interpolation and its dual signed
+measures compare these two costs, so the worst window for the shape need not
+be the worst for the axis.
+
+\begin{theorem}[Shape and axis]\label{thm:window}
+For both $r=0$ and $r=1$, every $\lambda\ge0$ and every $d\ge3$,
+\begin{equation}\label{eq:strict-centre}
+ C_n(b)<C_n(0)\quad (b\ne0),\qquad C_n[c]=C_n(0)\quad(c>0).
+\end{equation}
+For $0<c<1$ put $u=1-c$, $T=(1+c)/u$, $q=au^2/(\lambda+au^2)$
+and $K=1/2+q$. Write $[z]_+=\max(z,0)$ and set
+\[
+ \Phi(c)=T(1-q+qT^2)\,[K T(T^2-1)-1]_+.
+\]
+For either $r$, if $\Phi(c)\le1$, then
+\begin{equation}\label{eq:axis-cost}
+ C_\beta[c]=\frac{1}{2a(1-c)(\lambda+a(1-c)^2)} .
+\end{equation}
+For $d=3$ and $r=1$ the condition is also necessary.
+The largest $c$ for which the formula holds simultaneously for
+all $a>0$, $\lambda\ge0$, $d\ge3$ and $r\in\{0,1\}$ is
+\[
+ c_*=\frac{T_*-1}{T_*+1},\qquad 3T_*^6-3T_*^4-2T_*^3-2=0,\quad T_*>1 .
+\]
+\end{theorem}
+
+For example, $c=1/8$ is admissible for every $\lambda$. At $\lambda=0$
+the ratio $C_\beta[c]/C_\beta(0)$ is then $(1-c)^{-3}$. Here
+$C_\beta(0)$ describes sensitivity to an unknown displacement linearized
+at zero. If the axis is known exactly, its risk is zero.
+The strict comparison in \eqref{eq:strict-centre} concerns only the
+centre and does not imply monotonicity in $|b|$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+We estimate the costs of recovering the axis and the ordered angles separately.
+\subsection{The cost of estimating the axis}
+By reflection take $0\le b\le c$. Subtract the observations at
+$x=\pm u_b$, $u_b=1-b$, to cancel all even terms. Thus
+\[
+ C_\beta(b)\le U(b):=\frac{1}{2au_b(\lambda+au_b^2)}.
+\]
+Since $U$ is strictly increasing, it suffices to attain $U(c)$ at
+$b=c$. With the notation of the theorem, put $y=x/u\in[-T,1]$ and
+\[
+ V(y)=1-q+qy^2,\qquad J(y)=V(y)[y+K y^2(y^2-1)] .
+\]
+Both the $x^2$ and $x^4$ columns occur, so $J$ lies in the image
+of $L_c$ with axis coefficient $U(c)$. For $0\le y<1$,
+\[
+ \frac{1-V(y)[y+Ky^2(1-y^2)]}{1-y}
+ =1+qy(1+y)-V(y)Ky^2(1+y)
+ \ge1-\tfrac12y^2(1+y)\ge0.
+\]
+This covers both signs for $|y|\le1$. For $1<y\le T$ we have
+\[
+ \frac{1+J(-y)}{y-1}=V(y)Ky^2(1+y)-1-qy(1+y)
+ \ge\tfrac12y^2(1+y)-1\ge0 .
+\]
+For the opposite inequality,
+\[
+ [J(-y)]_+=yV(y)[K y(y^2-1)-1]_+ .
+\]
+Both factors are nonnegative and nondecreasing on $[1,T]$. Hence
+$\|J\|_{[-T,1]}\le1$ exactly when $\Phi(c)\le1$, proving sufficiency.
+
+Suppose $d=3$, $r=1$ and equality holds in \eqref{eq:axis-cost}.
+By compactness and strict increase of $U$, after reflection and a
+choice of sign an extremizer must have $b=c$ and $z_\beta=U(c)$.
+Its polynomial has the form $P(y)=V(y)[y+A y^2+B y^4]$.
+Equality in the two-point bound forces $P(\pm1)=\pm1$, so $A+B=0$.
+Since $-1$ is an interior minimum, $0=P'(-1)=2q+1-2B$.
+Thus $P=J$, proving necessity.
+
+For fixed $T>1$, both factors in $\Phi$ are nondecreasing in $q$.
+The worst case is $q=1$, attained at $\lambda=0$. The resulting
+$T^3[\tfrac32T(T^2-1)-1]_+$ increases strictly from zero to infinity
+once positive. Equating it to one gives the unique $T_*>1$ above.
+At $T=9/7$ it equals $64881/117649<1$.
+
+\subsection{Alternation and the odd column}
+Put $m=n-r+1$ and $w(s)=W(s)s^r$. A minimizing monic polynomial
+in \eqref{eq:central-price} exists by finite-dimensional norm
+equivalence. Its weighted values alternate between $\pm M$ at
+$m$ ordered points $s_1<\cdots<s_m$ with positive weight. Indeed,
+if fewer alternating contacts occur, place a simple zero in each
+gap where the signs of successive extreme sets change. With the
+appropriate overall sign this polynomial of degree at most $m-2$
+has the same signs as the minimizing polynomial on the extreme set.
+Subtracting a small multiple strictly decreases the norm, by compactness.
+This alternation and uniqueness also follow from the weighted
+Bojanov--Chebyshev theorem \cite[Theorem~6.1]{FNR} with $m-1$
+unit exponents. The weight is continuous and positive on $(0,1)$.
+Interpolation gives weights
+\[
+ q_i=\frac{1}{w(s_i)\prod_{j\ne i}(s_i-s_j)},\qquad
+ \sum_i|q_i|=\frac1M .
+\]
+The sum follows from the alternating signs and the leading coefficient
+one. For any other set of distinct nodes of positive weight the sum is
+at least $1/M$ by testing the minimizer. Thus $s_m=1$, since moving
+the final node to the right strictly decreases every absolute weight.
+
+On $[-1-b,1-b]$ for $0\le b\le1-\sqrt{s_{m-1}}$, all nodes except
+the last have both signs of $\sqrt{s_i}$ available. A zero node needs
+no reflection. The last node can be placed at $-1$. The odd contributions
+without the common factor $2a$ have absolute values
+$B_i=|q_i|W(s_i)\sqrt{s_i}$. With $u=s_{m-1}>0$,
+\[
+ \frac{B_{m-1}}{B_m}
+ =u^{1/2-r}\prod_{j=1}^{m-2}\frac{1-s_j}{u-s_j}
+ \ge u^{1/2-r-(m-2)}>1.
+\]
+Here $m\ge3$ for $r=0$ and $m\ge2$ for $r=1$.
+Split the weights before the penultimate one equally between the
+two signs and split the penultimate weight to cancel the last odd
+contribution. The even part and total variation are unchanged.
+Up to an overall sign, the resulting measure extracts $z_n$ in
+\eqref{eq:axis-price}. This gives a first comparison near the centre.
+
+\subsection{Reflecting a single node for known imbalance}
+In this part of the proof $r=1$. Put $L=\lambda/a$ and write
+\[
+ m_L(b)=\frac1{a C_n(b)}
+ =\min_{R,\omega}\big\|(L+x^2)Q(x)\big\|_{[-1-b,1-b]},\qquad
+ Q(x)=x^2 R(x^2)+\omega x ,
+\]
+where $R$ is monic of degree $n-1$. Let $M_L=m_L(0)=M/a$.
+Use the central nodes above with weights now computed for
+$w(s)=s(L+s)$, so $\sum|q_i|=1/M_L$.
+It suffices by symmetry to prove $m_L(b)>M_L$ for $b>0$.
+
+For $0<b\le1-\sqrt{s_1}$ replace only the last node by $(1+b)^2$.
+All the new absolute weights are strictly smaller. For the new nodes
+and weights, still denoted by $s_i,q_i$, set
+$B_i'=q_i(L+s_i)\sqrt{s_i}$. Their sum is the divided difference of
+$s^{-1/2}$ at the $n$ nodes, so
+\[
+ \sum_i B_i'=\frac{(-1)^{n-1}}{\pi}
+  \int_0^\infty \frac{t^{-1/2}}{\prod_i(t+s_i)}\,dt .
+\]
+This follows by partial fractions and
+$\int_0^\infty t^{-1/2}/(t+s)\,dt=\pi/\sqrt s$.
+Replacing $t+s_j$ by $s_j-s_1$ for $j>1$ strictly increases the
+absolute integral, including the factor $1/\pi$, to $|B_1'|$.
+Thus $0<\sum B_i'/B_1'<1$. Starting with every node at $-\sqrt{s_i}$,
+move the fraction $(\sum B_i')/(2B_1')$ of the first weight to
+$+\sqrt{s_1}$. The odd column cancels. Evaluation on $(L+x^2)Q(x)$
+now gives one with total variation strictly below $1/M_L$.
+This proves the assertion in the indicated range.
+
+We shall use the superadditivity on positive vectors of
+\[
+ \mathcal H(z)=\left(\sum_i c_i/z_i\right)^{-1}
+ =\min_{\sum_i v_i=1}\sum_i z_i v_i^2/c_i,\qquad c_i>0.
+\]
+The identity follows from Cauchy--Schwarz, and the minimum of these
+linear functions is superadditive. The zero vector is included by
+continuity.
+
+\subsection{Three angles}
+Here $n=2$. The trial polynomial $R(s)=s-8/9$ gives
+\[
+ M_L\le1/9+16L/81
+\]
+by maximizing $s^2|s-8/9|$ and $s|s-8/9|$ separately.
+For the minimizer $R(s)=s-u_*$, alternation gives $s_1<u_*<1$.
+Testing at one in the preceding bound gives $u_*>1/2$.
+The interior extremum maximizes $s(L+s)(u_*-s)$ on $[0,u_*]$,
+so $s_1\ge u_*/2>1/4$. Thus $b_0=1-\sqrt{s_1}<1/2$.
+
+For $b_0\le b\le1/2$ use the same reflection with nodes
+$(1-b)^2,(1+b)^2$. Writing $U(y)=y^2(L+y^2)$ gives
+\[
+ m_L(b)\ge F_L(b)=\frac{4b}{1/U(1-b)+1/U(1+b)} .
+\]
+The function $\log U$ is strictly concave for $y>0$ since its second
+derivative is $-2/y^2+2(L-y^2)/(L+y^2)^2<0$. A sum of log-convex
+functions is log-convex by H\"older's inequality, so $\log F_L$ is
+concave. At $b_0$ the preceding construction gives $F_L(b_0)>M_L$.
+At $1/2$ superadditivity applied to $y^4+Ly^2$ yields
+$F_L(1/2)\ge81/656+9L/20>M_L$.
+
+For $b\ge1/2$ put $t_i=b-1/2+u_i$ with
+$(u_1,u_2,u_3)=(3/4,5/4,3/2)$. All $-t_i$ lie in the window.
+The second divided difference of $Q(-t)/t=t^3-u t-\omega$
+for $R(s)=s-u$ is $\sum_i t_i$. Hence
+\[
+ m_L(b)\ge
+ \frac{\sum_i t_i}{\sum_i[t_i(L+t_i^2)\prod_{j\ne i}|t_i-t_j|]^{-1}} .
+\]
+The right side increases under the common translation of the nodes.
+At $b=1/2$, superadditivity applied to $t_i^3+Lt_i$ gives the lower
+bound $70875/242944+315L/1216>1/9+16L/81$. All these rational
+bounds merely compare the norms at explicit nodes. This proves
+\eqref{eq:strict-centre} in dimension three.
+
+\subsection{Four or more angles}
+Put $D=2^{2d-1}$, $\gamma=\cos(\pi/(2n))$.
+The polynomial $T_n((1+\gamma)s-\gamma)$ vanishes at zero and
+has leading coefficient $2^{n-1}(1+\gamma)^n$. Normalize it to a
+monic polynomial of the form $sR(s)$ to obtain
+\begin{equation}\label{eq:central-trial}
+ D M_L\le 4(1+L)\sec^{2n}(\pi/(4n))<5(1+L).
+\end{equation}
+Indeed, convexity of $-\log\cos u$ implies the secant factor decreases
+with $n$, and $4\sec^6(\pi/12)=4(8-4\sqrt3)^3<5$.
+
+Return to the original central nodes and weights for $s(L+s)$.
+Differentiating their minimal sum of absolute weights in the
+interior variable $s_1$ gives
+\[
+ \frac1{s_1}+\frac1{L+s_1}
+ =\sum_{j>1}\frac{1+|q_j/q_1|}{s_j-s_1}>
+ \frac{n-1}{1-s_1}.
+\]
+Thus $s_1<2/d$. In the remaining range
+$1-\sqrt{s_1}<b\le1$, write $B=1+b>2-1/\sqrt2$.
+Use the nodes and interpolation weights
+\[
+ y_i=\sin^2\frac{i\pi}{2d},\qquad
+ l_i=\frac{1}{\prod_{0\le j\le d,\ j\ne i}(y_i-y_j)}
+ \qquad(0\le i\le d).
+\]
+Here $|l_i|=D/d$ in the interior and $D/(2d)$ at the endpoints.
+Indeed the nodal polynomial is proportional to
+$s(s-1)T_d'(2s-1)$, whose derivative has constant absolute value
+at the interior nodes and twice that value at the endpoints, by
+the Chebyshev differential equation. Interpolating $T_d(2s-1)$ fixes
+the common factor. Delete $y_0=0$ and let $p_i=y_i l_i$ be the
+leading coefficient weights on the remaining nodes. Put
+\[
+ u=-\frac{\sum_{i=1}^d p_i\sqrt{y_i}}{\sum_{i=1}^d p_i/\sqrt{y_i}}
+ =\frac{\int_0^\infty t^{1/2}\prod_{i=1}^d(t+y_i)^{-1}\,dt}
+ {\int_0^\infty t^{-1/2}\prod_{i=1}^d(t+y_i)^{-1}\,dt} .
+\]
+The second expression follows by the same partial fractions as before
+using $\sum p_i=0$ and $y_i/(t+y_i)=1-t/(t+y_i)$.
+It gives $0<u\le1/(2d-3)$. Indeed, relative to density proportional
+to $t^{-1/2}(1+t)^{-d}$ the weight $\prod_i(1+t)/(y_i+t)$ decreases,
+so normalization can only decrease the mean of $t$, by the sign of
+the covariance. The initial mean equals $1/(2d-3)$ by integrating
+the derivative of $t^{1/2}(1+t)^{1-d}$.
+
+All $-B\sqrt{y_i}$ are in the window. Set $\beta_i=l_i(y_i+u)$,
+$1\le i\le d$. Then
+\[
+ \sum_{i=1}^d\beta_i Q(-B\sqrt{y_i})=B^{2n}.
+\]
+Indeed the odd term vanishes by construction, while the even part
+extracts the leading coefficient of $B^2(s+u)R(B^2s)$ on the
+reduced grid. For $S_0=\sum|\beta_i|$ and $S_1=\sum|\beta_i|/y_i$
+we have
+\[
+ \frac{S_0}{D}\le\frac12+u\le\frac7{10},\qquad
+ \frac{S_1}{D}\le 1+\frac{4d^2-1}{6d}u
+ \le 1+\frac{2d}{3(2d-3)}\le\frac{23}{15}.
+\]
+The first bound uses symmetry. The second uses
+$\sum_{i=1}^{d-1}1/y_i+1/2=(4d^2-1)/6$, obtained from
+$\sum_{j=0}^{2d-1}\csc^2(x+j\pi/(2d))=4d^2\csc^2(2dx)$ by
+subtracting the $j=0$ term and letting $x\to0$. This last identity
+follows by two logarithmic derivatives of the sine product.
+By superadditivity,
+\[
+ Dm_L(b)\ge
+ \frac{D B^{2n}}{\sum_i|\beta_i|/(L+B^2y_i)}
+ \ge \frac{10}{7}L B^{2n}+\frac{15}{23}B^{2d}
+ >5(1+L),
+\]
+since $(2-1/\sqrt2)^6>7/2$ and $(2-1/\sqrt2)^8>23/3$.
+This proves strictness by \eqref{eq:central-trial}.
+
+Finally suppose $b\ge1$. On the extrema of $T_m$ the functional
+$[v^m]-[v^{m-1}]$ has norm $2^{m-1}$ for $m\ge2$. Lagrange
+interpolation multiplies the leading coefficient weights by $1-v_i$
+because the nodes sum to zero. Their absolute values were symmetric
+and their sum before this multiplication was $2^{m-1}$. Apply the
+bound to $Q(v-b)$ and $(L+(v-b)^2)Q(v-b)$ in degrees $2n$ and $2d$.
+The two leading coefficients in each case are $1,-mb$.
+Since $L+x^2\ge L$, this gives
+\[
+ Dm_L(b)\ge\max\{1+2db,4L(1+2nb)\}
+ \ge\max\{9,28L\}>5(1+L),
+\]
+where $5/9+5/28<1$. This finishes the case $r=1$.
+
+\subsection{Locally free imbalance: the second contact}
+Now $r=0$. By reflection take $b>0$. The axis calculation used
+$q=au^2/(\lambda+au^2)$. In the rest of the proof set
+$q=\lambda/a\in[0,\infty)$ and write
+\[
+ m_q(b)=\frac{1}{aC_n(b)}
+ =\min_{R,w}\|(q+x^2)(R(x^2)+wx)\|_{[-1-b,1-b]},\qquad M_q=m_q(0),
+\]
+where $R$ is monic of degree $n=d-1$ with free constant term and
+$w$ is real. At the centre the preceding alternation argument gives
+$P_q(s)=(q+s)R_q(s)$ with
+$P_q(s_i)=\varepsilon_i M_q$, $\varepsilon_i=(-1)^{n+1-i}$,
+at $0\le s_1<\cdots<s_{n+1}=1$. The alternating signs follow from
+interpolation. Equality in the interpolation bound forces every
+minimizer to have these same values, so $R_q$ is unique.
+
+We need only $s_2\le\sin^2(\pi/d)$. If $s_1>0$, then
+$s_1,\ldots,s_n$ exhaust the zeros of $P_q'$ and are simple.
+Continue the interval to the left until the value is
+$-\varepsilon_1 M_q$. This is possible by monotonicity to the left
+of $s_1$ and the zero at $-q$. Full alternation on the extended
+interval identifies the monic rescaling of $T_d$ by interpolation.
+The leftmost zero is $-q$, since the other $n$ zeros lie between
+the original contacts. With $\gamma=\cos(\pi/(2d))$ the affine
+argument is $1-(1-s)(1+\gamma)/(1+q)$, giving
+\[
+ s_i=1-\frac{(1+q)(1+\cos(i\pi/d))}{1+\gamma}
+ \quad(1\le i\le n).
+\]
+This proves the bound for $s_2$ and includes the case $s_1=0$,
+$P_q'(0)=0$. Conversely this polynomial is feasible and alternates
+on $[0,1]$ for $0\le q\le q_*=(1+\gamma)/(1+\cos(\pi/d))-1$.
+For larger $q$ we must have $s_1=0$ and $P_q'(0)\ne0$.
+
+On this last branch each interior contact is a simple zero of
+$P_q'$. Multiplicity at least three would exceed the degree budget.
+There is no other interior critical point, since at most one simple
+zero remains and the derivative has the same sign leaving one contact
+and approaching the next. The contacts depend smoothly on $q>q_*$
+and continuously from the right at $q_*$. Indeed, in the homogeneous
+linearization with $q$ fixed,
+$(q+s_i)\Delta R(s_i)=\varepsilon_i\Delta M$ with $\deg\Delta R<n$.
+Multiplication by $\ell_i/(q+s_i)$, where
+$\ell_i=1/\prod_{j\ne i}(s_i-s_j)$, and summation give
+$\Delta M=0$, then $\Delta R=0$. Linearized stationarity gives
+$\Delta s_i=0$ at the interior contacts. This proves invertibility.
+Locally the positive lower bound on the weight bounds the coefficients
+of minimizers. Uniqueness identifies each subsequential limit, and
+adjacent contacts cannot coalesce since their values are opposite
+and nonzero. This also justifies continuation to $q_*$.
+
+A dot denotes differentiation in $q$ at fixed argument. Since the
+ends are fixed and interior contacts stationary, interpolation gives
+\[
+ h=\frac{\dot M_q}{M_q}=
+ \frac{\sum_i|\ell_i|/(q+s_i)^2}{\sum_i|\ell_i|/(q+s_i)}>0,\qquad
+ \dot P_q-hP_q=-h\prod_i(s-s_i).
+\]
+Indeed $\dot P_q=R_q+(q+s)\dot R_q$ and $\deg\dot R_q<n$.
+Differentiating stationarity now yields
+$\dot s_i=h\prod_{j\ne i}(s_i-s_j)/P_q''(s_i)<0$
+at each interior contact. The two signs are opposite by alternation.
+This proves the asserted bound on $s_2$ throughout.
+
+\paragraph{Cancellation at one contact.}
+For distinct $0\le u_1<\cdots<u_{n+1}$ write
+$l_i=1/\prod_{j\ne i}(u_i-u_j)$ and $B_i=l_i\sqrt{u_i}$.
+Then $0<\sum_i B_i/B_2<1$. Indeed the integral for the square root
+obtained by integrating $t^{-1/2}u/(t+u)$ and dividing by $\pi$,
+followed by partial fractions, gives
+\[
+ \sum_i B_i=\frac{(-1)^{n+1}}{\pi}
+  \int_0^\infty\frac{\sqrt t}{\prod_i(t+u_i)}\,dt .
+\]
+This has the sign of $B_2$. Replacing $t+u_1$ by $t$ and $t+u_j$
+by $u_j-u_2$ for $j>2$ increases the absolute value strictly to
+$1/(\sqrt{u_2}\prod_{j>2}(u_j-u_2))\le |B_2|$. Even when $u_1=0$, at least one $j>2$ exists and its replacement is strict for every $t>0$.
+For $0<b\le1-\sqrt{s_2}$ set $u_i=s_i$ for $i\le n$ and
+$u_{n+1}=(1+b)^2$. Put weights $l_i/(q+u_i)$ at $-\sqrt{u_i}$.
+All $q+u_i$ are positive even for $q=0$, when $s_1>0$.
+Move the fraction $(\sum_i B_i)/(2B_2)$ of the second weight
+to $+\sqrt{u_2}$. This cancels the sole odd column, preserves the
+even moments and leaves total variation unchanged. Moving the last
+node outwards strictly decreased every absolute interpolation weight.
+The resulting measure $\mu$ has total variation strictly below $1/M_q$
+and integrates every admissible weighted polynomial to one.
+Hence $m_q(b)\ge 1/\|\mu\|_{\mathrm{TV}}>M_q$.
+
+\subsection{Locally free imbalance: remaining displacements}
+Write $D=2^{2d-1}$. The leading and next coefficient argument above
+applies for every $b>0$ to both the product and its monic factor of
+degree $2n$. Hence
+\[
+ Dm_q(b)\ge\max\{1+2db,4q(1+2nb)\}.
+\]
+The central norm $M_q$ is nondecreasing and $M_q/q$ is nonincreasing
+for $q>0$ by pointwise comparison of weights.
+
+For $d\ge4$ test the centre at $q=1/3$ with the monic polynomial
+\[
+ R(s)=2^{1-2n}\sum_{k=0}^n(k+1)(-1/3)^k T_{n-k}(2s-1).
+\]
+With $2s-1=\cos\varphi$ and $z=-e^{-i\varphi}/3$ we have
+$q+s=3|1-z|^2/4$. Put $S_n(z)=\sum_{k=0}^n(k+1)z^k$.
+Then $R(s)=2^{1-2n}\operatorname{Re}(e^{in\varphi}S_n(z))$ and
+$(1-z)^2S_n(z)=1-(n+2)z^{n+1}+(n+1)z^{n+2}$. Thus
+\[
+ DM_{1/3}\le3\left(1+\frac{n+2}{3^{n+1}}+
+ \frac{n+1}{3^{n+2}}\right)\le\frac{262}{81}<\frac{23}{7},
+\]
+using $n\ge3$. At $b\ge2/7$ the first lower bound is at least
+$23/7$, and the second at $q=1/3$ is at least $76/21$.
+Use the first for $q\le1/3$ and the second for $q\ge1/3$ by the
+two weight comparisons. This overlaps the preceding range because
+$1-\sqrt{s_2}\ge1-1/\sqrt2>2/7$.
+
+\paragraph{Three angles.}
+Now $n=2$. Write the central nodes as $z_*,U,1$.
+We have $b_0=1-\sqrt U>1/8$ since $U\le3/4$.
+For any $q\ge0$, rescale $T_3(1-(1-s)(1+\sqrt3/2)/(1+q))$
+to be monic. It vanishes at $-q$ and its argument stays in
+$[-1,1]$ on $[0,1]$, giving
+\[
+ 32M_q\le\sec^6(\pi/12)(1+q)^3<\tfrac54(1+q)^3.
+\]
+At $b\ge1/3$ the lower bound is $32m_q(b)\ge\max(3,28q/3)$.
+At $q=9/28$ the central upper bound is strictly below $3$.
+The same two weight comparisons cover all $q$ in this range of $b$.
+
+For $1/8\le b\le1/3$ put $X=(1-b)^2$, $Y=(1+b)^2$ and
+$z=\theta X$, where $\theta=0$ or $1/4$ and $q+z>0$. Define
+\[
+ F_q(z,X,Y)^{-1}=
+ \sum_{u\in\{z,X,Y\}}\frac{1}{(q+u)\prod_{v\in\{z,X,Y\},\,v\ne u}|u-v|}.
+\]
+Then $m_q(b)\ge F_q(z,X,Y)$. Split the first interpolation weight
+equally over its two signs, keeping a zero node single. The middle
+weight can cancel the odd contribution at $-\sqrt Y$, since the
+ratio of their absolute contributions is
+$\sqrt{X/Y}(Y-z)/(X-z)\ge\sqrt{Y/X}>1$.
+
+For fixed $\theta$, $F_q$ is log concave in $b$. Each denominator
+is log concave. In the first two, the factor $X-z$ offsets the upper
+bound $2/(1-b)^2$ on the second log derivative of
+$q+h(1-b)^2$ for $h\ge0$. In the third, $Y-X=4b$ offsets
+$2/(1+b)^2$ for $q+Y$. Also $Y-z$ factors into two positive
+linear factors. The sum of reciprocals is log convex by H\"older's
+inequality, so endpoint comparisons suffice.
+
+If $q\ge1/4$ then $q>q_*$, hence $z_*=0$.
+Now $P_q(s)-M_q=s(s-1)(s-e)$ with $e=P_q'(0)\le0$.
+The derivative at $1/2$ and $2/3$ equals $-1/4$ and $-e/3$,
+respectively, so $1/2\le U\le2/3$. Thus $1/8<b_0<1/3$.
+Take $\theta=0$ on $[b_0,1/3]$. Since $F_q(0,U,1)=M_q$, moving
+only the last node outwards gives $F_q(0,U,(1+b_0)^2)>M_q$.
+At $1/3$ we have $X=4/9$, $Y=16/9$, and
+\[
+ XY=64/81>U,\qquad (q+X)X(Y-X)=(q+4/9)16/27
+ >(q+2/3)/4\ge(q+U)U(1-U).
+\]
+Also $(q+Y)Y(Y-X)>(q+1)(1-U)$. All three denominators
+strictly exceed their central counterparts, giving $F_q>M_q$.
+
+If $0\le q\le1/4$ use $\theta=1/4$. For positive $c_i,u_i$
+the identity
+\[
+ \left(\sum_i c_i/u_i\right)^{-1}
+ =\min_{\sum_i v_i=1}\sum_i u_i v_i^2/c_i
+\]
+gives superadditivity in the weights. Splitting each $q+u$ into
+$u$ and $q$ on the same three nodes gives
+\[
+ 32F_q\ge32F_0+16q(X-z)(Y-X).
+\]
+At $1/8$ and $1/3$ the right side equals, respectively,
+$194481/88064+(147/32)q$ and $2048/1377+(64/9)q$.
+Both exceed $7/5+(9/2)q$, which exceeds $5(1+q)^3/4$
+by convexity and comparison at $0$ and $1/4$.
+Thus $m_q(b)>M_q$ also in this last case, completing the proof.
+\end{proof}
+
+Thus in both models the first and third lines of \eqref{eq:axis-risk}
+use $C_n[c]=C_n(0)$ for every $c>0$. In these asymptotics both $c$
+and $\lambda$ are fixed as $\varrho\downarrow0$. The local assumptions on the
+imbalance, including the width $w_0$ for $r=0$, are unchanged.
+For $0<c<1$, the condition $\Phi(c)\le1$ suffices for
+\eqref{eq:axis-cost} in both models. Its necessity was proved here
+only for $d=3$ and $r=1$.
+In particular, \eqref{eq:axis-cost} holds for $0<c\le c_*$ in both
+models. For $c_*<c<1$ it fails already for $d=3$, $r=1$ and $\lambda=0$.
+For every $c>0$ the variational formula \eqref{eq:axis-price} uses the
+whole window. A numerical test on a finite grid in $v$ enforces the
+constraints only at the sampled points.
+
+
+\section*{Conclusion and scope}\addcontentsline{toc}{section}{Conclusion and scope}
+The scalar phase model and the Gram-path representation agree at the level
+of the final observable. The angular geometry then leads to support-function
+identification, while critical contact and repeated angles explain distinct
+sources of poor conditioning. The inverse and minimax statements depend on
+the indicated observation model and compactness or local assumptions. In the
+full-disk regime the body by itself does not identify the profile.
+
+\appendix
+\section{From two real levels to spectral bands}\label{app:bands}
+We record the exact normalization of the Shamis--Sodin bound
+\cite[Theorem~1.2, (1.7)]{ShamisSodin} for the two real levels
+arising in Theorem~\ref{thm:axis-risk}.
+
+The two polynomial levels arising in the inverse risk have a prescribed
+vertical separation. A spectral-band estimate at precisely that
+normalization gives a sharp bound on the corresponding ordered root
+displacement; the Chebyshev polynomial tests equality.
+
+\begin{lemma}[Two levels]\label{lem:bands}
+Suppose two monic polynomials of degree $k$ differ by a constant of
+absolute value $D_0$. If all their roots are real, the ordered roots
+differ by at most $G_kD_0^{1/k}$ in maximum norm, counting multiplicity.
+The bound is sharp.
+\end{lemma}
+
+\begin{proof}
+The cases $k=1$ and $D_0=0$ are immediate. Otherwise rescale the
+variable by $D_0^{1/k}$ and divide the polynomials by $D_0$.
+This reduces the comparison to $P$ and $P-1$.
+Put $\Delta=4P-2$. In this proof only, $A$ denotes the product
+$A_{\mathrm{prod}}=1/4$ of the off-diagonal entries over one period.
+Its geometric mean is $A_k=A_{\mathrm{prod}}^{1/k}$ in the notation
+of \cite{ShamisSodin}. We construct a real periodic Jacobi
+matrix with discriminant $\Delta$ and product of its positive
+off-diagonal coefficients equal to $A$. Its period need not be minimal.
+
+The roots $\mu_1<\cdots<\mu_{k-1}$ of $P'$ are real and simple.
+Indeed, for a real-rooted polynomial each multiple critical point
+is a root, by counting roots of the derivative between consecutive
+distinct roots and at repeated roots. A multiple critical point here
+would belong to both levels. Each monotonicity interval covers both
+levels, counting an endpoint shared by two intervals once on each.
+Thus local maxima of $\Delta$ are at least $2$ and minima at most $-2$.
+Put $D(X)=\prod_i(X-\mu_i)$. Polynomial division gives
+\[
+ \frac{A\Delta(X)}{D(X)}=X-b_k-\sum_i\frac{r_i}{X-\mu_i},
+ \qquad r_i=-\frac{A\Delta(\mu_i)}{D'(\mu_i)}
+ \ge\frac{2A}{|D'(\mu_i)|}.
+\]
+The rightmost critical point is a minimum, which fixes the alternating
+signs. Choose $u_i,v_i>0$ with $u_i+v_i=r_i$ and
+$u_iv_i=A^2/D'(\mu_i)^2$. Equality in the bound just gives $u_i=v_i$.
+
+Set $a_k=(\sum_i u_i)^{1/2}$. Orthonormalize $1,X,\ldots,X^{k-2}$
+on the points $\mu_i$ with weights $u_i/a_k^2$ and positive leading
+coefficients. In this basis multiplication by $X$ is a real tridiagonal
+matrix $J_0$ with positive off-diagonal entries $a_1,\ldots,a_{k-2}$.
+Its characteristic polynomial is $D$. Write $B=\prod_{j=1}^{k-2}a_j$
+with empty product one and set $a_{k-1}=A/(Ba_k)$.
+
+For $G=(XI-J_0)^{-1}$ the residues of $G_{11}$ are $u_i/a_k^2$.
+The cofactor formula gives $G_{1,k-1}=B/D$. Each residue of $G$ is
+a rank-one orthogonal projection. It follows that the residues of
+$a_{k-1}^2G_{k-1,k-1}$ are $A^2/(u_iD'(\mu_i)^2)=v_i$. Matching
+the polynomial part and the residues yields
+\[
+ A\Delta(X)=D(X)\big(X-b_k-a_k^2G_{11}-a_{k-1}^2G_{k-1,k-1}\big).
+\]
+Adjoin the last site with diagonal $b_k$ and coupling vector
+$a_{k-1}e_{k-1}+e^{i\phi}a_ke_1$. The Schur complement gives the
+characteristic polynomial $A(\Delta(X)-2\cos\phi)$, since the cross
+term after multiplication by $D$ is $2a_{k-1}a_k B\cos\phi$.
+For $k=2$ the couplings add at the same site. This is the period cell
+with boundary phase $\phi$. Equivalently, the period transfer matrix
+has determinant one and eigenvalue $e^{i\phi}$, hence trace
+$2\cos\phi$. Its trace agrees with $\Delta$ on the band interiors,
+and therefore identically.
+
+The two roots of equal rank at levels zero and one are endpoints of
+a single band, including closed gaps. Its width for band $j$ from the
+right is at most
+\[
+ 2^{1-2/k}\big(\cos((j-1)\pi/k)-\cos(j\pi/k)\big)
+\]
+by \cite[Theorem~1.2, (1.7)]{ShamisSodin}, since the geometric mean of
+the positive off-diagonal entries is $4^{-1/k}$. Taking the maximum over
+$j$ gives \eqref{eq:axis-band}. Equality is attained simultaneously on
+all bands by the monic polynomial
+$P(X)=(1+T_k(X/(2\cdot4^{-1/k})))/2$. Its interior band endpoints
+occur twice, one copy in each adjacent band.
+\end{proof}
+
+This is the sharp real-root comparison needed in the repeated-angle
+analysis.
+
+
+A related comparison uses a different normalization. By Newton's
+identities the two multisets of roots have the same first $k-1$ power
+sums. Werby \cite[Theorem~1.1 and Corollary~1.2]{Werby} bounds the gap between their maxima by the
+diameter of the union times $\sin^2(\pi/(2k))$. After an affine change
+of variable the equality configuration has the same alternating
+Chebyshev points, with interior points counted twice. Here the vertical
+level difference is prescribed and all ordered roots matter. Even for
+$P(X)=X^2-R^2$ the diameter at levels zero and one grows without bound
+as $R\to\infty$, while the gap between the largest roots tends to zero.
+
+\begin{thebibliography}{99}
+\bibitem{Kanjin} Y. Kanjin, A convolution measure algebra on the unit disc,
+\emph{Tohoku Math. J.} \textbf{28} (1976), 105--115.
+\href{https://doi.org/10.2748/tmj/1178240884}{doi:10.2748/tmj/1178240884}.
+\bibitem{Girard} M. Girard, D. Leung, J. Levick, C.-K. Li, V. Paulsen, Y. T. Poon and J. Watrous,
+On the mixed-unitary rank of quantum channels, \emph{Commun. Math. Phys.} (2022).
+\href{https://doi.org/10.1007/s00220-022-04412-y}{doi:10.1007/s00220-022-04412-y}.
+\bibitem{MSW} H. Mel\'anov\'a, B. Sturmfels and R. Winter,
+Recovery from power sums, \emph{Exp. Math.}
+\href{https://doi.org/10.1080/10586458.2022.2061650}{doi:10.1080/10586458.2022.2061650}.
+\bibitem{Reshetnyak} Yu. G. Reshetnyak, Non-expansive maps in a space of curvature no greater than $K$,
+\emph{Siberian Math. J.} \textbf{9} (1968), 683--689.
+\href{https://www.mathnet.ru/eng/smj5577}{MathNet:smj5577}.
+\bibitem{Rabei} E. M. Rabei, Arvind, R. Simon and N. Mukunda,
+Bargmann invariants and geometric phases: A generalized connection,
+\emph{Phys. Rev. A} \textbf{60} (1999), 3397. \href{https://doi.org/10.1103/PhysRevA.60.3397}{doi:10.1103/PhysRevA.60.3397}.
+\bibitem{Bong}
+K.-W. Bong, N. Tischler, R. B. Patel, S. Wollmann, G. J. Pryde and
+M. J. W. Hall, Strong unitary and overlap uncertainty relations: theory and experiment,
+\emph{Phys. Rev. Lett.} \textbf{120} (2018), 230402.
+\href{https://doi.org/10.1103/PhysRevLett.120.230402}{doi:10.1103/PhysRevLett.120.230402}.
+\bibitem{Brehm}
+U. Brehm, The shape invariant of triangles and trigonometry in two-point homogeneous spaces,
+\emph{Geom. Dedicata} \textbf{33} (1990), 59--76.
+\href{https://doi.org/10.1007/BF00147601}{doi:10.1007/BF00147601}.
+\bibitem{Jarre}
+F. Jarre, F. Lieder, Y.-F. Liu and C. Lu, Set-completely-positive representations and cuts
+for the max-cut polytope and the unit modulus lifting,
+\emph{J. Global Optim.} \textbf{76} (2020), 913--932.
+\href{https://doi.org/10.1007/s10898-019-00813-x}{doi:10.1007/s10898-019-00813-x}.
+\bibitem{KSS}
+H. Kou\v{r}imsk\'a, L. Skuppin and B. Springborn, A variational principle for
+cyclic polygons with prescribed edge lengths, in \emph{Advances in Discrete Differential Geometry}, Springer, 2016.
+\href{https://doi.org/10.1007/978-3-662-50447-5_5}{doi:10.1007/978-3-662-50447-5\_5}.
+\bibitem{P01}
+A. Martinevski, A sharp universal profile for multivariate characteristic-function factorization, preprint, version~4, 26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25673753}{doi:10.5281/zenodo.25673753}.
+\bibitem{PGNG}
+S. S. Pratapsi, J. Gouveia, L. Novo and E. F. Galv\~ao,
+An elementary characterization of Bargmann invariants,
+\emph{Phys. Rev. A} \textbf{112} (2025), 042421.
+\href{https://doi.org/10.1103/hsnv-wpt3}{doi:10.1103/hsnv-wpt3}.
+\bibitem{RV}
+M. R\"osler and M. Voit, A multivariate version of the disk convolution,
+\emph{J. Math. Anal. Appl.} \textbf{435} (2016), 701--717.
+\href{https://doi.org/10.1016/j.jmaa.2015.10.062}{doi:10.1016/j.jmaa.2015.10.062}.
+\bibitem{Schlenker}
+J.-M. Schlenker, Small deformations of polygons and polyhedra, \emph{Trans. Amer. Math. Soc.} \textbf{359} (2007), 2155--2189.
+\href{https://doi.org/10.1090/S0002-9947-06-04172-9}{doi:10.1090/S0002-9947-06-04172-9}. See also \href{https://arxiv.org/abs/math/0410058v2}{arXiv:math/0410058v2}, \S4.
+\bibitem{SSA}
+L. Sinjorgo, R. Sotirov and M. F. Anjos,
+Cuts and semidefinite liftings for the complex cut polytope,
+\emph{Math. Program.} \textbf{218} (2026), 119--168.
+\href{https://doi.org/10.1007/s10107-024-02147-3}{doi:10.1007/s10107-024-02147-3}.
+\bibitem{Xu}
+J. Xu, Numerical ranges of Bargmann invariants,
+\emph{Phys. Lett. A} \textbf{565} (2026), 131091.
+\href{https://doi.org/10.1016/j.physleta.2025.131091}{doi:10.1016/j.physleta.2025.131091}.
+\bibitem{SL} S. Sojoudi and J. Lavaei,
+On the exactness of semidefinite relaxation for nonlinear optimization over graphs, Part II.
+\emph{Proc. 52nd IEEE Conf. Decision and Control} (2013), 1051--1057. \href{https://doi.org/10.1109/CDC.2013.6760021}{doi:10.1109/CDC.2013.6760021}.
+\bibitem{Tanigawa} S. Tanigawa, The signed positive semidefinite matrix completion
+problem for odd-$K_4$ minor free signed graphs.
+\href{https://arxiv.org/abs/1603.08370}{arXiv:1603.08370}.
+\bibitem{McBee} J. McBee, The complex cut body on four labels, preprint.
+\href{https://hexagonmath.org/2612.01724v1}{Hexagon 2612.01724v1}.
+\bibitem{ShamisSodin} M. Shamis and S. Sodin,
+On the measure of the absolutely continuous spectrum for Jacobi matrices,
+\emph{J. Approx. Theory} \textbf{163} (2011), 491--504. \href{https://doi.org/10.1016/j.jat.2010.12.003}{doi:10.1016/j.jat.2010.12.003}. Numbering as in \href{https://arxiv.org/abs/1007.5033v2}{arXiv:1007.5033v2}, Theorem~1.2.
+\bibitem{Werby} T. Werby, A sharp bound for the top gap of ideal
+Prouhet--Tarry--Escott solutions over the nonnegative reals,
+\href{https://hexagonmath.org/2612.02971v2}{Hexagon 2612.02971v2}.
+\bibitem{FNR} B. Farkas, B. Nagy and Sz. Gy. R\'ev\'esz,
+On the weighted Bojanov--Chebyshev problem and the sum of translates
+method of Fenton, \emph{Sb. Math.} \textbf{214} (2023), 1163--1190.
+\href{https://doi.org/10.4213/sm9714e}{doi:10.4213/sm9714e}.
+\end{thebibliography}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize
+\textbf{AI assistance disclosure.} AI assistance was used in mathematical exploration, proof checking, literature search and drafting.
+\end{minipage}\par
+
+\end{document}

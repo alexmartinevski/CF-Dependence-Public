@@ -1,0 +1,2838 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Alexandr Martinevski},pdftitle={Sharp Wasserstein stability of a multivariate characteristic-function defect},pdfsubject={DOI: 10.5281/zenodo.25673762},pdfkeywords={Wasserstein distance, characteristic functions, stability, extremizers}}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\overline{\mathbb D}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\law}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\title{Sharp Wasserstein stability of a multivariate\newline characteristic-function defect}
+\author{Alexandr Martinevski\\
+\small Independent Researcher, Lithuania\\
+\small \href{mailto:math@a-martinevski.com}{\texttt{math@a-martinevski.com}}\\
+\small ORCID: \href{https://orcid.org/0009-0000-4230-4414}{0009-0000-4230-4414}}
+\date{26 December 2026}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\hypersetup{bookmarksopen=false,pdfdisplaydoctitle=true}
+\AddToHook{env/thebibliography/begin}{\small}
+\AddToHook{env/thebibliography/after}{\normalsize}
+\AddToHook{cmd/thebibliography/after}{\setlength{\itemsep}{3.5pt}\addcontentsline{toc}{section}{References}}
+\begin{document}
+\maketitle
+\noindent\small\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.25673762}{10.5281/zenodo.25673762}\normalsize\par\smallskip
+
+
+\begin{abstract}
+For a law on the closed unit polydisk in dimension $d\ge3$, we study
+how closely the difference between the product moment and the product
+of the means determines the law near equality. The extremizers form
+an orbit of fair pairs under coordinate rotations. For each fixed finite
+$p\ge1$, the optimal power of the deficit $\delta$ in the Wasserstein
+distance to this orbit is $1/(2p)$. We compute the sharp local coefficient.
+For $p>1$ a change of weights alone attains it. For $p=1$ the leading
+term also depends on displacements perpendicular to the diagonal.
+For $p=1$ and fixed $d$ we determine the second term of the maximal
+distance under the constraint $\delta\le h$ as $h\downarrow0$, for every
+support bound $N\ge4$. The smallest support size that suffices to attain
+both unrestricted terms to within $o(h)$ is $2d$. Four points
+suffice to resolve the correction when $d\to\infty$ and $dh\to0$.
+We determine the leading term for arbitrary relative rates of $d\to\infty$
+and $h\downarrow0$. For quadratic transport the two branches of the leading
+asymptotic formula for the squared maximal distance meet at $d\sqrt h=\pi$. A vanishing
+dimension-uniform modulus exists exactly for $1\le p\le2$.
+The proof separates the cost of locating the two atoms from the cost
+of balancing their masses. We also give quantitative estimates for
+prescribed means and for phase synchronization along a spanning tree.
+\end{abstract}
+\noindent\textbf{Keywords:}  characteristic functions, sharp inequalities,
+quantitative extremizers, Wasserstein distance, phase synchronization.\\
+\textbf{MSC2020:}  60E10, 60B05, 49Q22, 26D15.
+
+\section{The problem and its two different errors}\label{sec:intro}
+Let $\D=\{z\in\C:|z|\le1\}$ and $\T=\partial\D$.
+For a Borel probability law $\nu$ on $\D^d$, set
+\begin{equation}\label{eq:defect}
+ g(\nu)=\left|\E\prod_{j=1}^d Z_j-\prod_{j=1}^d\E Z_j\right|,
+ \qquad Z\sim \nu.
+\end{equation}
+Here $\Delta(Z)=\E\prod_j Z_j-\prod_j\E Z_j$ and $g(\nu)=|\Delta(Z)|$.
+For $X\sim P$ on real Euclidean blocks, write
+$Z_j(t)=e^{i\langle t_j,X_j\rangle}$, $\nu_t=\law(Z(t))$.
+Then $\Delta_P(t)=\Delta(Z(t))$, $g_P(t)=g(\nu_t)$ and
+$D_d(P)=\sup_t g_P(t)$. The transport estimates concern a phase law at
+one frequency or, more generally, a law on the whole closed polydisk.
+The sharp profile and extremizers were determined in
+\cite[Theorems~2.1, 3.1, 4.1 and 4.3]{P01}. We derive the profile
+below in a form that also measures the loss at each step.
+Quantitative H\"older inequalities
+\cite{Aldaz,CarlenFrankLieb,LengLu2026} give useful background.
+How closely does near equality determine the entire phase law?
+Coordinate means forget both dependence and the division of mass between candidate extremal atoms.
+
+For the remainder of the paper fix $d\ge3$. Let $\theta=\theta_d$ be the unique nondegenerate maximizer
+of the scalar profile
+\begin{equation}\label{eq:scalar}
+ g_d(t)=\cos^dt-\cos(dt),\qquad 0\le t\le\pi/d,
+ \qquad C=C_d=g_d(\theta).
+\end{equation}
+Section~\ref{sec:angles} verifies the facts
+\begin{equation}\label{eq:scalarinputs}
+ \frac{\pi}{d+1}<\theta<\frac{\pi}{d},\quad
+ g_d''(\theta)<0,\quad
+ \sin(d\theta)=\sin\theta\cos^{d-1}\theta,\quad
+ C>1+\cos^d(\pi/d)>1.
+\end{equation}
+Write $c=c_d=\cos\theta$, $s=\sin\theta$, and define
+\begin{equation}\label{eq:orbit}
+ a_\pm=(e^{\pm i\theta},\ldots,e^{\pm i\theta}),\quad
+ \nu_0=\tfrac12(\delta_{a_+}+\delta_{a_-}),\quad
+ \calE_d=\{(U_\omega)_\#\nu_0:\omega\in\T^d\},
+ \qquad U_\omega z=(\omega_jz_j)_{j=1}^d.
+\end{equation}
+This is the entire equality family. We measure distances using the
+Euclidean metric on $\C^d$ and write
+\[
+ W_p(\nu,Q)=\inf_{\pi\in\Pi(\nu,Q)}
+       \left(\int\|z-w\|_2^p\,d\pi(z,w)\right)^{1/p},
+ \qquad 1\le p<\infty.
+\]
+All supports here are compact. Couplings, the triangle inequality,
+and compactness for $W_p$ are used in their usual sense
+\cite[Chapters~4 and 6]{Villani}.
+
+Write $\delta(\nu)=\delta_{\mathrm{univ}}(\nu)=C_d-g(\nu)$,
+abbreviated to $\delta$. The local stability threshold is $\tau_d$.
+For $r_j=|\E Z_j|$, set $\alpha_j=\arccos r_j$, $S=\sum_j\alpha_j$
+and $R=\prod_jr_j$. Normalize the means by rotations $U_j=u_jZ_j$
+with $\E U_j=r_j$. The normalized product moment
+$w=\E\prod U_j$ lies in the body $M_d(r)$ of all such moments and
+$w-R=(\prod_j u_j)\Delta(Z)$. For a unit normal $n$, let
+$h_r(n)=\max_{w'\in M_d(r)}\Re(\bar n w')$. For this body see \cite[Section~2]{P53}.
+Write $\mathcal C_d(r)=R-\cos(\min\{S,\pi\})$ as in \cite[Theorem~2.1]{P01}.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+Constraint & Loss & Target\\ \hline
+None & $\delta=C_d-g(\nu)$ & Full orbit $\calE_d$\\
+Fixed $r$, $S\le\pi$ & $\delta_{\mathrm{fix}}=\mathcal C_d(r)-g(\nu)$
+ & Normalized law $\nu_r$ for $0<r_j<1$\\
+Fixed $r,n$ & $h_r(n)-\Re(\bar n w)$ & Exposed face in the moment plane
+\end{tabular}
+\end{center}
+The sharp profile and its real extremizer give $h_r(-1)=\mathcal C_d(r)-R$.
+Thus at $n=-1$ the support loss is $\delta_{\mathrm{fix}}+g(\nu)+\Re w-R$.
+For a general normal it is the loss relative to the corresponding exposed face.
+
+ For $|\eta|\le1$, let
+\begin{equation}\label{eq:biased}
+ \nu_\eta=\tfrac{1+\eta}{2}\delta_{a_+}
+       +\tfrac{1-\eta}{2}\delta_{a_-},
+ \qquad L_d=\|a_+-a_-\|_2=2\sqrt d\,s.
+\end{equation}
+This family keeps the atom locations fixed and changes their weights.
+It distinguishes the two errors responsible for the sharp exponent.
+
+Near equality, locating the two candidate atoms and restoring their fair
+weights are different operations. We first recover a common sign with small
+location error. The normalized means have zero imaginary part, which lets
+us bound the imbalance of this sign. The curvature of the biased two-point
+law enters the proof of sharpness and the calculation of the local constants.
+
+\begin{theorem}[Stability and its optimal exponent]\label{thm:main}
+For each fixed $d\ge3$ and $1\le p<\infty$ there are
+$\tau_d>0$ and $K_{d,p}<\infty$ such that
+\begin{equation}\label{eq:main}
+ \dist_{W_p}(\nu,\calE_d)\le K_{d,p}\delta(\nu)^{1/(2p)},
+ \qquad 0\le\delta(\nu)\le\tau_d.
+\end{equation}
+The exponent cannot be increased. More precisely, with
+\begin{equation}\label{eq:biascurvature}
+ b_d=\binom d2c^{d-2}s^2
+      -\frac{(d-1)^2c^{2d-2}s^2}{2C}>0,
+\end{equation}
+one has
+\begin{align}
+ \delta(\nu_\eta)&=b_d\eta^2+O_d(\eta^4),\label{eq:biasdeficit}\\
+ \dist_{W_p}(\nu_\eta,\calE_d)^p
+       &=\tfrac12L_d^p|\eta|+o_{d,p}(|\eta|).\label{eq:orbitasymptotic}
+\end{align}
+Consequently
+\begin{equation}\label{eq:limitratio}
+ \lim_{\eta\to0}\frac{\dist_{W_p}(\nu_\eta,\calE_d)}
+                         {\delta(\nu_\eta)^{1/(2p)}}
+ =2^{1-1/p}\sqrt d\,s\,b_d^{-1/(2p)}.
+\end{equation}
+For $p=2$ the orbit distance is exact for every $|\eta|\le1$:
+\begin{equation}\label{eq:exactW2}
+ \dist_{W_2}(\nu_\eta,\calE_d)^2
+ =2d\left(1-\sqrt{1-2s^2|\eta|+s^2\eta^2}\right).
+\end{equation}
+\end{theorem}
+
+The cost of locating the two atoms is at most of order $\sqrt\delta$ in $W_2$.
+A mass error of the same order costs $\delta^{1/(2p)}$ in $W_p$.
+We first give explicit constants on a positive interval. To ask for
+the sharp local constant, define
+\begin{equation}\tag{11a}\label{eq:local-modulus}
+ \Omega_{d,p}(h)=\sup_{\delta(\nu)\le h}\dist_{W_p}(\nu,\calE_d).
+\end{equation}
+Write $\Omega_{d,p}^{(N)}$ for the same supremum over laws supported on
+at most $N$ points, where $N$ is an integer at least two.
+We use $N=\infty$ for the unrestricted problem.
+
+Version 1 (\href{https://doi.org/10.5281/zenodo.23355678}{doi:10.5281/zenodo.23355678})
+proved Theorem~\ref{thm:main}, including the coefficient for biased
+pairs. We now optimize over all laws and allow the dimension to grow.
+
+\paragraph{Main results.}
+For each fixed $p>1$, the limit in \eqref{eq:limitratio} also gives the
+leading coefficient of $\Omega_{d,p}(h)$ as $h\downarrow0$.
+For $p=1$ this coefficient increases from $L_d/(2\sqrt{b_d})$ to
+\[
+ K_d=\sqrt{L_d^2/(4b_d)+2/c^d}.
+\]
+Theorem~\ref{thm:local-sharp} gives both assertions and the next term
+for $p=1$. In particular, four atoms suffice for the leading term.
+When both unrestricted terms are attained to within $o(h)$ at fixed $d$,
+the centered and rescaled transverse displacements, oriented by the sign,
+converge conditionally on each sign in $W_2$ to the uniform law on the
+vertices of a regular simplex of $d$ directions. The rate $h^{1/8}$ is sharp
+for shortfalls $O_d(h^{3/2})$ (Section~10.6). Theorem~\ref{thm:joint-leading}
+describes the joint limit of increasing dimension and vanishing
+deficit. For instance, in quadratic transport it gives
+\[
+ \Omega_{d,2}(h)^2\sim
+ \begin{cases}
+ 4\pi\sqrt h/d,&d\sqrt h\le\pi,\\
+ 2h+2\pi^2/d^2,&d\sqrt h\ge\pi .
+ \end{cases}
+\]
+Theorem~\ref{thm:joint-refined} resolves a smaller correction at
+$p=1$ when $dh\to0$. Its proof and the proof at fixed dimension
+use the same quadratic maximization, but record different losses.
+
+\paragraph{How the proofs fit together.}
+Quantitative forms of H\"older's inequality control Hilbert-space
+discrepancies from equality \cite[identity~(2.0.2) and Theorem~2.2]{Aldaz}.
+Carlen \cite{Carlen} develops dual methods for transferring functional
+stability. Here the first issue is to assign a sign to each observation.
+In Sections~\ref{sec:angles}--\ref{sec:sign} the loss in the angular
+bound passes to triples and reveals the phase of a pair covariance.
+In growing dimension the sum of lifted angles selects the sign and
+also records full turns (Section~\ref{sec:dimension}).
+
+Once the sign is chosen, a single transport plan
+(Section~\ref{sec:transport}) separates the cost of reaching a contact
+from the extra cost of changing the destination of excess mass.
+Section~\ref{sec:joint} optimizes the leading costs. To see the next
+term we must subtract the direct trip saved on the redirected mass.
+At fixed dimension the remaining gain depends on the rank of the
+centered directions (Theorem~\ref{thm:rank}). When dimension grows,
+controlling the dispersion of direct trips will suffice.
+\section{The angle profile and natural localization}\label{sec:angles}
+Coordinate rotations preserve $g$ and are isometries. Normalize
+$\E Z_j=r_j\ge0$, and write
+\[
+ r_j=\cos\alpha_j,\qquad S=\sum_j\alpha_j,\qquad
+ \bar\alpha=S/d,\qquad R=\prod_jr_j.
+\]
+The prescribed-mean bound of \cite[Theorem~2.1]{P01} is
+\begin{equation}\label{eq:profile}
+ g(\nu)\le\mathcal C_d(r)
+ :=R-\cos(\min\{S,\pi\}).
+\end{equation}
+Here is a proof that will also apply to subproducts. For $S\le\pi$,
+induct on the number of factors, starting with equality for one.
+For the product of all but the last factor write $u$ for its mean,
+$R'$ for the product of its means and $S'=S-\alpha_d$. Put
+$t=|u-R'|$. Since $|R'-t|\le |u|$, induction gives
+$\beta=\arccos(R'-t)\le S'$. Centering the last factor and applying
+Cauchy--Schwarz gives
+\[
+ g\le r_dt+\sin\alpha_d\sqrt{1-|u|^2}
+ \le R-\cos(\alpha_d+\beta)\le R-\cos S .
+\]
+The common fair sign $Z_j=e^{i\sigma\alpha_j}$ attains equality.
+
+For $S\ge\pi$ the triangle inequality suffices. To attain the bound,
+vary one fractional mean along the interval in $[0,1]$ allowed by
+$S\ge\pi$ and mix the two endpoint laws. At either endpoint $S=\pi$
+or one fewer mean is fractional. This recursion ends at $S=\pi$ or
+at a cube vertex with at least two zeros. At such a vertex put $1$
+in the nonzero positions. Use independent fair signs at all zeros
+except the last, where we put minus their product. In all cases the
+product is $-1$ almost surely.
+
+For the scalar maximum, $g_d'(t)$ has the sign of
+$\sin(dt)/(\sin t\cos^{d-1}t)-1$ in the interior. By the binomial
+expansion the ratio is a polynomial in $\tan^2t$ of degree
+$\lfloor(d-1)/2\rfloor$ with constant term $d$. Its roots are
+$\tan^2(j\pi/d)$ for $1\le j<d/2$. Thus it has strictly negative
+derivative in $t$ before its first zero at $\pi/d$. At $\pi/(d+1)$
+it exceeds one. This proves uniqueness, nondegeneracy and
+\eqref{eq:scalarinputs}. The fair pair at $\theta$ attains $C$.
+The converse equality assertion follows from the estimates below
+at $\delta=0$.
+For $a_*=\min(S,\pi)/d$, the global decomposition is
+\[
+ \delta=[C-g_d(a_*)]+[\cos^d a_*-R]+\delta_{\mathrm{fix}} .
+\]
+Each term is nonnegative by the scalar maximum, concavity of
+$\log\cos$ with monotonicity of $\cos$ (or $R=0$), and the profile.
+The local bounds below need the unsaturated regime.
+
+Define two positive scalar moduli
+\begin{equation}\label{eq:angleconstants}
+ \varrho_d=\cos^d(\pi/d),\qquad
+ \chi_d=\min_{0\le t\le\pi/d}
+ \begin{cases}
+  (C-g_d(t))/(t-\theta)^2,&t\ne\theta,\\
+  -g_d''(\theta)/2,&t=\theta,
+ \end{cases}
+ \qquad A_d^{\rm ang}=\frac4{\varrho_d}+\frac d{\chi_d}.
+\end{equation}
+The minimum is positive by the strict maximum just proved.
+To keep all subsequent
+trigonometric denominators away from zero, choose the geometric radius
+\begin{equation}\label{eq:radius}
+ \omega_d=\tfrac12\min\{\theta,\pi/2-\theta,(\pi-d\theta)/d\},
+\end{equation}
+and set
+\begin{equation}\label{eq:threshold}
+ \tau_d=\min\left\{1,\frac{C-1-\varrho_d}{2},
+          \frac{\varrho_d}{2},\frac{\omega_d^2}{A_d^{\rm ang}}\right\}.
+\end{equation}
+Each entry is positive and gives a sufficient margin.
+
+The universal deficit can hide losses both in the mean profile and in
+attaining that profile. An exact separation into nonnegative losses lets
+each source of error be estimated without cancellation.
+
+\begin{lemma}[A nonnegative decomposition of the deficit]\label{lem:angles}
+If $\delta(\nu)\le\tau_d$, then $S<\pi$, all $r_j>0$, and
+\begin{equation}\label{eq:decomposition}
+ \delta(\nu)=[C-g_d(\bar\alpha)]
+   +[\cos^d\bar\alpha-R]+[\mathcal C_d(r)-g(\nu)].
+\end{equation}
+All three summands are nonnegative. Moreover, with
+$V=\sum_j(\alpha_j-\bar\alpha)^2$,
+\begin{align}
+ |\bar\alpha-\theta|^2&\le\delta/\chi_d,\label{eq:scalarcontrol}\\
+ V&\le-2\log(1-\delta/\varrho_d),\label{eq:variancecontrol}\\
+ \sum_j(\alpha_j-\theta)^2&\le A_d^{\rm ang}\delta.
+ \label{eq:anglecontrol}
+\end{align}
+In particular $|\alpha_j-\theta|\le\omega_d$.
+\end{lemma}
+\begin{proof}
+If $S\ge\pi$, concavity of $\log\cos$ bounds the profile by
+$1+\varrho_d<C-\tau_d$. If one $r_j$ is zero, the profile is at
+most $1$, also impossible. Thus $S<\pi$ and all logarithms below
+are defined. Adding and subtracting the scalar envelope gives
+\eqref{eq:decomposition}. Its nonnegativity follows from
+\eqref{eq:profile}, Jensen's inequality, and maximality of $g_d(\theta)$.
+The first summand and \eqref{eq:angleconstants} imply
+\eqref{eq:scalarcontrol}.
+Applying Jensen's inequality to the concave function
+$\log\cos t+t^2/2$ gives
+\[
+ R\le\cos^d\bar\alpha\,e^{-V/2},\qquad
+ \delta\ge\varrho_d(1-e^{-V/2}).
+\]
+This proves \eqref{eq:variancecontrol}. For
+$0\le\delta/\varrho_d\le1/2$,
+$-\log(1-\delta/\varrho_d)\le2\delta/\varrho_d$.
+Finally use the orthogonal decomposition
+$\sum_j(\alpha_j-\theta)^2=V+d(\bar\alpha-\theta)^2$
+and the definition of $\tau_d$.
+\end{proof}
+
+This localizes the mean angles and leaves the fixed-profile loss to control
+dependence.
+
+
+\section{The full deficit is inherited by every subproduct}\label{sec:inherit}
+The angle estimate does not yet identify a joint law. We must use the
+last, joint-law summand of \eqref{eq:decomposition}. For nonempty
+$I\subset[d]$, put
+\begin{equation}\label{eq:subset}
+ R_I=\prod_{i\in I}r_i,\quad S_I=\sum_{i\in I}\alpha_i,
+ \quad u_I=\E\prod_{i\in I}Z_i,\quad t_I=|u_I-R_I|,
+ \quad B_I=R_I-\cos S_I,\quad \ell_I=B_I-t_I.
+\end{equation}
+Applying \eqref{eq:profile} to each subproduct gives $\ell_I\ge0$
+when $S<\pi$. Retaining the loss in the induction step gives the
+following sharper comparison.
+\begin{lemma}[Telescoping loss and an exposed pair covariance]\label{lem:inherit}
+Suppose $0<\alpha_i<\pi/2$ and $S<\pi$. For every
+$2\le|I|\le d$,
+\begin{equation}\label{eq:telescoping}
+ 0\le\ell_I\le\frac{\sin S_I}{\sin S}\ell_{[d]}.
+\end{equation}
+For distinct $i,j,k$, write $s_i=\sin\alpha_i$ and
+\[
+ e_{ij}=s_is_j+\Re\E[(Z_i-r_i)(Z_j-r_j)].
+\]
+Then
+\begin{equation}\label{eq:pairloss}
+ 0\le e_{ij}\le\ell_{\{i,j\}}+
+                  \frac{\ell_{\{i,j,k\}}}{r_ir_js_k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $k\notin I$ put $x=R_I-t_I$ and $y=\sqrt{1-x^2}$.
+The centered-product identity and Cauchy--Schwarz give
+\[
+ t_{I\cup\{k\}}\le r_kt_I+s_k\sqrt{1-|u_I|^2}
+ \le r_kt_I+s_ky,
+\]
+since $|u_I|\ge|R_I-t_I|$. Subtract this from $B_{I\cup\{k\}}$ and
+use $\ell_I=x-\cos S_I$. We obtain
+\[
+ \sin S_I\,\ell_{I\cup\{k\}}
+ -\sin(S_I+\alpha_k)\,\ell_I
+ \ge s_k(1-x\cos S_I-y\sin S_I)\ge0 .
+\]
+The last step compares two unit vectors.
+Successive coefficients cancel along any chain from $I$ to $[d]$,
+proving \eqref{eq:telescoping}.
+
+For \eqref{eq:pairloss}, let $u=u_{\{i,j\}}$, $R=r_ir_j$,
+$t=|u-R|$, and
+\[
+ a=\sqrt{1-(R-t)^2},\qquad b=\sqrt{1-|u|^2}.
+\]
+Both are in $[0,1]$ and $a\ge b$. Retaining the difference between
+the two bounds for the triple in the preceding argument gives
+\[
+ \ell_{\{i,j,k\}}\ge
+ \frac{\sin S_{\{i,j,k\}}}{\sin S_{\{i,j\}}}\ell_{\{i,j\}}
+ +s_k(a-b)\ge s_k(a-b).
+\]
+Therefore
+\[
+ |u|^2-(R-t)^2=(a-b)(a+b)
+ \le 2\ell_{\{i,j,k\}}/s_k.
+\]
+Since the left side equals $2R(\Re u-R+t)$ and
+$B_{\{i,j\}}=s_is_j$, this yields \eqref{eq:pairloss}.
+Finally Cauchy--Schwarz gives
+$\Re\E[(Z_i-r_i)(Z_j-r_j)]\ge-s_is_j$, proving the lower bound.
+\end{proof}
+
+The exposed pair covariance is the input for recovering a single common
+sign.
+
+
+A third coordinate thus controls the reverse-triangle loss of a pair.
+The modulus of the pair covariance alone leaves its phase undetermined.
+
+For later estimates define
+\begin{equation}\label{eq:conditioning}
+ r_* =\cos(\theta+\omega_d),\qquad s_* =\sin(\theta-\omega_d),
+ \qquad \underline s_d=\min_{v\in[d(\theta-\omega_d),d(\theta+\omega_d)]}\sin v,
+ \qquad \mathsf M_d=\frac{1+(r_*^2s_*)^{-1}}{\underline s_d s_*^2}.
+\end{equation}
+These are positive, finite quantities on a geometrically defined
+interval. Lemmas~\ref{lem:angles} and \ref{lem:inherit} imply
+\begin{equation}\label{eq:normalizedpair}
+ 0\le1+\Re\E[X_iX_j]\le \mathsf M_d\delta,
+ \qquad X_i=\frac{Z_i-r_i}{s_i},\quad i\ne j,
+ \qquad \E X_i=0,\quad\E|X_i|^2\le1.
+\end{equation}
+Indeed, use \eqref{eq:pairloss}, \eqref{eq:telescoping},
+$\ell_{[d]}\le\delta$, and $r_i\ge r_*$, $s_i\ge s_*$.
+The constants do not depend on the number of steps in a subproduct chain.
+
+\section{Three coordinates select one almost fair sign}\label{sec:sign}
+Normalize the centered coordinates as in \eqref{eq:normalizedpair}.
+The relations $X_i\simeq-\overline{X_j}$ are compatible on a triangle
+only if their common fluctuation is nearly imaginary. The unit disk
+then fixes its imaginary magnitude.
+
+For convenience put
+\begin{equation}\label{eq:signconstants}
+ J_*=\frac92+2\left(1+\frac4{s_*}\right)^2,\qquad
+ H_d=2dJ_*\mathsf M_d+2A_d^{\rm ang},\qquad
+ G_d=\frac{4\sqrt{2\mathsf M_d}}{s_*}.
+\end{equation}
+The numerical coefficients below come only from the triangle and
+Cauchy--Schwarz inequalities.
+
+Pairwise information must be converted into a statement about one joint law.
+Three coordinates allow us to identify a common sign and estimate its
+location error and imbalance on the original probability space.
+
+\begin{lemma}[Quantitative common-sign recovery]\label{lem:sign}
+Every normalized law with $\delta\le\tau_d$ has, on its original
+probability space, a sign $\sigma\in\{-1,1\}$ satisfying
+\begin{equation}\label{eq:signestimate}
+ \E\sum_i|Z_i-e^{i\sigma\theta}|^2\le H_d\delta,
+ \qquad |\E\sigma|\le G_d\sqrt\delta.
+\end{equation}
+More precisely, before equalizing the angles,
+\begin{equation}\label{eq:unequalatoms}
+ \E\sum_i|Z_i-(r_i+i\sigma s_i)|^2
+ \le dJ_*\mathsf M_d\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $\epsilon=\mathsf M_d\delta$ and $R_{ij}=X_i+\overline{X_j}$.
+Equation~\eqref{eq:normalizedpair} gives
+\begin{equation}\label{eq:triangleL2}
+ \|R_{ij}\|_{L^2}^2\le2\epsilon,
+ \qquad 1-\E|X_i|^2\le2\epsilon.
+\end{equation}
+Indeed, writing $v_i=\E|X_i|^2\le1$,
+\[
+ 0\le \E|R_{ij}|^2=v_i+v_j+2\Re\E(X_iX_j)
+ \le v_i-1+2\epsilon\le2\epsilon .
+\]
+
+
+For distinct $i,j,k$ the exact identity
+\[
+ 2\Re X_i=R_{ij}+\overline{R_{ik}}-\overline{R_{jk}}
+\]
+yields
+\begin{equation}\label{eq:realcontrol}
+ \|\Re X_i\|_{L^2}\le3\sqrt{\epsilon/2},\qquad
+ \|\Im X_i-\Im X_j\|_{L^2}\le\sqrt{2\epsilon}.
+\end{equation}
+Only here is a triangle of three different coordinates required.
+
+Write $Z_1=R+iY$ in this paragraph. Its radial deficit is nonnegative,
+bounded by one, and has mean
+\[
+ \E(1-|Z_1|^2)=s_1^2(1-v_1)\le2s_1^2\epsilon.
+\]
+Since $|R+r_1|\le2$ and
+$\|R-r_1\|_{L^2}=s_1\|\Re X_1\|_{L^2}$,
+\begin{align*}
+ \|Y^2-s_1^2\|_{L^2}
+ &\le\|1-|Z_1|^2\|_{L^2}+\|R^2-r_1^2\|_{L^2}\\
+ &\le s_1\sqrt{2\epsilon}+2s_1\,3\sqrt{\epsilon/2}
+   =4s_1\sqrt{2\epsilon}.
+\end{align*}
+Define $\sigma=\operatorname{sgn}Y$, choosing either sign at zero.
+Division by $|Y|+s_1\ge s_1$ is safe and proves
+\begin{equation}\label{eq:imagcontrol}
+ \|\Im X_1-\sigma\|_{L^2}\le\frac{4\sqrt{2\epsilon}}{s_1}.
+\end{equation}
+Together with \eqref{eq:realcontrol}, this implies for every $i$
+\[
+ \E|X_i-i\sigma|^2
+ \le \left\{\frac92+2(1+4/s_*)^2\right\}\epsilon=J_*\epsilon.
+\]
+Multiplication by $s_i^2\le1$ and summation give
+\eqref{eq:unequalatoms}. Since
+$|e^{i\sigma\alpha_i}-e^{i\sigma\theta}|
+\le|\alpha_i-\theta|$, the squared triangle inequality and
+\eqref{eq:anglecontrol} give the first bound in \eqref{eq:signestimate}.
+Finally $\E\Im X_1=0$, so \eqref{eq:imagcontrol} gives
+$|\E\sigma|\le4\sqrt{2\epsilon}/s_*$. This is the second bound.
+\end{proof}
+
+This gives the preliminary coupling to a biased pair before balancing its
+mass.
+
+
+\section{Transport to the equality orbit}\label{sec:transport}
+Let $Q_\sigma=\law(a_\sigma)$. Lemma~\ref{lem:sign} first approximates
+$\nu$ by $Q_\sigma$, which need not be fair. The second part of that
+lemma controls how much mass must then be moved between its atoms.
+
+The diameter of $\D^d$ is $2\sqrt d$. The coupling therefore gives
+\begin{equation}\label{eq:positioncost}
+ W_p(\nu,Q_\sigma)\le\big(\E\|Z-a_\sigma\|^p\big)^{1/p}\le
+ \begin{cases}
+ H_d^{1/2}\delta^{1/2},&1\le p\le2,\\
+ (2\sqrt d)^{1-2/p}H_d^{1/p}\delta^{1/p},&p\ge2.
+ \end{cases}
+\end{equation}
+Write $\eta=\E\sigma$. With an independent coin, change the heavier
+sign to its opposite with conditional probability $|\eta|/(1+|\eta|)$,
+leaving the other sign unchanged. The new sign $\sigma'$ is fair
+and $\mathbb P(\sigma'\ne\sigma)=|\eta|/2$. Thus $(Z,a_{\sigma'})$ is
+a coupling and Minkowski's inequality gives
+\begin{equation}\tag{31a}\label{eq:one-plan}
+ W_p(\nu,\nu_0)\le\big(\E\|Z-a_\sigma\|^p\big)^{1/p}
+                          +L_d(|\eta|/2)^{1/p}.
+\end{equation}
+The same construction works for a sign randomized conditionally on $Z$.
+For the sharp bounds we keep the cost of this coupling.
+Let $H$ denote the heavier sign event (choose either sign at a tie),
+$D_0=\|Z-a_\sigma\|$ and $D_*=\|Z-a_{-\sigma}\|$. Conditioning the coin
+on the initial assignment gives the exact identity
+\begin{equation}\tag{31b}\label{eq:netcost}
+ \E\|Z-a_{\sigma'}\|^p
+ =\E D_0^p+\frac{|\eta|}{2}\E[D_*^p-D_0^p\mid H].
+\end{equation}
+The subtracted term will matter when $p=1$.
+Since $\delta\le1$, Lemma~\ref{lem:sign} proves the upper bound in
+Theorem~\ref{thm:main} with the sufficient choice
+\begin{equation}\label{eq:Kexplicit}
+ K_{d,p}=L_d(G_d/2)^{1/p}+
+ \begin{cases}
+ H_d^{1/2},&1\le p\le2,\\
+ (2\sqrt d)^{1-2/p}H_d^{1/p},&p\ge2.
+ \end{cases}
+\end{equation}
+In the original coordinates we may take the target
+$(U_\omega)_\#\nu_0$ with $\omega_j=\E Z_j/|\E Z_j|$.
+These phases exist by Lemma~\ref{lem:angles}.
+
+To see that this rate is sharp, it remains to check both curvature
+of the objective and transport after minimization over the full orbit.
+A cost to $\nu_0$ alone would not suffice for the second question.
+
+A small mass bias is not directly measured by the location error. The defect
+of the biased two-point law is an even function of the imbalance, and its
+quadratic coefficient gives the natural scale for mass correction.
+
+\begin{lemma}[The curvature of changing the weights]\label{lem:curvature}
+For the family \eqref{eq:biased}, equations
+\eqref{eq:biascurvature}--\eqref{eq:biasdeficit} hold. In particular
+\[
+ b_d=\frac{(d-1)c^{d-2}s^2}{2C}
+             \left(dC-(d-1)c^d\right)>0.
+\]
+\end{lemma}
+\begin{proof}
+The exact defect is
+\[
+ g(\nu_\eta)=\left|\cos(d\theta)+i\eta\sin(d\theta)
+                          -(c+i\eta s)^d\right|.
+\]
+Using stationarity from \eqref{eq:scalarinputs}, the expression inside
+this modulus has expansion
+\[
+ -C-i(d-1)c^{d-1}s\eta+\binom d2c^{d-2}s^2\eta^2+O_d(\eta^3).
+\]
+Its squared modulus is an even polynomial in $\eta$, is positive
+at zero, and has quadratic coefficient
+$(d-1)^2c^{2d-2}s^2-2C\binom d2c^{d-2}s^2$.
+The analytic square root gives the expansion with an $O_d(\eta^4)$
+remainder. The factored expression for $b_d$ is algebraic. Its two terms arise from the binomial curvature of the product of means and the squared first-order imaginary part in the modulus, respectively.
+It is positive because $C>1$ and $c^d\le1$.
+\end{proof}
+
+The curvature fixes the coefficient relating the permitted bias to the
+deficit.
+
+
+The lower bound must hold after arbitrary coordinate rotations of the target
+pair, not only after normalization of the means. The separation of the two
+targets provides a transport price for the excess mass.
+
+\begin{lemma}[Mass transfer on the full phase orbit]\label{lem:orbitcost}
+Put $e=|\eta|$. For $p=1$ the distance is exactly $eL_d/2$.
+For $1<p<\infty$ we have
+\begin{equation}\tag{32a}\label{eq:pair-sandwich}
+ \frac{L_d(e/2)^{1/p}}{(1+e^{1/(p-1)})^{1-1/p}}
+ \le\dist_{W_p}(\nu_\eta,\calE_d)\le L_d(e/2)^{1/p}.
+\end{equation}
+In particular \eqref{eq:orbitasymptotic} holds for every finite $p\ge1$.
+For $p=2$, \eqref{eq:exactW2} holds for all $e\in[0,1]$.
+\end{lemma}
+\begin{proof}
+The target $\nu_0$ gives the upper bound by transferring $e/2$ mass.
+For any rotated fair target, let $x\le y$ be the distances from the
+heavier source atom to its two points. Since each receives at most
+$1/2$ mass, the contribution of the heavier atom to the $p$th power
+of the cost is at least $(x^p+ey^p)/2$. Here $x+y\ge L_d$. For $p=1$
+the bound is at least $eL_d/2$. For $p>1$ the minimum with
+$x+y=L_d$ occurs at $x=e^{1/(p-1)}y$, giving \eqref{eq:pair-sandwich}.
+
+For the exact quadratic cost, complex conjugation allows us to assume
+$\eta=e\ge0$. Every coupling with a fair
+rotated target has matrix
+\[
+ \begin{pmatrix}
+ t&(1+e)/2-t\\[2pt]
+ 1/2-t&t-e/2
+ \end{pmatrix},\qquad e/2\le t\le1/2.
+\]
+For a fixed coupling, minimizing over each target coordinate phase
+turns the total squared cost into $2d(1-|\Gamma(t)|)$, where
+\[
+ \Gamma(t)=2t-e/2+(1+e/2-2t)\cos(2\theta)
+                       +i(e/2)\sin(2\theta).
+\]
+Both minimizations are over compact sets, so their order can be
+interchanged. Convexity of the modulus of this affine function
+places its maximum at an endpoint. The two squared moduli differ by
+\[
+ |\Gamma(1/2)|^2-|\Gamma(e/2)|^2
+       =4s^2c^2(1-e)\ge0.
+\]
+Finally $|\Gamma(1/2)|^2=1-2s^2e+s^2e^2$,
+which proves \eqref{eq:exactW2}.
+\end{proof}
+
+Together with the curvature this proves sharpness of the transport exponent
+against the entire orbit.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper estimate was proved in \eqref{eq:positioncost}--\eqref{eq:Kexplicit}.
+Lemmas~\ref{lem:curvature} and \ref{lem:orbitcost} imply
+\eqref{eq:biasdeficit}--\eqref{eq:exactW2} and the positive finite
+limit \eqref{eq:limitratio}. If the exponent in \eqref{eq:main}
+were any larger, this family would contradict the estimate as
+$\eta\to0$. Thus the exponent is optimal even on the full orbit.
+\end{proof}
+
+The separation of these two transport costs and the biased law explain why
+the exponent cannot be improved.
+
+
+The exact quadratic formula in particular distinguishes fixed-target
+cost from orbit cost. For $0<|\eta|<1$, optimizing the phases makes
+the cost strictly smaller than $2ds^2|\eta|$, while leaving its
+leading coefficient unchanged:
+\[
+ \dist_{W_2}(\nu_\eta,\calE_d)^2
+ =2ds^2|\eta|-ds^2c^2\eta^2+O_d(|\eta|^3).
+\]
+No such exact formula for general $p$ is asserted.
+
+\section{Consequences and the scope of the metric}\label{sec:scope}
+
+\subsection*{Stability for prescribed unequal means}
+The universal stability theorem varies both the means and the joint law.
+For a prescribed interior vector of means the angular localization step
+is unnecessary. The remaining pair-covariance mechanism and
+three-coordinate sign synchronization work with unequal angles and
+yield a distinct, explicitly conditioned theorem.
+
+At a prescribed interior profile one cannot replace the angles by their
+universal optimizer. The reference pair uses the given angles.
+For equality up to and including $S=\pi$, see \cite[Proposition~4.4]{P01}.
+
+\begin{theorem}[Stability at fixed mean moduli]
+\label{thm:unequal-stability}
+Let $d\ge3$, $0<r_i<1$, $\alpha_i=\arccos r_i$ and
+$S=\sum_i\alpha_i<\pi$. Suppose $Z_i\in\D$ have
+$\E Z_i=r_i$ and joint law $\nu$. Define
+\[
+ B_r=\prod_i r_i-\cos S,\qquad
+ \delta_{\mathrm{fix}}=B_r-\left|\E\prod_iZ_i-\prod_i r_i\right|,
+\]
+and let $\nu_r$ be the fair two-atom law of
+$(e^{i\alpha_i})_i$ and $(e^{-i\alpha_i})_i$.
+For every finite $p\ge1$ there is an explicit $K_{r,p}<\infty$,
+depending only on $r,p$, such that
+\begin{equation}\label{eq:unequal-stability}
+ W_p(\nu,\nu_r)\le K_{r,p}\delta_{\mathrm{fix}}^{1/(2p)}.
+\end{equation}
+For complex means the corresponding assertion holds after rotating
+each coordinate by the conjugate phase of its mean.
+In particular, zero deficit forces the common-sign equality law.
+\end{theorem}
+\begin{proof}
+We give the constants to expose the dependence on the boundary of
+the prescribed-mean regime. Put $s_i=\sin\alpha_i$,
+$s_*=\min_i s_i$, and
+\[
+ M_r=\max_{\substack{i,j,k\ \mathrm{pairwise\ distinct}}}
+ \frac{\sin(\alpha_i+\alpha_j)+
+       \sin(\alpha_i+\alpha_j+\alpha_k)/(r_ir_js_k)}
+       {\sin S\,s_is_j}.
+\]
+All denominators are positive. For a subset $I$ denote
+$\ell_I=(\prod_{i\in I}r_i-\cos\sum_{i\in I}\alpha_i)
+ -|\E\prod_{i\in I}Z_i-\prod_{i\in I}r_i|$.
+The telescoping inequality \eqref{eq:telescoping} gives
+$\ell_I\le(\sin S_I/\sin S)\delta_{\mathrm{fix}}$.
+Combining it with the exposed covariance inequality
+\eqref{eq:pairloss}, for $X_i=(Z_i-r_i)/s_i$ we obtain
+\begin{equation}\label{eq:unequal-pair-control}
+ 0\le1+\Re\E(X_iX_j)\le M_r\delta_{\mathrm{fix}},
+ \quad i\ne j,\qquad
+ \E X_i=0,\ \E|X_i|^2\le1.
+\end{equation}
+The proof of Lemma~\ref{lem:sign} uses precisely these pair bounds
+and the lower bound $s_*>0$ for arbitrary interior angles.
+Repeating its three-coordinate identity gives a sign $\sigma$ such that,
+with $J_r=\frac92+2(1+4/s_*)^2$,
+\[
+ \E\sum_i|Z_i-(r_i+i\sigma s_i)|^2
+       \le dJ_rM_r\delta_{\mathrm{fix}},
+ \qquad |\E\sigma|\le\frac{4\sqrt{2M_r}}{s_*}\sqrt{\delta_{\mathrm{fix}}}.
+\]
+Change a fraction $|\E\sigma|/(1+|\E\sigma|)$ of the heavier group,
+using the coupling from \eqref{eq:one-plan}. With $D=2\sqrt d$ and
+$L_r=2(\sum_i s_i^2)^{1/2}$ the distance between target atoms,
+Minkowski's inequality and interpolation for distances bounded by $D$
+give, for $0\le\delta_{\mathrm{fix}}\le1$,
+\[
+ W_p(\nu,\nu_r)\le
+ \left[A_{r,p}+
+ L_r\left(\frac{2\sqrt{2M_r}}{s_*}\right)^{1/p}\right]
+ \delta_{\mathrm{fix}}^{1/(2p)},
+\]
+where
+\[
+ A_{r,p}=\begin{cases}
+ (dJ_rM_r)^{1/2},&1\le p\le2,\\
+ D^{1-2/p}(dJ_rM_r)^{1/p},&p\ge2.
+ \end{cases}
+\]
+For $\delta_{\mathrm{fix}}\ge1$, simply use $W_p(\nu,\nu_r)\le D$.
+The maximum of $D$ and the displayed bracket is a valid $K_{r,p}$.
+The final equality assertion follows by setting $\delta_{\mathrm{fix}}=0$.
+\end{proof}
+
+The result keeps the profile fixed, as distinct from the universal stability
+problem.
+
+
+
+The small-deficit argument needs localization, which is not guaranteed far
+from equality. Outside that neighborhood, the diameter of the polydisk
+supplies the missing elementary bound.
+
+\begin{corollary}[Global version of the universal local estimate]
+\label{cor:global-stability}
+Let $K_{d,p}$ and $\tau_d>0$ be any valid constants in
+Theorem~\ref{thm:main}. Then, for every law $\nu$ on $\D^d$,
+\[
+ \operatorname{dist}_{W_p}(\nu,\calE_d)
+ \le\max\left\{K_{d,p},2\sqrt d\,\tau_d^{-1/(2p)}\right\}
+         \delta(\nu)^{1/(2p)}.
+\]
+The global extension uses only the bounded diameter. It does not
+assert a sharp global constant.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:main} when $\delta(\nu)\le\tau_d$.
+Otherwise $\operatorname{dist}_{W_p}(\nu,\calE_d)\le2\sqrt d$,
+which is bounded by the second coefficient times
+$\delta(\nu)^{1/(2p)}$.
+\end{proof}
+
+The local estimate thus extends globally with a possibly larger constant.
+
+
+A law at a fixed frequency is naturally a law of phases, but a torus metric
+measures angular rather than chordal separation. The comparison between an
+arc and its chord transfers the estimate without changing the exponent.
+We use the Euclidean norm of the vector of shortest-arc distances
+in the individual coordinates.
+
+\begin{corollary}[The observable phase law on a torus]
+\label{cor:phase-torus}
+Let $X=(X_1,\dots,X_d)$ have any joint real law, and
+choose a \emph{particular} frequency vector $t$ for which
+\[
+ \left|\varphi_X(t)-\prod_j\varphi_{X_j}(t_j)\right|
+ \ge C_d-\delta,\quad0\le\delta\le\tau_d.
+\]
+Then the law of $(t_1X_1,\dots,t_dX_d)$ modulo $2\pi$ is within
+$\frac\pi2K_{d,p}\delta^{1/(2p)}$ in $W_p$ for the product
+shortest-arc metric on $(\R/2\pi\mathbb Z)^d$ of a rotated common-sign
+two-point orbit $\pm\theta_d$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:main} to $Z_j=e^{it_jX_j}$,
+which is supported on the unit circle. For any two unit points,
+shortest-arc distance is at most $\pi/2$ times chord distance.
+Apply this coordinatewise to a coupling with an orbit law.
+The hypothesis concerns the specified $t$. Near-maximality of
+a global supremum gives no information at an arbitrary other frequency.
+\end{proof}
+
+This controls the observed phase law at that frequency, not the original
+distribution of the real variables.
+
+Let $Q_{\omega,\tau}=(U_\omega)_\#\nu_\tau$ and define the structured
+error
+\begin{equation}\label{eq:structured}
+ \mathfrak s_d(\nu)=\inf_{\omega\in\T^d,\ |\tau|\le1}
+            \bigl\{W_2(\nu,Q_{\omega,\tau})+|\tau|/2\bigr\}.
+\end{equation}
+This discrepancy from the fair family charges separately for location
+and mass.
+
+Balancing weights can dominate the ordinary Wasserstein distance even when
+the locations are already accurate. Keeping a location error and a mass
+error separate records the two different scales.
+
+\begin{corollary}[Separate the location and the mass]\label{cor:structured}
+For fixed $d\ge3$,
+\[
+ \mathfrak s_d(\nu)\le(\sqrt{H_d}+G_d/2)\sqrt{\delta(\nu)}
+ \quad\text{when }\delta(\nu)\le\tau_d,
+\]
+and for every $|\eta|\le1$,
+\[
+ \frac{|\eta|}{2}-\frac{\eta^2}{L_d^2}
+ \le\mathfrak s_d(\nu_\eta)\le\frac{|\eta|}{2}.
+\]
+Thus the square-root exponent for this structured error is optimal.
+The optimal exponent for ordinary $W_2$ is $1/4$. The main theorem also
+implies weak and bounded-Lipschitz stability on the whole polydisk.
+\end{corollary}
+\begin{proof}
+The constructed skeleton and its bias give the upper bound directly
+from \eqref{eq:signestimate}. For $\nu_\eta$, choosing the same biased
+skeleton gives $\mathfrak s_d(\nu_\eta)\le|\eta|/2$.
+Fix any target $Q_{\omega,\tau}$. If $|\tau|\ge|\eta|$ its mass
+penalty suffices. Otherwise put $y^2=(|\eta|-|\tau|)/2$. At least
+$y^2$ of the heavier source atom goes to the farther target point,
+at distance at least $L_d/2$. The total cost is therefore at least
+\[
+ |\eta|/2-y^2+yL_d/2 .
+\]
+For $y\le L_d/2$ this is at least $|\eta|/2$. Otherwise
+$y^2\le4y^4/L_d^2\le\eta^2/L_d^2$. This gives the lower bound and,
+by \eqref{eq:biasdeficit}, proves the
+optimal exponent. Finally, any bounded 1-Lipschitz test function
+has expectation difference at most a coupling's mean distance.
+The $p=1$ case therefore implies bounded-Lipschitz and weak stability.
+\end{proof}
+
+The two quantities explain which part of the near-extremal law is stable at
+order square root of the deficit.
+
+
+The same example explains why more accurate scalar branch data do
+not, by themselves, remove the mass obstruction. Its common mean
+modulus and normalized mean angle satisfy
+\begin{align*}
+ r(\eta)&=\sqrt{c^2+s^2\eta^2},\\
+ \arccos r(\eta)&=\theta-\frac{s}{2c}\eta^2+O_d(\eta^4),\\
+ \tan^2(\arccos r(\eta))
+   &=\tan^2\theta-\frac{s^2}{c^4}\eta^2+O_d(\eta^4).
+\end{align*}
+The angular and algebraic branch coordinates are therefore within
+$O_d(\delta(\nu_\eta))$ of their optimum, yet the sharp quarter-power
+transport obstruction persists. Knowledge of the atom locations or
+of the stationary algebraic branch cannot improve a uniform exponent
+on a subclass that still contains these weight perturbations.
+This does not exclude improvement after imposing an additional fairness
+condition. The critical-polynomial
+interpretation belongs to \cite[Corollary~4.2]{P01}. Near-optimal
+angles need not solve that polynomial.
+
+Theorem~\ref{thm:main} treats fixed dimension and finite transport
+order. Section~\ref{sec:dimension} gives a dimension-uniform
+neighborhood exactly for $1\le p\le2$. The sharp leading coefficient
+as the deficit vanishes and the best constant on a whole interval
+of deficits are separate questions.
+The equality family at $d=2$ is larger, and no $d=2$ theorem is claimed
+here. There is no analogous vanishing $W_\infty$ estimate on this
+family. If $\eta\ne0$, its heavier source atom must send positive mass
+to both atoms of every fair target. These target atoms are $L_d$ apart,
+so the triangle inequality gives
+$\dist_{W_\infty}(\nu_\eta,\calE_d)\ge L_d/2$.
+Thus arbitrarily small excess mass still crosses a nonvanishing gap.
+
+The periodicity of $Z_j=e^{it_jX_j}$ precludes recovery of a real
+law from its phases at one frequency. Transport of marginals to a
+jointly mixable family has a different target set. Statistical conclusions
+require their own sampling and uniform-error hypotheses.
+
+\subsection*{Sharpness at prescribed means}
+Changing the mass of a separated atom by order $|\eta|$ can cost
+order $|\eta|^{1/p}$ in transport while the deficit is of order
+at most $\eta^2$. The following construction preserves all the means.
+The upper estimate at a fixed prescribed profile leaves open whether the
+exponent is an artifact of the proof. A biased construction with the same
+prescribed means tests the weight-transfer obstruction directly.
+
+\begin{proposition}[Sharp exponent for interior means with $S<\pi$]
+\label{prop:unequal-sharp-exponent}
+For every fixed $d\ge3$, $1\le p<\infty$, and vector
+$0<r_i<1$ with $\sum_i\arccos r_i<\pi$, the exponent
+$1/(2p)$ in Theorem~\ref{thm:unequal-stability} cannot be
+replaced by any larger exponent uniformly over all admissible laws
+with these same prescribed means.
+\end{proposition}
+\begin{proof}
+For $|\eta|<\min_i r_i$, define
+\[
+ H_i=\sqrt{(1-r_i^2)(1-\eta^2/r_i^2)},\qquad
+ z_{i,\pm}=\frac{r_i\pm\eta/r_i\pm iH_i}{1\pm\eta}.
+\]
+The squared moduli of the numerators are $(1\pm\eta)^2$.
+The law $\nu_{r,\eta}$ of the vectors $(z_{i,\pm})_i$ with weights
+$(1\pm\eta)/2$ has means $r_i$, and $\nu_{r,0}=\nu_r$.
+For its product moment $v(\eta)$,
+\[
+ 0\le\delta_{\mathrm{fix}}(\nu_{r,\eta})
+ \le\Re v(\eta)-\cos S=O_r(\eta^2),
+\]
+since $\Re v$ is smooth and even near zero.
+The source atoms remain within $O(|\eta|)$ of the two target
+atoms, whose separation is
+$L_r=2(\sum_i\sin^2\alpha_i)^{1/2}>0$.
+For $\eta>0$, any transport to the fair law $\nu_r$ must carry
+at least $\eta/2$ mass from the heavier source cluster to the
+opposite target cluster. Thus
+\[
+ W_p(\nu_{r,\eta},\nu_r)^p\ge
+ \frac\eta2\bigl(L_r-O(\eta)\bigr)^p,
+ \qquad W_p(\nu_{r,\eta},\nu_r)\gtrsim_r\eta^{1/p}.
+\]
+If a larger exponent $\beta>1/(2p)$ held, it would force
+$\eta^{1/p}\lesssim \delta_{\mathrm{fix}}(\nu_{r,\eta})^\beta
+ =O(\eta^{2\beta})$, an impossibility as $\eta\downarrow0$.
+\end{proof}
+
+Even with the mean profile fixed, the mass correction prevents a better
+general exponent.
+
+
+In summary, the sharp fixed-mean profile carries a quantitative loss
+through partial products. A third coordinate converts that loss
+into common-sign rigidity. Angular location is controlled on the
+square-root scale, but fairness of the two masses is the final
+constraint. Transporting that mass determines the sharp exponent,
+and optimization over the equality orbit does not change it.
+
+
+\subsection*{At the threshold of the prescribed profile}
+At total angle $\pi$ the reference product is the antipodal unit point. Its
+contact geometry no longer gives the interior localization estimate:
+extracting the sign from the product costs a square root, while restoring
+the two weights remains a separate transport step.
+
+\paragraph{Sharp threshold estimate.}
+Fix $0<r_i<1$, $S=\pi$ and $\E Z_i=r_i$. With
+$x=\delta_{\mathrm{fix}}=1+R-g(\nu)$, for every finite $p\ge1$ we have
+\[
+ W_p(\nu,\nu_r)\le K^{\mathrm{crit}}_{r,p}\,
+ x^{\min\{1/4,\,1/(2p)\}} .
+\]
+Both powers are sharp in their respective ranges.
+Here the prescribed law $\nu_r$ is the fair common-sign pair with
+angles $\alpha_i$, as in Theorem~\ref{thm:unequal-stability}.
+
+\begin{proof}
+It suffices to consider small $x$. Put $U=\prod Z_i$, $v=\E U$.
+Then $2R(1+\Re v)\le(1+R)^2-g(\nu)^2\le2(1+R)x$.
+In particular $\E|1+U|^2=O_r(x)$ and
+$\E(1-|Z_i|^2)\le1-|v|^2=O_r(x)$. Lift to phases with the
+same conditional means, independently given $Z$. The lifted product
+has expectation $v$ and each squared rounding cost is $O_r(x)$.
+For now use $Z_i$ and $U$ for the lifted variables.
+
+For $i\ne j$ let $A=\alpha_i+\alpha_j$ and $V$ be the complementary
+product. The subproduct profile gives
+$\Re\E V\ge\cos(\pi-A)$, also for a single factor.
+As $Z_iZ_j=U\bar V$, this gives
+\[
+ 0\le \Re\E Z_iZ_j-\cos A\le \|1+U\|_2=O_r(\sqrt x).
+\]
+The lower bound follows from the pair profile. Divide by $s_i s_j$
+and apply the triangle and sign argument of Lemma~\ref{lem:sign},
+using the individual angles as in \eqref{eq:unequal-pair-control}.
+This yields a sign $\sigma$ with
+$\sum_i\E|Z_i-e^{i\sigma\alpha_i}|^2=O_r(\sqrt x)$.
+
+The sign needs a more precise bias estimate. Write
+$Y_i=e^{-i\sigma\alpha_i}Z_i$ and $H_r=\sum_i s_i/r_i>0$.
+The linear terms cancel in
+\[
+ \sum_i\frac{\Im Z_i}{r_i}+\Im U
+ =\sigma H_r+O_r\left(\sum_i|Y_i-1|^2\right).
+\]
+Indeed, $\Im Z_i/r_i=\sigma(s_i/r_i)\Re Y_i+\Im Y_i$,
+$1-\Re Y_i=|Y_i-1|^2/2$ and $U=-\prod_iY_i$.
+The product expansion has quadratic remainder bounded by
+$\sum_{i<j}|Y_i-1||Y_j-1|$. Take expectations and use
+$|\Im v|=O_r(\sqrt x)$ to get $|\E\sigma|=O_r(\sqrt x)$.
+Returning to the original law costs $O_r(\sqrt x)$ in $W_2$.
+The location error is thus $O_r(x^{1/4})$ in $W_2$, hence also
+in $W_p$ for $p\le2$. For $p\ge2$ the bounded diameter makes its
+$p$th power $O_{r,p}(\sqrt x)$. The excess mass costs
+$O_{r,p}(\sqrt x)$ in $p$th power for all $p$.
+
+For $p\ge2$ the construction of
+Proposition~\ref{prop:unequal-sharp-exponent} still applies because
+$R-\cos S=R+1>0$. Differentiating $z_{i,\pm}$ at zero shows that
+both arguments have derivative $-\tan\alpha_i$. Thus both products
+are $-\exp(-i\eta H_r+O_r(\eta^2))$.
+Expanding the real and imaginary parts and using the evenness of
+the deficit gives $x=R H_r^2\eta^2/[2(1+R)]+O_r(\eta^4)$.
+
+For $1\le p\le2$ choose a nonzero real vector $b$
+with $\sum_i b_i=0$. Let $\sigma,\varepsilon$ be independent fair
+signs and put
+\[
+ \beta_i=\arccos(r_i/\cos(hb_i)),\qquad
+ Z_i=\exp(i\sigma\beta_i+i\varepsilon hb_i)
+\]
+for small positive $h$. The means are exactly $r_i$,
+$\beta_i=\alpha_i+O_r(h^2)$ for fixed $b$, and
+$x=1+\cos(\sum_i\beta_i)=h^4(\sum_i b_i^2\cot\alpha_i)^2/8+O_r(h^6)$
+by Taylor expansion. Every atom is at distance
+$h\|b\|+O_r(h^2)$ from the nearer target point. This proves sharpness.
+\end{proof}
+
+\section{Dimension-uniform stability and its exact range of transport orders}
+\label{sec:dimension}
+We retain the unnormalized Euclidean metric. A single sign will approximate
+all the coordinates before its probabilities are adjusted. This distinction
+will give the optimal exponent for every transport order up to two.
+
+Fixed-dimension constants do not control sequences of growing polydisks. The
+common sign and the mean-angle estimates must be obtained at a dimension-
+independent scale before rounding and balancing.
+
+Set
+\[
+ a_{\rm loc}=1-\frac{\pi^2}{800}-\frac{\pi^2}{40},\qquad
+ K_{\rm loc}=\left(\frac{2(2+4\pi^2+3\pi^4/2)}{a_{\rm loc}}\right)^{1/2}.
+\]
+\begin{theorem}[Uniform stability for orders up to two]
+\label{thm:dimension-W2}
+For $d\ge20$ and any law $\nu$ on $\D^d$ with $0\le\delta\le1/4$,
+\begin{equation}\label{eq:dimension-W2}
+ \dist_{W_2}(\nu,\calE_d)\le7\,\delta^{1/4},
+ \qquad
+ \dist_{W_2}(\nu,\calE_d)\le7\,\frac{\delta^{1/4}}{\sqrt d}
+ \quad\text{if }\delta\le1/(4d^2).
+\end{equation}
+For $1\le p\le2$ and $\delta\le1/4$ the same laws satisfy
+\[
+ \dist_{W_p}(\nu,\calE_d)
+ \le K_{\rm loc}\sqrt\delta
+       +L_d^{1-1/p}K_{\rm loc}^{1/p}\delta^{1/(2p)} .
+\]
+Thus, for each $1\le p\le2$, there is a finite $K_{*,p}$ such that
+$\dist_{W_p}(\nu,\calE_d)\le K_{*,p}\delta^{1/(2p)}$ whenever
+$d\ge3$ and $0\le\delta\le1/4$.
+The exponents are optimal. The coefficients are sufficient upper bounds.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimension-W2}]
+We first work with unit phases, then return to the disk and balance the two masses.
+\subsection{Two supporting inequalities}
+Rotate the means to $r_i\ge0$. Use $S_*=d\theta$, $c=\cos\theta$,
+$s=\sin\theta$, $R_* = c^d$, $C=C_d$, and $g=g(\nu)=C-\delta$.
+Recall the bound
+\begin{equation}\label{eq:uni-mean-input}
+ g\le R-\cos(\min\{S,\pi\}).
+\end{equation}
+We have $R\ge g-1>1-\pi^2/(2d)-\delta>1/2$.
+Lift $Z$ to unit phases $\widetilde Z_i$ which, given $Z$, are independent
+with conditional means $Z_i$. For $Z_i\ne0$ take $\pm Z_i/|Z_i|$
+with probabilities $(1\pm|Z_i|)/2$, and at zero take fair signs.
+This preserves $g$, $R$ and $v=\E\prod_i Z_i$. Write
+$t_i=\arg\widetilde Z_i\in[-\pi,\pi)$, $T_0=\sum_i t_i$ and
+$\sigma=\operatorname{sgn}T_0$ with positive tie rule. Set
+\[
+ B^2=\E\sum_i|\widetilde Z_i-e^{i\sigma\theta}|^2 .
+\]
+The real sum $T_0$ includes all windings.
+
+For $y_i=\sigma t_i-\theta$ we have
+\[
+ c-\cos t_i-sy_i=c(1-\cos y_i)-s(y_i-\sin y_i)
+ \ge(c-\pi s/2)(1-\cos y_i).
+\]
+For $y_i\le0$ the term $-s(y_i-\sin y_i)$ is nonnegative. For
+$0<y\le\pi$ the ratio $(y-\sin y)/(1-\cos y)$ increases to $\pi/2$,
+since $2(1-\cos y)\ge y\sin y$ by $\tan(y/2)\ge y/2$.
+Summing, taking expectations and using the arithmetic--geometric
+mean inequality with $f(u)=du^{1/d}$ gives
+\begin{equation}\tag{37a}\label{eq:chord-support}
+ \tfrac12(c-\pi s/2) B^2\le f(R_*)-f(R)+s(S_*-\E|T_0|).
+\end{equation}
+For the second inequality, write uniquely
+\[
+ |T_0|=S_*+x+2\pi k,\qquad -\pi\le x<\pi,\quad k\in\mathbb Z_{\ge0}.
+\]
+Since $S_*<\pi$, the integer $k$ cannot be negative. Put $a=-\cos S_*$.
+Then
+\begin{equation}\tag{37b}\label{eq:angle-support}
+\begin{aligned}
+ G&=\cos T_0-\cos S_*+\sin S_*(|T_0|-S_*)\\
+  &=a(1-\cos x)+\sin S_*(x-\sin x)+2\pi k\sin S_*\\
+  &\ge(a-\tfrac\pi2\sin S_*)(1-\cos x)+2\pi k\sin S_*\ge0 .
+\end{aligned}
+\end{equation}
+Here $\pi-S_*<\pi/(d+1)$ and $d\ge20$.
+In particular $s(S_*-\E|T_0|)\le c^{1-d}(\Re v-\cos S_*)$.
+
+\subsection{A small deficit and control of the direction}
+First suppose
+\begin{equation}\label{eq:uni-thin}
+ 0\le\delta\le1/(4d^2),\qquad \epsilon=d^2\delta.
+\end{equation}
+Here $R>3/4$, $g>7/4$ since $\pi^2<9.88$. Write
+$F_*(x)=\cos^d(x/d)-\cos x$. Its second derivative
+\[
+ F_*''(x)=\frac{d-1}{d}\cos^{d-2}(x/d)\sin^2(x/d)
+          -\frac1d\cos^d(x/d)+\cos x
+\]
+has modulus at most two on $[0,\pi]$. Since $\sin(\pi/d)\ge2/d$
+and $\cos^{d-1}(\pi/d)>3/4$, $F_*'(\pi)\le-3/(2d)$.
+Taylor's formula gives $C\ge F_*(\pi-1/(2d))\ge F_*(\pi)+1/(2d^2)$.
+Hence \eqref{eq:uni-mean-input} and concavity of $\log\cos$ exclude
+$S\ge\pi$. Both $S$ and $S_*$ exceed $2\pi/3$, as $F_*\le3/2$ below
+that angle. On $[2\pi/3,\pi]$ we have $F_*''<-2/5$. The decomposition
+\[
+ \delta=[C-F_*(S)]+[\cos^d(S/d)-R]+[R-\cos S-g]
+\]
+has nonnegative terms. With $V=\sum_i(\alpha_i-S/d)^2$ the middle term
+is at least $(3/4)(1-e^{-V/2})$ by $(\log\cos)''\le-1$. Thus
+\begin{equation}\label{eq:uni-angles}
+ |S-S_*|^2\le5\delta,\qquad V\le4\delta,\qquad
+ \sum_i(\alpha_i-\theta)^2\le5\delta.
+\end{equation}
+Here $-2\log(1-4\delta/3)\le4\delta$ and the final sum equals
+$V+(S-S_*)^2/d$. In particular
+\begin{equation}\label{eq:uni-scales}
+ 0<\alpha_i\le4.3/d,\quad s_i=\sin\alpha_i\ge1/d,\quad
+ 0<\pi-S\le4.3/d,\quad \sin S\ge1/d.
+\end{equation}
+Indeed, $\pi/(d+1)<\theta<\pi/d$ and $d\sin\theta>2.9$
+by $\sin x\ge x-x^3/6$. Use $\sin S_*=c^{d-1}s$ and
+$(3/4)\,2.9-\sqrt5/2>1$.
+We only need a coarse directional bound to begin. Put
+$D=g-R+\Re v\ge0$, $q_*=1+\cos S_*$ and $q=1+R-g\ge0$.
+The middle loss above and \eqref{eq:uni-angles} give
+\[
+ |R-R_*|\le\delta+(\pi/d)\sqrt{5\delta}\le(2/5)\sqrt\delta,\qquad
+ q=q_*+R-R_*+\delta\le\frac{\pi^2}{2d^2}+\frac25\sqrt\delta+\delta<\frac1{40}.
+\]
+Since $|v|\le1$,
+\[
+ 2RD=|v|^2-(g-R)^2\le q(2-q)\le2q .
+\]
+Thus $D<1/30$ and $2g-D>10/3$.
+We now use the same angular remainder to control the location and
+the imaginary part jointly. Write $T=|T_0|$, $b_*=\sin S_*$ and
+$X=\E G(T)$ with $G$ as in \eqref{eq:angle-support}.
+For $T\ge0$ one has $(\sin T-b_*)^2\le2G(T)$.
+Indeed the difference $2G(T)-(\sin T-b_*)^2$ has derivative
+$2(b_*-\sin T)(1+\cos T)$ and increases by $4\pi b_*$ per period.
+On $[0,2\pi]$ its minimum occurs at $S_*$ or $0$. The respective
+values are zero and $(1-\cos S_*)^2-2b_*S_*>0$ since $b_*<\pi/d$.
+As $\E\Im\widetilde Z_i=0$, Cauchy--Schwarz gives
+$\sqrt d\,s|\E\sigma|\le B$. Thus
+\[
+ |\Im v|\le b_*|\E\sigma|+\sqrt{2X}\le B/\sqrt d+\sqrt{2X}.
+\]
+Put $M=c^{1-d}=s/b_*<4/3$.
+Since $\Re v-\cos S_*=R-R_*+\delta+D$, \eqref{eq:chord-support} gives
+\[
+ \tfrac12(c-\pi s/2)B^2+MX
+ \le f(R_*)-f(R)+M(R-R_*)+M(\delta+D).
+\]
+Here $f'(R_*)=M$ and $|f''|<2$ on $[3/4,1]$, so the Taylor
+remainder is at most $4\delta/25$. Divide by $M\ge1$ and use
+$c-\pi s/2\ge a_{\rm loc}>59/80$ to get
+$X+(11/40)B^2\le7\delta/6+D$.
+The coarse directional bound now allows the sharper comparison
+\[
+ \tfrac{10}3 D\le D(2g-D)=|\Im v|^2
+ \le(\sqrt{2X}+B/\sqrt d)^2
+ \le\tfrac{24}{11}\left(X+\tfrac{11}{40}B^2\right).
+\]
+Hence $D\le42\delta/19$. Completing the square in $\sqrt X$
+also gives
+$D-X\le(3/10)(\sqrt{2X}+B/\sqrt d)^2-X\le3B^2/(4d)$.
+Together these yield
+\begin{equation}\label{eq:thin-location}
+ B^2\le\tfrac{280}{57}\delta\le5\delta,\qquad
+ |\Im v|^2\le 4D\le9\delta .
+\end{equation}
+For comparison with the centered-coordinate proof, on the lifted torus
+write $X_i=(\widetilde Z_i-r_i)/s_i$. The triangle inequality and
+\eqref{eq:uni-angles} give
+$\|X_i-i\sigma\|_2\le 2d\sqrt5\sqrt\delta$.
+Put $J_{\rm sync}=2\sqrt5$. Comparing both coordinates
+with the same $i\sigma$ yields
+\begin{equation}\label{eq:uni-pair-sync}
+ \|\Re X_i\|_2\le J_{\rm sync}\sqrt\epsilon,\qquad
+ \|X_i-X_j\|_2\le 2J_{\rm sync}\sqrt\epsilon .
+\end{equation}
+The average $Y$ of these $X_i$ over any nonempty block satisfies
+\begin{equation}\label{eq:uni-block-sync}
+ \|\Re Y\|_2\le J_{\rm sync}\sqrt\epsilon,\qquad
+ \|X_i-Y\|_2\le 2J_{\rm sync}\sqrt\epsilon .
+\end{equation}
+Indeed $\|Y-i\sigma\|_2$ is at most the average of
+$\|X_j-i\sigma\|_2$ over the block, whether or not it contains $i$.
+Since $\E X_i=0$, the same sign satisfies
+\begin{equation}\label{eq:uni-sign}
+ \|X_i-i\sigma\|_2\le J_{\rm sync}\sqrt\epsilon,\qquad
+ |\E\sigma|\le J_{\rm sync}\sqrt\epsilon .
+\end{equation}
+
+\subsection{Larger deficits and the same sign}
+For $1/(4d^2)\le\delta\le1/4$ we need a location estimate even when
+the sum of mean angles crosses $\pi$. We use \eqref{eq:chord-support},
+in which $c-\pi s/2\ge a_{\rm loc}>59/80$.
+Write $q=1+R-g\ge0$ and $q_* = 1+\cos S_*\le\pi^2/(2d^2)$.
+Since $q-q_* = R-R_*+\delta$ and the derivative of
+$x\mapsto d x^{1/d}$ on $[1/2,1]$ is between one and two,
+\[
+ dc-\sum_i r_i\le d(c-R^{1/d})\le2(q_*+\delta)-q.
+\]
+For the last step use the lower derivative bound if $R\ge R_*$ and
+the upper bound otherwise. Also,
+$2R(1+\Re v)\le(1+R)^2-g^2$, hence $1+\Re v\le3q$.
+For every $y\ge0$,
+$(\pi-y)_+^2\le(\pi^2/2)(1+\cos y)$.
+Therefore $\pi-\E|T_0|\le\pi\sqrt{3q/2}$, even for multiple windings.
+Retain the offset $u=\pi-S_*\in(0,\theta)$ in \eqref{eq:chord-support}.
+Since $c^{d-1}s=\sin u$ and $c^{d-1}\le\cos u$, we have
+$s\ge\tan u\ge u$. Hence $2q_*=2(1-\cos u)\le u^2\le su$.
+The term $-su$ thus cancels the entire allowance $2q_*$. We obtain
+\[
+ \frac{a_{\rm loc}B^2}{2}
+ \le 2\delta-q+\frac{\pi^2}{d}\sqrt{3q/2}
+ \le 2\delta+\frac{3\pi^4}{8d^2}\le(2+3\pi^4/2)\delta .
+\]
+Since $2+3\pi^4/2<20\pi^2$, the last coefficient is at most
+$(5/6)(2+4\pi^2+3\pi^4/2)$. Together with \eqref{eq:thin-location}
+this gives $B^2\le(5/6)K_{\rm loc}^2\delta$ in both ranges.
+We also have $5<K_{\rm loc}^2<30720/59<23^2$.
+In the original bound with the term $-q$, we can instead retain
+a positive fraction of $q$.
+Retaining $q/2$ on the left
+by bounding the mixed term by $q/2+3\pi^4/(4d^2)$ gives
+$q=O(\delta)$ in this larger range. Since $|\Im v|^2\le6q$ there,
+we have proved, in both ranges,
+\begin{equation}\label{eq:joint-local}
+ B^2+|\Im v|^2=O(\delta)
+\end{equation}
+with an absolute constant.
+
+\subsection{Descent to the disk and balancing}
+Let $J$ be the orthogonal projection onto the complex diagonal in
+$\C^d$, $\xi=\widetilde Z-Z$, $a_\sigma=e^{i\sigma\theta}{\bf1}$,
+and $b^2=\E\|\xi\|^2/d$. Conditional centering and conditional
+independence of the rounding errors give
+$\E\|J\xi\|^2=b^2$ and $\E\|(I-J)\xi\|^2=(d-1)b^2$.
+Write $u=\|(I-J)Z\|_{L^2}$ and
+$w=\|J\widetilde Z-a_\sigma\|_{L^2}$. Orthogonal decomposition gives
+$B^2=u^2+(d-1)b^2+w^2$. The sign may depend on every rounding error.
+The triangle inequality on the diagonal and weighted Cauchy--Schwarz give
+\begin{equation}\label{eq:uni-location-mass}
+ \E\|Z-a_\sigma\|^2
+ \le u^2+(w+b)^2\le\frac d{d-1}B^2,\qquad
+ \sqrt d\,s|\E\sigma|\le B .
+\end{equation}
+The last bound uses $\E\Im\widetilde Z_i=0$. Balancing $\sigma$ gives
+\begin{equation}\label{eq:uni-mass-price}
+ W_p(Q_\sigma,\nu_0)^p=L_d^p|\E\sigma|/2\le L_d^{p-1}B .
+\end{equation}
+Since $5d/(6(d-1))\le50/57<1$, the first cost in
+\eqref{eq:uni-location-mass} is bounded by $K_{\rm loc}^2\delta$.
+For $1\le p\le2$, taking the square root and adding the cost
+from \eqref{eq:uni-mass-price} gives the claimed estimate for $W_p$.
+To improve the quadratic cost in \eqref{eq:uni-thin}, let
+$Y_i=e^{-i\sigma\theta}\widetilde Z_i$ and $U_0=\prod_i\widetilde Z_i$.
+Telescoping twice gives $\prod_iY_i=1+\sum_i(Y_i-1)+\mathcal R$ with
+$|\mathcal R|\le\sum_{i<j}|Y_i-1||Y_j-1|
+\le(d-1)\sum_i|Y_i-1|^2/2$. In particular, with
+$H=\sin S_*-d\tan\theta\cos S_*$,
+\[
+ \Im U_0-\frac{\cos S_*}c\sum_i\Im\widetilde Z_i
+ =\sigma H+\sigma C\tan\theta\sum_i(\Re Y_i-1)
+   +\Im(e^{i\sigma S_*}\mathcal R).
+\]
+Here $C\tan\theta=\sin S_*-\tan\theta\cos S_*<1$.
+Also $H\ge\pi\cos(\pi-S_*)>3$ since $\tan\theta\ge\theta$ and
+$\sin u\ge u\cos u$ at $u=\pi-S_*$. Taking expectations and using
+$1-\Re Y_i=|Y_i-1|^2/2$ gives
+\[
+ \tfrac12|\E\sigma|
+ \le |\Im v|/6+dB^2/12
+ \le(3/6+5/24)\sqrt\delta=\tfrac{17}{24}\sqrt\delta .
+\]
+Combining \eqref{eq:one-plan}, \eqref{eq:uni-location-mass} and
+\eqref{eq:thin-location} with $L_d\le2\pi/\sqrt d$, we find
+\[
+ W_2(\nu,\nu_0)\le
+ \left(\sqrt{50/19}+2\pi\sqrt{17/24}\right)
+ \frac{\delta^{1/4}}{\sqrt d}\le7\frac{\delta^{1/4}}{\sqrt d}.
+\]
+Indeed $\sqrt{50/19}<5/3$, $\sqrt{17/24}<28/33$ and $\pi<22/7$.
+For larger deficits use the independent coupling with $\nu_0$.
+Since $\sum_i(1-r_i)\le-\log R\le2\log 2\,(1-R)$ for $R\ge1/2$,
+\begin{equation}\label{eq:uni-coarse}
+ W_2(\nu,\nu_0)^2\le2d(1-c)-2c\log R
+ \le\frac{12\pi^2}{5d}+\frac{14}5\delta
+ \le\left(\frac{24\pi^2}5+\frac75\right)\sqrt\delta
+ <49\sqrt\delta.
+\end{equation}
+Both ranges give \eqref{eq:dimension-W2} with the same sufficient
+constant $7$. We do not claim optimality of this constant.
+Reversing the rotations selects a member of $\calE_d$.
+Since $L_d\le2\pi/\sqrt d$, we have a dimension-independent
+coefficient for every $1\le p\le2$. Corollary~\ref{cor:global-stability}
+covers the finitely many $3\le d<20$ and Theorem~\ref{thm:main}
+gives sharpness already at $d=3$. This proves Theorem~\ref{thm:dimension-W2}.
+\end{proof}
+
+The displayed constants are sufficient bounds for uniformity; the sharp
+exponent and the sharp joint coefficients are separate questions.
+
+
+\subsection{An exact radial test and the obstruction for higher orders}
+Write
+\[
+ \mathsf a_d=-\cos(d\theta_d)>0,\qquad
+ \mathsf b_d=\cos^d\theta_d>0,\qquad
+ \mathsf l_d=\mathsf a_d+d\mathsf b_d.
+\]
+For $\nu_{d,e}^{\mathrm{rad}}=(1-e)\nu_0+e\delta_0$, $0\le e\le1$,
+\begin{equation}\label{eq:uni-radial-exact}
+ \dist_{W_p}(\nu_{d,e}^{\mathrm{rad}},\calE_d)^p=e d^{p/2},\qquad
+ \delta=\mathsf a_de+\mathsf b_d[1-(1-e)^d].
+\end{equation}
+Indeed every atom of every target in $\calE_d$ has norm $\sqrt d$, so the
+mass at zero pays at least $ed^{p/2}$. Transporting it equally to the two
+atoms of $\nu_0$ achieves that cost. The defect formula follows from
+$\E Z_i=(1-e)\cos\theta_d$ and
+$\E\prod Z_i=-(1-e)\mathsf a_d$.
+The deficit in \eqref{eq:uni-radial-exact} is strictly increasing in $e$,
+so it also determines the exact restricted profile of this family.
+It is not asserted to determine the global profile of all laws.
+
+A quadratic transport estimate controls lower orders, but higher orders give
+greater weight to rare events a long distance away. A radial perturbation
+tests exactly this distinction as the dimension grows.
+
+\begin{corollary}[Exact range of dimension-uniform transport orders]
+\label{cor:uni-orders}
+For fixed finite $p\ge1$, a dimension-independent radius $\delta_*>0$ and
+an increasing bound $\omega(h)\to0$ as $h\downarrow0$ satisfying
+\[
+ \dist_{W_p}(\nu,\calE_d)\le\omega(\delta(\nu))
+ \quad(d\ge3,\ 0\le\delta(\nu)\le\delta_*)
+\]
+exist if and only if $1\le p\le2$.
+For $1\le p\le2$, the optimal uniform exponent is $1/(2p)$.
+\end{corollary}
+\begin{proof}
+For $p\le2$, use the full estimate in Theorem~\ref{thm:dimension-W2}.
+For $p>2$, take $e=d^{-p/2}$ in \eqref{eq:uni-radial-exact}. Then the
+distance equals one but
+$0<\delta\le(d+1)d^{-p/2}\to0$.
+Sharpness for each $p\le2$ follows from Theorem~\ref{thm:main}
+in the fixed dimension $d=3$.
+\end{proof}
+
+The dimension-uniform range is therefore sharp.
+
+
+The obstruction persists on the torus. For even $d\ge4$ and
+$0<e\le1/2$, let
+$\nu_{d,e}^{\mathrm{ph}}=(1-e)\nu_0+e(-I)_\#\nu_0$.
+Then
+\[
+ \delta=\cos^d\theta_d[1-(1-2e)^d]\le2de.
+\]
+Put $c=\cos\theta_d$, $s=\sin\theta_d$.
+The two source pairs have mutual distance $2c\sqrt d$, whereas every
+target pair has diameter $2s\sqrt d$. If $u,v$ are the distances of the
+source pairs to a given target support, $u+v\ge2\sqrt d(c-s)$.
+Minimizing $(1-e)u^p+ev^p$ yields, for $p>1$,
+\[
+ \frac{2\sqrt d(c-s)e^{1/p}}
+ {[1+(e/(1-e))^{1/(p-1)}]^{1-1/p}}
+ \le\dist_{W_p}(\nu_{d,e}^{\mathrm{ph}},\calE_d)
+ \le2c\sqrt d\,e^{1/p}.
+\]
+The upper bound sends each rare atom to the opposite atom of $\nu_0$.
+Thus for $p>2$ and $e=d^{-p/2}$ the distance tends to two while the
+deficit tends to zero.
+
+Finally, if a bound $K_{d,p}\delta^{1/(2p)}$ holds up to deficit $0<h_d\le C_d$,
+\eqref{eq:uni-radial-exact} gives the necessary condition
+\[
+ h_d\le\frac{K_{d,p}^{2p}\mathsf l_d^{\,2}}{d^p}.
+\]
+This condition is necessary for a finite interval. We turn to the
+sharp local and joint asymptotics after a phase-only comparison.
+
+
+\section{Quantitative detection from a tree}\label{sec:tree}
+Here $|Z_i|=1$ almost surely. Let ${\mathcal T}$ be a spanning tree rooted at $1$,
+$q_{\mathcal T}$ its largest degree and $n_e$ the number of vertices beyond edge $e$
+as seen from the root. Write $\Lambda_{\mathcal T}=\sum_e n_e^2$. Rotate the first coordinate $U_1=aZ_1$ to have nonnegative mean,
+taking $a=1$ at mean zero. Define
+\[
+ A_0=\E(\Re U_1-c)^2,\quad E_{jk}=2(1-|\E Z_j\overline{Z_k}|),\quad
+ B_{\mathcal T}=A_0+\sum_{jk\in {\mathcal T}}E_{jk}.
+\]
+Here $E_e=E_{jk}$ for $e=jk$. The root term needs only $\E Z_1$ and $\E Z_1^2$. No edge argument is
+needed to evaluate this expression.
+
+A tree removes redundant pairwise comparisons, but it does not make their
+errors additive without a proof. Rooting the tree and aligning signs allows
+one to compare its aggregate loss with the full product deficit.
+
+\begin{theorem}[Sharp orders in the tree comparison]\label{thm:tree}
+There are absolute finite constants $K,K'$ such that for every $d\ge3$,
+every such law and every tree,
+\[
+ B_{\mathcal T}\le K q_{\mathcal T}\,\delta\quad(\delta\le 1/4),\qquad B_{\mathcal T}\le Kd\,\delta\quad\text{for all }\delta,
+\]
+\[
+ \delta\le (C+5)d^2\kappa A_0+(C+2)\Lambda_{\mathcal T}\sum_{jk\in {\mathcal T}}E_{jk}
+ \le K'd^4 B_{\mathcal T},\qquad \kappa=\frac2{1-c}.
+\]
+The orders in $q_{\mathcal T}$, $d$, $d^4$ and $\Lambda_{\mathcal T}$ are necessary.
+For the edge coefficient $\Lambda_{\mathcal T}$ the order holds separately for each tree.
+\end{theorem}
+\begin{proof}
+Normalize all the coordinate means separately. For $d\ge20$ and
+$\delta\le1/4$ we proved $\E\sum_j|Z_j-e^{i\sigma\theta}|^2\le K_{\rm loc}^2\delta$
+in these rotations. For $3\le d<20$ and $\delta\le\tau_d$ use
+Lemma~\ref{lem:sign}. The root cost is at most the location cost of
+the root. The minimal squared distance on each edge after a relative
+rotation is $E_{jk}$, bounded by twice the sum of the two location
+costs. Summation gives the bound with a factor $1+2q_{\mathcal T}$.
+
+For $3\le d<20$ and $\delta>\tau_d$ use $B_{\mathcal T}\le2d+2$.
+For any $d$ and $\delta>1/4$ this same trivial bound yields
+$B_{\mathcal T}\le 11 d\delta$. This proves both estimates for $B_{\mathcal T}$.
+
+For the converse, keep only the root normalization. Rotate descendants
+successively to attain each edge minimum and denote the rotated phases
+by $U_j$. Define $\sigma=\operatorname{sgn}\Im U_1$ with either tie rule,
+$W=e^{i\sigma\theta}$, $b_j=\|U_j-W\|_2$ and $b_\Sigma=\sum_j b_j$.
+Writing $u=|\arg U_1|$ gives
+$|U_1-W|^2=(\Re U_1-c)^2/\sin^2((u+\theta)/2)$, so $b_1^2\le\kappa A_0$.
+Along each path from $1$ to $j$ the additional error in $L^2$ is at
+most the sum of $\sqrt{E_{kl}}$ on the path. Cauchy--Schwarz gives
+\[
+ b_\Sigma\le d\sqrt{\kappa A_0}+\sum_e n_e\sqrt{E_e}
+ \le d\sqrt{\kappa A_0}+\sqrt{\Lambda_{\mathcal T}\sum_e E_e}.
+\]
+Use $\delta\le C+\Re(\E\prod U_j-\prod\E U_j)$. Expand both products
+to first order around $W$ and $c$, respectively. For any two lists of
+factors in the closed disk, telescoping twice bounds the nonlinear
+remainder by the sum of the pairwise products of the absolute changes.
+The first remainder in expectation is at most $b_\Sigma^2/2$.
+Since $\E\Im U_1=0$, $|\E W-c|\le b_1$. Thus
+$|\E U_j-c|\le b_j+b_1$ and the second remainder is at most
+$(b_\Sigma+db_1)^2/2$. In the real linear contribution $\E W-c$ drops out
+because it is purely imaginary. What remains equals $C\sum_j b_j^2/2$
+because $W^{d-1}-c^{d-1}=-C\bar W$ by stationarity and
+$\Re\bar W(U_j-W)=-|U_j-W|^2/2$.
+This gives $\delta\le (C+1)b_\Sigma^2/2+(b_\Sigma+db_1)^2/2$ and hence the stated
+bound by $(x+y)^2\le2x^2+2y^2$. Finally
+$\Lambda_{\mathcal T}\le(d-1)\sum_j\dist_{\mathcal T}(1,j)\le(d-1)^2\operatorname{diam}{\mathcal T}$ and
+$\kappa\le(d+1)^2$ by $\theta>\pi/(d+1)$.
+
+For necessity perturb one vertex of degree $q_{\mathcal T}$ of the exact common
+sign law by multiplying by $e^{ih\varepsilon}$, where $\varepsilon$
+is an independent fair sign. For small $h>0$ the deficit is
+$C(1-\cos h)$ while incident edges contribute $2q_{\mathcal T}(1-\cos h)$.
+For independent uniform phases even a path has $B_{\mathcal T}\ge2(d-1)$ and
+$\delta=C$. For constant phases all equal to one, $B_{\mathcal T}=(1-c)^2$
+has order $d^{-4}$ while $\delta=C$.
+
+Even locally the two coefficients in the converse have the indicated
+orders. Put $U_j=e^{i\sigma(\theta+h t_j)}$ with a fair sign.
+At fixed $d$ and $t$ the scalar expansion is
+\[
+ 2\delta/h^2=
+ (-\cos(d\theta)-c^{d-2}s^2)(\textstyle\sum_jt_j)^2
+       +c^{d-2}\textstyle\sum_jt_j^2+o(1).
+\]
+Indeed, expand the product of the mean cosines and subtract the cosine
+of the sum. The linear part vanishes by stationarity.
+The first coefficient exceeds $1/\sqrt2-2/(3\sqrt3)>0$ since
+$d\theta>3\pi/4$ and $c^{d-2}s^2\le c(1-c^2)$.
+With all $t_j=1$ the edges cost zero and $A_0\sim s^2h^2$, which forces
+order $d^4$ for the root. Instead let $t_j$ sum $n_e$ along the path
+from $1$ to $j$. Then $t_1=0$, $A_0=0$, $\sum_j t_j=\Lambda_{\mathcal T}$ and
+$\sum_e E_e\sim h^2 \Lambda_{\mathcal T}$. This forces order $\Lambda_{\mathcal T}$ even for arbitrarily
+small deficits. In particular $\Lambda_{\mathcal T}=d-1$ for a star rooted at its
+center and $\Lambda_{\mathcal T}=d(d-1)(2d-1)/6$ for a path rooted at an end.
+\end{proof}
+
+This quantifies the phase-tree criterion in \cite[Theorem~4.5]{P01},
+with the same root and edge costs.
+
+
+For the phase law $\nu_t$ of any real vector of blocks, taking infima
+gives the corresponding two-sided comparison between $\inf_t B_{\mathcal T}(t)$
+and $C_d-D_d(P)$, using the global constants. In particular,
+$D_d(P)=C_d$ if and only if $\inf_t B_{\mathcal T}(t)=0$. At a specified
+frequency $t$, $g_P(t)=C_d$ if and only if $B_{\mathcal T}(t)=0$.
+The edge identity used above requires unit modulus.
+
+\section{Sharp joint asymptotics}\label{sec:joint}
+We now let the dimension increase as the deficit bound decreases.
+Write $L=L_d$, $L_0=2\pi/\sqrt d$ and define
+\[
+ A_{d,p}(u)=
+ \begin{cases}
+ u^p,&1\le p\le2,\\
+ (2\sqrt d)^{p-2}u^2,&2\le p<\infty .
+ \end{cases}
+\]
+The two costs are generated by different laws. Small displacements
+give the first, whereas a small mass displaced by almost the full
+diameter gives the second.
+
+In growing dimension, rare long displacements and mass imbalance can spend
+the same deficit budget. We must optimize both costs together rather than
+combine separately sharp estimates.
+
+\begin{theorem}[Growing dimension]\label{thm:joint-leading}
+Suppose $d\to\infty$ and $h\downarrow0$, with arbitrary relative rates.
+For each fixed $P<\infty$, uniformly in $1\le p\le P$,
+\begin{equation}\label{eq:joint-leading}
+ \Omega_{d,p}(h)^p\sim M_{d,p}(h):=
+ \max_{\substack{m,u\ge0\\\pi^2m^2/4+u^2/2\le h}}
+ \big\{ L_0^p m/2+A_{d,p}(u)\big\}.
+\end{equation}
+The same equivalent holds when the source is restricted to at most
+four atoms on the torus. In particular,
+\begin{equation}\label{eq:joint-W2}
+ \Omega_{d,2}(h)^2\sim
+ \begin{cases}
+ 4\pi\sqrt h/d,&d\sqrt h\le\pi,\\
+ 2h+2\pi^2/d^2,&d\sqrt h\ge\pi .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint-leading}]
+We first estimate how much of the deficit can be spent on windings.
+\subsection{The cost of windings}\label{sec:joint-budget}
+We use the normalization and rounding of Section~\ref{sec:dimension}.
+In particular, $T_0$ is the sum of principal arguments, with
+$\sigma=\operatorname{sgn}T_0$ chosen positive at zero,
+$y_i=\sigma t_i-\theta$ and $|T_0|=S_*+x+2\pi k$.
+For any law with $\delta\le h$ put
+\[
+ \eta=\E\sigma,\quad U=\E k,\quad
+ m_s=\E[\sigma(1+2k)],\quad m=|m_s|,\quad
+ q=\E(\sigma\sin x),\quad z_0=\E(1-\cos x).
+\]
+Our first claim, uniform over the laws, is
+\begin{equation}\label{eq:joint-budget}
+ \frac{B^2}{2}+\frac{\pi^2 m^2}{4}+\frac{2\pi^2U}{d}\le(1+o(1))h .
+\end{equation}
+The three budget terms come from the chord cost, the imbalance curvature and the integer winding contribution of the angular support inequality. The signed number $m_s$ accounts for a possible difference of order
+$dh$ between this quantity and the ordinary bias $\eta$.
+
+Indeed, \eqref{eq:joint-local} and $|y_i|\le\pi+\theta$ imply
+$\E\sum_i y_i^2=O(B^2)=O(h)$ by chord comparison.
+Expanding $\cos(\theta+y_i)$ gives
+\[
+ \sum_i|c-r_i|\le B^2/2+s\sqrt d\,B=O(h+\sqrt{h/d}).
+\]
+Hence $R_*-R=c^{d-1}\sum_i(c-r_i)+O(h^2+h/d)$ by telescoping twice.
+As $\E\sum_i|\sin y_i-y_i|=O(h)$ and $\sum_i y_i=|T_0|-S_*$,
+the equality in \eqref{eq:angle-support} yields
+\begin{equation}\label{eq:joint-expansion}
+ \delta+D=R_*-R+\Re v-\cos S_*=
+            \tfrac12 R_* B^2+\E G+O(h^2+h/d),
+ \qquad D=g-R+\Re v.
+\end{equation}
+The denominator in $D=(\Im v)^2/(g+R-\Re v)$ tends to $4$, because
+$C\to2$, $R\to1$ and $\Re v\to-1$. Thus $D=O(h)$ by
+\eqref{eq:joint-local}. Since $d\sin S_*\to\pi$ and $-\cos S_*\to1$,
+\eqref{eq:angle-support} now gives
+\[
+ z_0=O(h),\qquad \E x^2=O(h),\qquad U=O(dh).
+\]
+
+The means are real. Therefore
+\[
+ 0=\E\sum_i\sin t_i
+   =ds\eta+c(q+2\pi\E[\sigma k])+O(h).
+\]
+Here we used $\sin t_i=\sigma(s\cos y_i+c\sin y_i)$ and replaced
+$\sin y_i$ by $y_i$ and $x$ by $\sin x$ in expectation.
+Since $|q|\le\sqrt{2z_0}$ and $d\tan\theta=\pi+O(1/d)$, we get
+\[
+ |\eta|=O(\sqrt h+dh),\qquad
+ \pi m_s+q=O(h+\sqrt h/d).
+\]
+Also
+\[
+ \Im v=\sin S_*\,\E(\sigma\cos x)+\cos S_*\,q
+       =-q+O(h+\sqrt h/d).
+\]
+Consequently $D=q^2/4+o(h)$ and $m=O(\sqrt h)$. Substituting
+$\E G\ge (1-o(1))z_0+2\pi\sin S_*\,U$ and $z_0\ge q^2/2$
+in \eqref{eq:joint-expansion} leaves $q^2/4=\pi^2m^2/4+o(h)$
+after subtracting $D$. This proves \eqref{eq:joint-budget}.
+
+\subsection{Balancing with a common cost for windings and bias}
+Use the coupling of \eqref{eq:netcost}, with $e=|\eta|$,
+$\lambda=e/(1+e)$ and $D_1=\|Z-a_{\sigma'}\|$ after randomization.
+By \eqref{eq:uni-location-mass},
+$\E D_0^2\le(1+O(1/d))B^2$.
+Changing the assignment increases its squared cost by
+$4s\sigma\sum_i\Im Z_i$. The integral of
+$\sigma\sum_i\Im Z_i$ over either group is half its full integral
+because $\E\sum_i\Im Z_i=0$. Thus
+\[
+ \E D_1^2=\E D_0^2+2s\lambda\,\E\Big[\sigma\sum_i\Im Z_i\Big].
+\]
+Replacing $Z_i$ by $\widetilde Z_i$ here changes the expectation
+by $O(\sqrt h)$ because $\E|\sum_i\xi_i|^2=\E\|\xi\|^2=O(h)$.
+Since $\E\sum_i t_i^2=O(h+1/d)$, replacing $\sin t_i$ by $t_i$
+costs $O(h+1/d)$. We obtain
+\[
+ \E\Big[\sigma\sum_i\Im Z_i\Big]
+ =\E|T_0|+O(\sqrt h+1/d)=\pi(1+2U)+O(\sqrt h+1/d).
+\]
+Now $e\le m+2U$ implies $\lambda(1+2U)\le m+2U$. Hence
+\begin{equation}\label{eq:joint-balanced}
+ \E D_1^2\le (1+o(1))
+ \left[B^2+\frac{2\pi^2}{d}(m+2U)\right].
+\end{equation}
+If $dh$ stays bounded below by a positive constant, then
+$m/d=O(\sqrt h/d)=o(h)$ and \eqref{eq:joint-budget} gives
+$\E D_1^2\le(2+o(1))h$. For $p\le2$ use monotonicity of moments.
+For $p\ge2$ use $D_1\le2\sqrt d$. The resulting upper bound is at most
+$(1+o(1))M_{d,p}(h)$ by taking $(m,u)=(0,\sqrt{2h})$ in the maximum.
+
+It remains to consider $dh\to0$, since every sequence has a subsequence
+of one of these two types. Now $e,U=o(1)$ and $\sqrt h=o(L_d)$.
+Put $L=L_d$ and $M=M_{d,p}(h)$, so that
+$M\ge\max\{A_{d,p}(\sqrt{2h}),L_0^p\sqrt h/\pi\}$.
+For $v_0\ge0$,
+\[
+ (v_0+L)^p-v_0^p\le
+ \begin{cases}
+ L^p+pL^{p-1}v_0,&1\le p\le2,\\
+ L^p+C_P(L^{p-1}v_0+Lv_0^{p-1}),&2\le p\le P .
+ \end{cases}
+\]
+The first bound follows by integration and subadditivity of the
+power $p-1$ for $p>1$, and directly at $p=1$. The second follows by
+splitting at $v_0=L$ and applying the mean value theorem.
+Apply this with $v_0=D_0$ on redirected mass. The constant term
+contributes $eL^p/2$. The linear error costs at most
+$O_P(\lambda L^{p-1}\sqrt h)=o(eL^p)$ and, for $2\le p\le3$,
+the other error is $O_P(\lambda L h^{(p-1)/2})=o(eL^p)$.
+At $e=0$ these terms vanish. For $p\ge3$,
+$\lambda L\E D_0^{p-1}\le L(2\sqrt d)^{p-3}O(h)=O(M/d)$.
+It follows that
+\[
+ \E D_1^p\le(1+o(1))
+ \left[A_{d,p}(B)+L_0^p(m/2+U)\right]+o(M).
+\]
+Set $u^2=B^2+L_0^2 U$. When $p\ge2$,
+$A_{d,p}(B)+L_0^pU\le A_{d,p}(u)$.
+For $p\le2$, concavity of the power $p/2$ gives
+$B^p+L_0^pU\le(1+U)^{1-p/2}u^p$.
+By \eqref{eq:joint-budget}, the pair $(m,u)$ lies in the constraint
+ellipse after at most a factor $1-o(1)$ in both coordinates.
+This changes the objective by a relative $o(1)$ uniformly in $p\le P$,
+giving the desired upper bound.
+
+\subsection{Four atoms suffice for the leading term}
+Choose a maximizing $(m,u)$ in \eqref{eq:joint-leading}.
+For the biased pair in \eqref{eq:biased} the expansion
+\[
+ \delta(\nu_m)=b_dm^2+O(m^4),\qquad b_d=\pi^2/4+O(1/d)
+\]
+holds uniformly as $d\to\infty$. Indeed, each absolute coefficient
+of order $j$ in $(c+ims)^d$ is at most $\pi^j/j!$.
+The squared modulus in Lemma~\ref{lem:curvature} is even and its
+constant term tends to four. The expression for $b_d$ and the angle
+bounds in \eqref{eq:scalarinputs} give the second assertion.
+In both constructions below the added deficit is at most $u^2/2$.
+Thus scaling both $m,u$ by $1-C_0(h+1/d)$ for a sufficiently large
+absolute $C_0$ ensures admissibility, changing the objective by only a
+relative $o(1)$. We keep the same notation for the scaled parameters.
+
+For $1\le p\le2$, let $v_0=(1,-1,0,\ldots,0)/\sqrt2$ and let $\sigma$
+have mean $m$. Use an independent fair sign $\varepsilon$ and set
+\[
+ Z_j=\exp(i\sigma\theta+i\varepsilon u(v_0)_j).
+\]
+The product of phases is unchanged. The product of means acquires a
+factor $\cos^2(u/\sqrt2)$, so the extra loss is at most $u^2/2$.
+
+First let $dh\to0$. Then $u=o(L)$. The coupling with $\nu_0$ changing
+$m/2$ of the mass costs at most $u^p+(m/2)(L+u)^p=o(L^p)$ in $p$th power.
+For an optimal target, each source group must therefore have a target
+point within $o(L)$ of its center. The two points are distinct.
+The total mass $q_c$ sent across groups satisfies $m/2\le q_c=o(1)$,
+as each such crossing costs at least $(1-o(1))L^p$.
+In a group of mass $P_\sigma$ each point sends at least
+$P_\sigma/2-q_c$ to its own target. By convexity and the triangle
+inequality the sum of their two distances to that target in $p$th
+power is at least twice the $p$th power of half their separation.
+Thus the total cost is at least
+\[
+ (1-4q_c)\big(\sqrt2\sin(u/\sqrt2)\big)^p
+       +(1-o(1))L^p m/2=(1+o(1))M_{d,p}(h).
+\]
+This also holds for $u=0$ by omitting the within-group term.
+
+If $dh$ stays bounded below, $L_0^p\sqrt h/h^{p/2}
+=(2\pi)^p\sqrt h\,(dh)^{-p/2}=o(1)$ uniformly for $1\le p\le2$.
+Then $M_{d,p}(h)\sim(2h)^{p/2}$ and we can use $m=0$, $u=\sqrt{2h}$
+without scaling. In any coupling with $Q=e^{i\tau\theta}\omega$
+for a fair sign $\tau$ and $\omega\in\T^d$, write $D'=\E\|Z-Q\|$.
+Since $v_0\cdot\E Z=0$, $c|v_0\cdot\omega|\le D'$.
+On the other hand
+\[
+ D'\ge\E[\varepsilon\,\Im(v_0\cdot(Z-Q))]
+ \ge c\sqrt2\sin(u/\sqrt2)-s|v_0\cdot\omega|.
+\]
+The sign $\varepsilon$ may be retained by conditioning on the source
+and adjoining the target with its prescribed conditional law.
+It follows that $D'\ge (1-o(1))u$, sufficient by monotonicity of moments.
+
+For $2\le p\le P$ put
+\[
+ \gamma=\exp(2\pi i\lfloor d/2\rfloor/d),\qquad
+ q_b=u^2/(4d),\qquad \nu=(1-q_b)\nu_m+q_b(\gamma I)_\#\nu_m .
+\]
+Since $\gamma^d=1$, this rotation preserves the product. The change
+in the product of means is at most $dq_b|1-\gamma|\le u^2/2$.
+In an optimal coupling both target points are at distance $o(\sqrt d)$
+from $\mathbf1$. Indeed the independent coupling with $\nu_0$ costs at
+most $L^p+q_b(2\sqrt d)^p=o((2\sqrt d)^p)$, each target receives half
+the mass and the main pair is within $o(\sqrt d)$ of $\mathbf1$.
+Thus the rare pair contributes at least $(1-o(1))(2\sqrt d)^p q_b$.
+In addition, the heavier atom of the main pair has mass
+$(1+\ell)/2$ for $\ell=m-(1+m)q_b$. If $\ell>0$, the distance
+argument in Lemma~\ref{lem:orbitcost} bounds its contribution below by
+\[
+ \frac{L^p\ell}{2(1+\ell^{1/(p-1)})^{p-1}}
+ \ge (1-o(1))L^p\ell/2.
+\]
+Use zero if $\ell\le0$. The error from replacing $\ell_+$ by $m$
+is $O_P(L^p q_b)=o(M_{d,p}(h))$ since $q_b=O(h/d)=o(\sqrt h)$.
+Adding the two contributions proves the lower bound in
+\eqref{eq:joint-leading}.
+
+\subsection{Reading the transition}
+For $h>0$ and $1\le p\le2$, setting $x=\pi m/(2\sqrt h)$ in the maximum yields
+\[
+ M_{d,p}(h)=(2h)^{p/2}
+ \max_{0\le x\le1}\{(1-x^2)^{p/2}+\rho x\},
+ \qquad \rho=2^{p/2}\pi^{p-1}d^{-p/2}h^{-(p-1)/2}.
+\]
+At $p=1$, Cauchy--Schwarz gives the maximum $\sqrt{1+\rho^2}$
+at $x=\rho/\sqrt{1+\rho^2}$. Thus $M_{d,1}(h)=\sqrt{2h}\sqrt{1+2/d}$
+and $\Omega_{d,1}(h)\sim\sqrt{2h}$ in the joint limit.
+For $2\le p\le P$ let
+$\ell=(\pi/d)^{p-1}$. Maximizing
+$2h-\pi^2m^2/2+2\pi\ell m$ on $[0,2\sqrt h/\pi]$ gives
+\[
+ M_{d,p}(h)=(2\sqrt d)^{p-2}
+ \begin{cases}
+ 4\ell\sqrt h,&\sqrt h\le\ell,\\
+ 2h+2\ell^2,&\sqrt h\ge\ell .
+ \end{cases}
+\]
+This gives \eqref{eq:joint-W2}, completing the proof of
+Theorem~\ref{thm:joint-leading}.
+\end{proof}
+
+The two costs compete for a single budget. For $1\le p<2$ and $h>0$,
+the maximum strictly exceeds the value from either cost alone.
+Near $x=0$ the gain $\rho x$ dominates the loss $O(x^2)$.
+Near $x=1$ the gain $(1-x^2)^{p/2}$ dominates $\rho(1-x)$.
+For $p\ge2$ and $h>0$ the maximum always exceeds
+$2h(2\sqrt d)^{p-2}$, the displacement cost alone. The mass term
+alone attains the maximum exactly when $\sqrt h\le\ell$.
+For $\sqrt h>\ell$ the gain over the mass term alone is
+$2(2\sqrt d)^{p-2}(\sqrt h-\ell)^2$.
+
+For fixed $p>2$, \eqref{eq:joint-leading} and the two branches above give
+$\Omega_{d,p}(h)\to0$ precisely when $d^{p/2-1}h\to0$.
+
+\section{Sharp local constants and support size}\label{sec:local}
+In this section $d\ge3$ is fixed. Write
+\[
+ b=b_d,\quad L=L_d,\quad A=L/2,\quad \alpha=c^d/2,\quad
+ \chi=c^{d-1}s/6,\quad M_j=\frac{j-2}{\sqrt{j(j-1)}}\quad(j\ge2).
+\]
+Here $\alpha$ and $\chi$ are scalar coefficients distinct from the
+angles $\alpha_i$ and the localization constant $\chi_d$. Put
+\[
+ K=K_d=\sqrt{A^2/b+1/\alpha},\qquad z=\frac{A}{bK},\qquad
+ r=\frac1{\alpha K}.
+\]
+Thus $bz^2+\alpha r^2=1$ and $Az+r=K$. These identities express
+the maximization of $Au+v$ subject to $bu^2+\alpha v^2\le1$.
+
+We will use the same identity at fixed and growing dimension. For a
+mass parameter $u$, a direct distance $v$ and $t=\sqrt h$ it reads
+\begin{equation}\label{eq:ellipse}
+ 2t(Kt-Au-v)=K\big[t^2-bu^2-\alpha v^2+b(u-zt)^2+\alpha(v-rt)^2\big].
+\end{equation}
+Indeed $Kbz=A$ and $K\alpha r=1$. The first three terms in brackets
+measure the unspent part of the quadratic constraint. The last two
+measure how far the allocation is from the optimum. Taking expectations
+keeps the dispersion of a random distance $v$.
+
+\begin{theorem}[Fixed dimension]\label{thm:local-sharp}
+For each fixed $1<p<\infty$,
+\begin{equation}\label{eq:local-p}
+ \Omega_{d,p}(h)\sim L\,2^{-1/p}b^{-1/(2p)}h^{1/(2p)}
+ \qquad(h\downarrow0).
+\end{equation}
+For $N\ge4$ let $m_-=\min(d,\lfloor N/2\rfloor)$,
+$m_+=\min(d,\lceil N/2\rceil)$ and $J_d^{(N)}=(M_{m_-}+M_{m_+})/2$.
+For $N=\infty$ use $m_-=m_+=d$. Uniformly in these support bounds,
+\begin{equation}\label{eq:local-one}
+ \Omega_{d,1}^{(N)}(h)
+ =K\sqrt h+\left(\frac{\chi r^2 J_d^{(N)}}{2\alpha}
+                 -\frac{zr}2\right)h+O_d(h^{3/2}).
+\end{equation}
+Both formulas hold with sources restricted to the torus.
+In \eqref{eq:local-p} two points suffice. For each fixed integer $N\ge2$,
+\[
+ \Omega_{d,1}(h)-\Omega_{d,1}^{(N)}(h)=o(h)\quad(h\downarrow0)
+ \quad\Longleftrightarrow\quad N\ge2d.
+\]
+\end{theorem}
+
+For example, the coefficient of $h$ at $N=4$ is $-zr/2$, and each
+additional allowed support point increases it until $N=2d$. At $N=11$ and $d\ge6$ the
+moment factor is $(3/\sqrt{20}+4/\sqrt{30})/2$. We first identify the
+quantities that measure a departure from the maximizing law.
+\begin{proof}[Reduction of Theorem~\ref{thm:local-sharp} to a cubic moment]
+\renewcommand{\qedsymbol}{}
+\subsection{Two contact points and a centered displacement}
+Use the abbreviations
+\[
+ a=-\cos(d\theta),\quad k=c^{d-2}s^2,\quad D=(d-1)c^{d-1}s,
+ \quad b=\binom d2 k-D^2/(2C).
+\]
+Both $a$ and $a-k=C-c^{d-2}$ are positive.
+On $\D^d$ the function
+\[
+ F(w)=c^{d-1}\sum_j\Re w_j-\Re\prod_jw_j
+\]
+has maximum $F_*=dc^d+a$ exactly at $a_\pm$.
+To see this on $\T^d$, prescribe a product $e^{i\Phi}$,
+$|\Phi|\le\pi$. At a maximum of the sum of real parts, varying two
+arguments with fixed sum shows that all sines are equal. All cosines
+then have equal absolute value. A nonpositive cosine would give a sum
+at most $d-2$, whereas equal arguments give at least
+$d\cos(\pi/d)>d-2$ by strict concavity of cosine on $[0,\pi/2]$.
+Thus the arguments agree modulo $2\pi$, and the greatest sum is
+$d\cos(\Phi/d)$. It remains to maximize $dc^{d-1}\cos u-\cos(du)$
+on $[0,\pi/d]$. The ratio $\sin(du)/\sin u$ decreases strictly in
+the interior, by monotonicity of $v\cot v$ on $(0,\pi)$.
+The unique critical point is $\theta$ by \eqref{eq:scalarinputs}.
+For the polydisk, the conditional rounding in Section~\ref{sec:dimension}
+preserves the expectation of $F$. A maximizer with an interior coordinate
+would give, by independent rounding, two torus maximizers differing
+in only that coordinate. The identified pair precludes this.
+
+Put $t=\sqrt h>0$ and consider $\delta\le t^2$. Constants in the proof
+may depend on $d$ and, for \eqref{eq:local-p}, on $p$.
+Normalize the means and use \eqref{eq:signestimate} and
+\eqref{eq:triangleL2}. They give
+\[
+ \E\|Z-a_{\sigma_0}\|^2=O(t^2),\qquad
+ |\E\sigma_0|=O(t),\qquad \E\sum_j(1-|Z_j|)=O(t^2).
+\]
+Indeed $\E(1-|Z_j|^2)=(1-r_j^2)(1-\E|X_j|^2)$.
+Choose the sign $\sigma$ of the closer atom $a_\pm$, breaking ties
+in favor of $+1$. A change of sign requires original distance at
+least $L/2$, hence has probability $O(t^2)$. The bounds persist and
+$\sigma$ is a function of the source point.
+
+Write $Z_j=\rho_j e^{i(\sigma\theta+x_j)}$ with principal shifts
+$x_j\in[-\pi,\pi)$, setting $x_j=0$ when $Z_j=0$. Since
+$|e^{ix_j}-1|\le2|Z_j-e^{i\sigma\theta}|$, we have
+$\E\|x\|^2=O(t^2)$. Apply the further coordinate rotation by
+$-\E x$, keeping the assigned signs and subtracting the mean from
+$x$ without reducing the resulting shifts modulo $2\pi$. The deficit
+and the distance to the orbit are unchanged. In these coordinates
+\begin{equation}\label{eq:local-center}
+ \E x=0,\qquad \E\|x\|^2=O(t^2),\qquad
+ \eta=\E\sigma=O(t),\qquad \|x\|=O(1).
+\end{equation}
+
+\subsection{Controlling large deviations before expansion}
+Write $\ell(x)=\sum_jx_j$, $P_3(x)=\sum_j x_j^3$,
+$Q(x)=\alpha\|x\|^2+a\ell(x)^2/2$. Exponentials of vectors are
+coordinatewise. Taylor expansion at either contact gives
+\begin{equation}\label{eq:local-contact}
+ G_\sigma(x):=F_*-F(e^{i(\sigma\theta\mathbf1+x)})
+ =Q(x)-\sigma\chi(P_3(x)-\ell(x)^3)+O(\|x\|^4).
+\end{equation}
+The linear term vanishes by \eqref{eq:scalarinputs}. On
+$\|x\|\le\varepsilon$ and $\max_j(1-\rho_j)\le\varepsilon$, for a
+small fixed $\varepsilon>0$, set $Y=x\sqrt{G_\sigma(x)/Q(x)}$ for
+$x\ne0$. At zero and on the complementary event $\mathcal B$ put $Y=0$.
+On the good event the lengths of $x$ and $Y$ are comparable,
+$\|Y-x\|=O(\|x\|^2)$ and $Q(Y)=G_\sigma(x)$.
+
+The radial derivatives of $F$ equal $C$ at the contacts and are
+bounded below by a positive constant on this neighborhood. On
+$\mathcal B$, $F_*-F(Z)$ is bounded away from zero uniformly for small
+$t$. Otherwise a subsequence of bad observations would converge to
+a contact. The additional rotation tends to the identity, so before
+that rotation the nearest sign would eventually be unique and all
+principal shifts would tend to zero. This contradicts the choice of
+$\mathcal B$. Consequently, for a constant $c_0>0$,
+\[
+ H:=\E[F_*-F(Z)-Q(Y)]\ge
+ c_0\Big(\mathbb P(\mathcal B)+\E\sum_j(1-\rho_j)\Big).
+\]
+Also $H=O(t^2)$ by \eqref{eq:local-center}, the initial radial bound
+and boundedness of the first derivatives of $F$. Define $m=\E[\sigma Y]$
+and
+\begin{equation}\label{eq:local-error}
+ e^2=H+b(|\eta|-tz)^2+\alpha\E(\|Y\|-tr)^2
+    +\tfrac k2\|m\|^2+\tfrac{a-k}2\E\ell(Y)^2.
+\end{equation}
+Then $e=O(t)$. For $j=3,4$ boundedness of $Y$ gives
+$\E\|Y\|^j=O(t^j+e^2)$ by splitting off the constant length $tr$.
+The same estimates hold for $x$ by comparability and the bound on
+$\mathcal B$. In particular,
+\begin{equation}\label{eq:local-errors}
+\begin{aligned}
+ \E\|x-Y\|&=O(t^2),&
+ \E\|x-Y\|^2+\E\ell(x)^2&=O(t^4+e^2),\\
+ \big\|\|x\|-tr\big\|_{L^2}&=O(t^2+e),&
+ \E\big|\|x\|^2-r^2t^2\big|&=O(t^3+te).
+\end{aligned}
+\end{equation}
+The first two bounds use the quadratic comparison on the good event.
+The last follows from Cauchy--Schwarz on the difference of squares,
+so $\E[\sigma\|x\|^2]=O(t^3+te)$ as well.
+
+\subsection{The deficit and the leading coefficient}
+Set $\beta_j=\E Z_j-c=u_j+iv_j$. Using \eqref{eq:local-center} and
+\eqref{eq:local-errors}, with radial errors bounded by $O(e^2)$, gives
+\begin{align*}
+ u_j&=-s m_j+O(t^2),\\
+ v_j&=s\eta-\tfrac s2\E[\sigma x_j^2]+O(t^3+e^2)
+      =s\eta+O(t^2),\\
+ \sum_j(v_j-s\eta)&=O(t^3+te).
+\end{align*}
+The last cancellation is needed when multiplying the imaginary parts.
+Indeed,
+\[
+ c^{d-2}\sum_{i<j}\Re(\beta_i\beta_j)
+ =-\binom d2 k\eta^2+\tfrac k2\big(\ell(m)^2-\|m\|^2\big)
+       +O(t^4+t^2e).
+\]
+The term linear in the imaginary errors before multiplication by
+$c^{d-2}$ is $-(d-1)s\eta\sum_j(v_j-s\eta)$.
+Every real contribution of degree three contains a factor
+$u_j=O(e+t^2)$, and higher degrees contribute $O(t^4)$.
+
+The imaginary part of the joint moment equals
+$\eta\sin(d\theta)+O(t^4+e^2)$ by $\E\ell(x)=0$ and
+\eqref{eq:local-errors}. Pair terms in the imaginary part of the product
+of means are $O(te+t^3)$. Therefore $\Im\Delta=-D\eta+O(t^3+te)$.
+The exact identity
+\[
+ C+\Re\Delta=F_*-\E F(Z)-
+   \Re\sum_{|I|\ge2} c^{d-|I|}\prod_{j\in I}\beta_j
+\]
+gives $\Re\Delta=-C+O(t^2)$. Substituting into
+$\delta=C+\Re\Delta-(\Im\Delta)^2/(|\Delta|-\Re\Delta)$ gives
+\begin{equation}\label{eq:local-deficit}
+ \delta=H+b\eta^2+\E Q(Y)
+     +\tfrac k2(\|m\|^2-\ell(m)^2)+O(t^4+t^2e).
+\end{equation}
+Cauchy--Schwarz gives $\ell(m)^2\le\E\ell(Y)^2$.
+In particular $b\eta^2\le t^2+O(t^3)$. For $p>1$ the transportation
+cost of the initial assignment in $W_p$ is $O(t^{\min(1,2/p)})$
+by the second moment bound and bounded diameter, including the
+$O(t)$ centering rotation. This is $o(t^{1/p})$. Balancing the sign
+as in \eqref{eq:one-plan} yields the upper bound in \eqref{eq:local-p}.
+Lemma~\ref{lem:curvature} supplies biased pairs with $\delta=h$,
+$\eta\sim t/\sqrt b$ by local inversion in $\eta^2$.
+Lemma~\ref{lem:orbitcost} supplies the matching lower bound.
+For $p=1$, take expectations in \eqref{eq:ellipse} with
+$(u,v)=(|\eta|,\|Y\|)$. By \eqref{eq:local-deficit} and
+$\ell(m)^2\le\E\ell(Y)^2$, the bracket is at least
+$e^2-O(t^4+t^2e)$ in expectation. Hence
+\begin{equation}\label{eq:local-leading}
+ A|\eta|+\E\|Y\|\le Kt-\frac{K e^2}{2t}+O(t^3+te).
+\end{equation}
+
+\subsection{The additional cost of changing the sign}
+Let $\mathcal S=\{u\in\R^d:\|u\|=1,\ \ell(u)=0\}$. For $x\ne0$
+put $u=x/\|x\|$. Let $V$ be the normalized orthogonal projection of
+$\sigma u$ onto $\mathbf1^\perp$, with a fixed value in $\mathcal S$
+if $x$ or the projection vanishes. For $x\ne0$,
+$\|\sigma u-V\|\le2|\ell(u)|/\sqrt d$, including the latter case.
+By \eqref{eq:local-contact}, on the good event where $x\ne0$,
+\begin{align*}
+ \|x\|-\|Y\|
+ &=\|x\|^2\,\frac{\sigma\chi(P_3(u)-\ell(u)^3)}{2Q(u)}
+       +O(\|x\|^3)\\
+ &=\|x\|^2\,\frac{\chi P_3(V)}{2\alpha}
+       +O(\|x\||\ell(x)|+\|x\|^3).
+\end{align*}
+The quotient on the sphere is smooth since $Q(u)\ge\alpha$.
+By \eqref{eq:local-errors}, the expected error, including the bad
+event, is $O(t^3+te)$. Hence
+\[
+ \E\|x\|=\E\|Y\|+
+     \frac{\chi r^2}{2\alpha}t^2\E P_3(V)+O(t^3+te).
+\]
+Let $D_0=\|Z-a_\sigma\|$ and $D_*=\|Z-a_{-\sigma}\|$.
+The chord formula and expansion around the nonzero difference
+of the contacts give
+\begin{align*}
+ D_0&=\|x\|+O\Big(\|x\|^3+\sum_j(1-\rho_j)\Big),\\
+ D_*&=L+\frac{\sigma c}{\sqrt d}\ell(x)+
+ O\Big(\|x\|^2+\sum_j(1-\rho_j)\Big).
+\end{align*}
+These bounds extend to bounded $x$ by increasing the constants.
+Conditionally on the heavier sign the two mean distances are
+$tr+O(t^2+e)$ and $L+O(t^2+e)$, respectively. When redirecting mass
+$|\eta|/2$ as in \eqref{eq:netcost}, we pay only the difference
+between these costs. Since $|\eta|=tz+O(e)$,
+\[
+ W:=\dist_{W_1}(\nu,\calE_d)
+ \le\E\|x\|+A|\eta|-\tfrac12zr t^2+O(t^3+te).
+\]
+Consequently \eqref{eq:local-leading} and
+$C_0te\le Ke^2/(4t)+O(t^3)$ for each fixed $C_0$ imply
+\begin{equation}\label{eq:local-upper}
+ W\le Kt+\left(\frac{\chi r^2}{2\alpha}\E P_3(V)-\frac{zr}2\right)t^2
+       -\frac{Ke^2}{4t}+O(t^3).
+\end{equation}
+
+
+\subsection{A lower construction allowing every target rotation}
+Take centered laws $\mu_\pm$ on $\mathcal S$. For $q>0$ small,
+let $\mathbb P_q(\sigma=\pm1)=(1\pm qz)/2$ and let $V$ have
+conditional laws $\mu_\pm$. Suppose the support of $T=r\sigma V$
+is not contained in a line. Set
+\[
+ Z=e^{i(\sigma\theta\mathbf1+qT)},\qquad
+ M_0=\tfrac12\Big(\int P_3\,d\mu_++\int P_3\,d\mu_-\Big).
+\]
+The shift $x=qT$ satisfies $\E x=\E[\sigma x]=0$, $\ell(x)=0$ and
+$\|x\|=qr$. In particular $\E[\sigma\|x\|^2]=q^3zr^2$.
+The real parts $u_j$ in the above expansion are $O(q^2)$, while
+$\sum_j(v_j-s\eta)=O(q^3)$. The correction from the product of means
+and the modulus is therefore $b\eta^2+O(q^4)$.
+By \eqref{eq:local-contact} and $\eta=qz$ we obtain
+\begin{equation}\label{eq:local-trial}
+ \delta=q^2-\chi r^3M_0q^3+O(q^4).
+\end{equation}
+
+\paragraph{A common rotation estimate.}
+Here $d$ may also grow. Suppose $q=o(A)$, $\gamma=|\E\sigma|/2=O(Aq)$,
+$T\perp\one$, $\E T=0$, $\|T\|=r\asymp1$ a.s., and
+$\lambda_{\max}(\E TT^\top/r^2)\le1-\kappa$ for fixed $\kappa>0$.
+For the fixed laws above the gap follows by noncollinearity at $q=0$
+and continuity. For $Z=\exp(i\sigma\theta\one+iqT)$ and every
+optimal rotation $\omega$ we claim uniformly
+\[
+ W=qr+\gamma(2A-qr)+O(q^3),\qquad \|\omega-\one\|=O(q^2).
+\]
+For $w=\rho e$, $\rho\ge0$, $\|e\|=1$, put $X=\langle T/r,e\rangle$,
+$v=\E X^2$, $D=\|T-w\|$, $a=|r-\rho|$ and
+$S_0=\sqrt{r^2+\rho^2+2r\rho v}$. We use the sharp bound
+\begin{equation}\label{eq:rotation-gap}
+ \E D\ge\frac{va+S_0}{1+v}\ge r+\frac{(1-v)\rho^2}{2(r+\rho)}.
+\end{equation}
+Indeed, $B=D^2-a^2=2r\rho(1-X)$ satisfies $\E B=2r\rho$ and
+$\E(BD^2)=S_0^2\E B$. Twice by Cauchy--Schwarz,
+\[
+ (\E B)^2\le\E(D-a)\,\E[B(D+a)]\le\E(D-a)\,(S_0+a)\E B.
+\]
+Use $S_0^2-a^2=(1+v)\E B$ for $\rho>0$ ($\rho=0$ is immediate).
+The first bound is attained for $X\in\{1,-v\}$. For the second bound use
+$a\ge r-\rho$ and rationalize $S_0-r-v\rho$.
+
+At zero rotation Taylor expansion and $\ell(T)=0$ give direct cost
+$qr+O(q^3)$ and opposite cost $2A+O(q^2/A)$. Switching mass $\gamma$
+gives the upper bound as $\gamma q^2/A=O(q^3)$. Compactness gives an optimum.
+Since $c\ge1/2$, $\|\E Z-c\omega\|\le W$ and $\|\E Z-c\one\|=O(q)$,
+every optimal rotation is $\omega=e^{iqw}$ with $w$ bounded.
+Its direct cost is $q\E\|T-w\|+O(q^3)$. Each switch adds at least
+$2A-qr-2q\|w\|-O(q^2/A)>0$, by the triangle inequality.
+At least $\gamma$ mass must switch. Thus \eqref{eq:rotation-gap} gives
+\[
+ W\ge qr+\gamma(2A-qr)+c_0q\|w\|^2-2\gamma q\|w\|-O(q^3)
+\]
+for a constant $c_0>0$. Comparison gives $\|w\|=O(q)$ and both claims.
+Here $\gamma=qz/2$ gives $W=Kq-zrq^2/2+O(q^3)$.
+Setting $q=t+\chi r^3M_0t^2/2-C_0t^3$ for a sufficiently large $C_0$
+in \eqref{eq:local-trial} guarantees $\delta\le t^2$. Since $Kr=1/\alpha$,
+\begin{equation}\label{eq:local-lower}
+ W=Kt+\left(\frac{\chi r^2 M_0}{2\alpha}-\frac{zr}2\right)t^2+O(t^3).
+\end{equation}
+It remains to optimize the cubic moment in \eqref{eq:local-lower}
+and to control the small failure of centering in \eqref{eq:local-upper}.
+\end{proof}
+\subsection{The cubic moment with finitely many directions}
+A centered law on $m$ directions spans at most $m-1$ dimensions.
+This observation turns the support constraint into a rank constraint.
+For a unit vector $v$ of coordinate sum zero,
+$\sqrt{d}\,P_3(v)$ is its sample skewness with divisor $d$.
+The corresponding scalar bounds belong to the classical theory of
+standardized sample moments \cite{Dalen,Cox}. Here a law is centered
+in the ambient vector space. Its individual vectors can have nonzero
+coordinate sum, and the rank of the second moment may be much smaller
+than the ambient dimension.
+In the next theorem and its proof $r$ denotes rank and $C$ denotes
+the second moment matrix. We resume the notation of
+Theorem~\ref{thm:local-sharp} afterwards.
+\begin{theorem}\label{thm:rank}
+Let $V$ take values on the unit sphere of $\R^d$, with $\E V=0$.
+Put $C=\E VV^T$ and $r=\rank C$. Then
+\[
+ \left|\E P_3(V)\right|\le M_{r+1}.
+\]
+For $r=1$ the law is a fair antipodal pair. For $r\ge2$ equality with
+positive sign holds precisely for the uniform law on the vectors
+\begin{equation}\label{eq:vertices}
+ s_i=\sqrt{\frac{m}{m-1}}\left(e_i-\frac{\one_I}{m}\right),
+ \quad i\in I,\quad |I|=m=r+1,
+ \qquad \one_I=\sum_{i\in I}e_i .
+\end{equation}
+Equality with negative sign is obtained by reflection. In particular
+the bound is strict when $d=r\ge2$.
+\end{theorem}
+The proof is in Appendix~\ref{app:rank}. It uses only the geometry
+of centered laws on the sphere and is independent of the transport estimates.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:local-sharp}]
+The pointwise calculation in Appendix~\ref{app:rank} with all $d$
+coordinates gives $P_3\le M_d$ on $\mathcal S$, with equality exactly
+at the vertices $v_i:=s_i$ of \eqref{eq:vertices} for $I=[d]$.
+Their uniform law in both groups attains the unrestricted coefficient.
+For the finite case we also need the rank estimate itself.
+A centered law on at most $m\ge2$ points in $\mathcal S$ has rank
+at most $\min(m-1,d-1)$. The sharp maximum is therefore
+$M_{\min(m,d)}$ by Theorem~\ref{thm:rank}, attained by the simplex
+on that many coordinates,
+with zeros elsewhere. Since $M(x)=(x-2)/\sqrt{x(x-1)}$ is increasing
+and
+\[
+ M''(x)=-\frac{3(4x^2-5x+2)}{4[x(x-1)]^{5/2}}<0
+ \qquad(x\ge2),
+\]
+the mean of the two group maxima is optimized by a balanced split
+until saturation. Taking these two laws in \eqref{eq:local-lower}
+proves the desired lower bound. If both groups have two atoms, use
+two different diameters in $\mathbf1^\perp$, possible since $d\ge3$.
+This ensures that the support of $T$ is not contained in a line.
+There are only finitely many choices needed for fixed $d$.
+
+For the upper bound we allow a centering error. Let $m\ge2$ be an
+integer and suppose $V\in\mathcal S$ almost surely, with its law
+concentrated on at most $m$ points. We claim
+\begin{equation}\label{eq:centering-penalty}
+ \E P_3(V)\le M_{\min(m,d)}+3\|\E V\|.
+\end{equation}
+The useful extension of the cubic on the sphere is the homogeneous
+function $H(x)=P_3(x)/\|x\|^2$ for $x\ne0$, $H(0)=0$.
+With $u=x/\|x\|$ one has
+\[
+ \nabla H(x)=3(u_i^2)_i-2P_3(u)u,\qquad
+ \|\nabla H(x)\|^2=9\sum_i u_i^4-8P_3(u)^2\le9 .
+\]
+Thus $H$ is globally $3$-Lipschitz by continuity and splitting
+segments through the origin. Put $v=\E V$, $g=\|V-v\|$ and
+$B=\E g\le\sqrt{1-\|v\|^2}\le1$. If $B>0$, under the density
+$g/B$ the direction $(V-v)/g$ is centered and has at most $m$
+values in $\mathcal S$ (the zero set of $g$ has zero new mass).
+Hence $\E H(V-v)\le B M_{\min(m,d)}$, also true for $B=0$.
+Using $H(V)=P_3(V)$ proves \eqref{eq:centering-penalty}.
+For $j=\pm1$ write $w_j=(1+j\eta)/2$ and
+$\bar V_j=\E[V\mid\sigma=j]$. By \eqref{eq:local-center},
+$|\eta|\le1/2$ for small $t$. For finite $N\ge4$ we claim
+\[
+ \E P_3(V)\le J_d^{(N)}+|\eta|/2+
+        3\sum_{j=\pm1}w_j\|\bar V_j\|.
+\]
+Indeed, the fixed tie rules make $\sigma,V$ functions of the source
+point. Thus the numbers $n_j$ of directions in the two groups satisfy
+$n_{+1}+n_{-1}\le N$. If both are at least two, apply
+\eqref{eq:centering-penalty} conditionally. For $X_j=M_{\min(n_j,d)}$
+the balanced split bound and $0\le X_j\le1$ give
+\[
+ \sum_{j=\pm1} w_j X_j
+ =\tfrac12(X_{+1}+X_{-1})+\tfrac\eta2(X_{+1}-X_{-1})
+ \le J_d^{(N)}+|\eta|/2.
+\]
+If $n_j=1$, then $\|\bar V_j\|=1$ and $w_j\ge(1-|\eta|)/2$.
+Now $|\eta|/2+3w_j\ge3/2-|\eta|\ge1\ge\E P_3(V)$.
+
+Projection and \eqref{eq:local-errors} give
+$\|x-tr\sigma V\|_{L^2}=O(t^2+e)$.
+Since $\E x=0$ and $\E[\sigma x]=m+O(t^2)=O(e+t^2)$
+by \eqref{eq:local-error}, taking expectations with and without
+the factor $\sigma$ gives $\E V=O(t+e/t)$ and $\E[\sigma V]=O(t+e/t)$.
+Now $2w_j\bar V_j=\E V+j\E[\sigma V]$ and $w_j\ge1/4$, so
+$\bar V_j=O(t+e/t)$ for both signs.
+Thus $\E P_3(V)\le J_d^{(N)}+O(t+e/t)$.
+For $N=\infty$ the pointwise bound $M_d$ suffices.
+The resulting $O(te)$ term in \eqref{eq:local-upper} is absorbed by
+$Ke^2/(4t)$ at a cost $O(t^3)$. This proves \eqref{eq:local-one}
+with constants independent of $N$. Strict increase up to $2d$ proves
+the minimum support assertion of Theorem~\ref{thm:local-sharp} for
+$N\ge4$. For $N=2,3$ the modulus is bounded above by that for $N=4$,
+whose coefficient of $h$ is strictly smaller than the unrestricted
+coefficient because $d\ge3$. A one-point source has $\delta=C_d$ and is
+inadmissible for $h<C_d$.
+\end{proof}
+For fixed $d$, $\delta(\nu)\le h=t^2$ and $t\downarrow0$, let $U_d$ be
+uniform on the $v_i$ and put $\Gamma=t+(\Omega_{d,1}(h)-W)/t^2$.
+For $j=\pm1$,
+\[
+ \mathcal D_j:=W_2\bigl(\law(\sigma x/(tr)\mid\sigma=j),U_d\bigr)
+ =O_d(\Gamma^{1/4}).
+\]
+Indeed, \eqref{eq:local-one} with $N=\infty$ and \eqref{eq:local-upper} give
+$e^2/t^3+\E[M_d-P_3(V)]=O_d(\Gamma)$.
+Condition on $\sigma=j$, of probability at least $1/4$.
+Since $\Gamma\ge t$, the preceding bounds give
+$\|\sigma x/(tr)-V\|_{L^2}+\|\E V\|=O_d(\sqrt{t\Gamma})$.
+Choose $I$ maximizing $V_i$, breaking ties by index. For $a=V_I$
+and $a_0=\sqrt{1-1/d}$, Appendix~\ref{app:rank} gives
+$M_d-P_3(V)\ge(a_0-a)(1+1/(da_0a))\ge\|V-v_I\|^2/(2a_0)$.
+Thus $\E\|V-v_I\|^2=O_d(\Gamma)$. The masses $p_i=\mathbb P(I=i)$
+satisfy $p-\one/d=a_0\E v_I=O_d(\sqrt\Gamma)$.
+Since every edge has squared length $2d/(d-1)$, rebalancing costs
+$d\|p-\one/d\|_1/(d-1)=O_d(\sqrt\Gamma)$ in squared distance.
+The triangle inequality proves the claim for $\Gamma\le1$,
+and \eqref{eq:local-center} suffices otherwise.
+
+For any scale $\varepsilon(t)\to0$ with $\varepsilon(t)\ge t$, put
+$\lambda=B_d\sqrt{\varepsilon(t)}$ for a large fixed $B_d$.
+In both groups of \eqref{eq:local-lower} give $v_1$ mass $w=1/d+\lambda$.
+Split the rest equally and move the other vertices on $\mathcal S$ to
+height $-w/(1-w)$ along $v_1$, preserving their transverse directions.
+This keeps the mean zero. Stationarity gives $M_d-M_0=O_d(\lambda^2)$.
+The covariance norm tends to $1/(d-1)<1$, so \eqref{eq:rotation-gap}
+and Taylor bounds are uniform. Thus \eqref{eq:local-lower} gives
+$\Gamma=O_d(t+\lambda^2)$. The nearest signs persist and centering
+cancels the normalizing rotation, giving $\sigma x/(tr)=(q/t)V$.
+For $a=q/t\ge0$, $\|av_1-v_k\|^2\ge1$ if $k\ne1$ since $v_1\cdot v_k<0$.
+Moving the excess mass therefore gives
+$\lambda^2\le\mathcal D_j^4\lesssim_d\Gamma$.
+If $\mathcal D_j^4\le C'_d\Gamma$ with $C'_d$ depending only on $d$, take $B_d^2\ge2C'_d$. Then $\Gamma\ge2\varepsilon(t)$ and $\Gamma-t\ge\varepsilon(t)$. These $2d$ atoms give
+$\Omega_{d,1}(h)-W\asymp_d h\varepsilon(t)$ and
+$\mathcal D_j\asymp_d\varepsilon(t)^{1/4}$, yielding $h^{1/8}$ at $\varepsilon(t)=t$.
+\section{Resolving the second term as dimension grows}\label{sec:joint-second}
+As the targets coalesce, the error in \eqref{eq:local-one} need
+not be uniform. We return to Section~\ref{sec:joint-budget} before
+optimization and keep the dispersion in \eqref{eq:ellipse}.
+Write $W=\dist_{W_1}(\nu,\calE_d)$.
+\begin{theorem}\label{thm:joint-refined}
+Let $t=\sqrt h>0$, $d\to\infty$ and $t\sqrt d\to0$. Use the coefficients
+$K,z,r$ of Section~\ref{sec:local}, now indexed by $d$.
+Uniformly for $N\ge4$ including unrestricted support, both on
+the polydisk and on the torus,
+\begin{equation}\label{eq:joint-refined}
+ \Omega_{d,1}^{(N)}(h)
+ =K_dt-\tfrac12 z_d r_d t^2+O(t^3+t^2/d).
+\end{equation}
+Consequently
+\[
+ \frac{\sqrt d}{h}
+ \left(\Omega_{d,1}^{(N)}(h)-K_d\sqrt h\right)\longrightarrow-\frac2\pi.
+\]
+In particular, uniformly for $\tau$ on compact subsets of $(0,\infty)$,
+\[
+ \Omega_{d,1}^{(N)}(\tau/d^2)
+ =K_d\frac{\sqrt\tau}{d}-\frac{2\tau}{\pi d^{5/2}}+O(d^{-3}).
+\]
+\end{theorem}
+\begin{proof}
+We keep the error from rounding to unit phases throughout the quadratic estimate.
+\subsection{Centering the target before rounding back}
+For $\delta\le t^2$ use the rounding, sign and winding number of
+Section~\ref{sec:joint-budget}. Keep $q=\E[\sigma\sin x]$,
+$z_0=\E(1-\cos x)$, $U=\E k$, $\eta=\E\sigma$ and
+$B^2=\E\|\widetilde Z-a_\sigma\|^2$. By \eqref{eq:joint-local}
+and the estimates following \eqref{eq:joint-expansion},
+\begin{equation}\label{eq:initial}
+ B^2+z_0=O(t^2),\qquad U=O(dt^2)=o(1),\qquad |\eta|=O(t+U).
+\end{equation}
+Set $u=-cq/(ds)$ and retain the angular remainder
+\[
+ P=2z_0-q^2=\E[(\sigma\sin x-q)^2+(1-\cos x)^2].
+\]
+Since $|x-\sin x|\le(\pi/2)(1-\cos x)$,
+$\E(\sigma x-q)^2\lesssim P$ and $\E|x|^3\lesssim t^3+P$.
+Rotate both targets to
+$\widehat a_\pm=e^{iq/d}a_\pm$. Put
+\[
+ D_0=\|Z-\widehat a_\sigma\|,\quad Y=\|\widetilde Z-\widehat a_\sigma\|,
+ \quad V=\E\|\widetilde Z-Z\|^2,\quad F=\E(D_0-rt)^2+V .
+\]
+Then $F=O(t^2)$ by \eqref{eq:uni-location-mass} and $|q|=O(t)$.
+On $Y\le2rt$, $\sum y_i^2\lesssim Y^2+q^2/d=O(t^2)$ by chord
+comparison. Hence $|\sum y_i|=o(1)$, $k=0$ and $\sum y_i=x$.
+The sum of the coordinate errors after removing $e^{i\sigma\theta}$
+is $i(\sigma x-q)+O(t^2)$. On $Y>2rt$,
+$Y/2<Y-rt\le |D_0-rt|+\|\widetilde Z-Z\|$, so
+$\E[Y^2\mathbf1_{\{Y>2rt\}}]\le8F$. Thus for the diagonal projection $J$,
+\begin{equation}\label{eq:concentrate}
+ \E\|J\widetilde Z-\widehat a_\sigma\|^2\lesssim F+(P+t^4)/d,\qquad
+ \E\sum_i|y_i|^3\lesssim t^3+F ,
+\end{equation}
+using $|y_i|\le\pi+\theta$ and $q^2/d\lesssim Y^2$ on the complement.
+
+Given $Z$, put $T=\widehat a_\sigma$, $m=\E_Z T$, $p=\mathbb P_Z(\sigma=1)$.
+Put $x_\pm=\|Z-\widehat a_\pm\|-rt$. The triangle inequality gives
+$x_++x_-\ge2(A-rt)>0$ for large $d$. Since
+$px_+^2+(1-p)x_-^2-p(1-p)(x_++x_-)^2=(px_+-(1-p)x_-)^2\ge0$,
+$\E_Z(D_0-rt)^2\ge4p(1-p)(A-rt)^2=(1-rt/A)^2\E_Z\|T-m\|^2$.
+For $\xi=\widetilde Z-Z$, conditional independence gives $\E\|J\xi\|^2=V/d$,
+and centering gives $\E(Y^2-D_0^2)-V=2\Re\E\langle m-T,J\xi\rangle$.
+Thus $rt=o(A)$ yields
+\begin{equation}\label{eq:round}
+ \E D_0^2\le\E Y^2-V+O(\sqrt{FV/d})\le\E Y^2-V/2+O(F/d).
+\end{equation}
+
+\subsection{An exact coefficient in the quadratic budget}
+Write $a=-\cos S_*$, $v=\E\prod Z_i$, $R=\prod_i r_i$, $g=|R-v|$,
+$D=g-R+\Re v$ and
+$\Lambda=\sum_i\sin y_i-\sin x$. By $\sum_i y_i=x+2\pi k$ and
+\eqref{eq:concentrate}, $\E|\Lambda-2\pi k|\lesssim t^3+F+P$. Thus
+$H=\E[\sigma\sum_i\sin y_i]=q+\E(\sigma\Lambda)=q+O(U+t^3+F+P)$.
+The real means give
+$ds\eta+cH=O(st^2)$. Consequently
+\begin{equation}\label{eq:bias}
+ |\eta-u|\lesssim U+t^2/d+t^3+F+P.
+\end{equation}
+In particular $\Im v=\sin S_*(\eta+O(t^2))-a q
+=(\sin S_*+ads/c)u+O((U+t^2)/d)$. Since $2g-D=2C+O(t^2)$
+by Section~\ref{sec:joint-budget},
+\[
+ D=\frac{(\Im v)^2}{2g-D}
+ =\frac{(\sin S_*+ads/c)^2}{2C}u^2
+   +O(t^4+t^3/d+tU/d).
+\]
+Since $\E\sin x=q\eta+O(\sqrt P)$ and $U/d=O(t^2)$,
+$S'=\sum_i(c-r_i)=cB^2/2+s\E(\sin x+\Lambda)=O(t^2+\sqrt P/d)$.
+As $c,R^{1/d},c-S'/d\in[0,1]$ and $R\le(c-S'/d)^d$, Taylor gives $R_*-R\ge c^{d-1}S'-(S')^2/2$.
+Now $\Re v-\cos S_*=a z_0-\sin S_*\E\sin x$.
+Thus $\sin S_*=c^{d-1}s$ leaves the term $\sin S_*\E\Lambda$, giving
+\begin{equation}\label{eq:expanded}
+ \delta+D\ge\alpha B^2+a z_0+2\pi\sin S_*\,U
+             -O(t^4+(t^3+F+P)/d).
+\end{equation}
+Since $(-\cos)''\le1$, we have
+$\E Y^2-B^2\le q^2/d-2qH/d=-q^2/d+O((t^4+tU+tF+tP)/d)$.
+Since $\alpha>0$, this gives a lower bound on $\alpha B^2$ with the term $+\alpha q^2/d$. At $q=0$ the two squared costs coincide. Substitute this bound and $2z_0=P+q^2$ into \eqref{eq:expanded}. Since
+\[
+ \left(\frac\alpha d+\frac a2\right)\frac{d^2s^2}{c^2}
+ -\frac{(\sin S_*+ads/c)^2}{2C}=b
+\]
+by $C=c^d+a$ and \eqref{eq:biascurvature}, we use \eqref{eq:round}
+and absorb $O((P+tU)/d)$ into $aP/2+2\pi\sin S_*\,U$.
+For an absolute $c_0>0$ this gives
+\begin{equation}\label{eq:budget}
+ \alpha\E D_0^2+bu^2+c_0(V+P+U/d)\le t^2+O(t^4+t^3/d+F/d).
+\end{equation}
+\subsection{Changing the target of the excess mass}
+Put $E^2=F+P+U/d+(|u|-zt)^2$. Taking expectations in
+\eqref{eq:ellipse} with $(|u|,D_0)$ absorbs $O(F/d)$ into the retained
+squares and yields
+\begin{equation}\label{eq:before-square}
+ \E D_0+A|u|\le Kt-c_1 E^2/t+O(t^3+t^2/d).
+\end{equation}
+By the square-root tangent at $(2A)^2$,
+$\|Z-\widehat a_{-\sigma}\|\le2A+\|JZ-\widehat a_\sigma\|+D_0^2/(4A)$.
+On the heavier sign the conditional mean of $D_0$ is $rt+O(E)$,
+and that of the diagonal error is $O(E+t^2/\sqrt d)$ by
+\eqref{eq:concentrate} and $\E\|J\xi\|^2=V/d$. Hence \eqref{eq:netcost}
+for the rotated pair gives
+\begin{equation}\label{eq:exchange}
+ W\le\E D_0+|\eta|\big[A-rt/2+O(E+t^2\sqrt d)\big].
+\end{equation}
+The bracket is $O(d^{-1/2})$. Replacing $|\eta|$ by $|u|$
+costs $O(\sqrt d\,E^2+t^2/d+t^3)$ since $U\le dE^2$. Since $|u|=zt+O(E)$ and $z=O(d^{-1/2})$, the right side is at most
+\[
+ Kt-zrt^2/2-c_1E^2/t+O(t^3+t^2/d+tE+\sqrt d\,E^2).
+\]
+Since $t\sqrt d=o(1)$, completing the square leaves
+$W\le Kt-zrt^2/2-c_2 E^2/t+O(t^3+t^2/d)$ for some absolute $c_2>0$.
+\subsection{A matching four-point law}
+
+For $d\ge4$ take $u_+=(e_1-e_2)/\sqrt2$ and $u_-=(e_3-e_4)/\sqrt2$.
+For $q_0>0$ put $\eta_0=zq_0$, take $\sigma$ with probabilities
+$p_\pm=(1\pm\eta_0)/2$ and let $\varepsilon$ be an independent fair
+sign. Use the coordinatewise exponential
+\[
+ Z=\exp(i\sigma\theta\one+iq_0 T),\qquad T=r\varepsilon u_\sigma .
+\]
+These means need not be rotated. With
+$\mu=c+i\eta_0s$, $l=rq_0$ and $f=1-\cos(l/\sqrt2)$,
+\[
+ \E\prod_j Z_j=\cos S_*+i\eta_0\sin S_*,\qquad
+ \prod_j\E Z_j=\mu^d\prod_{\pm}(1-p_\pm e^{\pm i\theta} f/\mu)^2
+              =\mu^d(1-l^2/2+O(l^4)).
+\]
+The identity $\sum_\pm p_\pm e^{\pm i\theta}=\mu$ gives the last step.
+Expansion of the modulus yields
+$\delta=b\eta_0^2+\alpha l^2+O(q_0^4)=q_0^2+O(q_0^4)$.
+The constant is uniform since the coefficients in $\mu^d$ are
+bounded by $(ds)^j/j!$ and the modulus is expanded about $C>1$.
+Conjugation with interchange of the two axes and the fair choice of
+$\varepsilon$ exclude odd powers of $\eta_0$ and $l$.
+
+Here $\E T=0$, $T\perp\one$ and the orthogonal axes give
+$\lambda_{\max}(\E TT^\top/r^2)=\max(p_+,p_-)\le2/3$ eventually.
+As $q_0=o(A)$, $z=O(A)$ and $r\to\sqrt2$, Section~10.5 gives
+$W=Kq_0-zrq_0^2/2+O(q_0^3)$ uniformly.
+Taking $q_0=t-C_0t^3$ for a sufficiently large absolute $C_0$ makes
+$\delta\le h$ and proves \eqref{eq:joint-refined}.
+
+\subsection{Which corrections are visible?}
+By \eqref{eq:scalarinputs},
+$c^d=1-\pi^2/(2d)+O(d^{-2})$, $A^2=\pi^2/d+O(d^{-2})$ and
+$b=\pi^2/4+O(d^{-1})$. Hence
+\[
+ K_d=\sqrt2+\frac{\pi^2+4}{2\sqrt2\,d}+O(d^{-2}),\qquad
+ \frac{z_dr_d}{2}=\frac2{\pi\sqrt d}+O(d^{-3/2}).
+\]
+The scaled error is $O(\sqrt{dh}+1/\sqrt d)$. Taking $t=\sqrt\tau/d$
+gives the last assertion uniformly on compact sets.
+\end{proof}
+
+At $h=\tau/d^2$, replacing $K_d$ by $\sqrt2$ would change the
+leading term by order $d^{-2}$ and obscure the correction of order
+$d^{-5/2}$. Retaining the displayed $1/d$ term suffices. The estimate
+leaves the coefficient at order $d^{-3}$ unresolved.
+
+The term $t^2/d$ cannot be omitted uniformly in the support size.
+Take $0<t_d<d^{-2}$ making both errors in \eqref{eq:local-one}
+for $N=4,\infty$ at most $t_d^2/d^2$.
+Since $M_2=0$ and $d\chi r^2 M_d/(2\alpha)\to\pi/3$, we get
+\[
+ \frac d{t_d^2}\big(\Omega_{d,1}(t_d^2)-
+ \Omega_{d,1}^{(4)}(t_d^2)\big)\longrightarrow\pi/3 .
+\]
+\section*{Conclusion and scope}\addcontentsline{toc}{section}{Conclusion and scope}
+A common sign locates the two contacts. Balancing its probabilities
+changes the destination of precisely the excess mass. The saving on
+the original trip explains the negative correction in both expansions.
+At fixed dimension the competing cubic gain identifies the coordinate
+simplex and the sharp support threshold. In growing dimension the
+dispersion of the original distances and the winding cost control the
+error even as the contacts approach each other. All statements concern
+the specified metric and deficit regime. Control of a phase law at one
+frequency does not control the original Euclidean-block distribution.
+\appendix
+\numberwithin{equation}{section}
+\section{Proof of the cubic moment bound by rank}\label{app:rank}
+We use the notation of Theorem~\ref{thm:rank}. In particular
+$r=\rank C$ for $C=\E VV^T$, and $M_m=(m-2)/\sqrt{m(m-1)}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Reflection reduces the proof to $F=\E P_3(V)\ge0$. The range of $C$
+is the span of the support, since $x^TCx=\E(x\cdot V)^2$.
+The assertion in rank one follows by centering. We first give a common
+criterion for equality on a coordinate subspace and then prove the
+upper bound in the remaining ranks.
+
+\paragraph{The sphere of coordinate sum zero.}
+
+For $m\ge3$ the pointwise bound below and its equality cases are
+Okumura's inequality in the form given by Alencar and do Carmo
+\cite[Lemma~2.6 and Remark~2.7]{AlencarCarmo}. We give the short
+argument to identify the equality cases in our notation.
+Suppose the support lies in the space of vectors supported on $I$ and
+having coordinate sum zero, with $|I|=m$. For a unit vector $v$ there
+let $a=\max_{i\in I}v_i>0$. By Cauchy--Schwarz,
+$a\le\sqrt{(m-1)/m}$. Expanding a nonnegative sum gives
+\[
+ 0\le\sum_{i\in I}(a-v_i)(v_i+1/(ma))^2
+   = a-\frac1{ma}-P_3(v).
+\]
+The right-hand bound for $P_3$ increases strictly with $a$ and reaches
+$M_m$ only at a vertex in \eqref{eq:vertices}. The mean then fixes
+every weight at $1/m$. Conversely the uniform law on these vertices
+has the asserted rank, mean and cubic moment.
+\paragraph{Ranks at least five.}
+
+Fix the $r$-dimensional span and put $m=r+1\ge6$. The convex hull of
+$(v,P_3(v))$ over its unit sphere is compact. Its highest point over
+the origin lies on a supporting face of dimension at most $r$.
+If the hull itself has dimension at most $r$, use the whole hull.
+Carath\'eodory's theorem gives a maximizing law with at most $m$
+atoms. This reduction is used for the value only. We recover all
+maximizers afterwards.
+
+From each atom having a positive coordinate, select an index of a
+largest coordinate. Let $I$ be the union of the selected indices, with
+no added indices. We subtract the same linear function
+$L_I(v)=(3/m)\sum_{i\in I}v_i$ at every atom. Its expectation vanishes.
+The coefficient follows from tangency at a vertex. The two coordinate
+values there have product $-1/m$, so the stationarity equation
+$3x^2-\lambda x-a=0$ requires $a=3/m$.
+
+For a fixed atom put $w=\sum_{i\in I,\ v_i<0}v_i^2$ and
+$u=\max(0,\max_i v_i)$. At most $m-1$ of the coordinates in $I$
+are negative. Indeed, either one of them is a positive maximum or the
+atom selected no index and $|I|\le m-1$. Cauchy--Schwarz and the
+power mean inequality give
+\begin{align}
+ P_3(v)-L_I(v)&\le u(1-w-3/m)+G(w),\qquad u\le\sqrt{1-w},\label{eq:price}\\
+ G(w)&=\frac3m\sqrt{(m-1)w}-\frac{w^{3/2}}{\sqrt{m-1}}.\notag
+\end{align}
+Here the positive cubes sum to at most $u(1-w)$, and negative cubes
+outside $I$ only decrease the left-hand side.
+If $u=0$ or $1-w\le3/m$, the bound is at most
+$G((m-1)/m)=2(m-1)/m^{3/2}<M_m$. The maximum follows by differentiating
+in $\sqrt w$. At $m=6$ the squared comparison is $25/54<8/15$,
+and thereafter the two sides decrease and increase respectively.
+
+Otherwise replace $u$ on the right of \eqref{eq:price} by
+$y=\sqrt{1-w}$. On $\sqrt{3/m}<y<1$ the derivative of
+$y^3-3y/m+G(1-y^2)$ is
+\[
+ 3(y^2-1/m)\left(1-\frac{y}{\sqrt{(m-1)(1-y^2)}}\right).
+\]
+The unique maximum, including the endpoints, is $M_m$ at
+$y^2=(m-1)/m$. Equality requires $u=y$, $w=1/m$ and exactly $m-1$
+equal negative entries in $I$, using up the entire norm. Thus
+$|I|=m$ and the atom has the form \eqref{eq:vertices}.
+
+Averaging proves the bound for the maximizing law. If its value is
+$M_m$, centering forces all $m$ vertices, whose span is the entire
+original $r$-space. The preceding pointwise argument on that space
+now applies to every maximizing law, without a restriction on its support.
+\paragraph{The three small ranks.}
+
+The estimate for $G$ above ceases to suffice below $m=6$. We instead
+compress the coordinate multiplication operators to the span of the
+law. It is important to retain the error of this compression in rank four.
+
+Let $2\le r\le4$, let $P$ project orthogonally onto the range of $C$
+and put $Q=I-P$. Use the vectors $p_i=P_{ii}$, $h_i=C_{ii}$,
+$x=Pp$ and $y=Ph$. Write
+\[
+ E=C-P/r,\qquad \ell=\|E\|_F^2,\qquad
+ k=\|x\|^2,\qquad B=\|Qp\|^2.
+\]
+We use the Frobenius inner product. For a unit vector $v$ in the range of $P$, define the
+traceless matrices
+\[
+ M(v)=vv^T-C,\quad X(v)=P\diag(v)P-\frac{p\cdot v}{r}P,\quad
+ U_a(v)=va^T+av^T-\frac{2v\cdot a}{r}P,\quad a=Pa.
+\]
+Since $\|V\|=1$ and $\E V=0$, the expected inner products of $M(V)$
+with $X(V)$ and $U_a(V)$ equal $F$ and zero respectively. Moreover,
+$\E\|M(V)\|_F^2=1-1/r-\ell$. Thus for $Y=X(V)-U_{x/4}(V)$,
+\begin{equation}\label{eq:matrix}
+ F^2\le(1-1/r-\ell)\E\|Y\|_F^2 .
+\end{equation}
+To see the choice of $x/4$, expand the terms
+\begin{align*}
+ \E\|X(V)\|_F^2
+   &=h\cdot p-\E\|Q\diag(V)P\|_F^2-x^TCx/r,\\
+ \E\langle X(V),U_a(V)\rangle&=2a^T(y-Cx/r),\\
+ \E\|U_a(V)\|_F^2&=2\|a\|^2+2(1-2/r)a^TCa .
+\end{align*}
+The mixed term cancels $x\cdot y-x^TCx/r$, giving
+\begin{equation}\label{eq:balance}
+ \E\|Y\|_F^2=Qh\cdot Qp-\E\|Q\diag(V)P\|_F^2+
+ k/8+(1-2/r)x^TCx/8 .
+\end{equation}
+
+Set $q_i=Qe_i$, $\tau_i=q_i-Qp/r$ and
+$D=\frac12\sum_{i,j}p_ip_j\|q_i-q_j\|^2$.
+Since $\sum p_i=r$ and $\|q_i\|^2=1-p_i$,
+\begin{equation}\label{eq:disp}
+ \sum_i p_i\|\tau_i\|^2=D/r,\qquad
+ D=r^2-(r+1)\|p\|^2+k,\qquad B=(r^2-D-rk)/(r+1).
+\end{equation}
+For $b=Q(h-p/r)$ we have
+\[
+ |b\cdot Qp|\le\sqrt{\ell BD/r}.
+\]
+Indeed, $b=\sum_i(h_i-p_i/r)\tau_i$ by equality of the traces.
+For $p_i>0$ the vectors $u_i=Pe_i/\sqrt{p_i}$ satisfy
+$\sum p_i u_i u_i^T=P$, so
+\[
+ \sum_{p_i>0}\frac{(h_i-p_i/r)^2}{p_i}
+ =\sum_{p_i>0}p_i(u_i^TEu_i)^2
+ \le\sum_{p_i>0}p_i u_i^TE^2u_i=\ell.
+\]
+Terms with $p_i=0$ have $h_i=0$ as well.
+
+Applying $Q\diag(V)P$ to $V$ and taking the squared norm of the
+expectation gives the lower bound $\|Qh\|^2$ for the matrix term in
+\eqref{eq:balance}. Substitute $Qh=Qp/r+b$ and use
+\eqref{eq:disp}, dropping $-\|b\|^2$. The result is
+\begin{align}
+ \E\|Y\|_F^2\le {}&
+ \frac{r-1}{r+1}-\frac{r-1}{r^2(r+1)}D
+ +\frac{r-2}{r}\sqrt{\frac{r\ell D}{r+1}}\notag\\
+ &+\left(\frac18-\frac{r-1}{r(r+1)}\right)k
+ +\frac{r-2}{8r}x^TCx .\label{eq:r23}
+\end{align}
+For $r=2$ this is $1/3-D/12-k/24$. For $r=3$ the last two terms
+sum to $(x^TCx-k)/24\le0$ since $\tr C=1$, and
+$-D/18+\sqrt{\ell D/12}\le3\ell/8$. Consequently
+\[
+ F^2\le
+ \begin{cases}
+ (1/2-\ell)/3,&r=2,\\
+ (2/3-\ell)(1/2+3\ell/8)=1/3-\ell/4-3\ell^2/8,&r=3 .
+ \end{cases}
+\]
+Equality in the desired bound forces $\ell=0$ and $D=k=0$ in both
+cases, by returning to \eqref{eq:r23} and using $C=P/r$.
+\paragraph{Retaining the compression error in rank four.}
+
+Now $r=4$. For each $j$ define
+$A_j=P\diag((\tau_i)_j)_{i=1}^dP$, where the diagonal entries are
+indexed by $i$. Then $\tr A_j=0$ since $\sum p_i\tau_i=0$, and
+\[
+ W=\sum_j\|A_j\|_F^2\le\sum_i p_i\|\tau_i\|^2=D/4,\qquad
+ b_j=\tr(EA_j),\qquad |b\cdot Qp|\le\sqrt{\ell BW}.
+\]
+The first bound drops the left projection. The transposed $j$th row
+of $Q\diag(V)P$ equals $(Qp)_j V/4+A_jV$. Squaring and taking
+expectations gives the exact identity
+\[
+ \E\|Q\diag(V)P\|_F^2=B/16+b\cdot Qp/2+\sum_j\tr(CA_j^2).
+\]
+Substitution into \eqref{eq:balance} now yields
+\begin{equation}\label{eq:r4}
+ \E\|Y\|_F^2=3B/16+b\cdot Qp/2-\sum_j\tr(CA_j^2)+k/8+x^TCx/16.
+\end{equation}
+
+Every traceless symmetric $A=PAP$ satisfies
+$\|A^2-\tr(A^2)P/4\|_F\le\|A\|_F^2/\sqrt3$. Indeed its four
+eigenvalues can be written as $(\pm u\pm v\pm w)/2$ with product of
+the signs positive. Their squares sum to $S=u^2+v^2+w^2$, and their
+fourth powers sum to $(3S^2-2(u^4+v^4+w^4))/4\le7S^2/12$.
+Subtract $S^2/4$ to get the claim. It follows that
+\[
+ \tr(CA_j^2)\ge\mu\|A_j\|_F^2,\qquad
+ \mu=\max(0,1/4-\sqrt{\ell/3}),\qquad
+ x^TCx\le(1/4+\sqrt{3\ell/4})k .
+\]
+The last bound uses the traceless part of $xx^T$.
+Since $B=(16-D-4k)/5$ and $D\ge4W$, \eqref{eq:r4} implies
+\[
+ \E\|Y\|_F^2\le3/5-uW+\tfrac12\sqrt{\ell BW}+v k,\quad
+ u=3/20+\mu,\qquad v=-3/320+\sqrt{3\ell/4}/16.
+\]
+We have $B\le4(4-k-W)/5$ and $0\le W\le4-k$.
+Putting $s=W/(4-k)$ when $k<4$ gives
+\[
+ -uW+\tfrac12\sqrt{\ell BW}
+ \le(4-k)\left(-us+\sqrt{\ell s(1-s)/5}\right)
+ \le(4-k)\frac{\sqrt{u^2+\ell/5}-u}{2}.
+\]
+The last step uses the unit vector $(1-2s,2\sqrt{s(1-s)})$.
+When $k=4$ the two terms on the left vanish.
+
+For $\ell>0$ let $L=3/4-\ell>0$, using $\tr C^2<1$.
+To finish it suffices to check
+\begin{equation}\label{eq:rank-scalar}
+ 4v<3\ell/(5L),\qquad
+ 2(\sqrt{u^2+\ell/5}-u)<3\ell/(5L).
+\end{equation}
+First, $4v<4\ell/5$ by the negative discriminant of the difference
+as a quadratic in $\sqrt\ell$. The second comparison, after squaring,
+is $u>L/3-3\ell/(20L)$. Put $z=\sqrt{\ell/3}\in(0,1/2)$.
+As $u\ge2/5-z$, it suffices that
+\[
+ 3/20-z+z^2+\frac{3z^2}{5(1-4z^2)}>0.
+\]
+Indeed $(1-4z^2)^{-1}\ge1+4z^2$, so the left side is at least
+\[
+ \frac3{20}-z+\frac85z^2+\frac{12}5z^4
+ =\frac{12}5\left(z^2-\frac1{12}\right)^2
+    +2\left(z-\frac14\right)^2+\frac1{120}.
+\]
+Taking the two bounds in \eqref{eq:rank-scalar} with weights $k/4$
+and $1-k/4$ gives $F^2<L(3/5+3\ell/(5L))=9/20$.
+For $\ell=0$ equation \eqref{eq:r4} gives
+$\E\|Y\|_F^2=3/5-3D/80-W/4-3k/320$.
+Again equality requires $D=k=0$.
+
+In all three small ranks $D=0$ makes $q_i$ identical at positive
+$p_i$. Thus all positive $p_i$ coincide. By \eqref{eq:disp} their
+sum is $r$ and their sum of squares is $r^2/(r+1)$, so there are
+exactly $r+1$ active indices. The range of $P$ contains their coordinate
+differences and hence equals the space of coordinate sum zero on
+these indices. The pointwise argument at the start of the proof now
+applies. This proves Theorem~\ref{thm:rank}.
+\end{proof}
+
+\clearpage\begin{thebibliography}{99}
+\bibitem{P01}
+A. Martinevski, \emph{A sharp universal profile for multivariate
+characteristic-function factorization}, companion preprint,
+version~4, 26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25673753}{doi:10.5281/zenodo.25673753}.
+\bibitem{P53} A. Martinevski, \emph{Boundary geometry and inverse recovery for product moments with prescribed means}, companion preprint, version~1, 26 December 2026. \href{https://doi.org/10.5281/zenodo.25673778}{doi:10.5281/zenodo.25673778}.
+\bibitem{Aldaz}
+J. M. Aldaz, \emph{A stability version of H\"older's inequality},
+J. Math. Anal. Appl. \textbf{343} (2008), no.~2, 842--852.
+\href{https://doi.org/10.1016/j.jmaa.2008.01.104}{doi:10.1016/j.jmaa.2008.01.104}.
+
+\bibitem{CarlenFrankLieb}
+E.~A.~Carlen, R.~L.~Frank and E.~H.~Lieb,
+\emph{Stability estimates for the lowest eigenvalue of a Schr\"odinger
+operator}, Geom. Funct. Anal. \textbf{24} (2014), 63--84.
+\href{https://doi.org/10.1007/s00039-014-0253-z}{doi:10.1007/s00039-014-0253-z}.
+
+\bibitem{LengLu2026}
+G.~Leng and Y.~Lu, \emph{An optimal stability theorem for H\"older's
+inequality}, arXiv:2605.31179 (2026).
+\href{https://arxiv.org/abs/2605.31179}{arXiv:2605.31179}.
+
+\bibitem{Carlen}
+E. A. Carlen, \emph{Duality and stability for functional inequalities},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{26} (2017), no.~2, 319--350.
+\href{https://doi.org/10.5802/afst.1535}{doi:10.5802/afst.1535}.
+
+\bibitem{Villani}
+C. Villani, \emph{Optimal Transport: Old and New},
+Grundlehren der mathematischen Wissenschaften, vol.~338,
+Springer, Berlin, 2009.
+\href{https://doi.org/10.1007/978-3-540-71050-9}{doi:10.1007/978-3-540-71050-9}.
+\bibitem{Dalen} J. Dal\'en, Algebraic bounds on standardized sample moments,
+\emph{Statistics \& Probability Letters} \textbf{5} (1987), 329--331.
+\href{https://doi.org/10.1016/0167-7152(87)90005-8}{doi:10.1016/0167-7152(87)90005-8}.
+\bibitem{Cox} N.~J. Cox, Speaking Stata: The limits of sample skewness and
+kurtosis, \emph{The Stata Journal} \textbf{10} (2010), no.~3, 482--495.
+\href{https://doi.org/10.1177/1536867X1001000311}{doi:10.1177/1536867X1001000311}.
+\bibitem{AlencarCarmo}
+H.~Alencar and M.~do Carmo,
+Hypersurfaces with constant mean curvature in spheres,
+\emph{Proc. Amer. Math. Soc.} \textbf{120} (1994), 1223--1229.
+\href{https://doi.org/10.1090/S0002-9939-1994-1172943-2}{doi:10.1090/S0002-9939-1994-1172943-2}.
+\end{thebibliography}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize
+\textbf{AI assistance disclosure.} AI-based tools were used for mathematical derivations, critical review,
+language editing, symbolic and numerical cross-checks, and document
+organization. The author is responsible for the statements, proofs,
+attributions and conclusions. All arguments presented here are analytic.
+\end{minipage}\par
+
+\end{document}

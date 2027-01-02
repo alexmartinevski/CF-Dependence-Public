@@ -17,8 +17,8 @@ from urllib.parse import urlsplit
 DOI = re.compile(r"10\.5281/zenodo\.([1-9][0-9]*)\Z")
 CODE = re.compile(r"P[0-9]{2}\Z")
 MD5 = re.compile(r"[0-9a-f]{32}\Z")
-PDF = re.compile(r"P[0-9]{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]*)?\.pdf\Z")
-FILE = re.compile(r"P[0-9]{2}(?:_[A-Za-z0-9][A-Za-z0-9._-]*)?\.(?:pdf|zip)\Z")
+PDF = re.compile(r"P[0-9]{2}(?:v[1-9][0-9]*|_[A-Za-z0-9][A-Za-z0-9._-]*)?\.pdf\Z")
+FILE = re.compile(r"P[0-9]{2}(?:v[1-9][0-9]*\.pdf|(?:_[A-Za-z0-9][A-Za-z0-9._-]*)?\.(?:pdf|zip))\Z")
 AREA = {"extremal", "transport", "algebra", "harmonic", "statistics"}
 MAX_PDF = 64 * 1024 * 1024
 BATCH = 6
@@ -100,7 +100,7 @@ def checked_pdf(pdf, code):
     require(isinstance(pdf, dict), code + ": PDF metadata missing")
     name = pdf.get("filename")
     require(isinstance(name, str) and PDF.fullmatch(name) and
-            (name == code + ".pdf" or name.startswith(code + "_")),
+            name.startswith(code),
             code + ": invalid PDF basename")
     require(isinstance(pdf.get("md5"), str) and MD5.fullmatch(pdf["md5"]),
             code + ": PDF MD5 required")
@@ -122,7 +122,7 @@ def checked_release_files(files, pdf, code):
         require(role in {"main", "supplement", "reproducibility"},
                 code + ": unknown publication file role")
         require(isinstance(name, str) and FILE.fullmatch(name) and
-                (name.startswith(code + "_") or name == code + ".pdf"),
+                (name.startswith(code + "_") or (role == "main" and name.startswith(code) and PDF.fullmatch(name))),
                 code + ": unsafe or cross-paper filename")
         require(name not in seen, code + ": duplicate release file")
         seen.add(name)
@@ -265,6 +265,10 @@ def project(publications):
             all_versions.add(version["version_doi"])
             if "pdf" in version:
                 checked_pdf(version["pdf"], code)
+                name = version["pdf"]["filename"]
+                if name.startswith(code + "v"):
+                    require(name == f"{code}v{i+1}.pdf",
+                            code + ": PDF version differs from release index")
             if "files" in version:
                 checked_release_files(version["files"], version.get("pdf"), code)
         require(dates == sorted(dates),

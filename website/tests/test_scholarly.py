@@ -283,6 +283,27 @@ class ScholarlyIndexingTests(unittest.TestCase):
         self.assertIn(self.metadata["P52"]["version_doi"],p52)
         self.assertNotIn("P04_Supplementary_Material.zip",p52)
 
+    def test_compact_versioned_pdf_mirror_and_changes(self):
+        for code in ("P01","P53","P13"):
+            paper=next(p for p in self.papers if p["code"]==code)
+            source=self.metadata[code]
+            text=(self.dest/"publications"/code/"index.html").read_text(encoding="utf-8")
+            for item in paper["changes"]:
+                self.assertIn(scholar.localized(item["summary"]["en"],item["summary"]["ru"]),text)
+            with tempfile.TemporaryDirectory() as temp:
+                root=Path(temp)
+                name=source["pdf_filename"]
+                local=root/"papers"/code/name
+                local.parent.mkdir(parents=True)
+                payload=b"%PDF-"+b"offline"*200
+                check=dict(source,pdf_size=len(payload),pdf_md5=hashlib.md5(payload).hexdigest())
+                for bad in (payload[:-1],b"X"+payload[1:],payload[:-1]+b"X"):
+                    local.write_bytes(bad)
+                    self.assertFalse(scholar.mirror_pdf(paper,check,root,root/"site",False))
+                local.write_bytes(payload)
+                self.assertTrue(scholar.mirror_pdf(paper,check,root,root/"site",False))
+                self.assertEqual((root/"site"/name).read_bytes(),payload)
+
     def test_p01_citation_history_and_distinct_public_sources(self):
         source=self.metadata["P01"]
         paper=next(p for p in self.papers if p["code"]=="P01")
@@ -304,15 +325,15 @@ class ScholarlyIndexingTests(unittest.TestCase):
             page=(self.dest/"publications"/code/"index.html").read_text(encoding="utf-8")
             created=record.get("record_created_on")
             shown=bool(created and created!=record["publication_date"])
-            self.assertEqual("Zenodo record created" in page,shown,code)
+            self.assertEqual("Zenodo record created" in page.split("<section",1)[0],shown,code)
             if shown:
                 self.assertIn(f'datetime="{created}"',page)
 
     def test_source_data_rejects_nonpublic_or_swapped_identities(self):
-        for code in ("P01","P04","P14","P20","P52"):
+        for code in ("P01","P04","P13","P14","P20","P52","P53"):
             source=self.metadata[code]
             self.assertEqual(source["version_doi"].split(".")[-1],str(source["record_id"]))
-            self.assertRegex(source["pdf_filename"],"^"+code+r"(?:_[A-Za-z0-9._-]+)?\.pdf$")
+            self.assertRegex(source["pdf_filename"],"^"+code+r"(?:v[1-9][0-9]*|_[A-Za-z0-9][A-Za-z0-9._-]{0,150})?\.pdf$")
             self.assertRegex(source["pdf_md5"],r"^[0-9a-f]{32}$")
             self.assertLessEqual(source["pdf_size"],scholar.MAX_PDF)
         self.assertEqual(len({p["version_doi"] for p in self.metadata.values()}),len(self.papers))

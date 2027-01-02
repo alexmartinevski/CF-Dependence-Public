@@ -1,7 +1,7 @@
 {
   "schema": "cf-publications/v3",
   "source_repo": "alexmartinevski/CF-Dependence-Public",
-  "curated_on": "2026-12-28",
+  "curated_on": "2027-01-02",
   "editorial_policy": {
     "source": "Claims summarized from published manuscript snapshots, not independently re-proved",
     "latest_reconciliation": "Keep source DOI fixed until highlights are checked against a newer public version",
@@ -20,34 +20,30 @@
           "Extremal probability"
         ],
         "keywords": [
-          "Characteristic-function factorization",
-          "Sharp universal dependence bound",
-          "Extremal probability",
-          "Prescribed mean moduli",
-          "Equality cases",
-          "Chebyshev polynomials",
-          "Continuous dimension profile",
-          "Strict concavity",
-          "Exact real fixed-mean range",
-          "Four-term asymptotics",
-          "Gamma distributions",
-          "Fourier dependence"
+          "Characteristic functions",
+          "Mutual independence",
+          "Uniform distance",
+          "Extremal dependence",
+          "Prescribed means",
+          "Sharp inequalities",
+          "Phase synchronization",
+          "Spanning trees",
+          "Gaussian smoothing",
+          "Weak convergence"
         ],
         "catalogue_title": "A Sharp Universal Profile for Multivariate Characteristic-Function Factorization",
         "title_ru": "Точный универсальный профиль факторизации многомерных характеристических функций",
         "keywords_ru": [
-          "Факторизация характеристических функций",
-          "Точная универсальная граница зависимости",
-          "Экстремальные задачи теории вероятностей",
-          "Заданные модули средних",
-          "Случаи равенства",
-          "Многочлены Чебышёва",
-          "Непрерывный профиль размерности",
-          "Строгая вогнутость",
-          "Точная область при фиксированных вещественных средних",
-          "Четырёхчленная асимптотика",
-          "Гамма-распределения",
-          "Фурье-зависимость"
+          "Характеристические функции",
+          "Независимость в совокупности",
+          "Равномерное расстояние",
+          "Экстремальная зависимость",
+          "Заданные средние",
+          "Точные неравенства",
+          "Синхронизация фаз",
+          "Остовные деревья",
+          "Гауссовское сглаживание",
+          "Слабая сходимость"
         ],
         "topics_ru": [
           "Характеристические функции",
@@ -57,38 +53,38 @@
       },
       "science": {
         "summary": {
-          "en": "Exact dependence profiles for prescribed mean moduli, all complex extremizers and sharp constants C_d increasing to 2.",
-          "ru": "Точный профиль зависимости при заданных модулях средних, все комплексные экстремали и константы C_d, возрастающие к 2."
+          "en": "A sharp bound on characteristic-function factorization error and a spanning-tree test for equality in three or more blocks.",
+          "ru": "Точная граница дефекта факторизации характеристических функций и критерий равенства по остовному дереву для d ≥ 3."
         },
-        "abstract_html": "<p>We determine the sharp factorization defect for complex random variables in the closed unit disk when the moduli of their means are prescribed. For <em>r</em><sub>j</sub> = |E <em>Z</em><sub>j</sub>|, put <em>R</em> = ∏<sub>j</sub> <em>r</em><sub>j</sub> and <em>S</em> = ∑<sub>j</sub> arccos(<em>r</em><sub>j</sub>). The exact supremum of |E∏<sub>j</sub><em>Z</em><sub>j</sub> − ∏<sub>j</sub>E<em>Z</em><sub>j</sub>| is <strong><em>R</em> − cos(min{<em>S</em>, π})</strong>. The proof is constructive, and equality laws are characterized in the complex setting.</p>\n<p>Optimizing over the mean moduli gives the universal sharp constant <strong><em>C</em><sub>d</sub> = max<sub>0 ≤ θ ≤ π/d</sub> (cos<sup>d</sup> θ − cos(dθ))</strong>, equal to the uniform norm of the Chebyshev difference <em>T</em><sub>d</sub>(x) − x<sup>d</sup> on [−1,1]. In particular, <em>C</em><sub>3</sub> = 2/√3 and <em>C</em><sub>4</sub> = 9/7; the constants increase strictly to 2 and form a strictly concave sequence. The continuous extension <em>C</em>(p) has a unique analytic maximizing branch and exactly one inflection point for p &gt; 2, located in (2,3).</p>\n<p>Further results include exact bounds for real-valued variables with prescribed coordinate means, a comparison of real and complex extrema, finite-dimensional approximation, refined endpoint and four-term asymptotics, a Gamma-distribution interpretation of the continuous parameter, and arithmetic results for rational parameters. The relation to earlier characteristic-function dependence research is discussed explicitly; the contribution is the sharp extremal profile and its analytic structure, not the introduction of a previously unknown dependence statistic.</p>\n<p><strong>Files.</strong> <code>P01.pdf</code> is the complete research article with its proofs and bibliography. <code>P01_Source_and_Reproducibility.zip</code> contains the complete LaTeX source and instructions to reproduce the PDF. No external computational certificate is required for the analytical theorems.</p>",
+        "abstract_html": "<p>How far can a joint characteristic function be from the product of its marginals, uniformly over frequencies? For a given law this supremum D<sub>d</sub>(P) detects failure of mutual independence without moment assumptions. We study its behaviour under changes of blocks, weak convergence and independent noise. We determine its sharp upper bound by solving the pointwise problem with prescribed marginal moduli.</p>\n<p>For d ≥ 3 we show that the pairwise laws along any spanning tree determine whether D<sub>d</sub> equals the bound and which frequencies attain that bound. The test can use only moduli, with three harmonics at the root for d = 3 and two for d ≥ 4. The pairwise laws can leave the value of D<sub>d</sub> itself undetermined. Even with the same finite marginals and the same positive supremum, attainment can differ between laws. The initial loss under Gaussian smoothing characterizes attainment at every positive level.</p>\n<p>We determine all limits of the discrepancy under weak convergence with fixed marginals and compute the interval explicitly for a binary block paired with a law whose characteristic function vanishes at infinity. We also characterize the deterministic frequency balls that give consistency at every law. Even for these balls the convergence fails to be uniform over laws. The sharp constants increase strictly and strictly concavely to 2.</p>",
+        "abstract_html_ru": "<p>Насколько сильно совместная характеристическая функция может отклоняться от произведения маргинальных характеристических функций, если рассматривать все частоты? Для заданного закона P этот супремум D<sub>d</sub>(P) позволяет выявить нарушение независимости в совокупности без предположений о моментах. Мы исследуем, как он меняется при перегруппировке блоков, слабой сходимости и добавлении независимого шума. Решая задачу на одной частоте при заданных модулях маргинальных характеристических функций, мы находим точную верхнюю границу супремума.</p>\n<p>При d ≥ 3 по совместным распределениям пар блоков на рёбрах любого остовного дерева можно установить, равен ли D<sub>d</sub> этой границе и на каких частотах она достигается. Для проверки достаточно модулей характеристических функций. В корне дерева нужны три гармоники при d = 3 и две при d ≥ 4. При этом сами парные распределения могут не определять значение D<sub>d</sub>. Даже для двух законов с одинаковыми маргинальными распределениями на конечных носителях и одинаковым положительным супремумом он может достигаться только у одного из них. Начальная скорость убывания при гауссовском сглаживании даёт критерий достижения супремума на любом положительном уровне.</p>\n<p>Мы описываем все возможные пределы D<sub>d</sub> при слабой сходимости с фиксированными маргинальными распределениями. Для пары из двоичного блока и блока, характеристическая функция которого стремится к нулю на бесконечности, полученный интервал вычислен явно. Указаны необходимые и достаточные условия на детерминированные частотные шары для состоятельности оценки при каждом законе. Даже для таких шаров сходимость неравномерна по законам. Точные константы строго возрастают к 2 и образуют строго вогнутую последовательность.</p>",
         "results": [
           {
-            "en": "The exact factorization-defect profile is R − cos(min{∑ arccos rⱼ, π}) for prescribed mean moduli rⱼ, with R=∏rⱼ.",
-            "ru": "При заданных модулях средних rⱼ точный профиль дефекта равен R − cos(min{∑ arccos rⱼ, π}), где R=∏rⱼ.",
+            "en": "For |Zⱼ| ≤ 1 and prescribed rⱼ = |E Zⱼ|, the largest value of |E∏Zⱼ − ∏E Zⱼ| is ∏rⱼ − cos(min{∑ arccos rⱼ, π}).",
+            "ru": "При |Zⱼ| ≤ 1 и заданных rⱼ = |E Zⱼ| максимум |E∏Zⱼ − ∏E Zⱼ| равен ∏rⱼ − cos(min{∑ arccos rⱼ, π}).",
             "evidence": "thm:profile"
           },
           {
-            "en": "The universal sharp constant is C_d=max₀≤θ≤π/d(cosᵈθ−cos(dθ)); in particular C₃=2/√3 and C₄=9/7, attained by a common fair sign.",
-            "ru": "Универсальная точная константа C_d=max₀≤θ≤π/d(cosᵈθ−cos(dθ)); в частности C₃=2/√3, C₄=9/7. Экстремаль реализует общий симметричный знак.",
-            "evidence": "thm:main"
+            "en": "For d ≥ 3, pairwise laws along any spanning tree determine whether the supremum over frequencies equals the sharp bound C_d and which frequencies attain C_d.",
+            "ru": "При d ≥ 3 парные законы на рёбрах любого остовного дерева определяют, равен ли супремум по частотам точной границе C_d и на каких частотах достигается C_d.",
+            "evidence": "thm:pairtest"
           },
           {
-            "en": "The constants C_d rise strictly and concavely to 2; their maximizing angles are unique.",
-            "ru": "Константы C_d строго и вогнуто возрастают к 2, а максимизирующие углы единственны.",
-            "evidence": "cor:discrete"
+            "en": "A positive supremum is attained exactly when its initial rate of decrease under independent Gaussian smoothing is finite, with variance as the time parameter.",
+            "ru": "Положительный супремум достигается тогда и только тогда, когда при добавлении независимого гауссовского шума начальная скорость убывания супремума по дисперсии конечна.",
+            "evidence": "prop:attain"
           }
         ],
-        "results_source_record_id": 23021780,
-        "abstract_source_record_id": 24300033,
-        "abstract_html_ru": "<p>Определяется точный дефект факторизации для комплексных случайных величин в замкнутом единичном круге при заданных модулях их средних. Положим <em>r</em><sub>j</sub> = |E <em>Z</em><sub>j</sub>|, <em>R</em> = ∏<sub>j</sub> <em>r</em><sub>j</sub> и <em>S</em> = ∑<sub>j</sub> arccos(<em>r</em><sub>j</sub>). Точный супремум |E∏<sub>j</sub><em>Z</em><sub>j</sub> − ∏<sub>j</sub>E<em>Z</em><sub>j</sub>| равен <strong><em>R</em> − cos(min{<em>S</em>, π})</strong>. Доказательство конструктивно; полностью описаны законы, на которых достигается равенство в комплексном случае.</p><p>Оптимизация по модулям средних даёт универсальную точную константу <strong><em>C</em><sub>d</sub> = max<sub>0 ≤ θ ≤ π/d</sub> (cos<sup>d</sup> θ − cos(dθ))</strong>, равную равномерной норме разности <em>T</em><sub>d</sub>(x) − x<sup>d</sup> на [−1,1]. В частности, <em>C</em><sub>3</sub> = 2/√3 и <em>C</em><sub>4</sub> = 9/7; константы строго возрастают к 2 и образуют строго вогнутую последовательность. Непрерывное продолжение <em>C</em>(p) имеет единственную аналитическую ветвь точек максимума и ровно одну точку перегиба при p &gt; 2, лежащую в (2,3).</p><p>Дополнительные результаты включают точные границы для вещественных величин с заданными покоординатными средними, сравнение вещественных и комплексных экстремумов, конечномерную аппроксимацию, уточнённую асимптотику у границ и четырёхчленное разложение, интерпретацию непрерывного параметра через гамма-распределение и арифметические результаты для рациональных параметров. Явно обсуждается связь с более ранними исследованиями зависимости через характеристические функции; вклад работы — точный экстремальный профиль и его аналитическая структура, а не введение ранее неизвестной меры зависимости.</p><p><strong>Файлы.</strong> <code>P01.pdf</code> — полная научная статья с доказательствами и библиографией. <code>P01_Source_and_Reproducibility.zip</code> содержит полный исходник LaTeX и инструкции по воспроизведению PDF. Для аналитических теорем не требуется внешний вычислительный сертификат.</p>"
+        "results_source_record_id": 25673753,
+        "abstract_source_record_id": 25673753
       },
       "publication": {
         "status": "published",
         "concept_doi": "10.5281/zenodo.23021779",
         "first_published_on": "2026-09-28",
-        "last_version_on": "2026-11-17",
-        "version_index": 3,
-        "version_index_evidence": "Three publicly confirmed Version DOIs in the same Zenodo concept lineage; latest record read on 2026-11-30",
+        "last_version_on": "2027-01-02",
+        "version_index": 4,
+        "version_index_evidence": "Zenodo record 25673753 verified on 2027-01-02. The published version index, concept DOI, author ORCID, CC BY 4.0 license, PDF name, MD5 and byte count agree with the release.",
         "changes": [
           {
             "date": "2026-11-17",
@@ -96,6 +92,14 @@
             "summary": {
               "en": "The published revision notes describe strengthened analytical proofs and equality arguments, a fuller real-valued fixed-mean range, higher-order asymptotics and restored historical attribution. The sharp-profile formula and title are unchanged. Revision dated 17 November; Zenodo record created 27 November 2026.",
               "ru": "В опубликованных примечаниях описаны усиленные аналитические доказательства и условия равенства, уточнённый вещественный диапазон при заданных средних, асимптотики высших порядков и восстановленная историческая атрибуция. Формула точного профиля и название сохранены. Редакция датирована 17 ноября; запись Zenodo создана 27 ноября 2026 года."
+            }
+          },
+          {
+            "date": "2027-01-02",
+            "doi": "10.5281/zenodo.25673753",
+            "summary": {
+              "en": "The sharp profile is unchanged. For a fixed law, v4 adds tests for equality with the universal bound and for attainment. It also describes limits under weak convergence with fixed marginals and characterizes consistent choices of frequency balls.",
+              "ru": "Формула точного профиля сохранена. Для фиксированного закона в v4 добавлены критерии равенства универсальной границе и достижения супремума. Описаны пределы при слабой сходимости с фиксированными маргинальными распределениями и условия состоятельности оценки на частотных шарах."
             }
           }
         ],
@@ -141,15 +145,35 @@
                 "size_bytes": 21360
               }
             ]
+          },
+          {
+            "record_id": 25673753,
+            "version_doi": "10.5281/zenodo.25673753",
+            "published_on": "2027-01-02",
+            "record_created_on": "2027-01-02",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P01v4.pdf",
+              "size_bytes": 539860,
+              "md5": "ab3d8988d99491e0d67f6468738f7bf2"
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P01v4.pdf",
+                "size_bytes": 539860,
+                "md5": "ab3d8988d99491e0d67f6468738f7bf2"
+              }
+            ]
           }
         ],
         "source_path": "papers/01-sharp-universal-profile"
       },
       "editorial_context": {
-        "as_of": "2026-12-18",
+        "as_of": "2027-01-02",
         "text": {
-          "en": "The Lean 4 companion maps 17 statements in P01 v3 to their formal counterparts. All 17 statements match verbatim in the TeX sources of v2 and v3. The first edition, v1 (28 September 2026), is linked for historical reference. No separate correspondence is claimed for v1.",
-          "ru": "В приложении на Lean 4 для 17 утверждений P01 v3 указаны соответствующие формальные доказательства. Все 17 формулировок дословно совпадают в исходниках TeX версий v2 и v3. Первая редакция v1 от 28 сентября 2026 года приведена для истории. Для неё отдельное соответствие с кодом Lean не заявлено."
+          "en": "The Lean 4 companion maps 17 statements in P01 v3 to their formal counterparts. All 17 statements match verbatim in the TeX sources of v2 and v3. The first edition, v1 (28 September 2026), is linked for historical reference. No separate correspondence is claimed for v1. This companion covers the earlier statements only. It does not cover the new results in v4.",
+          "ru": "В приложении на Lean 4 для 17 утверждений P01 v3 указаны соответствующие формальные доказательства. Все 17 формулировок дословно совпадают в исходниках TeX версий v2 и v3. Первая редакция v1 от 28 сентября 2026 года приведена для истории. Для неё отдельное соответствие с кодом Lean не заявлено. Это приложение охватывает только прежние утверждения. Новые результаты v4 в него не входят."
         },
         "sources": [
           {
@@ -1223,29 +1247,29 @@
           "Wasserstein distance"
         ],
         "keywords": [
-          "Sharp stability inequalities",
+          "Characteristic functions",
+          "Sharp inequalities",
+          "Quantitative extremizers",
           "Wasserstein distance",
-          "Characteristic-function factorization",
-          "Extremal probability",
-          "Quantitative rigidity",
-          "Optimal exponent",
-          "Two-point extremizers",
-          "Equality orbit",
           "Phase synchronization",
-          "Probability transport"
+          "Stability inequalities",
+          "Optimal transport",
+          "Two-point extremizers",
+          "Sharp exponents",
+          "Finite support"
         ],
         "title_ru": "Точная устойчивость в метрике Васерштейна многомерного дефекта факторизации характеристических функций",
         "keywords_ru": [
-          "Точные неравенства устойчивости",
+          "Характеристические функции",
+          "Точные неравенства",
+          "Количественные оценки для экстремалей",
           "Расстояние Васерштейна",
-          "Факторизация характеристических функций",
-          "Экстремальные задачи теории вероятностей",
-          "Количественная жёсткость",
-          "Оптимальный показатель",
-          "Двухточечные экстремали",
-          "Орбита равенства",
           "Синхронизация фаз",
-          "Вероятностный транспорт"
+          "Неравенства устойчивости",
+          "Оптимальный транспорт",
+          "Двухточечные экстремали",
+          "Оптимальные показатели",
+          "Конечный носитель"
         ],
         "topics_ru": [
           "Характеристические функции",
@@ -1256,38 +1280,48 @@
       },
       "science": {
         "summary": {
-          "en": "Optimal Wasserstein stability near maximal dependence: distance O(Δ^(1/(2p))) to the complete orbit of extremizers.",
-          "ru": "Оптимальная устойчивость Васерштейна вблизи максимальной зависимости: O(Δ^(1/(2p))) до множества экстремалей."
+          "en": "Sharp local Wasserstein bounds near the largest factorization defect. Stability is uniform in dimension exactly for 1 ≤ p ≤ 2.",
+          "ru": "Точные локальные оценки Васерштейна вблизи максимума дефекта факторизации. Устойчивость равномерна по размерности в точности при 1 ≤ p ≤ 2."
         },
-        "abstract_html": "<p>For laws <span class=\"math inline\">\\(P\\)</span> on the closed unit polydisk, let <span class=\"math inline\">\\(D(P)\\)</span> denote the product-moment factorization defect and <span class=\"math inline\">\\(\\Delta(P)=C_d-D(P)\\)</span> its deficit from the sharp universal constant. We prove a quantitative inverse theorem: for each fixed <span class=\"math inline\">\\(d\\ge3\\)</span> and every finite <span class=\"math inline\">\\(p\\ge1\\)</span>, there are positive constants such that <span class=\"math inline\">\\(\\operatorname{dist}_{W_p}(P,\\mathcal E_d)\\le K_{d,p}\\Delta(P)^{1/(2p)}\\)</span> whenever the deficit is sufficiently small. Here <span class=\"math inline\">\\(\\mathcal E_d\\)</span> is the entire equality orbit of common fair-sign two-point laws, including coordinate rotations.</p>\n<p>The exponent <span class=\"math inline\">\\(1/(2p)\\)</span> is optimal even after minimizing over all phase rotations. A family of biased two-point extremizers gives matching asymptotics and an exact formula for its <span class=\"math inline\">\\(W_2\\)</span>-distance to the equality orbit. The proof identifies distinct position and mass errors; when these are measured separately, a natural structured discrepancy admits the sharper and again optimal square-root rate. We also treat nonidentical prescribed mean moduli under explicit hypotheses. The statement is a stability theorem for near-extremizers, not an unqualified global Wasserstein estimate.</p>",
+        "abstract_html": "<p>For a law on the closed unit polydisk in dimension d ≥ 3, we study how closely the difference between the product moment and the product of the means determines the law near equality. The extremizers form an orbit of fair pairs under coordinate rotations. For each fixed finite p ≥ 1, the optimal power of the deficit δ in the Wasserstein distance to this orbit is 1/(2p). We compute the sharp local coefficient. For p &gt; 1 a change of weights alone attains it. For p = 1 the leading term also depends on displacements perpendicular to the diagonal.</p>\n<p>For p = 1 and fixed d we determine the second term of the maximal distance under the constraint δ ≤ h as h ↓ 0, for every support bound N ≥ 4. The smallest support size that suffices to attain both unrestricted terms to within o(h) is 2d. Four points suffice to resolve the correction when d → ∞ and dh → 0.</p>\n<p>We determine the leading term for arbitrary relative rates of d → ∞ and h ↓ 0. For quadratic transport the two branches of the leading asymptotic formula for the squared maximal distance meet at d√h = π. A vanishing dimension-uniform modulus exists exactly for 1 ≤ p ≤ 2. The proof separates the cost of locating the two atoms from the cost of balancing their masses. We also give quantitative estimates for prescribed means and for phase synchronization along a spanning tree.</p>",
+        "abstract_html_ru": "<p>Рассмотрим закон на замкнутом единичном полидиске размерности d ≥ 3. Насколько точно разность между средним произведения и произведением средних определяет этот закон вблизи равенства? Экстремальные законы образуют орбиту равновероятного двухточечного закона при покоординатных поворотах. Для каждого фиксированного конечного p ≥ 1 оптимальный показатель степени дефицита δ в оценке расстояния Васерштейна до этой орбиты равен 1/(2p). Мы вычисляем точный локальный коэффициент. При p &gt; 1 для его достижения достаточно изменить веса двух точек. При p = 1 главный член зависит также от смещений, перпендикулярных диагонали.</p>\n<p>При p = 1 и фиксированном d мы находим второй член асимптотики максимального расстояния при условии δ ≤ h и h ↓ 0 для каждой верхней границы N ≥ 4 на число точек носителя. Чтобы воспроизвести оба члена асимптотики задачи без ограничения на носитель с ошибкой o(h), необходимо и достаточно 2d точек. При d → ∞ и dh → 0 для определения поправки достаточно четырёх точек.</p>\n<p>Мы определяем главный член при любых относительных скоростях d → ∞ и h ↓ 0. При квадратичном транспорте две ветви ведущей асимптотики квадрата максимального расстояния сходятся при d√h = π. Равномерный по размерности модуль устойчивости, стремящийся к нулю, существует в точности при 1 ≤ p ≤ 2. В доказательстве мы раздельно оцениваем затраты на перемещение к двум атомам и на выравнивание их масс. Получены также количественные оценки при заданных средних и для синхронизации фаз вдоль остовного дерева.</p>",
         "results": [
           {
-            "en": "For d≥3, the deficit Δ from the universal extremum controls distance to the full equality orbit: dist_{Wₚ}≤K·Δ¹ᐟ⁽²ᵖ⁾ for every finite p≥1.",
-            "ru": "При d≥3 дефицит Δ относительно универсального максимума контролирует расстояние до всего семейства экстремалей: dist_{Wₚ}≤K·Δ¹ᐟ⁽²ᵖ⁾ для любого конечного p≥1.",
+            "en": "For fixed d ≥ 3 and 1 ≤ p < ∞, a small deficit δ from the maximal defect bounds the Wₚ distance to the full extremal orbit by K(d,p) δ^(1/(2p)). The exponent is optimal.",
+            "ru": "Для фиксированных d ≥ 3 и 1 ≤ p < ∞ при малом отставании δ от максимума дефекта расстояние Wₚ до всей орбиты экстремалей не превосходит K(d,p) δ^(1/(2p)). Показатель оптимален.",
             "evidence": "thm:main"
           },
           {
-            "en": "This Wasserstein exponent is optimal, even after all coordinate rotations are optimized; biased two-point laws give matching sharpness examples.",
-            "ru": "Показатель степени в оценке Васерштейна оптимален даже после оптимизации по поворотам координат; точность демонстрируют несимметрично взвешенные двухточечные законы.",
-            "evidence": "thm:main"
+            "en": "For fixed d ≥ 3, restrict the deficit to δ ≤ h. A support of at most N points recovers the unrestricted maximum W₁ distance to the extremal orbit up to o(h) as h ↓ 0 exactly when N ≥ 2d.",
+            "ru": "При фиксированном d ≥ 3 и дефиците δ ≤ h ограничение носителя N точками сохраняет максимальное расстояние W₁ до орбиты экстремалей с точностью до o(h) при h ↓ 0 тогда и только тогда, когда N ≥ 2d.",
+            "evidence": "thm:local-sharp"
           },
           {
-            "en": "Separating positional and mass errors produces an optimal square-root stability rate for a structured discrepancy.",
-            "ru": "Раздельный учёт ошибок положения и массы даёт оптимальную оценку устойчивости порядка √Δ для структурированной меры отклонения.",
-            "evidence": "abstract"
+            "en": "A bound on the Wₚ distance to the extremal orbit that tends to zero with the deficit uniformly over d ≥ 3 exists exactly for 1 ≤ p ≤ 2.",
+            "ru": "Оценка расстояния Wₚ до орбиты экстремалей, стремящаяся к нулю вместе с дефицитом равномерно по d ≥ 3, существует в точности при 1 ≤ p ≤ 2.",
+            "evidence": "cor:uni-orders"
           }
         ],
-        "results_source_record_id": 23355678,
-        "abstract_html_ru": "<p>Для законов <span class=\"math inline\">\\(P\\)</span> на замкнутом единичном полидиске обозначим через <span class=\"math inline\">\\(D(P)\\)</span> дефект факторизации момента произведения, а через <span class=\"math inline\">\\(\\Delta(P)=C_d-D(P)\\)</span> его отставание от точной универсальной константы. Доказана количественная обратная теорема: при каждом фиксированном <span class=\"math inline\">\\(d\\ge3\\)</span> и каждом конечном <span class=\"math inline\">\\(p\\ge1\\)</span> существуют положительные константы, при которых <span class=\"math inline\">\\(\\operatorname{dist}_{W_p}(P,\\mathcal E_d)\\le K_{d,p}\\Delta(P)^{1/(2p)}\\)</span>, если дефицит достаточно мал. Здесь <span class=\"math inline\">\\(\\mathcal E_d\\)</span> — полная орбита случаев равенства, состоящая из двухточечных законов с общим симметричным знаком и включающая покоординатные повороты.</p><p>Показатель <span class=\"math inline\">\\(1/(2p)\\)</span> оптимален даже после минимизации по всем фазовым поворотам. Семейство смещённых двухточечных экстремалей даёт совпадающую асимптотику и точную формулу расстояния <span class=\"math inline\">\\(W_2\\)</span> до орбиты равенства. В доказательстве выделены различные ошибки положения и массы; при их раздельном измерении естественная структурная мера расхождения допускает более сильную и опять оптимальную скорость порядка квадратного корня. Рассмотрены также неодинаковые заданные модули средних при явных гипотезах. Это теорема устойчивости вблизи экстремалей, а не безусловная глобальная оценка Васерштейна.</p>"
+        "results_source_record_id": 25673762,
+        "abstract_source_record_id": 25673762
       },
       "publication": {
         "status": "published",
         "concept_doi": "10.5281/zenodo.23355677",
         "first_published_on": "2026-10-14",
-        "last_version_on": "2026-10-14",
-        "version_index": 1,
-        "version_index_evidence": "Verified initial public release of new Zenodo lineage",
-        "changes": [],
+        "last_version_on": "2027-01-02",
+        "version_index": 2,
+        "version_index_evidence": "Zenodo record 25673762 verified on 2027-01-02. The published version index, concept DOI, author ORCID, CC BY 4.0 license, PDF name, MD5 and byte count agree with the release.",
+        "changes": [
+          {
+            "date": "2027-01-02",
+            "doi": "10.5281/zenodo.25673762",
+            "summary": {
+              "en": "Version 1 established the optimal exponent and computed the coefficient for biased pairs. Version 2 optimizes over all laws, resolves the second term for W₁ and gives joint asymptotics as dimension grows and the deficit bound vanishes.",
+              "ru": "В v1 найден оптимальный показатель и вычислен коэффициент для двухточечных законов с неравными весами. В v2 проведена оптимизация по всем законам, найден второй член для W₁ и получена совместная асимптотика при росте размерности и стремлении верхней границы дефицита к нулю."
+            }
+          }
+        ],
         "releases": [
           {
             "record_id": 23355678,
@@ -1299,6 +1333,26 @@
               "md5": "90c2621db9b6aa7458dc1a07429a4b25",
               "size_bytes": 321510
             }
+          },
+          {
+            "record_id": 25673762,
+            "version_doi": "10.5281/zenodo.25673762",
+            "published_on": "2027-01-02",
+            "record_created_on": "2027-01-02",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P13v2.pdf",
+              "size_bytes": 549574,
+              "md5": "93e214d4fcf89562a9aaab67e69b8e5e"
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P13v2.pdf",
+                "size_bytes": 549574,
+                "md5": "93e214d4fcf89562a9aaab67e69b8e5e"
+              }
+            ]
           }
         ]
       }
@@ -2441,6 +2495,105 @@
           {
             "label": "Andrew Sutherland, MIT · verification",
             "url": "https://math.mit.edu/~drew/grh/"
+          }
+        ]
+      }
+    },
+    "P53": {
+      "identity": {
+        "title": "Boundary geometry and inverse recovery for product moments with prescribed means",
+        "area": "extremal",
+        "title_ru": "Геометрия границы и обратное восстановление для моментов произведения при заданных средних",
+        "keywords": [
+          "Prescribed means",
+          "Product moments",
+          "Phase laws",
+          "Convex support functions",
+          "Inverse problems",
+          "Minimax risk",
+          "Real-rooted polynomials",
+          "Convex geometry",
+          "Parameter recovery",
+          "Characteristic functions"
+        ],
+        "keywords_ru": [
+          "Заданные средние",
+          "Моменты произведения",
+          "Распределения фаз",
+          "Опорные функции выпуклых множеств",
+          "Обратные задачи",
+          "Минимаксный риск",
+          "Многочлены с вещественными корнями",
+          "Выпуклая геометрия",
+          "Восстановление параметров",
+          "Характеристические функции"
+        ],
+        "topics": [
+          "Product moments",
+          "Convex geometry",
+          "Inverse problems"
+        ],
+        "topics_ru": [
+          "Моменты произведения",
+          "Выпуклая геометрия",
+          "Обратные задачи"
+        ]
+      },
+      "science": {
+        "summary": {
+          "en": "For means in (0, 1), the left boundary recovers them up to permutation unless the product means fill the unit disk.",
+          "ru": "Средние из (0, 1) восстанавливаются по левой границе с точностью до перестановки, пока средние произведения не заполняют весь круг."
+        },
+        "abstract_html": "<p>For d ≥ 2 complex disk-valued random variables with prescribed means r<sub>j</sub> ∈ [0, 1] after rotation, we study their attainable product means. For the geometric and inverse statements below assume 0 &lt; r<sub>j</sub> &lt; 1. We characterize membership by a scalar angle test and identify the unique joint law at every nonunit boundary point. If ∑<sub>j</sub> arccos r<sub>j</sub> ≥ π, the body is the closed unit disk. Otherwise the support function in a neighborhood of its leftmost contact determines the unordered profile of means. For known d, its value and even derivatives through order 2d − 2 suffice, and this order is optimal.</p>\n<p>At the critical equality between the largest angle and the sum of the others, the positive contact is quartic in dimensions d ≥ 3. The proof relates physical phase laws to complex Gram paths, gives an angular bound by a spherical triangle inequality, and recovers the parameters from a rational function determined by the boundary. Each final product mean can be realized by scalar phases even though a prescribed path of intermediate means can fail to admit a joint law.</p>\n<p>On compact subsets of the indicated regimes, finitely many support values at known directions give recovery with explicit powers of the window width, including the transition to quartic contact. For an unknown axis in this transition, we derive sharp asymptotic minimax constants for observations on an entire shrinking window with deterministic error bounded in the uniform norm. The imbalance is nonnegative and either known or confined to a shrinking interval. In both cases the worst leading error for the ordered angles occurs at the centred window, although the cost of estimating the axis itself increases with small displacements.</p>",
+        "abstract_html_ru": "<p>Рассмотрим d ≥ 2 комплексных случайных величин со значениями в замкнутом единичном круге. Их средние после поворота заданы числами r<sub>j</sub> ∈ [0, 1]. Мы изучаем возможные значения среднего их произведения. Для геометрических результатов и обратных задач ниже предполагается, что 0 &lt; r<sub>j</sub> &lt; 1. Скалярный угловой критерий позволяет проверить принадлежность точки множеству достижимых значений. Для каждой граничной точки с модулем меньше единицы найден единственный совместный закон, который её реализует. При ∑<sub>j</sub> arccos r<sub>j</sub> ≥ π это множество совпадает с замкнутым единичным кругом. В противном случае по опорной функции в окрестности левой точки касания можно восстановить средние с точностью до перестановки. При известном d достаточно значения опорной функции и её чётных производных до порядка 2d − 2 включительно. Этот порядок оптимален.</p>\n<p>При d ≥ 3 в критическом случае, когда наибольший угол равен сумме остальных, касание в положительном направлении имеет четвёртый порядок. В доказательстве мы связываем совместные законы фаз с цепочками комплексных векторов, заданными их матрицами Грама. Неравенство треугольника на сфере даёт угловую оценку, а определяемая границей рациональная функция позволяет восстановить параметры. Каждое достижимое среднее конечного произведения можно реализовать скалярными фазами, хотя для заданной цепочки средних промежуточных произведений совместного закона может не существовать.</p>\n<p>На компактных подмножествах рассмотренных областей параметров достаточно конечного числа значений опорной функции в известных направлениях. Мы явно указываем степени ширины окна в оценках точности восстановления, в том числе при переходе к касанию четвёртого порядка. Для неизвестной оси в этом переходном режиме найдены точные асимптотические минимаксные константы при наблюдении на всём сужающемся окне с детерминированной ошибкой, ограниченной в равномерной норме. Превышение наибольшего угла над суммой остальных неотрицательно и либо известно, либо лежит в сужающемся интервале. В обоих случаях главный член ошибки восстановления упорядоченных углов наибольший при центрированном окне, хотя малые смещения окна увеличивают ошибку оценки самой оси.</p>",
+        "results": [
+          {
+            "en": "For d ≥ 2 and means rotated to 0 < rⱼ < 1, the possible means of the product fill the closed unit disk exactly when ∑ arccos rⱼ ≥ π.",
+            "ru": "Пусть d ≥ 2 и после поворотов 0 < rⱼ < 1. Множество средних произведения совпадает с замкнутым единичным кругом тогда и только тогда, когда ∑ arccos rⱼ ≥ π.",
+            "evidence": "thm:regimes"
+          },
+          {
+            "en": "For 0 ≤ rⱼ < 1, each boundary point of modulus less than one is realized by a unique joint law. It has two atoms, both with all coordinates of modulus one.",
+            "ru": "При 0 ≤ rⱼ < 1 каждую граничную точку с модулем меньше единицы реализует единственный совместный закон. У него два атома, и у каждого все координаты единичны по модулю.",
+            "evidence": "thm:source"
+          },
+          {
+            "en": "For known d, 0 < rⱼ < 1 and ∑ arccos rⱼ < π, the support value at the left normal and even derivatives through order 2d − 2 recover all rⱼ up to permutation, including repeats. This order is optimal.",
+            "ru": "Если d известно, 0 < rⱼ < 1 и ∑ arccos rⱼ < π, то значение опорной функции при угле π и чётные производные до порядка 2d − 2 восстанавливают все rⱼ с учётом кратностей и с точностью до перестановки. Этот порядок оптимален.",
+            "evidence": "thm:inverse"
+          }
+        ],
+        "results_source_record_id": 25673778,
+        "abstract_source_record_id": 25673778
+      },
+      "publication": {
+        "status": "published",
+        "concept_doi": "10.5281/zenodo.25673777",
+        "first_published_on": "2027-01-02",
+        "last_version_on": "2027-01-02",
+        "version_index": 1,
+        "version_index_evidence": "Zenodo record 25673778 verified on 2027-01-02. The published version index, concept DOI, author ORCID, CC BY 4.0 license, PDF name, MD5 and byte count agree with the release.",
+        "changes": [],
+        "releases": [
+          {
+            "record_id": 25673778,
+            "version_doi": "10.5281/zenodo.25673778",
+            "published_on": "2027-01-02",
+            "record_created_on": "2027-01-02",
+            "license": "cc-by-4.0",
+            "pdf": {
+              "filename": "P53v1.pdf",
+              "size_bytes": 671068,
+              "md5": "2822c38d9a4faff1fdf9e258ca7e36d1"
+            },
+            "files": [
+              {
+                "role": "main",
+                "filename": "P53v1.pdf",
+                "size_bytes": 671068,
+                "md5": "2822c38d9a4faff1fdf9e258ca7e36d1"
+              }
+            ]
           }
         ]
       }

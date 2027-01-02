@@ -3,10 +3,10 @@
   "note": "Plain-language texts and links shown on paper pages. 'related' follows the references in the published PDFs (reverse links are added by the builder); P06 is linked by subject only. A paper without an entry still builds.",
   "papers": {
     "P01": {
-      "description": "Exact formula for how far the mean of a product can differ from the product of means for bounded complex variables, with sharp constants C₃=2/√3 and C₄=9/7.",
+      "description": "Sharp bounds for the gap between a joint characteristic function and the product of its marginals. Pairwise data can detect equality for three or more blocks.",
       "plain": {
-        "en": "For independent quantities, the average of a product equals the product of the averages. This paper finds exactly how badly that rule can fail when the quantities are complex numbers of size at most one. The answer depends only on the sizes of the individual averages. The largest possible gap for d quantities is a constant C_d that grows towards 2 as d increases, and the paper describes every case in which the maximum is reached.",
-        "ru": "Для независимых величин среднее произведения равно произведению средних. В статье точно найдено, насколько сильно это правило может нарушаться для комплексных величин, не превосходящих единицы по модулю. Ответ зависит только от модулей отдельных средних. Наибольшее отклонение для d величин равно константе C_d, которая растёт к 2 с ростом d. Описаны все случаи, когда максимум достигается."
+        "en": "Toss two fair coins independently. Assign +1 to heads and −1 to tails, then multiply the two signs to get a third. Every pair is independent, yet the first two signs determine the third. The paper measures this kind of dependence by comparing the joint characteristic function with the product of the individual ones over all frequencies. Pairwise data alone can miss dependence. Even so, for three or more blocks they tell us whether the supremum of the discrepancy equals its sharp upper bound. A separate test tells us whether some frequency actually realizes it.",
+        "ru": "Подбросим две симметричные монеты независимо друг от друга. Обозначим исходы числами +1 и −1, а за третий знак примем произведение первых двух. Любые два знака независимы, хотя по первым двум третий известен точно. В статье зависимость измеряется по тому, насколько совместная характеристическая функция отклоняется от произведения отдельных характеристических функций на разных частотах. Парные данные могут упустить зависимость. И всё же для трёх и более блоков по ним можно узнать, равен ли супремум отклонения точной верхней границе. Отдельный критерий показывает, найдётся ли частота, на которой супремум достигается."
       },
       "related": []
     },
@@ -126,13 +126,14 @@
       ]
     },
     "P13": {
-      "description": "If dependence is almost maximal, how close is the distribution to an extremal one? An optimal Wasserstein stability estimate with exponent 1/(2p).",
+      "description": "How close is a law to extremal two-point laws when the factorization defect is nearly maximal? Sharp Wasserstein bounds and the cost of limiting support.",
       "plain": {
-        "en": "The first paper of the series identifies the distributions with the largest possible dependence for this measure. This one asks what happens near the maximum. It proves that a distribution whose dependence is almost maximal must be close to one of those extreme distributions, where closeness is measured by the cost of moving probability mass. The rate is the best possible, and examples show that it cannot be improved.",
-        "ru": "В первой работе цикла найдены распределения с наибольшей возможной зависимостью для этой меры. Здесь выясняется, что происходит вблизи максимума. Доказано, что распределение с почти максимальной зависимостью обязано быть близко к одному из таких крайних распределений. Близость измеряется ценой переноса вероятностной массы. Полученная скорость наилучшая из возможных, и примеры показывают, что улучшить её нельзя."
+        "en": "At the largest possible gap between the mean of a product and the product of means, a vector in the closed unit polydisk takes two values with equal probabilities in dimension three or higher. How far can its law move if we allow a small loss? Moving the points and changing their probabilities have different costs. For the average distance travelled by probability mass, even the number of available points matters. In dimension three, four points give the correct leading term of the worst possible distance. Matching the next term takes six.",
+        "ru": "Для комплексного вектора в единичном полидиске размерности от трёх разность между средним произведения и произведением средних максимальна по модулю только у двухточечных законов с равными весами. Насколько далеко может уйти закон при небольшой потере? Перемещение точек и изменение их весов обходятся по-разному. Если мерить затраты средним расстоянием, на которое переносится масса, важно даже число точек носителя. В размерности три для главного члена наибольшего возможного расстояния хватает четырёх точек. Чтобы получить и второй член, нужны шесть."
       },
       "related": [
-        "P01"
+        "P01",
+        "P53"
       ]
     },
     "P14": {
@@ -267,6 +268,16 @@
       },
       "related": [
         "P04"
+      ]
+    },
+    "P53": {
+      "description": "Which means of a product are possible for bounded complex variables? A boundary test recovers the mean moduli in (0, 1) below the full-disk threshold.",
+      "plain": {
+        "en": "Fix the average of each of three complex quantities of modulus at most one. Change how they depend on each other and plot the average of their product. If all three averages are 1/2, every point of the unit disk is possible. The same picture appears if all three are 1/3, so the picture alone cannot distinguish the two cases. When the disk is only partly filled and all averages lie strictly between zero and one, the left edge tells a different story. Knowing the number of quantities, we can recover the entire list of averages, including repetitions, from that edge alone.",
+        "ru": "Зададим средние трёх комплексных величин с модулем не больше единицы. Будем менять зависимость между ними и отмечать на плоскости среднее их произведения. Если все три средних равны 1/2, можно получить любую точку единичного круга. При трёх средних, равных 1/3, получится тот же круг. По рисунку эти случаи не различить. Если же круг заполнен лишь частично и все средние лежат строго между нулём и единицей, достаточно рассмотреть левую границу. Зная число величин, по ней можно восстановить весь набор средних вместе с повторениями."
+      },
+      "related": [
+        "P01"
       ]
     },
     "P54": {

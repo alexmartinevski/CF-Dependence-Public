@@ -340,6 +340,20 @@ class CanonicalCatalogueTests(unittest.TestCase):
             self.assertEqual(view.get("record_created_on"), latest.get("record_created_on"))
         self.assertEqual(len(detail["releases"]), len(pub["releases"]))
 
+    def test_versioned_pdf_names_match_paper_and_release(self):
+        for code,version,record in (("P01",4,25673753),("P53",1,25673778),("P13",2,25673762)):
+            release=self.doc["papers"][code]["publication"]["releases"][version-1]
+            self.assertEqual(release["record_id"],record)
+            self.assertEqual(release["pdf"]["filename"],f"{code}v{version}.pdf")
+            self.assertEqual(release["files"],[dict(role="main",**release["pdf"])])
+        for name in ("P01v3.pdf","P01v0.pdf","P01v04.pdf","P02v4.pdf",
+                     "P01v4.zip","P01v4.pdf.exe","P01v4/../x.pdf"):
+            bad=copy.deepcopy(self.doc)
+            release=bad["papers"]["P01"]["publication"]["releases"][3]
+            release["pdf"]["filename"]=release["files"][0]["filename"]=name
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                publications.project(bad)
+
     def test_json_schema_documents_stored_date_contract(self):
         schema = json.loads((ROOT / "data/publications.schema.json")
                             .read_text(encoding="utf-8"))
