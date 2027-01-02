@@ -1,0 +1,69 @@
+name: Verify the January 2027 product moments release
+on:
+  pull_request:
+    paths: ['.github/workflows/product-moments-release.yml']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/product-moments-release.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8f923aa2136b3b1ed2541957c3203b26e5572bd2
+          persist-credentials: false
+      - name: Validate source, published site, scholarly metadata and PDF mirrors
+        run: |
+          python3 tools/test_catalogue.py --root .
+          python3 tools/build_catalogue.py --root . --output . --check
+          python3 website/tools/verify_live_crawl.py
+      - name: Check public article links and compare the files without signing in
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, urllib.request
+          root = "https://math.a-martinevski.com/"
+          github = "https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/papers/"
+          raw = "https://raw.githubusercontent.com/alexmartinevski/CF-Dependence-Public/8f923aa2136b3b1ed2541957c3203b26e5572bd2/papers/"
+          def get(url):
+              with urllib.request.urlopen(url, timeout=30) as reply:
+                  assert reply.status == 200
+                  return reply.read()
+          news = get(root + 'news.html').decode()
+          for paper, version in [('P01','v4'), ('P53','v1'), ('P13','v2')]:
+              folder = pathlib.Path('papers') / paper
+              manifest = json.loads((folder/'materials.json').read_text())
+              doi = manifest['version_doi']
+              page = root + 'publications/' + paper + '/'
+              text = get(page).decode()
+              assert doi in text and doi in news and github + paper in text
+              for ext in ['.pdf', '.tex']:
+                  name = paper + version + ext
+                  data = (folder/name).read_bytes()
+                  assert get(raw + paper + '/' + name) == data
+                  if ext == '.pdf':
+                      assert get(page + name) == data
+                  print(paper, version, doi, name, len(data), hashlib.sha256(data).hexdigest())
+          PY
+  tag:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'alexmartinevski/CF-Dependence-Public' && github.event.before == '8f923aa2136b3b1ed2541957c3203b26e5572bd2'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Create the three edition tags without moving any existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          target='8f923aa2136b3b1ed2541957c3203b26e5572bd2'
+          for name in P01v4 P53v1 P13v2
+          do
+            gh api --method POST repos/alexmartinevski/CF-Dependence-Public/git/refs -f "ref=refs/tags/$name" -f "sha=$target" --jq '.ref'
+            test "$(gh api "repos/alexmartinevski/CF-Dependence-Public/git/ref/tags/$name" --jq .object.sha)" = "$target"
+          done
