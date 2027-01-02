@@ -19,6 +19,7 @@ Fix the average of each of three complex quantities of modulus at most one. Chan
 - [Published PDF (local copy)](P53v1.pdf)
 - [TeX source](P53v1.tex)
 - [Build instructions and scope](REPRODUCE.md)
+- [Hexagon · 2701.01307v1](https://hexagonmath.org/2701.01307v1)
 - [Lean 4 · 2 auxiliary lemmas for v1](../../formal/ProductMoments/)
 
 ## Related papers

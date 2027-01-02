@@ -14,7 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8f923aa2136b3b1ed2541957c3203b26e5572bd2
           persist-credentials: false
       - name: Validate source, published site, scholarly metadata and PDF mirrors
         run: |
@@ -50,22 +49,40 @@ jobs:
                       assert get(page + name) == data
                   print(paper, version, doi, name, len(data), hashlib.sha256(data).hexdigest())
           PY
-  tag:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'alexmartinevski/CF-Dependence-Public' && github.event.before == '8f923aa2136b3b1ed2541957c3203b26e5572bd2'
-    needs: verify
-    permissions:
-      contents: write
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - name: Create the three edition tags without moving any existing tag
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Confirm the public Hexagon version and compare the TeX source
         run: |
-          set -eu
-          target='8f923aa2136b3b1ed2541957c3203b26e5572bd2'
-          for name in P01v4 P53v1 P13v2
-          do
-            gh api --method POST repos/alexmartinevski/CF-Dependence-Public/git/refs -f "ref=refs/tags/$name" -f "sha=$target" --jq '.ref'
-            test "$(gh api "repos/alexmartinevski/CF-Dependence-Public/git/ref/tags/$name" --jq .object.sha)" = "$target"
-          done
+          python3 - <<'PY'
+          import hashlib, io, json, pathlib, tarfile, zipfile, urllib.request
+          code, version, name = "P53", "2701.01307v1", "P53v1.tex"
+          base = 'https://hexagonmath.org/'
+          def get(path):
+              req = urllib.request.Request(base + path, headers={"User-Agent": "CF-Dependence-Publisher/1"})
+              with urllib.request.urlopen(req, timeout=30) as reply:
+                  raw = reply.read(4_000_001)
+                  assert reply.status == 200 and len(raw) <= 4_000_000
+                  return raw
+          paper = json.loads(pathlib.Path("website/data/publications.json").read_text())["papers"][code]
+          assert base + version in [r['url'] for r in paper['editorial_context']['sources']]
+          record = json.loads(get("api/v1/works/" + version))
+          public = json.dumps(record, ensure_ascii=False)
+          for field in [version, paper['identity']['title'], 'Alexandr Martinevski',
+                        '0009-0000-4230-4414', paper['publication']['releases'][-1]['version_doi'],
+                        '8f923aa2136b3b1ed2541957c3203b26e5572bd2/papers/P53', 'CC BY 4.0']:
+              print("Verifying", field, flush=True)
+              assert field in public
+          assert get(version)
+          raw = get('src/' + version)
+          source = pathlib.Path('papers', code, name).read_bytes()
+          if zipfile.is_zipfile(io.BytesIO(raw)):
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  member, = [f for f in z.infolist() if pathlib.Path(f.filename).name == name]
+                  assert member.file_size == len(source)
+                  raw = z.read(member)
+          elif raw != source:
+              with tarfile.open(fileobj=io.BytesIO(raw), mode='r:*') as archive:
+                  member, = [f for f in archive if f.isfile() and pathlib.Path(f.name).name == name]
+                  assert member.size == len(source)
+                  raw = archive.extractfile(member).read()
+          assert source == raw
+          print("Hexagon verified", version, name, len(raw), hashlib.sha256(raw).hexdigest())
+          PY
