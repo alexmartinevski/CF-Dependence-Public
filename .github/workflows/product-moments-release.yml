@@ -29,7 +29,9 @@ jobs:
           github = "https://github.com/alexmartinevski/CF-Dependence-Public/tree/main/papers/"
           raw = "https://raw.githubusercontent.com/alexmartinevski/CF-Dependence-Public/8f923aa2136b3b1ed2541957c3203b26e5572bd2/papers/"
           def get(url):
-              with urllib.request.urlopen(url, timeout=30) as reply:
+              print('Checking', url, flush=True)
+              request = urllib.request.Request(url, headers={"User-Agent": "CF-Dependence-ReadOnly-SEO-Audit/1.0", "Accept": "*/*"})
+              with urllib.request.urlopen(request, timeout=30) as reply:
                   assert reply.status == 200
                   return reply.read()
           news = get(root + 'news.html').decode()
